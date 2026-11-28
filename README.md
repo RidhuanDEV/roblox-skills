@@ -2,22 +2,48 @@
 
 Agent skills for building Roblox games with Claude Code, Codex, Gemini CLI and Antigravity: Luau engineering, server authority and security, in-game UI/UX, art and assets, game feel, design, QA and LiveOps. Free and open source under the [MIT License](LICENSE).
 
-> **Status: planning.** The plan, source audit and registry are done; the skills themselves are not written yet. See [docs/BACKLOG.md](docs/BACKLOG.md).
+> **Status: pilot.** Four skills are ready to try: `gamedev-router`, `gamedev-roblox-eng`, `gamedev-security` and `gamedev-ui-ux`. The other four are planned. Every engine and policy fact in the skills cites a page checked in [docs/F2-CLAIM-VERIFICATION.md](docs/F2-CLAIM-VERIFICATION.md). See [docs/BACKLOG.md](docs/BACKLOG.md).
 
-## The 8 skills (planned)
+## The 8 skills
 
 | Skill | Covers |
 |---|---|
-| `gamedev-router` | Entry point: brief to task plan, phase gates, owner approvals, research |
+| `gamedev-router` (pilot) | Entry point: brief to task plan, phase gates, owner approvals, research |
 | `gamedev-design` | Core loop, narrative, quests, progression, economy, balancing, level and encounter design, onboarding |
-| `gamedev-roblox-eng` | Place architecture, Luau, networking, DataStore, NPC, inventory, combat systems |
-| `gamedev-security` | Server authority, remote validation, receipts, exploit and economy integrity |
-| `gamedev-ui-ux` | In-game UI, interaction, controls, camera, accessibility, playtest research |
+| `gamedev-roblox-eng` (pilot) | Place architecture, Luau, networking, DataStore, NPC, inventory, combat systems |
+| `gamedev-security` (pilot) | Server authority, remote validation, receipts, exploit and economy integrity |
+| `gamedev-ui-ux` (pilot) | In-game UI, interaction, controls, camera, accessibility, playtest research |
 | `gamedev-art-assets` | Art direction, modeling, materials, lighting, world building, asset provenance |
 | `gamedev-feel` | Animation, VFX, audio, game feel, polish |
 | `gamedev-qa-liveops` | Testing, performance, analytics, monetization, release, LiveOps |
 
 The 50 underlying competencies and their sources are in [registry/registry.json](registry/registry.json).
+
+## Install
+
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/RidhuanDEV/roblox-skills.git
+cd roblox-skills
+./install.ps1
+```
+
+**macOS / Linux**
+```bash
+git clone https://github.com/RidhuanDEV/roblox-skills.git
+cd roblox-skills
+./install.sh
+```
+
+The script copies every `gamedev-*` folder into `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.gemini/skills` and `~/.gemini/config/skills`. It replaces only `gamedev-*` folders, leaves other skills alone, honours `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and removes an existing junction or symlink as a link without touching what it points to. Restart your agent afterwards. To use a skill explicitly, mention it, for example `/gamedev-roblox-eng` in Claude Code.
+
+## Test
+
+```bash
+python -m unittest discover -s tests
+```
+
+The tests check every skill's frontmatter, links and graded scenarios, that the registry matches the folders, and that every create.roblox.com page a skill cites was verified in F2 or listed in the plan.
 
 ## Works alone or with Shadow Monarch
 

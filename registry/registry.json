@@ -42,7 +42,7 @@
         "gamedev-producer",
         "gamedev-research"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-design": {
       "competencies": [
@@ -70,13 +70,13 @@
         "gamedev-inventory",
         "gamedev-combat"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-security": {
       "competencies": [
         "gamedev-security"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-ui-ux": {
       "competencies": [
@@ -87,7 +87,7 @@
         "gamedev-accessibility",
         "gamedev-ux-researcher"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-art-assets": {
       "competencies": [
