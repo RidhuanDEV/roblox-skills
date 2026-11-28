@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+# local audit downloads never belong in the repo
+quarantine/
+*.rbxl.lock

@@ -1,0 +1,130 @@
+{
+  "A": {
+    "pin": "gamedev-skills/awesome-gamedev-agent-skills@c6ca6c41c839b68319ffc08430b99ab768debc32",
+    "files": 295,
+    "skills": 80,
+    "executables": 37,
+    "binaries": 0,
+    "by_rule": {
+      "AGENT_CONFIG_WRITE": 1,
+      "DYNAMIC_EXEC": 30,
+      "PIPE_TO_SHELL": 1,
+      "GLOBAL_INSTALL": 2
+    }
+  },
+  "B": {
+    "pin": "bindaksu/gamedev-skills@1ec60d3ba6585021c8d16a5c6db77c8c14425d9e",
+    "files": 196,
+    "skills": 46,
+    "executables": 4,
+    "binaries": 0,
+    "by_rule": {
+      "PI_NO_CONFIRM": 16,
+      "DYNAMIC_EXEC": 1,
+      "GLOBAL_INSTALL": 3
+    }
+  },
+  "E": {
+    "pin": "EL4CTEO/roblox-skills@551483fcdf17ce35ca7c2f0c1947e20f8429fdfc",
+    "files": 73,
+    "skills": 23,
+    "executables": 5,
+    "binaries": 0,
+    "by_rule": {
+      "DYNAMIC_EXEC": 3,
+      "PIPE_TO_SHELL": 2,
+      "AGENT_CONFIG_WRITE": 2,
+      "GLOBAL_INSTALL": 2
+    }
+  },
+  "K": {
+    "pin": "sbenson2/game-development@de100b6f8c16edd4164a0e899e8650ec2c53fec3",
+    "files": 137,
+    "skills": 1,
+    "executables": 20,
+    "binaries": 0,
+    "by_rule": {
+      "AGENT_CONFIG_WRITE": 1,
+      "DYNAMIC_EXEC": 8
+    }
+  },
+  "L": {
+    "pin": "scenario-labs/skills@3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b:skills/game-engines/roblox",
+    "files": 292,
+    "skills": 14,
+    "executables": 21,
+    "binaries": 0,
+    "by_rule": {
+      "DYNAMIC_EXEC": 48,
+      "GLOBAL_INSTALL": 1,
+      "LUAU_LOADSTRING": 1,
+      "LUAU_FENV": 2
+    }
+  },
+  "M": {
+    "pin": "MSayib/roblox-dev-skill@e9cc5ba84d33dad46d8d25717c44e495363b6ab9",
+    "files": 117,
+    "skills": 1,
+    "executables": 19,
+    "binaries": 0,
+    "by_rule": {
+      "PIPE_TO_SHELL": 30,
+      "AGENT_CONFIG_WRITE": 13,
+      "LUAU_REMOTE_REQUIRE": 1,
+      "DYNAMIC_EXEC": 6,
+      "LUAU_LOADSTRING": 2,
+      "GLOBAL_INSTALL": 1
+    }
+  },
+  "N": {
+    "pin": "nonlooped/roblox-suite@c714ea4809857161350995c70b30a878024010b9",
+    "files": 218,
+    "skills": 16,
+    "executables": 15,
+    "binaries": 0,
+    "by_rule": {
+      "ROBLOX_COOKIE": 2,
+      "HTML_COMMENT_INSTRUCTION": 1
+    }
+  },
+  "T": {
+    "pin": "WojciechJelen/roblox-dev-kit@5da8287710294664aa203455e323d2e500cad8f3",
+    "files": 187,
+    "skills": 5,
+    "executables": 37,
+    "binaries": 0,
+    "by_rule": {
+      "LUAU_LOADSTRING": 2,
+      "AGENT_CONFIG_WRITE": 15,
+      "GLOBAL_INSTALL": 3,
+      "DYNAMIC_EXEC": 8,
+      "LUAU_REMOTE_REQUIRE": 6,
+      "PIPE_TO_SHELL": 1,
+      "PI_NO_CONFIRM": 2,
+      "LUAU_FENV": 3
+    }
+  },
+  "W": {
+    "pin": "twglhk/gamedev-agent-skills@1a6de03b29c204bb4244d023800b48285cc8394d",
+    "files": 114,
+    "skills": 22,
+    "executables": 6,
+    "binaries": 0,
+    "by_rule": {
+      "PI_NO_CONFIRM": 2,
+      "GLOBAL_INSTALL": 3,
+      "DYNAMIC_EXEC": 14
+    }
+  },
+  "X": {
+    "pin": "setcodes/gamedev-skills@096c224aa498a789fa99d476583029fcb9f538e1",
+    "files": 37,
+    "skills": 3,
+    "executables": 11,
+    "binaries": 0,
+    "by_rule": {
+      "AGENT_CONFIG_WRITE": 2,
+      "DYNAMIC_EXEC": 4
+    }
+  }
+}
