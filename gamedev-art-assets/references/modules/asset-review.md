@@ -1,0 +1,155 @@
+# Asset review (`gamedev-asset-review`)
+
+> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R3-R6 · Last reviewed: 2026-12-01
+
+## Purpose and boundary
+
+Owns the independent acceptance decision for an asset or batch: visual read at gameplay distance, technical budgets, collision, pivots, naming, licence, moderation and privacy, with severity, a verdict and captured evidence.
+
+Does not own:
+
+- Fixing the asset: `gamedev-modeling`, `gamedev-material-texture`, `gamedev-technical-artist`.
+- Provenance collection and upload: `gamedev-assets`.
+- Script safety of inserted models: `gamedev-security`.
+- Device performance measurement: `gamedev-performance`.
+- Phase gate decisions: the owner at the gate in [Phases and gates](../../../gamedev-router/references/phases-and-gates.md). This review is evidence for the gate, not the gate.
+
+Independence rule: the reviewer is not the author of the asset. An AI agent may run the static checks and prepare evidence; visual and style acceptance needs a human reviewer and stays NOT_RUN until one signs.
+
+## Inputs required
+
+| Input | Source | If missing |
+|---|---|---|
+| Manifest entry passing validation | `gamedev-technical-artist` | Return: "not reviewable" |
+| Import record and captures | `gamedev-modeling`, `gamedev-material-texture` | Return; request captures at the listed views |
+| Budget table and class caps | `budgets.json` | Review against the provisional heuristics and say so |
+| Provenance, approval and moderation records | `gamedev-assets` | Licence items fail as BLOCKER |
+| Art direction reference view | `gamedev-art-director` | Visual items marked NOT_RUN |
+| Collision intent and traversal rules | `gamedev-level-design` | Collision items reviewed for consistency only |
+
+## Decision framework
+
+### Severity
+
+| Severity | Meaning | Examples | Effect |
+|---|---|---|---|
+| BLOCKER | Platform rule broken, no right to use, or unusable for players | Over 20,000 triangles (B5-AB-01); no licence evidence; moderation rejected; pending at a release gate (B3-06) | Reject |
+| MAJOR | Breaks gameplay or the budget | Doorway collision blocks the route; over class cap; wrong scale | Reject, or accept with conditions only for a non-release build |
+| MINOR | Visible quality issue not affecting play | Texel mismatch between neighbours; naming outside scheme | Accept with conditions and a due date |
+| NIT | Preference | Bevel width | Note only |
+
+### Verdict
+
+| Verdict | Rule |
+|---|---|
+| Accept | No BLOCKER or MAJOR; MINORs logged |
+| Accept with conditions | No BLOCKER; each MAJOR or MINOR has an owner, a fix and a due gate; not allowed at G6 for MAJOR |
+| Reject | Any BLOCKER, or a MAJOR the owner will not condition. Rejected assets are excluded from the build and the manifest records it |
+
+Rejected alternative: a numeric quality score. It hides a single BLOCKER behind good averages.
+
+## Workflow
+
+1. **Intake.** Confirm manifest validation passed and evidence is present. *Output:* review record opened with asset IDs and revision.
+2. **Technical checks** against the checklist (below). *Output:* filled checklist rows with pass or fail and evidence path.
+3. **Licence, privacy and moderation checks** from `gamedev-assets` records. *Output:* rows with evidence paths.
+4. **In-engine checks** in a sandbox: size against the calibration cube, pivot behaviour, collision walk test, captures at gameplay distance under the lighting presets, fallback capture. *Output:* captures named `<id>_<view>_<preset>.png`.
+5. **Human visual read** by a non-author reviewer at gameplay distance against the reference view. *Output:* reviewer name, date, notes.
+6. **Verdict** with severities and conditions. *Output:* signed review record; manifest updated (accepted, conditional, rejected).
+7. **Re-review** of conditions at the due gate. *Output:* closed or escalated conditions.
+
+### Acceptance checklist
+
+| # | Area | Check | Evidence |
+|---|---|---|---|
+| 1 | Visual | Silhouette and role read at gameplay distance and on the smallest supported screen | Capture + human note |
+| 2 | Visual | Materials correct under three lighting presets; no baked lighting; normals read outward | Captures |
+| 3 | Budget | Triangles ≤ 20,000 per mesh and ≤ class cap | Export report |
+| 4 | Budget | Texture sizes within class table or exception ID | Manifest |
+| 5 | Scale | Imported size matches spec within 0.01 stud | Studio size readout |
+| 6 | Pivot | Pivot matches class rule; kit pieces snap on grid at 90 degree steps | Snap test capture |
+| 7 | Collision | Chosen fidelity or proxy matches intent; walk test through openings | Walk-test recording or capture |
+| 8 | Naming | Object and asset names follow the scheme; no default names | Outliner screenshot |
+| 9 | Rig | ≤ 4 influences, bones scale 1, root at origin (if skinned) | Rig report |
+| 10 | Licence | Source type allowed and evidence on file | `licenseEvidence` |
+| 11 | Upload | Approval record matches file, owner and destination | Approval record |
+| 12 | Privacy | Actual privacy setting and game permission match approval | Asset settings capture |
+| 13 | Moderation | Status approved for release; pending or rejected has a tested fallback | Status + fallback capture |
+| 14 | Safety | External models reviewed by `gamedev-security` | Security note |
+| 15 | Reproducible | Re-export from recorded revision matches | Reproducibility log |
+
+## Roblox implementation
+
+- Platform limits checked: B5-AB-01 to B5-AB-03. Texture size is reviewed against the project table because the platform limit is inconsistent (B5-AB-07).
+- Collision review uses B5-AB-29: Default fidelity is documented as inaccurate at holes and doorways, so any walkable opening gets a walk test.
+- Moderation: a pending asset is invisible to players in a published game (B3-06, B5-AB-32), so pending fails a release gate.
+- Privacy: Open Use is irreversible and game grants cannot be revoked (B5-AB-34); the review checks that each happened only with approval.
+- Studio checks use preview import with Upload off (B3-04). Real-device visual checks follow B3-18.
+
+## Worked example
+
+**Review of the delivery-town kit batch (non-combat), 15 assets.**
+
+| Asset | Finding | Severity |
+|---|---|---|
+| `DelivTown_Awning_B` | 2,640 triangles vs 2,000 kit cap | MAJOR |
+| `DelivTown_Wall_Shopfront_A` | Doorway walk test passes with three-box proxy | pass |
+| `DelivTown_Sign_Bakery_Color` | Moderation rejected | BLOCKER |
+| `DelivTown_Lamp_A` | Brick trim at 48 px/stud vs 64 target, visible beside walls | MINOR |
+| Clock tower (commissioned) | Agreement on file; SLIM visible from the far end of the map | pass |
+
+Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-UV before G4); bakery sign rejected and excluded, fallback blank sign accepted. Human visual read: NOT_RUN until the art director signs.
+
+**Sword.** Passes checklist rows 3-9 and 15; row 13 pending moderation. Verdict for the R3 slice: accept with conditions ("approved before G6"). At G6, if still pending, the verdict becomes reject for release.
+
+## Edge cases and failure handling
+
+| Case | Handling |
+|---|---|
+| Author asks to self-review | Decline; static checks may be prepared, verdict needs another reviewer |
+| Captures taken in Studio only | Device rows marked NOT_RUN; no low-tier claim |
+| Moderation changes after acceptance | Re-open the record; rejected after approval means exclude and use fallback |
+| Asset updated after acceptance | New revision, new review; old acceptance does not carry over |
+| Evidence path missing | Row fails as "no evidence", not as pass |
+| Conditions miss their gate | Escalate to `gamedev-producer`; conditional becomes reject at that gate |
+
+## Anti-patterns
+
+- **"Looks fine in the viewport."** Not gameplay distance or lighting. Instead capture the listed views.
+- **Accepting a pending asset for release.** Players cannot see it (B3-06). Instead reject for release or accept the tested fallback.
+- **Reviewing only the asset, not its records.** Licence and approval failures pass unnoticed. Instead run rows 10-14 every time.
+- **Fixing during review.** The reviewer becomes the author. Instead return findings to the owning competency.
+
+## Handoffs
+
+| To | Contract passed |
+|---|---|
+| `gamedev-modeling`, `gamedev-material-texture` | Findings with severity, evidence and due gate |
+| `gamedev-technical-artist` | Budget and reproducibility failures |
+| `gamedev-assets` | Licence, privacy and moderation failures; exclusions |
+| `gamedev-security` | Unreviewed scripts found in a model |
+| `gamedev-release-governance` | Signed review records and open conditions for the gate |
+| `gamedev-producer` | Missed conditions |
+
+## Acceptance criteria
+
+- Every asset in a build has a signed review record with a verdict and all 15 checklist rows filled or marked not applicable with a reason.
+- No asset with a BLOCKER is in the build; rejected assets appear in the manifest as excluded.
+- Every condition has an owner, a fix and a due gate.
+- The reviewer is not the author.
+
+## Evidence required
+
+- **Static:** review records, checklist rows with evidence paths, manifest verdict fields.
+- **Runtime:** sandbox captures, walk tests, snap tests, fallback captures. NOT_RUN until produced.
+- **Human:** non-author visual read and owner sign-off for conditional acceptance. NOT_RUN until signed.
+
+## Sources
+
+- B5-AB-01, B5-AB-02, B5-AB-03: mesh and rig limits. [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
+- B5-AB-07: texture limit inconsistent. [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications)
+- B5-AB-29: collision at doorways. [CollisionFidelity](https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity)
+- B3-06, B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
+- B5-AB-34: Open Use and grants irreversible. [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy)
+- B3-04: preview without upload. [Importer](https://create.roblox.com/docs/studio/importer)
+- B3-18: device memory needs real hardware. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)

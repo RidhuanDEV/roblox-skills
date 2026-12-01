@@ -23,4 +23,5 @@ Keep the story and visual direction original. Treat player motivation as a hypot
 |---|---|
 | Core loop, narrative, quests, progression, and economy | [Core loop and progression](references/01-core-loop-and-progression.md) |
 | Greybox, onboarding, encounters, and player playtests | [Levels and onboarding](references/02-levels-and-onboarding.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [Evaluations](evaluations.md) |

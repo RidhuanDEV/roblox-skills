@@ -35,4 +35,5 @@ The built-in Studio MCP server offers tools such as `script_read`, `search_game_
 | Folder placement, client/server split, Luau typing, lifecycle and cleanup, streaming, Parallel Luau | [references/01-architecture-and-luau.md](references/01-architecture-and-luau.md) |
 | DataStore loading and saving, retries, request budgets, MemoryStore | [references/02-data-and-persistence.md](references/02-data-and-persistence.md) |
 | RemoteEvents and RemoteFunctions, unreliable remotes, teleports | [references/03-networking-and-runtime.md](references/03-networking-and-runtime.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

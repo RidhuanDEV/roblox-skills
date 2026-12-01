@@ -69,4 +69,5 @@ Every delegated task uses the handoff record in [references/handoff-and-evidence
 | Phases, gate criteria, what each gate needs from the owner | [references/phases-and-gates.md](references/phases-and-gates.md) |
 | Project selection, gate evidence, writer conflicts, and fallbacks | [references/project-context.md](references/project-context.md) |
 | Handoff record, definition of done, evidence | [references/handoff-and-evidence.md](references/handoff-and-evidence.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios for this skill | [evaluations.md](evaluations.md) |

@@ -17,7 +17,39 @@ Agent skills for building Roblox games with Claude Code, Codex, Gemini CLI and A
 | `gamedev-feel` | Animation, VFX, audio, game feel, polish |
 | `gamedev-qa-liveops` | Testing, performance, analytics, monetization, release, LiveOps |
 
-The 50 underlying competencies and their sources are in [registry/registry.json](registry/registry.json).
+The 50 underlying competencies are in [registry/registry.json](registry/registry.json). Each one has a specialist module listed in its skill's module index:
+[router](gamedev-router/references/module-index.md) ·
+[design](gamedev-design/references/module-index.md) ·
+[engineering](gamedev-roblox-eng/references/module-index.md) ·
+[security](gamedev-security/references/module-index.md) ·
+[UI/UX](gamedev-ui-ux/references/module-index.md) ·
+[art and assets](gamedev-art-assets/references/module-index.md) ·
+[feel](gamedev-feel/references/module-index.md) ·
+[QA and LiveOps](gamedev-qa-liveops/references/module-index.md).
+Every module follows the [module contract](docs/MODULE-CONTRACT.md), which covers the decision framework, workflow, Roblox implementation, edge cases, anti-patterns, handoffs, acceptance criteria and evidence. A module's maturity (`draft`, `reviewed`, `verified-artifact`) tells you how far it has been checked.
+
+## Roblox development roadmap (R0–R8)
+
+Work moves phase by phase. Each phase ends at a gate. A gate marked **owner** needs your explicit decision, and the AI never approves it for you. Phase details and gate criteria are in [phases and gates](gamedev-router/references/phases-and-gates.md).
+
+| Phase | What happens | Primary skill → competency | Support / reviewer competencies | Typical command or request | Output | Gate (who decides) |
+|---|---|---|---|---|---|---|
+| **R0 Setup** | Studio installed and signed in by you, sandbox place, Git, backups, Rojo/Studio ownership map, read-only MCP check | `gamedev-router` → `gamedev-orchestrator` | `gamedev-roblox-architect`, `gamedev-security`, `gamedev-producer` | `python gamedev-router/scripts/capability_doctor.py` · `route_intent.py --intent setup-place --phase R0` | `.gamedev.json` manifest, writer map, capability report | **E0** owner: sandbox identity, tool versions, backup, write scope |
+| **R1 Pre-production** | Story and lore, genre, audience, devices, 3–5 reference games studied without copying, pillars, core loop, art direction, monetization limits | `gamedev-design` → `gamedev-designer` | `gamedev-creative-director`, `gamedev-narrative`, `gamedev-player-psychology`, `gamedev-art-director`, `gamedev-research` | "Turn this story into a game brief" · `route_intent.py --intent new-game --phase R1` | Brief, one-page GDD, pillars, style bible draft, risk register | **G0** owner: brief, non-goals, devices, acceptance criteria |
+| **R2 Prototype** | Greybox, spawn, traversal, controls and camera, placeholder UI, one core mechanic split into server and client | `gamedev-design` → `gamedev-level-design` + `gamedev-roblox-eng` → `gamedev-roblox-architect` | `gamedev-controls`, `gamedev-camera`, `gamedev-luau`, `gamedev-networking`, `gamedev-testing` | `route_intent.py --intent map-layout --phase R2` | Playable greybox, core loop on server authority | **G1** owner playtest: the loop works and the fun hypothesis is testable |
+| **R3 Vertical slice** | One area at near-final quality: one challenge, HUD, feedback, one finished asset, animation, VFX, audio, saving if needed, target devices | `gamedev-router` → `gamedev-orchestrator` (task DAG) | `gamedev-ui`, `gamedev-modeling`, `gamedev-animation`, `gamedev-vfx`, `gamedev-audio`, `gamedev-game-feel`, `gamedev-data`, `gamedev-security` | "Build the vertical slice for the first area" | Slice build, captures, test evidence | **G2** owner after a human test: no mass production if rejected |
+| **R4 Production** | Content in the approved style, server systems, NPCs, inventory, quests, progression, assets; one writer per subtree | `gamedev-roblox-eng` → per system (`gamedev-npc`, `gamedev-inventory`, `gamedev-combat`, `gamedev-data`) | `gamedev-quest`, `gamedev-progression`, `gamedev-economy`, `gamedev-world`, `gamedev-assets`, `gamedev-technical-artist`, `gamedev-security` | `route_intent.py --intent save-data --phase R4 --scope ServerScriptService/Data --writer rojo` | Feature-complete content, asset inventory | **G3** evidence: no broken critical flow |
+| **R5 Integration and polish** | Animation, VFX, audio sync, game feel, accessibility, balancing, optimisation, multi-client and real-device tests | `gamedev-feel` → `gamedev-game-feel` / `gamedev-polish` | `gamedev-balancing`, `gamedev-accessibility`, `gamedev-performance`, `gamedev-lighting`, `gamedev-asset-review` | `route_intent.py --intent performance --phase R5` | Before/after captures, budgets, security review | **G4** evidence: technical QA, security review, budgets met or approved exception |
+| **R6 Player QA** | Observed playtests with players unfamiliar with the game, onboarding, usability, difficulty tuning | `gamedev-ui-ux` → `gamedev-ux-researcher` | `gamedev-onboarding`, `gamedev-interaction-designer`, `gamedev-testing`, `gamedev-security` | "Plan a playtest of the first session" | Study plan, observed results, severity-ranked fixes | **G5** owner: human feedback, critical UX blockers fixed |
+| **R7 Release** | Backup, private publish, metadata, content rating questionnaire, device checks, test purchases; public release approved separately | `gamedev-qa-liveops` → `gamedev-release-governance` | `gamedev-monetization`, `gamedev-security`, `gamedev-producer` | `route_intent.py --intent release --phase R7` | Build manifest, go/no-go record, rollback plan | **G6** owner: approval names the exact version and visibility |
+| **R8 LiveOps** | Analytics, incidents, updates tested in staging, events, rollback, data compatibility | `gamedev-qa-liveops` → `gamedev-liveops` | `gamedev-analytics`, `gamedev-data`, `gamedev-designer`, `gamedev-economy` | `route_intent.py --intent retention-analysis --phase R8` | Update plan, incident record, post-release review | **G7** per update |
+
+R4–R6 iterate. Design monetization from R1, and turn it on only through the R7 release decision. A change to an approved scope reopens the gates downstream of it. If the game is not about combat, substitute its core challenge (an obby jump, a puzzle, a tycoon loop) wherever this table mentions combat.
+
+**What the package does not do on its own:**
+- It does not install tools, publish, upload assets, spend Robux or touch live player data. Each of those needs your approval naming the exact target.
+- It does not report fun, usability or performance without human or device evidence.
+- It does not take over web dashboards, Git, CI or documents, which go to Shadow Monarch if you have it installed.
 
 See the [changelog](CHANGELOG.md) for package changes and verification evidence.
 

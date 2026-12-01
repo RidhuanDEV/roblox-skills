@@ -24,4 +24,5 @@ Record pass, fail, skipped, and unmeasured separately. Scripted or simulated pla
 | Studio and device tests, profiling, and evidence | [Testing and performance](references/01-testing-and-performance.md) |
 | Funnels, retention, policy, and purchase evidence | [Analytics and monetization](references/02-analytics-and-monetization.md) |
 | Version history, release, rollback, and LiveOps | [Release and LiveOps](references/03-release-and-liveops.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [Evaluations](evaluations.md) |

@@ -22,4 +22,5 @@ Take a single change through observation before stacking additional effects. Rec
 |---|---|
 | Animation markers, particle lifecycle, and spatial audio | [Animation, VFX, and audio](references/01-animation-vfx-and-audio.md) |
 | Input feedback, camera comfort, and polish evidence | [Feedback and polish](references/02-feedback-and-polish.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [Evaluations](evaluations.md) |

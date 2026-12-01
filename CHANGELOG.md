@@ -4,6 +4,9 @@
 
 ### Added
 
+- **50 competency modules (Wave 1).** Each registry competency now has a specialist module under `<skill>/references/modules/`, written to the [module contract](docs/MODULE-CONTRACT.md) with decision framework, workflow, Roblox implementation, worked example, edge cases, anti-patterns, handoffs, acceptance criteria, evidence and sources. All are `draft` maturity: written to the contract, not yet independently reviewed. Each skill has a generated `references/module-index.md` with English and Indonesian load cues (`tools/build_module_index.py`).
+- **Research.** [F2 batch 5](docs/F2-CLAIM-VERIFICATION.md#batch-5-competency-modules-wave-1) adds 275 Roblox claim rows (VERIFIED, QUALIFIED or NOT FOUND). [Research register](docs/RESEARCH-REGISTER.md) lists 96 external sources. Modules link only create.roblox.com pages with a VERIFIED row, enforced by `tests/test_module_contract.py`.
+- **README roadmap.** The README now has an R0–R8 table with skill, competency, command, output and gate for each phase.
 - Four pilot skills for Game Design, Art Assets, Game Feel, and QA and LiveOps.
 - Project-aware routing for the exact place, prior phase gates, and overlapping Studio and Rojo writer scopes.
 - A read-only capability doctor for local applications and configured Codex MCP allowlists.
@@ -11,6 +14,7 @@
 
 ### Changed
 
+- **Registry 1.1.** Competencies gain `module_path` and `maturity`; their stale `planned` status (REG-01) is now `pilot`, matching the skills.
 - **Persistence and purchases (P0 review findings SEC-01, SEC-02 and ENG-01; P1 finding SEC-03).** The engineering data example is replaced by a session-locked reference design. It fences every save on a lock token, autosaves within the lock expiry, serializes saves, bounds shutdown, and never saves after a failed or unrecognised load. The receipt handler grants and records the `PurchaseId` in one write, made by the lock holder, before acknowledging. Receipt pruning is withdrawn. Two-player trades now use an escrow protocol instead of being described as atomic. Both designs carry failure matrices whose runtime status is NOT_RUN, and they are not cleared for real purchases until those matrices pass in a test universe. The claims are recorded in [F2 batch 4](docs/F2-CLAIM-VERIFICATION.md#batch-4-persistence-and-receipts-wp01).
 - **Installers (OPS-01, OPS-02).** Installs are staged and verified, then swapped in by rename, with rollback across all roots on failure. Interrupted runs are detected and nothing is deleted automatically. New options: `--dry-run`/`-DryRun` and `--target`/`-Target`. Running with no options installs to every host, as before. `__pycache__` folders are no longer copied.
 - Roblox engineering now covers required and optional instances that replicate after their parent and applies the current power state after binding.

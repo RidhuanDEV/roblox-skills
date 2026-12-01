@@ -33,4 +33,5 @@ A security review is read-only. Fixes are a separate, approved change, followed 
 | Remote validation, rate limits, server authority | [references/01-remotes-and-authority.md](references/01-remotes-and-authority.md) |
 | Developer products, game passes, economy integrity | [references/02-purchases-and-economy.md](references/02-purchases-and-economy.md) |
 | Text filtering, free models and plugins, policy-restricted features | [references/03-content-and-asset-safety.md](references/03-content-and-asset-safety.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

@@ -32,4 +32,5 @@ Players read a HUD in the middle of a fight, on a phone, with thumbs covering pa
 |---|---|
 | HUD hierarchy, screen flows, input mapping, camera comfort | [references/01-hud-and-input.md](references/01-hud-and-input.md) |
 | Playtest protocol, metrics, accessibility checks | [references/02-usability-and-accessibility.md](references/02-usability-and-accessibility.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

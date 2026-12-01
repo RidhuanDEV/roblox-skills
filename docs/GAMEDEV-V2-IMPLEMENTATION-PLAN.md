@@ -203,7 +203,7 @@ Modules: designer, narrative, quest, progression, economy, balancing, level-desi
 Acceptance: the simulator has unit tests for deterministic seeds, conservation (balance = start + sources − sinks) and edge cases (zero activity, cap reached). Every module has a worked example for **a non-combat genre** to check combat bias. Human evidence is optional for `reviewed`.
 
 ### WP09 — Art and asset production (10 modules)
-Modules: art-director, concept-art, character-design, modeling, material-texture, lighting, world, technical-artist, assets, asset-review. They include a style bible template (shape language, palette with value checks, material vocabulary), thumbnail → turnaround workflow, R15/Rthro rig constraints, topology, UV and texel-density guidance, PBR to SurfaceAppearance mapping, lighting tiers (Future/ShadowMap/Voxel, as verified), modular kit snap grid, a LOD and collision budget table, and Blender procedural recipes (bpy scripts in `examples/`, reference-only). The asset manifest JSON schema has a **stdlib validator** (provenance, licence, triangle budget, texture size, pivot, scale, collision). Covers AI-generated asset provenance and the moderation path.
+Modules: art-director, concept-art, character-design, modeling, material-texture, lighting, world, technical-artist, assets, asset-review. They include a style bible template (shape language, palette with value checks, material vocabulary), thumbnail → turnaround workflow, R15/Rthro rig constraints, topology, UV and texel-density guidance, PBR to SurfaceAppearance mapping, lighting style via `LightingStyle` and `PrioritizeLightingQuality` (`Lighting.Technology` is deprecated, B5-AA-01), modular kit snap grid, a LOD and collision budget table, and Blender procedural recipes (bpy scripts in `examples/`, reference-only). The asset manifest JSON schema has a **stdlib validator** (provenance, licence, triangle budget, texture size, pivot, scale, collision). Covers AI-generated asset provenance and the moderation path.
 Acceptance: validator unit tests (valid manifest, missing licence, over budget, wrong scale). Blender recipes are static-reviewed only. Running them needs approval (they use the local Blender install).
 
 ### WP10 — Game feel, animation, VFX, audio (5 modules)
@@ -262,3 +262,17 @@ Adversarial review dispositions (all accepted after checking against the code):
 | L1, L2, L3 | Swaps are recorded before they start. Rollback decides ownership from staging state, runs in `finally` (PowerShell), and never deletes a non-empty backup. |
 | L4 | R6 expected outcome corrected. |
 | L6 | `shuttingDown` flag: a load that completes after `BindToClose` releases immediately. |
+
+## 10. Wave 1 execution record (2026-12-03, branch `feat/gamedev-v2`, uncommitted)
+
+| WP | Readiness | Evidence | Not measured |
+|---|---|---|---|
+| WP14 | IMPLEMENTED | F2 batch 5: 275 Roblox claim rows (205 VERIFIED, 35 QUALIFIED, 35 NOT FOUND) fetched from create.roblox.com; 96 external sources in `docs/RESEARCH-REGISTER.md` | Quotes came through a fetch summariser: recheck a 10% sample on the live pages before release. Several books and papers are cited from bibliographic records only (marked). |
+| WP03 | VERIFIED-LOCAL (structure) | 50/50 modules resolve; contract headings in order; handoffs name registered IDs; module links only VERIFIED Roblox pages; module indexes match the registry; registry 1.1 (REG-01 fixed); 35/35 tests pass | Content quality: all modules `draft`. Coordinator spot check covered the combat rewind table and the economy and progression arithmetic, and fixed one wrong derived claim in economy. A full independent review is owed in WP06–WP10. |
+| WP13a | IMPLEMENTED | README R0–R8 table aligned with `phases-and-gates.md`; module index links | Owner read-through |
+
+Findings during Wave 1:
+- `Lighting.Technology` is deprecated in favour of `LightingStyle` and `PrioritizeLightingQuality` (B5-AA-01). The plan text for WP09 was corrected.
+- The current modeling specifications no longer show F2 row B2-19 ("one material per mesh"). Recheck B2-19 before release (B5-AB-06).
+- Asset privacy defaults conflict between two official pages (B5-AB-33). Modules check per asset type.
+- `ui-ux-design` and `adaptive-design` are now backed by VERIFIED rows (B5-UX-26, B5-UX-28).

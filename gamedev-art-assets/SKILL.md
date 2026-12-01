@@ -22,4 +22,5 @@ Record source revision, license or permission evidence, creator and game IDs whe
 |---|---|
 | Art direction, characters, modular worlds, and lighting | [Art direction and world](references/01-art-direction-and-world.md) |
 | Export, Studio import, PBR, collision, and provenance | [Models, materials, and import](references/02-models-materials-and-import.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [Evaluations](evaluations.md) |
