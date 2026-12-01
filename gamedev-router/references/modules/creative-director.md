@@ -1,6 +1,6 @@
 # Creative director (`gamedev-creative-director`)
 
-> Maturity: draft · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -27,7 +27,7 @@ The owner (Game Director) owns the vision, story and taste. This competency draf
 
 **Audience frame for Roblox.** Content-rating answers must reflect the most mature content a player can meet, and misrepresentation is moderated (B5-RS-12); Minimal or Mild ratings are eligible for younger audiences (B2-17). For a child audience, apply the best-interests and no-nudge principles of the UK Age Appropriate Design Code as design guidance (X-RS-07; not legal advice; jurisdiction-specific).
 
-**Concept variant comparison.** Score each variant 0-2 per pillar plus audience fit and originality; 0 on any pillar disqualifies unless the owner changes the pillar.
+**Concept variant comparison.** Score each variant 0-2 per pillar plus audience fit, originality and prototype cost (with 3 pillars, maximum 12); 0 on any pillar disqualifies unless the owner changes the pillar.
 
 | Criterion | 0 | 1 | 2 |
 |---|---|---|---|
@@ -63,13 +63,13 @@ Pillars:
 2. **Every order is a small, finished story.** Accepts: a customer NPC with a one-line request and a reaction. Rejects: an endless conveyor of anonymous orders.
 3. **Mistakes are funny, never punishing.** Accepts: a burnt cake that becomes a decoration. Rejects: losing coins for a failed order.
 
-Variants scored (max 10):
+Variants scored (max 12):
 
-| Variant | P1 | P2 | P3 | Audience | Originality | Total | Verdict |
-|---|---|---|---|---|---|---|---|
-| A: Timed order rush, 4 stations, shared tip jar | 2 | 1 | 1 | 2 | 1 | 7 | Recommended to prototype |
-| B: Solo bakery tycoon with upgrades | 0 | 1 | 2 | 2 | 1 | — | Disqualified: P1 = 0 |
-| C: Bakery battle, sabotage rivals | 1 | 1 | 0 | 1 | 2 | — | Disqualified: P3 = 0 |
+| Variant | P1 | P2 | P3 | Audience | Originality | Cost | Total | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| A: Timed order rush, 4 stations, shared tip jar | 2 | 1 | 1 | 2 | 1 | 1 | 8 | Recommended to prototype |
+| B: Solo bakery tycoon with upgrades | 0 | 1 | 2 | 2 | 1 | 2 | — | Disqualified: P1 = 0 |
+| C: Bakery battle, sabotage rivals | 1 | 1 | 0 | 1 | 2 | 1 | — | Disqualified: P3 = 0 |
 
 Reference row: "Game X: the owner likes the panic when orders pile up. Aesthetic: challenge + fellowship. Take: shared pressure resolved by coordination. Do not take: its kitchen layout, recipe names, character art, UI icons."
 

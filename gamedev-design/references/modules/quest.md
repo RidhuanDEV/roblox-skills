@@ -1,6 +1,6 @@
 # Quest design (`gamedev-quest`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -30,7 +30,7 @@ Does not own:
 
 ## Decision framework
 
-Roblox quest guidance: quests award rewards for objectives; difficulty scales with quantity; harder quests give more valuable rewards; dailies are short, modest and completed within 24 hours, and may repeat or rotate; achievements are long single tasks (B5-DA-10). Roblox gives no limit on active quests (B5-DA-11); any cap is a heuristic.
+Roblox quest guidance: quests award rewards for objectives; dailies are short, modest and completed within 24 hours, and may repeat or rotate; achievements are long single tasks (B5-DA-10). Roblox gives no limit on active quests (B5-DA-11); any cap is a heuristic.
 
 ### Quest type options
 
@@ -42,7 +42,7 @@ Roblox quest guidance: quests award rewards for objectives; difficulty scales wi
 | Achievement | Never | — | Long-term grind | Badges, mastery |
 | Shared/group | Per participant | — | Credit for idle players | Social play |
 
-Active quest cap: 3 dailies + 1 story at a time is a *heuristic* starting point to limit tracking load (X-DA-09); tune in test.
+Active quest cap: 3 dailies + 1 story at a time is a *heuristic* starting point to limit tracking load (by analogy with cognitive-load research on instruction, X-DA-09, not a game study); tune in test.
 
 ### State model (mandatory)
 
@@ -64,7 +64,7 @@ The rule engineering must honour: **one grant per (player, quest ID, period ID)*
 
 1. **Quest graph** — nodes are quests, edges are prerequisites. Output: graph (Mermaid or table).
 2. **Quest cards** — one per quest. Output: card (template below).
-3. **State table per quest** — states, transitions, triggers. Output: state table.
+3. **State table per quest** — states, transitions, triggers, failure matrix and reward contract. Output: state table ([quest-state-table.md](../../templates/quest-state-table.md)).
 4. **Daily/repeat rules** — period definition, rotation pool, reset behaviour for active quests. Output: rotation spec.
 5. **Failure matrix** — every interruption case with expected result. Output: matrix (see edge cases).
 6. **Reward contract** — dedupe key, grant order, what the player sees on failure. Output: contract for `gamedev-data`.
@@ -97,7 +97,7 @@ graph LR
 - Persistence: one server holds a player's data; lock written atomically in `UpdateAsync` (B4-01); returning nil abandons a write (B4-02); keep data that must change together in one key (B4-06); save periodically, on leave, on shutdown and at critical checkpoints (B4-05). A quest claim is a critical checkpoint. [Player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing) · [Best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)
 - Objective events from the client are claims, not facts; the server validates and rate-limits them (B1-9, B2-10). [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 - Achievement badges are awarded server-side with `BadgeService:AwardBadgeAsync()`; engineering checks eligibility and failures (B3-02).
-- If a quest reward can be bought, purchase grants follow `ProcessReceipt` rules (B1-1, #3) under `gamedev-monetization`.
+- If a quest reward can be bought, purchase grants follow `ProcessReceipt` rules (B1-1, B1-3) under `gamedev-monetization`.
 
 ## Worked example
 
@@ -124,7 +124,7 @@ graph LR
 | Abandon | `active→available`; progress per card (reset or kept), stated explicitly |
 | Rejoin mid-quest | Progress as last saved; no duplicate progress from replayed client events |
 | Disconnect after `complete`, before grant | Grant on next load, once |
-| Grant succeeded, save failed | Not `claimed`; next load grants again only if items were also not saved — same-key write makes both succeed or fail together (B4-06) |
+| Grant applied in memory, save failed | Nothing persisted: items and claim record are in one key and fail together (B4-06). Next load sees `complete` with no record and grants once |
 | Two servers (fast rejoin) | Session lock prevents both owning data (B4-01) |
 | Reset while active | Discard or carry over — choose one per quest type and show it in UI |
 | Reset while `complete` unclaimed | Owner decision; default: allow claim of the old period on next load |
@@ -174,7 +174,7 @@ graph LR
 - B5-DA-10 — quest definition, dailies, rotation, achievements.
 - B5-DA-11 — no documented active-quest cap.
 - B4-01, B4-02, B4-03, B4-05, B4-06 — session lock, nil abandon, handled-ID procedure, save points, per-key atomicity.
-- B1-1, #3, #9; B2-10 — receipts, PurchaseId idempotency, server validation, rate limits.
+- B1-1, B1-3, B1-9; B2-10 — receipts, PurchaseId idempotency, server validation, rate limits.
 - B3-02 — server-side badge award.
 - X-DA-09 — tracking load basis for the active cap heuristic.
 - X-DA-11 — reward pressure concerns for repeatables.

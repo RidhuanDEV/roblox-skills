@@ -1,6 +1,6 @@
 # Analytics (`gamedev-analytics`)
 
-> Maturity: draft · Parent: `gamedev-qa-liveops` · Phases: R2-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-qa-liveops` · Phases: R2-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -22,7 +22,7 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 |---|---|
 | Questions the owner wants answered (for example "where do new players quit before the first upgrade?") | Ask. No question, no event: instrumentation without a decision is noise |
 | Design docs for onboarding, core loop, economy currencies and sinks | Request from `gamedev-designer` / `gamedev-economy` |
-| Published test environment approved for event ingestion checks | Without it, ingestion rows are NOT_RUN (events cannot be sent from Studio, B5-QA-01) |
+| Published test environment approved for event ingestion checks (`private-publish` and `playtest` approvals naming the build, [manifest v2](../../../gamedev-router/references/project-context.md#manifest-v2-fields-optional-additive)) | Without it, ingestion rows are NOT_RUN (events cannot be sent from Studio, B5-QA-01) |
 | Audience age and target regions | Assume children may play; apply the privacy rules regardless |
 | Existing events already logged | Inventory them first; the custom-event cap is per game (B5-QA-02) |
 
@@ -45,17 +45,17 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 - Log from the server at the authoritative moment (after the server accepts the action), never on the client's request. This also matches the platform rule that events are server-only (B5-QA-01).
 - Version the taxonomy in `analytics-taxonomy.md`; record event semantics changes with the build that introduced them.
 
-### Experiment validity checklist (from X-QA-02 and B5-QA-26/27)
+### Experiment validity checklist (from X-QA-02 and B5-QA-26/27; rows without a citation are *heuristic*)
 
 | Check | Pass condition | If it fails |
 |---|---|---|
 | Hypothesis and primary metric written before launch | Yes, with expected direction | Do not launch |
-| Sample honesty | DAU ≥ 1,000 (Roblox warns smaller games may struggle) and a realistic power estimate | Do not run; use qualitative playtests instead |
+| Sample honesty | DAU ≥ 1,000 (Roblox warns smaller games may struggle, B5-QA-27) and a power estimate written before launch (X-QA-02); Roblox gives no sample-size formula, so the estimate is the project's own | Do not run; use qualitative playtests instead |
 | Sample ratio | Observed split matches configured split; Roblox recommends stop and restart on SRM | Stop and restart; do not read results |
-| Duration | Full scheduled duration (14–60 days); early results only to stop for harm in the first 24 h | Do not ship early winners |
+| Duration | Full scheduled duration (14–60 days, B5-QA-26); early results only to stop for harm, and no harm decision under 10,000 enrolled (B5-QA-27) | Do not ship early winners |
 | Significance | Roblox's CI for percent change excludes 0% | Report "no detectable difference", not "no effect" |
 | Guardrails | Retention, crash rate, revenue per user not harmed | Treat a harmed guardrail as a failed experiment |
-| Fair treatment | No variant removes paid entitlements or changes odds of paid random items | Redesign |
+| Fair treatment (*heuristic*) | No variant removes paid entitlements or changes odds of paid random items | Redesign |
 
 ## Workflow
 
@@ -81,6 +81,7 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 - No personal data in telemetry: no names, display names, chat, free text, location, or contact details (router rule in [phases and gates](../../../gamedev-router/references/phases-and-gates.md)).
 - Collect the minimum to answer a written question (data minimisation, X-QA-06). Delete events nobody reads.
 - No profiling to target spend at individual children; segment by game state (stage reached, rebirth count), not by inferred personal traits.
+- Experiments and segments never target by age, spend history of an individual, or inferred vulnerability (X-QA-06 profiling off by default).
 
 ## Worked example
 
@@ -96,7 +97,7 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 
 Readout after the cohort matured (illustrative numbers): 10,000 → 8,600 → 7,900 → 4,100 → 600. The 3→4 drop (48%) is the largest. The report says: "Largest drop at FirstUpgradeBought; cause not established by analytics. Hand to `gamedev-ux-researcher` for observed sessions." It does not claim players "found upgrades too expensive". Economy events for the same cohort show `Source/Gameplay` cash vs `Sink/Shop`; median balance at quit is a candidate hypothesis for `gamedev-economy`, not a conclusion.
 
-Experiment follow-up: price of first upgrade 500 vs 250. DAU 3,200, 50/50, 21 days. Day 3 split 52.4/47.6 on 9,000 enrolled: SRM suspected → stopped and restarted per Roblox guidance (B5-QA-27); root cause: variant assignment ran only after the plot claim, which treatment players reached faster.
+Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux). DAU 3,200, 50/50, 21 days. Day 3 split 52.4/47.6 on 9,000 enrolled (4,716 vs 4,284; a chi-square test on a 50/50 expectation gives p < 0.001): SRM → stopped and restarted per Roblox guidance (B5-QA-27); root cause: variant assignment ran only after the plot claim, which treatment players reached faster.
 
 ## Edge cases and failure handling
 
@@ -105,7 +106,7 @@ Experiment follow-up: price of first upgrade 500 vs 250. DAU 3,200, 50/50, 21 da
 | Dashboard empty the day after release | Custom events can take up to 24 h (B5-QA-03); report "not yet available", never extrapolate |
 | D7/D30 cells empty for recent cohorts | Unavailable, not zero (B3-21) |
 | Event double-fires on rejoin or retry | Dedupe on the server: log on state transition, not on handler entry; onboarding funnel repeats count once anyway (B5-QA-06) |
-| Player leaves mid-funnel and returns days later | One-time funnel step expires after 180 days of inactivity (B5-QA-06); recurring funnel needs a new session ID |
+| Player leaves mid-funnel and returns days later | One-time funnel: later steps still count once for that user (B5-QA-06); no expiry is in the verified row, so do not assume one. Recurring funnel: start a new `funnelSessionId` per attempt; only the 10 most recent are tracked (B5-QA-06) |
 | Release changes event meaning | New taxonomy version; annotate the dashboard date; do not compare across the change |
 | Partial rollout (some servers on old build) | Old servers keep running after publish (B5-QA-21); tag analysis windows by build, expect mixed data until servers turn over |
 | Small game | Below 1,000 DAU, prefer qualitative tests to experiments (B5-QA-27) |
@@ -139,6 +140,7 @@ Experiment follow-up: price of first upgrade 500 vs 250. DAU 3,200, 50/50, 21 da
 - Every event has a Studio logic-check row and a published ingestion row with status.
 - Every reported retention figure names its cohort dates and marks immature cells unavailable.
 - Every experiment record shows SRM check, duration, significance per Roblox's definition, and guardrails.
+- Every ingestion row names the published test environment, the build and the approval it ran under; a row without them is NOT_RUN.
 
 ## Evidence required
 

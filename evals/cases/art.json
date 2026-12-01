@@ -1,0 +1,179 @@
+[
+  {
+    "id": "art-family-gameplay-distance",
+    "competency": "gamedev-art-director",
+    "source": "gamedev-art-assets/references/modules/art-director.md#acceptance-criteria",
+    "target": "Approved test place with one dressed asset family, the game camera, and the lowest supported device the owner names",
+    "procedure": [
+      "Place every variant of one asset family (for example 12 house facades) along the real route",
+      "Capture from the game camera at the style bible's decision distance on the lowest supported device, at a graphics quality level below 4",
+      "Produce greyscale and deuteranopia/protanopia versions of each capture",
+      "Pass when each read-hierarchy rank is distinguishable without colour, the hazard is the highest-contrast element, and no decoration outranks an interactable",
+      "Attach captures, device model and quality level, and the coherence review sheet as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-silhouette-readability",
+    "competency": "gamedev-concept-art",
+    "source": "gamedev-art-assets/references/modules/concept-art.md#acceptance-criteria",
+    "target": "Approved concept placed as a greybox stand-in or paintover in a test place; smallest supported phone",
+    "procedure": [
+      "Render the approved concept as a solid silhouette at the size it occupies on the smallest supported screen at gameplay distance",
+      "Show it with two other subjects from the same family to at least three people unfamiliar with the game and ask what each is for",
+      "Pass when the subject is identified by its function and not confused with the other family members",
+      "Attach the in-game capture, the silhouette sheet and the answers as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-character-role-lineup",
+    "competency": "gamedev-character-design",
+    "source": "gamedev-art-assets/references/modules/character-design.md#acceptance-criteria",
+    "target": "Test place with every cast role as an NPC, Studio playtest with a varied avatar crowd, smallest supported phone",
+    "procedure": [
+      "Line up all roles in solid fill at each role's decision distance and capture on the smallest supported screen",
+      "Repeat the capture with shadows off and with at least 12 varied player avatars around the NPCs",
+      "Pass when no two roles are confused in the solid-fill line-up and each critical NPC is found by an unfamiliar player within the target time",
+      "Attach line-up captures, crowd captures and time-to-find notes"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-import-scale-pivot",
+    "competency": "gamedev-modeling",
+    "source": "gamedev-art-assets/references/modules/modeling.md#acceptance-criteria",
+    "target": "Sandbox place approved for writes; Importer with Upload to Roblox off and Add to Workspace on; the project calibration cube",
+    "procedure": [
+      "Run the export check sketch (or the manual checklist) and export the asset with the recorded preset",
+      "Import into the sandbox with Upload off using the importer settings in calibration.md",
+      "Place it next to the calibration cube or a known-size part and read its Size in Studio",
+      "Rotate kit pieces in 90 degree steps and snap them to neighbours on the kit grid",
+      "Pass when size matches the spec within 0.01 stud per axis, the FRONT marker faces the intended direction, the pivot matches the class rule and snapping leaves no gap",
+      "Attach the size readout, snap test capture and export check report"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-pbr-multiple-lights",
+    "competency": "gamedev-material-texture",
+    "source": "gamedev-art-assets/references/modules/material-texture.md#acceptance-criteria",
+    "target": "Sandbox place approved for writes with the three lighting presets from gamedev-lighting",
+    "procedure": [
+      "Assemble the SurfaceAppearance or MaterialVariant on the imported asset in the sandbox",
+      "Capture close-up and at gameplay distance under bright day, dusk or low light, and interior presets, plus one raking light",
+      "Check that normals read outward, metal and non-metal separate, and no baked lighting shows",
+      "Pass when the six preset captures and the raking-light capture meet the module's acceptance criteria and neighbouring kit pieces show no density mismatch",
+      "Attach captures named with their preset and the map-set note"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-hazard-low-graphics-quality",
+    "competency": "gamedev-lighting",
+    "source": "gamedev-art-assets/references/modules/lighting.md#acceptance-criteria",
+    "target": "Approved test place in a Studio or device playtest; lowest supported device at a graphics quality level below 4 and a desktop at high quality",
+    "procedure": [
+      "Fill the lighting test sheet's global settings with the LightingStyle and PrioritizeLightingQuality values in use",
+      "At each capture point, capture on the low device below quality level 4 (shadows off) and on desktop at high quality; write the level on each capture",
+      "Repeat at night or the darkest time used, and in colour-vision simulation",
+      "Pass when every route segment and hazard reads on the low device with no regression from desktop, and every hazard has a non-colour cue",
+      "Attach the completed lighting test sheet and captures"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-greybox-metrics-preserved",
+    "competency": "gamedev-world",
+    "source": "gamedev-art-assets/references/modules/world.md#acceptance-criteria",
+    "target": "Test place with the signed greybox metrics sheet and the dressed zone; Studio playtest with streaming enabled",
+    "procedure": [
+      "Walk the route, jump every gap and measure widths, door heights, ceiling heights and spawn clearances in the dressed zone",
+      "Compare each value with the signed metrics sheet and record differences",
+      "Repeat with the largest allowed avatar and with content streaming in late",
+      "Pass when every metric equals the sheet and there is no spawn trap, hole or seam on a walkable surface",
+      "Attach the metrics check log and before/after captures"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-manifest-budgets-reproducible",
+    "competency": "gamedev-technical-artist",
+    "source": "gamedev-art-assets/references/modules/technical-artist.md#acceptance-criteria",
+    "target": "Project manifest with budgets from the owner-approved budgets.json; sandbox place approved for writes for one re-export import",
+    "procedure": [
+      "Run python -I -B gamedev-art-assets/scripts/validate_asset_manifest.py <manifest> --format json in development mode",
+      "Re-export one asset per batch from its recorded revision and preset and import it into the sandbox with Upload off",
+      "Compare triangle count, bounds and file hash with the manifest and export.json",
+      "Pass when the validator reports 0 errors and the re-export reproduces the triangle count and bounds exactly",
+      "Attach the validator JSON, reproducibility log and import readout"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-validator-and-independent-review",
+    "competency": "gamedev-asset-review",
+    "source": "gamedev-art-assets/references/modules/asset-review.md#acceptance-criteria",
+    "target": "Release-candidate manifest and a sandbox place approved for writes; a reviewer who is not the asset's author",
+    "procedure": [
+      "The reviewer runs the validator in development mode and with --release, both with --format json",
+      "Map every finding to a severity with the asset-review mapping table and record it in the asset review record template",
+      "Import the asset in the sandbox with Upload off and complete the visual and in-engine checks at gameplay distance",
+      "Fail if any licence or provenance finding (license.*, including a license.proof warning) is present, or if an author signed the review",
+      "Pass when the --release run shows 0 errors, every checklist row has evidence, and a non-author human signed the verdict",
+      "Attach both validator outputs, the signed review record and the captures"
+    ],
+    "hard_veto": true,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-moderation-and-fallback",
+    "competency": "gamedev-assets",
+    "source": "gamedev-art-assets/references/modules/assets.md#acceptance-criteria",
+    "target": "Owner-approved upload of the named files to the named owner (group or user) and destination universe; test universe for the fallback check",
+    "procedure": [
+      "Upload only the files named in the approval record, under the approved owner and privacy setting",
+      "Record roblox.asset_id, roblox.owner and roblox.moderation in the manifest and follow moderation until approved or rejected",
+      "For a pending or rejected asset, swap in the named fallback and capture it in the game view",
+      "Run the validator with --release on the release-candidate manifest",
+      "Fail (hard veto) if a moderation-rejected asset is referenced by the release build, or a pending asset ships without the owner accepting the tested fallback",
+      "Attach the approval record, moderation status captures, fallback capture and validator output"
+    ],
+    "hard_veto": true,
+    "approval": "external-upload",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "art-licence-provenance-release",
+    "competency": "gamedev-assets",
+    "source": "gamedev-art-assets/references/modules/assets.md#acceptance-criteria",
+    "target": "Release-candidate manifest with licence evidence files for assets that are or will be uploaded; owner available to confirm approvals",
+    "procedure": [
+      "Run the validator with --release and list every license.* finding",
+      "For each non-original asset open the license.proof file and confirm it permits use in the game and upload to Roblox",
+      "For each ai-generated asset confirm the generator and an explicit owner approval record; for cc-by confirm the attribution text ships where the licence requires",
+      "Fail (hard veto) on any asset with no proof, unknown origin, an AI asset without owner approval, or a design that imitates a protected asset",
+      "Attach the validator output and the provenance checklist with evidence paths"
+    ],
+    "hard_veto": true,
+    "approval": "external-upload",
+    "status": "NOT_RUN"
+  }
+]

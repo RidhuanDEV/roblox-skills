@@ -1,6 +1,6 @@
 # Onboarding (`gamedev-onboarding`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -29,7 +29,7 @@ Does not own:
 
 ## Decision framework
 
-Roblox's onboarding guidance defines onboarding as the first few minutes, frames it as a funnel that narrows step by step, ties D1 retention to getting through the FTUE, and sets three goals: teach the essentials, get to the fun quickly, leave players wanting more (B3-01, B5-DA-01, B5-DA-02). Players decide their interest within minutes (B5-DA-01).
+Roblox's onboarding guidance defines onboarding as the first few minutes, frames it as a funnel that narrows step by step, ties D1 retention to getting through the FTUE, and sets three goals: teach the essentials, get to the fun quickly, leave players wanting more (B3-01, B5-DA-01, B5-DA-02).
 
 ### Teaching method options
 
@@ -61,7 +61,7 @@ Delay non-essential information to later sessions (B5-DA-05; "progressive disclo
 3. **Plan the first 60 seconds** — second-by-second beats. Output: 60-second plan.
 4. **Choose a method per milestone** from the options table. Output: method column in the funnel table.
 5. **Write skip rules** for returning players and for players who act early. Output: skip rule list.
-6. **Set unaided criteria** with the owner. Output: criteria block.
+6. **Set unaided criteria** with the owner. Output: criteria block; state each as a falsifiable card ([design-hypothesis-card.md](../../templates/design-hypothesis-card.md)).
 7. **Instrument** — hand milestones to `gamedev-analytics` as funnel steps (B3-20). Output: event list.
 8. **Observe and revise** — run sessions with players unfamiliar with the game; revise the largest drop first. Output: drop-off report and revision note.
 

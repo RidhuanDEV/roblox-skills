@@ -1,6 +1,6 @@
 # Producer (`gamedev-producer`)
 
-> Maturity: draft · Parent: `gamedev-router` · Phases: R0-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-router` · Phases: R0-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -66,7 +66,7 @@ Rejected alternative: "cut polish and QA to keep content". It ships more content
 
 ## Roblox implementation
 
-Not engine-specific for scheduling. Three Roblox facts change the plan and must be scheduled as tasks, not assumed:
+Not engine-specific for scheduling. Four Roblox facts change the plan and must be scheduled as tasks, not assumed:
 
 - Uploaded assets are reviewed and unavailable to players until approved (B3-06): schedule upload lead time before any milestone that needs the asset live.
 - Roblox funnel events need a published game server; Studio cannot prove ingestion (B3-20). Analytics validation belongs to M7/M8 in an approved published test environment.
@@ -87,12 +87,12 @@ Remaining gap 5 h: absorbed by moving the decorative weather system to R8 backlo
 
 Risk register extract:
 
-| id | Risk | L | I | Score | Mitigation | Trigger |
-|---|---|---|---|---|---|---|
-| R1 | Owner review slots slip, gates stall | 2 | 3 | 6 | Book review slots at baseline; batch evidence | A gate waits > 5 days |
-| R2 | Mesh uploads pending moderation at M3 | 2 | 2 | 4 | Upload slice assets in week 3 | Asset still pending 3 days before G2 |
-| R3 | Save data loss on rejoin | 1 | 3 | 3 | Session-locked data module, failure matrix | Any P-row fails |
-| R4 | Phone frame rate below budget in dense garden | 2 | 2 | 4 | Profile in R3 on a real device | Frame budget missed in slice |
+| id | Risk | L | I | Score | Owner | Mitigation | Trigger |
+|---|---|---|---|---|---|---|---|
+| R1 | Owner review slots slip, gates stall | 2 | 3 | 6 | Owner (Game Director) | Book review slots at baseline; batch evidence | A gate waits > 5 days |
+| R2 | Mesh uploads pending moderation at M3 | 2 | 2 | 4 | `gamedev-assets` | Upload slice assets in week 3 | Asset still pending 3 days before G2 |
+| R3 | Save data loss on rejoin | 1 | 3 | 3 | `gamedev-data` | Session-locked data module, failure matrix | Any P-row fails |
+| R4 | Phone frame rate below budget in dense garden | 2 | 2 | 4 | `gamedev-performance` | Profile in R3 on a real device | Frame budget missed in slice |
 
 Security review and save-data tests were not candidates for cutting.
 

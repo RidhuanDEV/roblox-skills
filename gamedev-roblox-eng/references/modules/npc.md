@@ -1,6 +1,6 @@
 # NPC systems (`gamedev-npc`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -39,7 +39,7 @@ Does not own: what the NPC should do for the player experience (`gamedev-encount
 
 | Option | Choose when | Cost |
 |---|---|---|
-| `SetNetworkOwner(nil)` on the NPC's root assembly | NPC affects gameplay (blocks paths, deals damage, carries loot) | Possible jitter for clients (B5-EN-13) |
+| `SetNetworkOwner(nil)` on the NPC's root part, which applies to it and all connected parts (B5-EN-17); check `CanSetNetworkOwnership` first | NPC affects gameplay (blocks paths, deals damage, carries loot) | Possible jitter for clients (B5-EN-13) |
 | Automatic | Purely decorative NPCs | Nearby client may move them |
 | Anchored + scripted CFrame | Non-physical movers (rails, fixed animations) | Server always owns anchored parts (B5-EN-14); no physics interaction |
 
@@ -58,7 +58,7 @@ Does not own: what the NPC should do for the player experience (`gamedev-encount
 
 - `PathStatus.Success` and `NoPath` are current; four other values are deprecated (B5-EN-06). Treat any non-Success as failure. `FindPathAsync` is deprecated (B5-EN-09).
 - `ComputeAsync` yields (B5-EN-07); the official sample wraps it in `pcall` (B5-EN-08). Never call it from inside a tight per-frame loop.
-- On `Path.Blocked`, recompute only if the blocked waypoint is ahead of the current one (B5-EN-03). With streaming, Roblox recommends this technique (B5-EN-05).
+- On `Path.Blocked(blockedWaypointIdx)` (signature only, B5-EN-10), recompute only if the blocked waypoint is ahead of the current one (B5-EN-03). With streaming, Roblox recommends this technique (B5-EN-05).
 - `Humanoid.Died` ends the NPC (B5-EN-12). `Instance:Destroy` on the model disconnects that model's connections (B5-EN-30); disconnect path and scheduler references held elsewhere explicitly.
 - `CollectionService` tags can mark spawn points and NPC types; handle already-tagged instances as the sample does (B5-EN-34). Tag behaviour under streaming is not verified (B5-EN-35), so NPC logic runs on the server, which sees the whole place.
 
@@ -117,7 +117,7 @@ local function enter(npc: Npc, state: NpcState, now: number)
 end
 ```
 
-A shared `Path` object is only safe if planning is serialized (one `ComputeAsync` at a time, as a scheduler gives); otherwise create one per NPC. The scheduler calls `humanoid:MoveTo(waypoints[index])` and advances on `MoveToFinished(true)`; `MoveToFinished(false)` (8 s timeout, B5-EN-11) counts as a failure and enters `Recover`.
+A shared `Path` object is only safe if planning is serialized (one `ComputeAsync` at a time, as a scheduler gives); otherwise create one per NPC. A complete single-NPC follower (pcall compute, status check, blocked-path recompute, bounded retries, cleanup on finish, cancel or death) is in [npc_path_follow.luau](../../examples/npc_path_follow.luau) (reference sketch — not run). The scheduler calls `humanoid:MoveTo(waypoints[index])` and advances on `MoveToFinished(true)`; `MoveToFinished(false)` (8 s timeout, B5-EN-11) counts as a failure and enters `Recover`.
 
 ## Worked example
 
@@ -181,5 +181,5 @@ Trace: courier C7 plans to house 12 (Success, 31 waypoints). At waypoint 9 a pla
 ## Sources
 
 - B1-10: streaming tolerance. B3-19: MicroProfiler.
-- B5-EN-01 to B5-EN-09: pathfinding parameters, compute, waypoints, Blocked handling, limits, status values, pcall sample, deprecation. B5-EN-11, B5-EN-12: `MoveTo` timeout, `Died`. B5-EN-13 to B5-EN-16: network ownership. B5-EN-18: stream-out. B5-EN-30: Destroy. B5-EN-34, B5-EN-35: CollectionService and the unverified streaming behaviour.
+- B5-EN-01 to B5-EN-09: pathfinding parameters, compute, waypoints, Blocked handling, limits, status values, pcall sample (QUALIFIED), deprecation. B5-EN-10: `Blocked`/`Unblocked` signatures (QUALIFIED). B5-EN-11, B5-EN-12: `MoveTo` timeout, `Died`. B5-EN-13 to B5-EN-17: network ownership and its API. B5-EN-18: stream-out. B5-EN-30: Destroy. B5-EN-34, B5-EN-35: CollectionService and the unverified streaming behaviour.
 - X-EN-06: state machines. X-EN-07: update method and dormant objects.

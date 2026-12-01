@@ -110,5 +110,23 @@ class ModuleContractTests(unittest.TestCase):
                 self.assertIn(path.relative_to(ROOT).as_posix(), registered)
 
 
+    def test_module_indexes_and_registry_are_in_sync(self) -> None:
+        import subprocess, sys
+        for tool in ("build_module_index.py", "sync_module_maturity.py"):
+            with self.subTest(tool=tool):
+                result = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "tools" / tool), "--check"],
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_luau_examples_are_strict_and_labelled_unrun(self) -> None:
+        examples = sorted(ROOT.glob("gamedev-*/examples/*.luau"))
+        self.assertTrue(examples)
+        for path in examples:
+            with self.subTest(file=path.name):
+                lines = path.read_text(encoding="utf-8").splitlines()
+                self.assertEqual(lines[0], "--!strict")
+                self.assertIn("Reference sketch — not run", " ".join(lines[:3]))
+
+
 if __name__ == "__main__":
     unittest.main()

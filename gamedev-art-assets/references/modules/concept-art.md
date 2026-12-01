@@ -1,6 +1,6 @@
 # Concept art (`gamedev-concept-art`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R1-R4 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R1-R4 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -55,13 +55,13 @@ Valve validated character designs by reading them as solid silhouettes during co
 | Owner approves the use of a generator and which tool, in writing, before use | Rights and terms vary by tool; the owner carries the risk |
 | No prompts naming a living artist, studio, franchise, or a protected character | Style-of imitation of living artists and protected IP is out of bounds |
 | Record provenance per image: tool, version, date, prompt, seed if available, edits | Copyrightability of AI output is an open legal question (X-AA-10); provenance lets the owner and counsel decide |
-| Generated images are ideation only; production assets are redrawn or modelled by a person | Avoids shipping unreviewed artefacts and hidden borrowings |
+| Generated images are ideation only by default; production assets are redrawn or modelled by a person. Shipping any AI-generated asset is a separate owner decision under the `gamedev-assets` source rule (manifest `license.type` `ai-generated` with `generator` and `owner_approved`) | Avoids shipping unreviewed artefacts and hidden borrowings |
 | Never feed another artist's work or game captures in as image prompts without permission | Same as copying |
 | Mark AI-assisted items on the board and in the decision record | Reviewers must know what they are judging |
 
 ## Workflow
 
-1. **Brief.** Output: subject brief with function, distance, scale, constraints, bible version.
+1. **Brief.** Output: subject brief with function, distance, scale, constraints, bible version, using the fill-in [concept brief and review template](../../templates/concept-brief-and-review.md) (it also holds the rubric, decision record and AI provenance log).
 2. **Thumbnails.** 12-30 small black-and-white thumbnails. Output: thumbnail sheet.
 3. **Silhouette exploration.** Pick 6-8, fill solid, view at the size they occupy on the smallest supported screen. Output: silhouette sheet with distinctness notes.
 4. **Three concepts.** Develop three meaningfully different directions (shape language, proportion or story angle, not colour swaps). Output: three value studies.
@@ -76,7 +76,7 @@ Concept art is mostly not engine-specific. Engine facts that shape the brief:
 
 - Choose the lighting intent per `LightingStyle` (Soft stylized, Realistic naturalistic) so colour keys match what the engine can show (B5-AA-03). [Lighting](https://create.roblox.com/docs/reference/engine/classes/Lighting)
 - A material that relies on glass refraction will not show on mobile (B5-AA-24). [Materials](https://create.roblox.com/docs/parts/materials)
-- Mesh limits constrain shape complexity: an individual mesh cannot exceed 20,000 triangles (B2-19). [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
+- Mesh limits constrain shape complexity: an individual mesh cannot exceed 20,000 triangles (B5-AB-01). [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
 - For modular buildings, callouts state dimensions divisible by the kit's smallest unit, the official curriculum's rule (B5-AA-31). [Develop polished assets](https://create.roblox.com/docs/tutorials/curriculums/environmental-art/develop-polished-assets)
 - Place a concept paintover on an in-engine capture taken with the game camera, not on a blank background.
 
@@ -146,7 +146,7 @@ Subject: the delivery-town "Parcel Depot" landmark (non-combat), seen from most 
 - B5-AA-17: shadows off below graphics quality 4.
 - B5-AA-24: glass refraction not on mobile.
 - B5-AA-31: modular dimensions divisible by the smallest kit unit.
-- B2-19: 20,000-triangle mesh limit.
+- B5-AB-01: 20,000-triangle mesh limit.
 - X-AA-01: silhouette validation during concept (TF2).
 - X-AA-02: colour keys and value studies (Gurney; not read this wave).
 - X-AA-03: shape language and thumbnailing (Solarski; not read this wave).

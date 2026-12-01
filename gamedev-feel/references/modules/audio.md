@@ -1,6 +1,6 @@
 # Game audio (`gamedev-audio`)
 
-> Maturity: draft · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -81,7 +81,7 @@ Rejected alternative: scripting volume dips by hand for each telegraph. It drift
 | Machinery ambience | Part or attachment | 8 / 80 | InverseTapered |
 | Own feedback, UI, music | SoundService (non-positional) | n/a | n/a |
 
-Definitions: volume starts dropping after RollOffMinDistance and the sound is inaudible beyond RollOffMaxDistance; Inverse is the default and drops abruptly near the source, Linear fades evenly, LinearSquare approaches silence at max distance, InverseTapered blends the two (B5-FE-18, B5-FE-19). A sound directly in SoundService or Workspace is non-positional (B5-FE-20); under an `Attachment` it is a point source (B3-14).
+Definitions: volume starts dropping after RollOffMinDistance and the sound is inaudible beyond RollOffMaxDistance; Inverse is the default and drops abruptly near the source, Linear fades evenly (B5-FE-18, B5-FE-19). LinearSquare and InverseTapered are listed on the same page, but their curve descriptions were not quoted in F2: check the page and confirm by a near/edge/far capture before choosing them. A sound directly in SoundService or Workspace is non-positional (B5-FE-20); under an `Attachment` it is a point source (B3-14).
 
 ### Repetition and variation (craft heuristic)
 
@@ -95,7 +95,7 @@ Definitions: volume starts dropping after RollOffMinDistance and the sound is in
 
 ### Loudness (heuristic targets)
 
-EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define how to measure loudness in LUFS and true peak. They are broadcast references, not Roblox rules. Use them to keep source files consistent before import:
+EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define how to measure loudness in LUFS and true peak. They are broadcast references, not Roblox rules. Use them to keep source files consistent before import. The values below are heuristics for this package, not targets from either standard:
 
 - Normalise each category's source files to a consistent integrated loudness within ±2 LU of each other inside that category.
 - Keep true peak below −1 dBTP in source files to avoid clipping after summing.
@@ -105,7 +105,7 @@ EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define ho
 
 1. **Cue list.** One row per cue: event, class, bus, positional or not, variation count, visual equivalent. Output: cue sheet.
 2. **Provenance list.** Source, author, licence, licence URL or document, date, asset ID. Output: provenance table. Missing licence blocks import.
-3. **Bus tree.** Create SoundGroups per the plan. Output: mix tree screenshot and assignment table.
+3. **Bus tree.** Create SoundGroups per the plan, recorded in the [audio mix plan template](../../templates/audio-mix-plan.md). Output: mix tree screenshot and assignment table.
 4. **Greybox audio.** Placeholder sounds at final timing from animation markers (B3-10). Output: timing capture.
 5. **Spatial tests.** Near, edge (at RollOffMinDistance) and far (just inside RollOffMaxDistance) for each positional cue. Output: test notes.
 6. **Mix pass.** Busiest scene; check telegraphs cut through, nothing clips. Output: before/after capture using the [polish](polish.md) protocol.

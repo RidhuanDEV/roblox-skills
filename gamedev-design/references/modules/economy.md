@@ -1,6 +1,6 @@
 # Economy (`gamedev-economy`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -51,7 +51,7 @@ Roblox's economy analytics tracks up to five currencies (B5-DB-04). That is a tr
 | Consumable boost | 10-minute double delivery | Open-ended | Raises future sources; check net effect |
 | Rebirth reset | Coins reset for a multiplier | Whole balance | Can cause runaway (see progression Part B) |
 
-**Fairness rules (owner policy, craft heuristic).** No pay-to-continue: every item that gates progress is reachable with soft currency. Paid currency must not buy competitive power (Roblox docs do not state this as a rule: B5-DB-16; the router's phase rules forbid forced purchases and confusing currencies). Item descriptions state exact effects (B5-DB-14).
+**Fairness rules (owner policy, craft heuristic).** No pay-to-continue: every item that gates progress is reachable with soft currency. Paid currency must not buy competitive power (Roblox docs do not state this as a rule: B5-DB-16; the router's phase rules forbid forced purchases and confusing currencies). Item descriptions state exact effects (B5-DB-14 is Roblox guidance wording, not a stated rule).
 
 ## Workflow
 
@@ -60,9 +60,46 @@ Roblox's economy analytics tracks up to five currencies (B5-DB-04). That is a tr
 3. **Spend ladder check.** Compare balances with prices. Output: "what each persona owns at day 1 / week 1 / month 1".
 4. **Inflation check.** Find the day each persona exhausts the sinks it values. After that day the wallet only grows. Output: exhaustion day per persona and the planned sink for it.
 5. **Paid boundary.** Mark every flow that touches paid currency or a paid product. Output: boundary list sent to `gamedev-monetization` and `gamedev-security`.
-6. **Event impact.** For each event, compute the expected value per attempt and per day and compare with a normal day, as Roblox's guide does (B5-DB-09: a normal-day expected value of 14 Gold per fishing attempt). Output: event delta table.
+6. **Event impact.** For each event, compute the expected value per attempt and per day and compare with a normal day, as Roblox's guide recommends (B5-DB-09; its worked fishing example arrives at an expected value of 14 Gold per attempt). Output: event delta table.
 7. **Exploit and duplication checklist.** See Edge cases. Output: checklist with owner per row.
 8. **Telemetry plan.** Each flow gets a reason code that maps to a logged source or sink. Output: event map handed to `gamedev-analytics`.
+
+### Running the simulator (steps 2-4)
+
+`gamedev-design/scripts/economy_sim.py` is a deterministic, standard-library model of daily play. Encode the flows as a JSON config:
+
+| Config field | Encodes | Worked-example value |
+|---|---|---|
+| `start_balance`, `days` | Starting wallet and horizon | 200, 14 |
+| `sources[]` `type: "rate"` | Coins per minute played, multiplied by ladder multipliers | delivery 20/min |
+| `sources[]` `type: "daily"` | Flat amount on any day the persona plays | daily_login 100 |
+| `sources[]` `type: "per_action"` + `cap_per_day` | Per-action reward, capped; the persona's `actions_per_day` sets the count | daily_quest 100, cap 3 |
+| `sinks[]` `type: "percent"` | Fraction of one named source | van_repair 0.10 of delivery |
+| `ladder[]` (`cost`, `rate_multiplier`) | Tiers bought in order, greedily at the end of each day | T2-T5, multiplier 1.0 in pass 1 |
+| `personas[]` | `minutes_per_day`, `actions_per_day` | low 20/1, median 60/3, high 180/3 |
+
+The worked example is encoded in [economy-delivery-tycoon.json](../../templates/economy-delivery-tycoon.json). Run from the repository root:
+
+```text
+python -I -B gamedev-design/scripts/economy_sim.py gamedev-design/templates/economy-delivery-tycoon.json
+```
+
+Output on 2026-12-03:
+
+| Persona | Sources | Sinks | End balance (coins) | Tiers (day bought) | Idle days after ladder | Conservation |
+|---|---|---|---|---|---|---|
+| low | 8,400 | 6,060 | 2,540 | T2 (d3), T3 (d10) | 0 | ok |
+| median | 22,400 | 17,180 | 5,420 | T2 (d1), T3 (d4), T4 (d11) | 0 | ok |
+| high | 56,000 | 45,540 | 10,660 | T2 (d1), T3 (d2), T4 (d5), T5 (d12) | 2 | ok |
+
+How to read it:
+
+- **Conservation** checks `start + sources − sinks = end balance` for every persona; `FAILED` (exit code 1) means the config or model is wrong, so stop and fix it. It is the simulator's form of the acceptance criterion below.
+- **Idle days after ladder** counts days on which the ladder was already empty and nothing was bought: the inflation signal from step 4. Any value above 0 needs a planned sink or an owner decision. A value of 0 can also mean the horizon ended before the persona finished the ladder, so set `days` past the slowest exhaustion day you care about.
+- **Tiers (day bought)** is the spend-ladder check from step 3. Ladder purchases count as sinks, so "Sinks" includes them.
+- `--format json` adds a per-day record (sources, sinks, purchases, balance) for charts or for comparing with telemetry.
+
+Limits: the model has no randomness, no player choice beyond buying the next tier, no conversions between currencies and no paid currency. It is a design aid; every input is an assumption until telemetry replaces it.
 
 ## Roblox implementation
 
@@ -94,7 +131,7 @@ Sources: delivery 40 coins, one per 2 minutes (20 coins/min); daily login 100 (o
 Findings:
 
 - Capped sources make up 33% of the low persona's income (200 of 600) and 10% of the high persona's (400 of 4,000). The high persona plays 9× as long as the low persona but earns 6.7× as much per day: caps compress the gap, which protects light players.
-- The high persona affords T5 early in week 2 (ends week 1 with 10,180, so needs 14,820 more; nets 3,640/day, so about 4 more days). After that, no valued sink remains and the wallet grows about 3,640/day: an inflation signal. Fix before launch: add a repeatable cosmetic sink or a second ladder (depot expansion), then re-run the table.
+- The high persona affords T5 on day 12 (ends week 1 with 10,180, so needs 14,820 more at 3,640/day: 4.07 days, so the fifth day after week 1). The simulator run in Workflow agrees (T5 on d12) and shows two idle days with nothing left to buy by day 14. The week-1 table buys upgrades at the end of the week while the simulator buys daily; the end balance after the same purchases is identical, and the simulator's day-14 balance (10,660) equals 10,180 + 7 × 3,640 − 25,000. After that, no valued sink remains and the wallet grows about 3,640/day: an inflation signal. Fix before launch: add a repeatable cosmetic sink or a second ladder (depot expansion), then re-run the table.
 - Upgrades raise delivery income in the real game. This pass holds income constant to check the ladder; pass 2 must add per-tier income and repeat the table.
 
 ## Edge cases and failure handling
@@ -141,7 +178,7 @@ Also: a purchase that grants soft currency during a save failure is a security c
 ## Acceptance criteria
 
 - Every source and sink appears in `flows.csv` with trigger, amount, cap and reason code.
-- Persona tables exist for low, median and high, and the end balance equals start + sources − sinks for each.
+- Persona tables exist for low, median and high, and the end balance equals start + sources − sinks for each (the simulator reports `Conservation ok` for every persona of the current config).
 - Each persona's exhaustion day is known and has a planned sink, or the owner has accepted the growth.
 - No sell-back or converter loop yields a profit; no sink makes a balance negative.
 - Every progress-gating item is reachable with soft currency.
@@ -149,8 +186,8 @@ Also: a purchase that grants soft currency during a save failure is a security c
 
 ## Evidence required
 
-- **Static:** `flows.csv`, persona tables with arithmetic shown, exploit checklist, paid boundary list, event delta tables.
-- **Runtime:** economy events visible from a published test build; duplicate-claim tests on disconnect and rejoin. NOT_RUN.
+- **Static:** `flows.csv`, persona tables with arithmetic shown, the simulator config and its output, exploit checklist, paid boundary list, event delta tables.
+- **Runtime:** economy events visible from a published test build; duplicate-claim tests on disconnect and rejoin; simulated persona balances compared with the dashboard's average wallet balance. NOT_RUN.
 - **Human:** whether prices feel fair and whether players can explain each currency. Not measured until observed playtests. NOT_RUN.
 
 ## Sources

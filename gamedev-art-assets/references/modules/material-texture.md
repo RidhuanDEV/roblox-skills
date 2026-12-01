@@ -1,6 +1,6 @@
 # Materials and textures (`gamedev-material-texture`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R3-R5 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R3-R5 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -64,7 +64,7 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 ## Workflow
 
 1. **Agree the map set and channel use.** ColorMap, NormalMap, MetalnessMap, RoughnessMap (B3-08). Formats per B5-AB-08: albedo RGB 24-bit, normal RGB OpenGL tangent space, roughness and metalness single-channel 8-bit. *Output:* map-set note per asset.
-2. **Set colour space in the authoring tool.** Roblox does not document a colour space rule (B5-AB-10). *Craft practice (X-AB-05):* paint albedo as colour (sRGB); treat normal, roughness and metalness as data (non-colour). *Output:* export preset with colour-space settings named.
+2. **Set colour space in the authoring tool.** Roblox does not document a colour space rule (B5-AB-10). *Craft heuristic:* paint albedo as colour (sRGB); treat normal, roughness and metalness as data (non-colour). X-AB-05 supports the sRGB albedo range, but its fetched text did not confirm the linear encoding of greyscale maps, so the swatch comparison in Studio (edge cases) is the evidence. *Output:* export preset with colour-space settings named.
 3. **Author albedo without lighting.** No baked shadows or highlights; keep dark non-metal values at or above about 30-50 sRGB and bright values at or below about 240 (X-AB-05, *heuristic*). *Output:* albedo with a value-range check screenshot.
 4. **Author metalness as mostly 0 or 1** (official guidance B5-AB-15) and roughness as surface condition (black = smooth, B5-AB-11). *Output:* greyscale maps.
 5. **Bake or author normals in OpenGL tangent space** (B5-AB-08, B5-AB-13). If the baker outputs DirectX convention, flip the green channel before export (*craft practice*, X-AB-07). *Output:* normal map and the baker setting recorded.
@@ -139,4 +139,4 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 - B5-AB-16, B5-AB-17, B5-AB-18: MaterialVariant placement, alpha, StudsPerTile, write security. [MaterialVariant](https://create.roblox.com/docs/reference/engine/classes/MaterialVariant)
 - B5-AB-19, B5-AB-20: material overrides, square textures. [Materials](https://create.roblox.com/docs/parts/materials)
 - B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
-- X-AB-05: albedo without lighting, value range, binary metallic. X-AB-06: texel density. X-AB-07: normal-map conventions.
+- X-AB-05: albedo without lighting, value range, binary metallic (linear greyscale encoding not confirmed). X-AB-06: texel density (concept only). X-AB-07: normal-map conventions (concept only; not fetched).

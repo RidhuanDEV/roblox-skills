@@ -1,6 +1,6 @@
 # Accessibility (`gamedev-accessibility`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -41,11 +41,11 @@ Neither guideline set is a compliance certificate (X-UX-01, X-UX-02). Never writ
 | A6 | Controls remappable or alternatives provided | Basic | Action map shows rebinding or documented limit (B5-UX-12: no documented engine rebinding API) | `gamedev-controls` |
 | A7 | Interactive elements large and well spaced on touch | Basic | Mis-tap counts in playtest; token `hit.min` (heuristic, B5-UX-27) | `gamedev-ui` |
 | A8 | Every action reachable with each supported input | Basic | Flow × input matrix | `gamedev-controls` |
-| A9 | No flicker or repetitive patterns; shake and flashes optional | Basic | Effect list review; reduced-motion run | `gamedev-game-feel` |
-| A10 | Respects Roblox Reduce Motion and an in-game setting | Basic (project rule) | Toggle `GuiService.ReducedMotionEnabled` (B3-16) and in-game setting | `gamedev-camera`, `gamedev-game-feel` |
+| A9 | No flicker or repetitive patterns; shake and flashes optional | Basic | Effect list review; reduced-motion run; no more than three flashes in any one-second period (X-FE-10, web standard used by analogy) | `gamedev-game-feel` |
+| A10 | Respects Roblox Reduce Motion and an in-game setting | Project rule | Toggle `GuiService.ReducedMotionEnabled` (B3-16) and in-game setting | `gamedev-camera`, `gamedev-game-feel` |
 | A11 | Camera/controller movement mismatch avoidable | Intermediate | Camera comfort table | `gamedev-camera` |
 | A12 | Simple, clear language; icons labelled on first use | Basic | Reading review of all strings | `gamedev-ui`, `gamedev-narrative` |
-| A13 | No time limits on reading; menus have no precise timing | Basic (project rule) | Flow review | `gamedev-interaction-designer` |
+| A13 | No time limits on reading; menus have no precise timing | Project rule | Flow review | `gamedev-interaction-designer` |
 | A14 | Precise timing not essential, or alternatives offered | Advanced | Design review of core challenge | `gamedev-designer` |
 | A15 | Difficulty choice or assist options | Basic | Design review | `gamedev-balancing` |
 | A16 | Hold actions have alternatives or adjustable duration | Project rule | Prompt list (B5-UX-30 HoldDuration) | `gamedev-interaction-designer` |
@@ -58,7 +58,7 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 ## Workflow
 
 1. **Scope.** Agree target level and supported devices with the owner at R1. Output: scope statement.
-2. **Checklist.** Copy the table, mark N/A with a reason. Output: project checklist.
+2. **Checklist.** Copy the table into the [accessibility checklist template](../../templates/accessibility-checklist.md), mark N/A with a reason. Output: project checklist.
 3. **Static review at R3.** Tokens, sound-cue list, action map, effect list. Output: checklist with static statuses.
 4. **Runtime review at R5.** Device Simulator captures, greyscale captures, reduced-motion run, gamepad navigation run. Output: evidence paths per item.
 5. **Human check at R6.** Include tasks touching A1, A4, A7, A8 in playtests (`gamedev-ux-researcher`); recruit players with relevant needs only with consent and the owner's process. Output: findings.
@@ -76,11 +76,11 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 
 ## Worked example
 
-**Tycoon game, ages 9-15, phone and desktop, no console.**
+**Tycoon game, ages 9-15, phone and desktop, no console.** Illustrative scope and fixes; no capture or session has been run.
 
 - Scope: all Basic items; Intermediate A11 included; Advanced excluded. Gamepad documented as unsupported.
-- A3 fail: "affordable" upgrade buttons were green vs grey only. Fix: add price shortfall text and a lock icon. Greyscale recapture: pass.
-- A4: cash-register "ka-ching" signals income; added a "+$120" floating text. Pass static.
+- A3 fail: "affordable" upgrade buttons were green vs grey only. Fix: add price shortfall text and a lock icon. Greyscale recapture: NOT_RUN.
+- A4: cash-register "ka-ching" signals income; added a "+$120" floating text. Static review only.
 - A9: rebirth flash was 4 rapid white flashes; replaced with one fade, removed under reduced motion.
 - A16: collect-cash prompt had 1.0 s hold on every collection (hundreds per session); changed to 0 s since nothing is lost.
 - Statement published in settings: "Supported: text scale, reduced motion, separate volumes, colour-independent states. Not supported: gamepad, screen readers, rebinding."
@@ -119,6 +119,7 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 
 - Every Basic item is PASS or N/A with a reason before G4.
 - No critical blocker (a supported player cannot complete a core task) remains in supported scope.
+- No effect exceeds three flashes in any one-second period; a failure blocks release regardless of other scores.
 - The accessibility statement lists unsupported devices and features.
 - Each PASS cites a static, runtime or human evidence path.
 
@@ -141,3 +142,4 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 - X-UX-01: guideline levels and item titles (Basic/Intermediate/Advanced).
 - X-UX-02: XAG as best practice, not compliance.
 - X-UX-03: contrast ratios as reference.
+- X-FE-10: WCAG three-flashes threshold, applied to games by analogy.

@@ -1,6 +1,6 @@
 # UX research (`gamedev-ux-researcher`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -54,7 +54,7 @@ Intended challenge (a hard jump) failing is not a usability problem unless the p
 
 ## Workflow
 
-1. **Study plan.** Goal, decision, tasks, thresholds, method, devices, sample, dates. Output: one-page plan approved by the owner.
+1. **Study plan.** Goal, decision, tasks, thresholds, method, devices, sample, dates, filled in the [playtest plan and report template](../../templates/playtest-plan-and-report.md). Output: one-page plan approved by the owner.
 2. **Task script.** Goal-phrased tasks ("Get a better pickaxe"), not steps ("Click Shop"); neutral prompts for when the player is stuck. Output: script.
 3. **Recruitment and consent.** Players unfamiliar with the game who match the audience; for minors, the owner's process with parent or guardian consent; record a participant code only (P1, P2), no names, usernames, user IDs, faces or voices unless explicitly consented. Roblox rules for external playtests with minors were not found in official docs (B5-UX-42): the owner confirms compliance with platform terms. Output: consent log held by the owner, not in the repo.
 4. **Pilot.** One run-through to fix the script and build. Output: revised script.
@@ -85,7 +85,7 @@ Intended challenge (a hard jump) failing is not a usability problem unless the p
 
 ## Worked example
 
-**R6 test of a pet simulator shop and hatching flow, 5 new players aged 10-13, phones, with guardian consent.**
+**R6 test of a pet simulator shop and hatching flow, 5 new players aged 10-13, phones, with guardian consent.** Illustrative numbers showing the report format; no such study was run.
 
 | Task | Unaided | Median time | Errors | Help requests |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ Not measured: gamepad, desktop, players under 10. Limitation: 5 players, one aud
 ## Evidence required
 
 - **Static:** study plan, task script, report template filled.
-- **Runtime:** build version and device list used in sessions.
+- **Runtime:** build version and device list used in sessions. NOT_RUN until sessions occur.
 - **Human:** session notes and metrics from real participants. NOT_RUN until sessions occur; never substituted by AI review.
 
 ## Sources

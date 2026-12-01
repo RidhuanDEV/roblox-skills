@@ -1,6 +1,6 @@
 # Balancing (`gamedev-balancing`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R2-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R2-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -32,7 +32,7 @@ Does not own:
 |---|---|---|
 | Spreadsheet model | Deterministic values: costs, payback, time to afford | Ignores player behaviour and skill |
 | Parameter sweep (model) | Finding the range where a value changes the decision | Same as above; good for spotting dominance |
-| Telemetry | Live or large test builds | Correlation, not cause; needs a published build (X-DB-03) |
+| Telemetry | Live or large test builds | Correlation, not cause (X-DB-03); Roblox funnel and economy events need a published build (B3-20, B5-DB-01) |
 | Observed playtest | Difficulty, readability, frustration | Small samples; report counts and ranges, not percentages alone |
 
 **One variable at a time** is the default. Change two variables together only when they are coupled by design (cost and output of the same item), and say so.
@@ -45,13 +45,34 @@ Does not own:
 
 ## Workflow
 
-1. **Hypothesis card.** One sentence: "If X changes from a to b, metric M moves from m1 into band B, because …". Output: hypothesis card with intent, metric, band, and what would disprove it.
+1. **Hypothesis card.** One sentence: "If X changes from a to b, metric M moves from m1 into band B, because …". Output: hypothesis card with intent, metric, band, and what would disprove it ([design-hypothesis-card.md](../../templates/design-hypothesis-card.md)).
 2. **Baseline.** Record current values and the current metric. Output: baseline row with build ID and date.
 3. **Sweep.** Compute or test 3–5 values of one parameter. Output: sweep table.
 4. **Dominance scan.** For each value, list dominated options. Output: dominance table.
 5. **Choose and predict.** Pick a value; write the predicted metric. Output: decision record with rejected values and reasons.
 6. **Validate.** Playtest or telemetry. Output: result with sample size, range or interval, and confounders. NOT_RUN until done.
 7. **Lock or iterate.** Keep the change only if the result lands in the band. Output: change log entry (parameter, old, new, evidence ID).
+
+### Sweeping an economy value with the simulator (step 3)
+
+For rates, prices and sinks, run the sweep through `gamedev-design/scripts/economy_sim.py` (config format in [`gamedev-economy`](economy.md)). Copy the config once per value, change exactly one field, and run each copy from the repository root:
+
+```text
+python -I -B gamedev-design/scripts/economy_sim.py <copy-of-config>.json
+```
+
+Example: sweep the T5 price in [economy-delivery-tycoon.json](../../templates/economy-delivery-tycoon.json) (`ladder[3].cost`) with `days` raised from 14 to 28, because a 14-day horizon hides exhaustion for prices above 35,000 (at 45,000 the high persona has not reached T5 by day 14 and reports 0 idle days). Output on 2026-12-03, 28 days:
+
+| T5 cost | High: T5 bought | High: idle days | High: end balance | Median: T5 bought | Conservation |
+|---|---|---|---|---|---|
+| 25,000 (baseline) | d12 | 16 | 61,620 | d28 | ok |
+| 35,000 | d14 | 14 | 51,620 | not within 28 days | ok |
+| 45,000 | d17 | 11 | 41,620 | not within 28 days | ok |
+| 55,000 | d20 | 8 | 31,620 | not within 28 days | ok |
+
+Low and median results do not depend on the T5 price except where median reaches T5 (low buys T4 on d28 in every run). Reading: raising the last price only delays the high persona's exhaustion, by 2-3 days per 10,000 coins (10,000 ÷ 3,640 daily net = 2.7, rounded to whole days), and already at 35,000 pushes the goal out of the median persona's month. A price change cannot fix a finite ladder; the decision goes back to `gamedev-economy` as "add a repeatable sink", which is what its worked example recommends.
+
+The simulator cannot express Part A below: dropper outputs add to income, while the ladder's `rate_multiplier` multiplies the single rate. Keep additive payback sweeps in a spreadsheet.
 
 ## Roblox implementation
 
@@ -133,7 +154,7 @@ Arithmetic for the interval (z = 1.96, n = 6, p = 0.667): centre = (0.667 + 0.32
 
 ## Evidence required
 
-- **Static:** hypothesis cards, sweep tables, dominance tables, change log.
+- **Static:** hypothesis cards, sweep tables (with simulator configs and output where used), dominance tables, change log.
 - **Runtime:** Server & Clients run for multiplayer cases; telemetry from a published test build. NOT_RUN.
 - **Human:** observed playtests split by input device; difficulty judgements are not measured until then. NOT_RUN.
 

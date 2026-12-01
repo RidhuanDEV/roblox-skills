@@ -1,6 +1,6 @@
 # Performance (`gamedev-performance`)
 
-> Maturity: draft · Parent: `gamedev-qa-liveops` · Phases: R0-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-qa-liveops` · Phases: R0-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -9,7 +9,7 @@ Owns performance budgets, the measurement method, and the before/after compariso
 Does not own:
 
 - The optimisation itself: `gamedev-luau` (script cost), `gamedev-networking` (replication and remote volume), `gamedev-technical-artist` and `gamedev-modeling` (triangles, textures, collision), `gamedev-lighting`, `gamedev-world` (streaming layout).
-- Load or stress tests against Roblox services: out of scope unless the owner approves it as a resource-intensive task.
+- Load or stress tests against Roblox services: out of scope unless the owner records a `stress-test` approval for this build and target ([manifest v2 approvals](../../../gamedev-router/references/project-context.md#manifest-v2-fields-optional-additive)).
 - Generic web or backend profiling: Shadow (`shadow-perf`) under the router's handoff rule.
 
 Shared profiling steps are in [Testing and performance](../01-testing-and-performance.md#profile-with-a-repeatable-scenario).
@@ -44,7 +44,7 @@ Shared profiling steps are in [Testing and performance](../01-testing-and-perfor
 | Client frame time, p95 over the route | ≤ 33.3 ms (30 FPS) | ≤ 16.7 ms | ≤ 16.7 ms | MicroProfiler capture on device |
 | Frames over budget in a 60 s route | ≤ 2% | ≤ 2% | ≤ 1% | Same capture |
 | Client memory, steady state after 10 min | Project-set ceiling below the level where this tier crashed in testing | Project-set | Project-set | Developer Console Memory on device |
-| Server heartbeat at max players | ≥ 55 Hz sustained (cap is 60, B5-QA-11) | — | — | Performance dashboard or console |
+| Server heartbeat at max players | Project-set, e.g. ≥ 55 Hz sustained (cap is 60, B5-QA-11) | — | — | Performance dashboard or console |
 | Server memory at max players | < 50% of formula (B5-QA-12) | — | — | Console, server view |
 | Time to first interaction | Project-set, e.g. ≤ 20 s on low tier | — | — | Stopwatch from join to first control response, 3 runs |
 | Network receive per client | Project-set | — | — | Developer Console Network / stats |
@@ -53,7 +53,7 @@ Budget numbers marked project-set are not Roblox rules. The low-tier 30 FPS targ
 
 ### Device tiers (heuristic)
 
-Tier by measured capability, not by brand: **Low** = oldest supported phone or tablet in the target market; **Mid** = a recent mainstream phone; **High** = desktop. Add console as its own tier if targeted. Record model, OS version, Roblox graphics quality setting and whether the device was charging (thermal throttling changes results).
+Tier by measured capability, not by brand: **Low** = oldest supported phone or tablet in the target market; **Mid** = a recent mainstream phone; **High** = desktop. Add console as its own tier if targeted. Record model, OS version, Roblox graphics quality setting and whether the device was charging (thermal throttling changes results). Record each device in the [device-performance-sheet template](../../templates/device-performance-sheet.md).
 
 ### Physical versus emulated measurement
 
@@ -68,7 +68,7 @@ Tier by measured capability, not by brand: **Low** = oldest supported phone or t
 
 1. **Set budgets.** Fill the budget table with the owner. Output: `perf-budget.md`, version-stamped, owner approval recorded.
 2. **Define the capture scenario.** Fixed spawn, route, duration (for example 60 s), player count, graphics setting, and the peak moment. Output: `perf-scenario.md`.
-3. **Baseline capture.** Run the scenario on each tier with the baseline build, three runs each. Output: MicroProfiler dumps, console memory readings, a results row per run.
+3. **Baseline capture.** Run the scenario on each tier with the baseline build, three runs each (*heuristic* run count). Any capture in a published test server needs a `playtest` approval for that build. Output: MicroProfiler dumps, console memory readings, a results row per run in the [device-performance sheet](../../templates/device-performance-sheet.md).
 4. **Locate.** For any frame over budget, open the capture near the spike and identify the task. Add `debug.profilebegin`/`debug.profileend` labels around suspect code only (B3-19). Output: suspect list with capture evidence.
 5. **Hand off the fix** to the owning competency with the capture. Output: handoff ticket.
 6. **Candidate capture.** Same scenario, same devices, same settings, same number of runs. Output: candidate results.
@@ -79,10 +79,10 @@ Tier by measured capability, not by brand: **Low** = oldest supported phone or t
 
 - **Tools Roblox names** for identifying issues: Developer Console, MicroProfiler, Performance dashboard (B5-QA-11).
 - **Developer Console** opens with F9, `/console` in chat, or the in-game menu, and includes Log, Memory, Network and Script Profiler tools; the Log has Client/Server views and only owners or editors see server output (B5-QA-09). The MicroProfiler page shows Ctrl+F9 for the console (B5-QA-10); use whichever works on the build under test and record it.
-- **MicroProfiler** opens with Ctrl+F6 on desktop and in Studio; Ctrl+P pauses; dumps contain only the selected frames; on mobile, enable it in Settings and view it from a browser on the same network; server frames are captured from the Developer Console (up to 60 frames) by someone who can edit the game (B5-QA-10, B3-19, [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)).
+- **MicroProfiler** (B5-QA-10 is QUALIFIED: the page and the console page disagree on the console shortcut, so neither shortcut is cited as the only one) opens with Ctrl+F6 on desktop and in Studio; Ctrl+P pauses; dumps contain only the selected frames; on mobile, enable it in Settings and view it from a browser on the same network; server frames are captured from the Developer Console (up to 60 frames) by someone who can edit the game (B5-QA-10, B3-19, [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)).
 - **Labels.** Pair `debug.profilebegin()` with `debug.profileend()` around only the code under study (B3-19). Remove or keep labels deliberately; record which.
 - **Hardware.** The emulator cannot measure target memory (B3-18, [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)).
-- **Server versus client.** Client issues can be watched directly; server issues need tools (B5-QA-11). Server heartbeat below the 60 cap signals server work or physics cost, which also delays network processing.
+- **Server versus client.** Client issues can be watched directly; server issues need tools (B5-QA-11). Server heartbeat below the 60 cap might indicate a performance issue (B5-QA-11); finding the cause needs a server capture.
 
 ## Worked example
 
@@ -104,7 +104,7 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 | Case | Handling |
 |---|---|
 | Device not available | BLOCKED with the tier named; ask the owner for a device or approve the gap as a known risk. Never infer low tier from desktop |
-| Results vary run to run by > 20% | Check thermal state, background apps, network; add runs; report the spread |
+| Results vary run to run by > 20% (*heuristic* threshold) | Check thermal state, background apps, network; add runs; report the spread |
 | Spike only at peak moment (event start, 20 players respawning) | Script the peak into the scenario; average-only captures hide it |
 | StreamingEnabled place | Memory and frame time depend on route; fix the route and the streaming settings in the scenario record |
 | Studio fast, live slow | Studio runs on the dev machine with local server; measure live in a private test server on the device |
@@ -140,6 +140,8 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 - Every performance claim names device model, tier, graphics setting, build, scenario and run count.
 - Baseline and candidate use the same scenario and devices; the comparison reports median and worst run.
 - No memory or frame-time claim rests on the emulator.
+- Every device row in the sheet records physical or emulated, the measurement method (MicroProfiler capture or console reading) and before/after builds.
+- No client memory figure is presented as a Roblox limit (B5-QA-13 NOT FOUND).
 - Unavailable tiers are BLOCKED and listed at the gate.
 
 ## Evidence required
@@ -157,3 +159,4 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 - B5-QA-10: MicroProfiler shortcuts, dumps, mobile and server capture.
 - B3-18: emulator cannot measure device memory.
 - B3-19: MicroProfiler labels with `debug.profilebegin`/`debug.profileend`.
+- Project files (not claims): [manifest v2 approvals](../../../gamedev-router/references/project-context.md).

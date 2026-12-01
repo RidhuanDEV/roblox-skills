@@ -1,6 +1,6 @@
 # Luau engineering (`gamedev-luau`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R0-R5 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R0-R5 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -128,8 +128,8 @@ Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 
 | Respawn | Per-character connections live in a per-character list, cleared on `CharacterRemoving`; per-player state survives |
 | Script starts after players joined | Loop `Players:GetPlayers()` once (pattern in 01) |
 | Yield inside a callback that expects no yield | Move the yielding work into `task.spawn` and guard re-entry |
-| Error inside a connection | Connection keeps working for the next event; the failed call's partial state is not rolled back, so mutate state last |
-| Stale reference after streaming or Destroy | Re-check `Parent ~= nil` before use (B5-EN-18) |
+| Error inside a connection | Engine behaviour after the error is not in an F2 row: do not depend on it. The failed call's partial state is not rolled back, so validate first and mutate state last |
+| Stale reference after streaming or Destroy | Re-check `Parent ~= nil` before use (B5-EN-18, B5-EN-30) |
 
 ## Anti-patterns
 

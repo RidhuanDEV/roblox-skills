@@ -24,4 +24,5 @@ Keep the story and visual direction original. Treat player motivation as a hypot
 | Core loop, narrative, quests, progression, and economy | [Core loop and progression](references/01-core-loop-and-progression.md) |
 | Greybox, onboarding, encounters, and player playtests | [Levels and onboarding](references/02-levels-and-onboarding.md) |
 | Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
+| Simulate currency sources, sinks and an upgrade ladder per player persona (deterministic, no game data) | [scripts/economy_sim.py](scripts/economy_sim.py) with [an example config](templates/economy-delivery-tycoon.json) |
 | Graded scenarios | [Evaluations](evaluations.md) |

@@ -1,6 +1,6 @@
 # Orchestrator (`gamedev-orchestrator`)
 
-> Maturity: draft · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 

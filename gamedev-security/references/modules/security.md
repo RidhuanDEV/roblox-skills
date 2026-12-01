@@ -1,6 +1,6 @@
 # Game security (`gamedev-security`)
 
-> Maturity: draft · Parent: `gamedev-security` · Phases: R0-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-security` · Phases: R0-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -80,10 +80,10 @@ Rejected alternative: severity by "how hard is the exploit". Exploit tools lower
 
 ## Roblox implementation
 
-- Validation of every client value is a documented requirement (Batch 1 #9); rate limits belong on the server (B2-10). Patterns: [01-remotes-and-authority.md](../01-remotes-and-authority.md).
-- For competitive genres Roblox recommends a server-authority model where clients send inputs only (B5-RS-03); for non-competitive games, the same rule still applies to anything that grants value.
+- Validation of every client value is a documented requirement (Batch 1 #9); rate limits belong on the server (B2-10). Patterns: [01-remotes-and-authority.md](../01-remotes-and-authority.md); a schema-driven guard with a per-player token bucket is in [remote_guard.luau](../../../gamedev-roblox-eng/examples/remote_guard.luau) (reference sketch — not run).
+- For competitive genres Roblox suggests considering the server authority model (B5-RS-03, official guidance, not a platform rule). What that engine feature guarantees and how it is enabled is not verified (B5-EN-38), so do not claim its behaviour; the principle that the server is the source of truth (B5-EN-37) applies to every game, competitive or not, for anything that grants value.
 - A shop transaction needs the server to know the character's distance from the shop (B5-RS-05). Distance is computed on the server from the server's view of the character.
-- A replicated ProximityPrompt can be triggered from anywhere because the client can change `Enabled`, `MaxActivationDistance` and `RequiresLineOfSight` (B5-RS-07): re-check distance and state in the `Triggered` handler on the server.
+- A replicated ProximityPrompt can be triggered from anywhere because the client can change `Enabled`, `MaxActivationDistance` and `RequiresLineOfSight` (B5-RS-07): re-check distance and state in the prompt's server-side handler.
 - Receipts: one handler per server, `PurchaseId` dedupe and grant in one write, `PurchaseGranted` only after the write (Batch 1 #1-3, B4-01, B4-03). Do not restate the code; link [02-purchases-and-economy.md](../02-purchases-and-economy.md).
 - Text: filter non-chat text on the server and fail closed (B2-13, B2-14); TextChatService chat is filtered automatically (B2-15).
 - Inserted assets: inspect for the practices the Creator Store restricts (B2-16).
@@ -114,7 +114,7 @@ Findings from the review:
 | F2 | Critical | `Harvest.server.lua:18` | Growth end time stored in a replicated attribute and compared on the client | Store end time server-side; check on server |
 | F3 | High | `NamePlant.server.lua:9` | Name shown on a `BillboardGui` unfiltered | Filter for broadcast; fail closed |
 | F4 | High | `Workspace/FreeModels/Sprinkler` | Script calls `require` with an asset ID | Remove script; rebuild effect locally after audit |
-| F5 | Medium | `Shop` ProximityPrompt | Purchase triggered from across the map | Server distance check in `Triggered` |
+| F5 | Medium | `Shop` ProximityPrompt | Purchase triggered from across the map | Server distance check in the prompt's server handler |
 
 Status of the bad-argument and rate test for F1-F5: NOT_RUN.
 
@@ -177,6 +177,7 @@ Status of the bad-argument and rate test for F1-F5: NOT_RUN.
 - B3-24: paid random items policy fields.
 - B5-RS-01, B5-RS-02: treat client data as hostile; exploiter capabilities.
 - B5-RS-03, B5-RS-05: server-authority guidance; shop distance check.
+- B5-EN-37, B5-EN-38: server as source of truth vs the server authority feature (behaviour not verified).
 - B5-RS-06: tactics page silent on type checks, honeypots, logging.
 - B5-RS-07: ProximityPrompt gating changeable by client.
 - B5-RS-09, B5-RS-10: `ServerStorage` not replicated; `ReplicatedStorage` fully replicated.

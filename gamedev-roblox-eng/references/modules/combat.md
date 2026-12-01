@@ -1,6 +1,6 @@
 # Combat systems (`gamedev-combat`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -28,7 +28,7 @@ Does not own: damage numbers, timings and enemy design (`gamedev-balancing`, `ga
 | Cooldown | Recovery ends | Timer → Ready | Nothing (intents dropped) |
 | Stunned / Dead | Interrupt / `Humanoid.Died` (B5-EN-12) | Stun timer → Ready; respawn → new machine | Nothing |
 
-The server's timers decide every transition. The client runs a predicted copy for animation and UI only (X-EN-01).
+The server's timers decide every transition. The client runs a predicted copy for animation and UI only (X-EN-01). A hit claim travels for part of a round trip, so a claim that arrives just after `Active` ended is still judged, but only within the same bounded rewind: accept it while `now − rewind ≤ activeEnd` and the attack id is still current.
 
 **Who detects hits.**
 
@@ -53,7 +53,7 @@ Default: server-only for PvE; client-propose + bounded rewind for PvP, decided i
 
 1. **Move table.** Output: per move: startup/active/recovery/cooldown seconds, range, shape, damage, interruptible.
 2. **State machine.** Output: transition table above specialised per move, with interrupt rules.
-3. **Remote contract** with `gamedev-networking`. Output: `AttackIntent { v, seq, moveId, aim? }` and, for PvP, `HitClaim { v, attackId, targetIds }`; reply `AttackResult`.
+3. **Remote contract** with `gamedev-networking`. Output: `AttackIntent { v, seq, moveId, aim? }` and, for PvP, `HitClaim { v, seq, attackId, targetIds }`; reply `AttackResult`.
 4. **Validation spec.** Output: ordered checks (below) and the reject reason codes.
 5. **History buffer** (PvP only). Output: sample rate, length (≥ `MAX_REWIND`), memory per character.
 6. **Implement and unit-test** the pure parts (state transitions, cooldowns, rewind clamp, idempotency) with an injected clock (`gamedev-luau`). Output: tests.
@@ -64,13 +64,13 @@ Default: server-only for PvE; client-propose + bounded rewind for PvP, decided i
 Validation order for a hit claim on the server (stop at the first failure):
 
 1. Envelope: version, sequence, rate limit (`gamedev-networking`; B2-10).
-2. Attacker alive, attack id belongs to this attacker, machine in `Active` for that attack.
+2. Attacker alive, attack id belongs to this attacker, machine in `Active` for that attack (or within the rewind grace after it, see the state machine).
 3. Target ids resolve on the server to living characters or NPCs; client instance references are not trusted (B2-9).
 4. Not already hit by this attack id.
 5. Distance from attacker root to the target's rewound position ≤ range + slack; optional line-of-sight with `WorldRoot:Raycast` (returns a result or nil, B5-EN-43).
 6. Apply damage on the server: `Humanoid:TakeDamage`, which does not apply under a ForceField (B5-EN-12), or the game's own health system.
 
-Server-only detection can use `GetPartBoundsInRadius` during `Active` (returns BaseParts, B5-EN-43) and map parts to characters on the server. Player characters are client-owned physics by default, so their reported positions can be manipulated (B5-EN-15), and an exploiter can take network ownership of their own character (B5-RS-02, router-security fragment). Validation bounds limit the damage; movement validation is `gamedev-security` scope.
+Server-only detection can use `GetPartBoundsInRadius` during `Active` (returns BaseParts, B5-EN-43) and map parts to characters on the server. The engine can assign a character's physics to its client (B5-EN-13), Roblox cannot verify client-owned physics (B5-EN-15), and an exploiter can take network ownership of their own character (B5-RS-02), so character positions can be manipulated. Validation bounds limit the damage; movement validation is `gamedev-security` scope.
 
 Reference sketch — not run (rewind lookup and idempotent damage):
 
@@ -116,6 +116,8 @@ end
 ```
 
 Clear `hitBy[attackId]` when the attack leaves `Active` plus a grace period, and all of a player's entries on `PlayerRemoving`.
+
+Complete server-side sketch (attack state machine on server timers, cooldown authority, validation order, range with slack, bounded rewind with history trimming, idempotent damage per attack id, interrupt and death): [combat_hit_validation.luau](../../examples/combat_hit_validation.luau) (reference sketch — not run).
 
 ## Worked example
 
@@ -183,5 +185,5 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 ## Sources
 
 - B1-9: validate client data. B2-9: payload rules. B2-10: server-side rate limits. B3-10: animation markers as presentation timing. B3-17: multi-client testing.
-- B5-EN-12: `Died`, `TakeDamage` and ForceField. B5-EN-15: client-owned physics unverifiable. B5-EN-18: streaming. B5-EN-22: `GetNetworkPing`. B5-EN-29: `GetServerTimeNow` not secure. B5-EN-37, B5-EN-38: server authority feature (named, unverified). B5-EN-43: `Raycast`, `GetPartBoundsInRadius`.
+- B5-EN-12: `Died`, `TakeDamage` and ForceField. B5-EN-13, B5-EN-15: automatic ownership assignment; client-owned physics unverifiable. B5-RS-02: exploiters can take network ownership of their character. B5-EN-18: streaming. B5-EN-22: `GetNetworkPing`. B5-EN-29: `GetServerTimeNow` not secure. B5-EN-37, B5-EN-38: server authority feature (named, unverified). B5-EN-43: `Raycast`, `GetPartBoundsInRadius`.
 - X-EN-01: prediction. X-EN-02: entity interpolation. X-EN-03: lag compensation and its fairness trade-off. X-EN-06: state machines.

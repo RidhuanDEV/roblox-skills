@@ -1,6 +1,6 @@
 # Level design (`gamedev-level-design`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -59,7 +59,7 @@ Choose per area; record rejected options. Empty scale needs a purpose (route cho
 
 ## Workflow
 
-1. **Metrics gym** — build a developer-only test place with gaps, ledges, slopes, stairs and corridor widths on a grid texture; measure the real controller on every target device (X-DA-03). Output: metrics sheet.
+1. **Metrics gym** — build a developer-only test place with gaps, ledges, slopes, stairs and corridor widths on a grid texture; measure the real controller on every target device (X-DA-03). Output: metrics sheet ([level-metrics-sheet.md](../../templates/level-metrics-sheet.md)).
 2. **Layout sketch** — top-down 2D plan with spawn, critical path, optional routes, checkpoints, landmarks. Output: layout image + legend.
 3. **Blockout** — primitive parts only, gridded material, real metrics. Output: blockout place version.
 4. **Self-walk** — walk the critical path both directions; fall off every edge; check recovery. Output: self-walk checklist.
@@ -67,16 +67,9 @@ Choose per area; record rejected options. Empty scale needs a purpose (route cho
 6. **Revise** — one change per issue, retest the same task. Output: revision log.
 7. **Release to dressing** — only after the owner's pass bar; hand the approved blockout and landmark list to art. Output: blockout sign-off.
 
-### Metrics sheet template
+### Metrics sheet
 
-| Metric | Value | Status | How measured | Design rule derived |
-|---|---|---|---|---|
-| Walk speed | e.g. 16 studs/s | measured 2026-12-01 build 42 | Timed 64-stud run | Route length budget |
-| Max standing-jump gap clearable | TBD | — | Gym: gaps in 0.5-stud steps, 10 tries each, per device | Critical path gaps ≤ value minus safety margin |
-| Max running-jump gap | TBD | — | Same, with run-up | Optional/hard gaps only |
-| Max jump-up ledge | TBD | — | Gym ledges | Ledges on critical path below it |
-| Comfortable corridor width (n players) | TBD | — | Crowd test with server size | Critical path minimum |
-| Landmark visible distance | TBD | — | View test on smallest phone | Landmark spacing |
+Record every measurement in [level-metrics-sheet.md](../../templates/level-metrics-sheet.md): walk speed, standing and running jump gaps, jump-up ledge, slope, corridor width per crowd size, landmark visible distance, fall recovery, each split by device and labelled **measured** (date, build, device) or **TBD**, with the design rule derived from it.
 
 Safety margin on critical-path gaps is a *heuristic* (team sets it, e.g. a fixed fraction of measured max) so touch players are not asked for perfect inputs.
 
@@ -96,7 +89,7 @@ Metrics gym result (illustrative format; the values are what the team would reco
 
 Layout: linear, 6 platforms, checkpoint at start and after platform 4, tall red tower landmark at the end visible from the checkpoint. Fall floor 20 studs below routes back to the last checkpoint (no progress loss).
 
-Blind test, 6 phone testers, task "reach the tower": 
+Blind test, 6 phone testers, task "reach the tower" (illustrative results showing the log format, not a real session):
 
 | Issue observed | Count | Revision |
 |---|---|---|

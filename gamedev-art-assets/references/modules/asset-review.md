@@ -1,6 +1,6 @@
 # Asset review (`gamedev-asset-review`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -20,7 +20,7 @@ Independence rule: the reviewer is not the author of the asset. An AI agent may 
 
 | Input | Source | If missing |
 |---|---|---|
-| Manifest entry passing validation | `gamedev-technical-artist` | Return: "not reviewable" |
+| Manifest entry with a development-mode validator run showing 0 errors | `gamedev-technical-artist` | Return: "not reviewable" |
 | Import record and captures | `gamedev-modeling`, `gamedev-material-texture` | Return; request captures at the listed views |
 | Budget table and class caps | `budgets.json` | Review against the provisional heuristics and say so |
 | Provenance, approval and moderation records | `gamedev-assets` | Licence items fail as BLOCKER |
@@ -50,13 +50,13 @@ Rejected alternative: a numeric quality score. It hides a single BLOCKER behind 
 
 ## Workflow
 
-1. **Intake.** Confirm manifest validation passed and evidence is present. *Output:* review record opened with asset IDs and revision.
+1. **Intake.** Re-run the validator yourself (`--format json`, development mode) rather than trusting the author's run, and confirm evidence is present. *Output:* review record opened from the fill-in [asset review record template](../../templates/asset-review-record.md) with asset IDs, revision and the validator output attached.
 2. **Technical checks** against the checklist (below). *Output:* filled checklist rows with pass or fail and evidence path.
 3. **Licence, privacy and moderation checks** from `gamedev-assets` records. *Output:* rows with evidence paths.
 4. **In-engine checks** in a sandbox: size against the calibration cube, pivot behaviour, collision walk test, captures at gameplay distance under the lighting presets, fallback capture. *Output:* captures named `<id>_<view>_<preset>.png`.
 5. **Human visual read** by a non-author reviewer at gameplay distance against the reference view. *Output:* reviewer name, date, notes.
-6. **Verdict** with severities and conditions. *Output:* signed review record; manifest updated (accepted, conditional, rejected).
-7. **Re-review** of conditions at the due gate. *Output:* closed or escalated conditions.
+6. **Verdict** with severities and conditions. *Output:* signed review record; manifest `review.status` (accepted, accepted-with-conditions, rejected), `review.reviewer`, `review.conditions` and `review.captures` filled.
+7. **Re-review** of conditions at the due gate, and for release candidates run the validator with `--release`. *Output:* closed or escalated conditions; `--release` run with 0 errors attached to the gate evidence.
 
 ### Acceptance checklist
 
@@ -71,12 +71,29 @@ Rejected alternative: a numeric quality score. It hides a single BLOCKER behind 
 | 7 | Collision | Chosen fidelity or proxy matches intent; walk test through openings | Walk-test recording or capture |
 | 8 | Naming | Object and asset names follow the scheme; no default names | Outliner screenshot |
 | 9 | Rig | ≤ 4 influences, bones scale 1, root at origin (if skinned) | Rig report |
-| 10 | Licence | Source type allowed and evidence on file | `licenseEvidence` |
+| 10 | Licence | Source type allowed and evidence on file | `license.proof` |
 | 11 | Upload | Approval record matches file, owner and destination | Approval record |
 | 12 | Privacy | Actual privacy setting and game permission match approval | Asset settings capture |
 | 13 | Moderation | Status approved for release; pending or rejected has a tested fallback | Status + fallback capture |
 | 14 | Safety | External models reviewed by `gamedev-security` | Security note |
 | 15 | Reproducible | Re-export from recorded revision matches | Reproducibility log |
+
+### Mapping validator findings to the review
+
+[validate_asset_manifest.py](../../scripts/validate_asset_manifest.py) prepares evidence; it does not decide. Map each finding to a severity, then add the checks it cannot make.
+
+| Finding codes | Severity in this review | Why |
+|---|---|---|
+| `platform.triangles`, `platform.texture_format`, `platform.texture_size`, `platform.normal_space`, `platform.bone_influences` | BLOCKER | Breaks a platform rule (B5-AB-01, B5-AB-03, B5-AB-08, B5-AB-09, B5-AB-13). B5-AB-07 is qualified, but above 4096 px exceeds both stated limits |
+| `license.type`, `license.ai`, `license.attribution`, and `license.proof` even when it is only a warning | BLOCKER | No proven right to use; the mode changes the script's severity, not the review's |
+| `release.moderation` with moderation `rejected`, or `pending` at a release gate | BLOCKER | Rejected cannot ship; pending is invisible to players (B3-06, B5-AB-32) |
+| `budget.triangles`, `budget.texture_size` | MAJOR | Over the project cap; accept only with an approved exception or a fix due gate |
+| `platform.texture_size_unclear` (warning) | MINOR until checked | The 1024/4096 limit is qualified (B5-AB-07); an in-engine capture showing the detail closes it, otherwise downsize |
+| `id.*`, `class.unknown`, `source.missing`, `metrics.*`, `transform.*`, `collision.unknown`, `moderation.unknown`, `review.unknown`, `roblox.owner`, `manifest.shape`, `budgets.shape` | Not reviewable | Records incomplete: return to the author before any visual check |
+| `release.review`, `release.conditions`, `release.captures`, `release.fallback` | Expected before this review signs | They clear when this review fills `review.*` and `gamedev-assets` names the fallback |
+
+A clean run never replaces checklist rows 1, 2, 5-7, 11-15: visual read, materials under light, imported size, pivot snap, collision walk test, approval, privacy, moderation fallback, security and reproducibility need people and Studio.
+
 
 ## Roblox implementation
 
@@ -92,10 +109,10 @@ Rejected alternative: a numeric quality score. It hides a single BLOCKER behind 
 
 | Asset | Finding | Severity |
 |---|---|---|
-| `DelivTown_Awning_B` | 2,640 triangles vs 2,000 kit cap | MAJOR |
-| `DelivTown_Wall_Shopfront_A` | Doorway walk test passes with three-box proxy | pass |
-| `DelivTown_Sign_Bakery_Color` | Moderation rejected | BLOCKER |
-| `DelivTown_Lamp_A` | Brick trim at 48 px/stud vs 64 target, visible beside walls | MINOR |
+| `town.awning_b` | `budget.triangles`: 2,640 triangles vs 2,000 kit cap | MAJOR |
+| `town.wall_shopfront_a` | Doorway walk test passes with three-box proxy | pass |
+| `town.sign_bakery_color` | Moderation rejected (`release.moderation` in the `--release` run) | BLOCKER |
+| `town.lamp_a` | Brick trim at 48 px/stud vs 64 target, visible beside walls (not a validator check; seen in the capture) | MINOR |
 | Clock tower (commissioned) | Agreement on file; SLIM visible from the far end of the map | pass |
 
 Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-UV before G4); bakery sign rejected and excluded, fallback blank sign accepted. Human visual read: NOT_RUN until the art director signs.
@@ -135,19 +152,20 @@ Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-
 
 - Every asset in a build has a signed review record with a verdict and all 15 checklist rows filled or marked not applicable with a reason.
 - No asset with a BLOCKER is in the build; rejected assets appear in the manifest as excluded.
+- Every validator finding on a reviewed asset is mapped to a severity in the record, and release candidates show 0 errors with `--release`.
 - Every condition has an owner, a fix and a due gate.
 - The reviewer is not the author.
 
 ## Evidence required
 
-- **Static:** review records, checklist rows with evidence paths, manifest verdict fields.
+- **Static:** review records, checklist rows with evidence paths, validator JSON output (development and `--release`), manifest `review.*` fields.
 - **Runtime:** sandbox captures, walk tests, snap tests, fallback captures. NOT_RUN until produced.
 - **Human:** non-author visual read and owner sign-off for conditional acceptance. NOT_RUN until signed.
 
 ## Sources
 
 - B5-AB-01, B5-AB-02, B5-AB-03: mesh and rig limits. [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
-- B5-AB-07: texture limit inconsistent. [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications)
+- B5-AB-07, B5-AB-08, B5-AB-09, B5-AB-13: texture limit inconsistent (qualified); map formats, file formats and normal space behind the validator's `platform.*` texture codes. [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications)
 - B5-AB-29: collision at doorways. [CollisionFidelity](https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity)
 - B3-06, B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
 - B5-AB-34: Open Use and grants irreversible. [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy)

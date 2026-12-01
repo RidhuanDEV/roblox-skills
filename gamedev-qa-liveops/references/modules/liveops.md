@@ -1,6 +1,6 @@
 # LiveOps (`gamedev-liveops`)
 
-> Maturity: draft · Parent: `gamedev-qa-liveops` · Phases: R7-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-qa-liveops` · Phases: R7-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -66,11 +66,11 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 
 1. **Cadence plan.** Calendar of content drops, events and config changes with owner, freeze days and rehearsal date for each. Output: `liveops-calendar.md` (*heuristic*: small teams avoid more than one code publish per week and never publish just before they are unavailable; X-QA-03 for live content planning).
 2. **Update plan per release.** Change list, mechanism (config or publish), schema versions, compatibility cell, rollback trigger (metric, threshold, window), restart strategy. Output: `update-plan-<version>.md`, passed to `gamedev-release-governance`.
-3. **Staging rehearsal.** Run the update and the rollback in a test universe with legacy save fixtures. Output: rehearsal record (NOT_RUN until done).
+3. **Staging rehearsal.** Run the update and the rollback in a test universe with legacy save fixtures, under a `private-publish` approval naming the candidate build ([manifest v2 approvals](../../../gamedev-router/references/project-context.md#manifest-v2-fields-optional-additive)). Output: rehearsal record (NOT_RUN until done).
 4. **Release** after governance approval: publish, then restart servers for updates (outdated only, B5-QA-21), or flip the config. Output: release log with time, version and who acted.
-5. **Post-release verification** within the window: join test on each tier, one core loop, a save and rejoin, one purchase flow on the no-spend path, server output errors in the Developer Console (B5-QA-09), crash and heartbeat on the Performance dashboard (B5-QA-11). Output: post-release checklist with statuses and times.
+5. **Post-release verification** within the window: join test on each tier, one core loop, a save and rejoin, one purchase flow on the no-spend path (only under a `spend` approval for this build; otherwise BLOCKED), server output errors in the Developer Console (B5-QA-09), crash and heartbeat on the Performance dashboard (B5-QA-11). Output: post-release checklist with statuses and times.
 6. **Watch the triggers** for the agreed window. Analytics dashboards lag (custom events up to 24 h, B5-QA-03), so early triggers use errors, joins and support reports, not retention. Output: trigger log.
-7. **Incident response** if a trigger fires (runbook below). Output: incident record.
+7. **Incident response** if a trigger fires (runbook below). Output: incident record from the [incident-runbook template](../../templates/incident-runbook.md).
 8. **Postmortem** for every S1, any rollback, any data loss (X-QA-05). Output: blameless postmortem with actions and owners.
 9. **Flag cleanup.** Remove configs whose purpose ended; each release flag has an expiry date. Output: config inventory.
 
@@ -86,9 +86,9 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 
 ## Roblox implementation
 
-- **Experience configs:** `ConfigService` is server-only; `GetConfigAsync` for global values, `GetConfigForPlayerAsync` for per-player and experiments; snapshots do not update by themselves, so call `Refresh()` on `UpdateAvailable` at a safe moment; publish takes about 15 s to 1 min and some clients may take minutes; staged values are visible only in Studio; restored history values must be republished; `GetConfigAsync` throws if config never loaded, so wrap it in `pcall` with code defaults; `SetTestingValue` affects only the current server (B5-QA-24).
+- **Experience configs:** `ConfigService` is server-only; `GetConfigAsync` for global values, `GetConfigForPlayerAsync` for per-player and experiments; snapshots do not update by themselves, so call `Refresh()` on `UpdateAvailable` at a safe moment; publish takes about 15 s to 1 min; staged values are visible only in Studio; restored history values must be republished; `GetConfigAsync` throws if config never loaded, so wrap it in `pcall` with code defaults; `SetTestingValue` affects only the current server (B5-QA-24).
 - **Server updates:** after publish, old servers keep running; "restart servers for updates" can restart only outdated servers, stops matchmaking to them and teleports players; bleed-off delay 1–60 minutes; a full shutdown requires revoking public access (B5-QA-21).
-- **Shutdown saves:** `BindToClose` saves and releases sessions within a deadline (rule 7 in [data and persistence](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#rules)); the update page states no time limit (B5-QA-22).
+- **Shutdown saves:** `BindToClose` saves and releases sessions within a deadline (rule 7 in [data and persistence](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#rules)); the update page does not state a time limit (B5-QA-22 NOT FOUND), so take any limit from the engine reference named in rule 7, not from this module.
 - **Open Cloud** for scripted config or ops changes only with least-privilege keys restricted to the game (B3-23).
 
 ## Worked example
@@ -107,9 +107,9 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 | Partial rollout: mixed versions for up to an hour | Expected with bleed-off; data must be compatible both ways or bleed-off is not allowed |
 | Rollback with schema change | Prior version must refuse or tolerate the newer schema; otherwise ship a forward-tolerant hotfix instead of restoring |
 | Config service unavailable at server start | Code defaults apply (`pcall` around `GetConfigAsync`); defaults must be the safe state |
-| Config publish reaches some clients late | Gate behaviour on the server snapshot, not client timing |
+| Config publish reaches servers at different moments (about 15 s to 1 min, B5-QA-24) | Gate behaviour on each server's refreshed snapshot; expect a short window where servers disagree |
 | Dashboard latency hides a regression | Use errors, join checks and reports for the first hours; read retention only for matured cohorts |
-| Restart does not reach every server (community reports, not documented) | Verify server versions after restart; repeat or escalate to full shutdown with approval |
+| A server still reports the old version after restart (not documented by Roblox; check anyway) | Verify server versions after restart; repeat or escalate to full shutdown with approval |
 | Owner unreachable during S1 | Only pre-approved levers in the update plan may be used; everything else waits and is recorded |
 
 ## Anti-patterns
@@ -138,7 +138,8 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 
 - Every live change has an update plan naming mechanism, compatibility cell, rollback trigger and observation window before release.
 - Every config used as a kill switch has a safe code default and an expiry or an owner-approved permanent status.
-- Rollback was rehearsed in staging for any release that changes the data schema.
+- Rollback was rehearsed in staging for any release that changes the data schema, and the rehearsal record names both builds and the legacy fixtures used.
+- Every live lever used in an incident is either pre-approved in the update plan or has its own owner approval with time recorded.
 - Post-release checklist completed with statuses within the window.
 - Every S1, rollback or data loss has a blameless postmortem with owned actions.
 
@@ -161,3 +162,4 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 - X-QA-05: blameless postmortems and triggers.
 - X-QA-07: flag categories, kill switches, flag removal.
 - X-QA-03: live content cadence planning.
+- Project files (not claims): [manifest v2 approvals](../../../gamedev-router/references/project-context.md), [incident-runbook template](../../templates/incident-runbook.md).

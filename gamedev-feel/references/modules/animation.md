@@ -1,6 +1,6 @@
 # Game animation (`gamedev-animation`)
 
-> Maturity: draft · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -95,7 +95,7 @@ Each transition names a fade time. The engine default fade for `Play` and `Stop`
 ## Workflow
 
 1. **Inventory clips.** List every clip, rig, owner and use. Output: clip table (name, asset owner, priority, looped, length in frames at 30 fps per B5-FE-07, markers).
-2. **Map to frame data.** For each player action, align startup, active and recovery frames from the `gamedev-game-feel` sheet. Output: annotated sheet with the contact frame and each marker frame.
+2. **Map to frame data.** For each player action, align startup, active and recovery frames from the `gamedev-game-feel` sheet ([frame-data sheet template](../../templates/frame-data-sheet.md)). Output: annotated sheet with the contact frame and each marker frame.
 3. **Name markers.** Use a fixed vocabulary: `Contact`, `ActiveStart`, `ActiveEnd`, `CancelOpen`, `Footstep_L`, `Footstep_R`, `Release`, `VFX_<name>`, `SFX_<name>`. Output: marker list per clip.
 4. **Assign priority and joints.** Apply the priority plan; mark which joints each upper-body clip keys. Output: priority table.
 5. **Write the state graph.** One owner script per character drives transitions; other systems request actions through it. Output: diagram plus transition fade table.
@@ -136,11 +136,11 @@ Interrupt table for this example:
 | Player touches a kill part during LandSoft | Dead state stops LandSoft with fade 0.1 |
 | 20 fps device | LandSoft covers about 4 rendered frames; check the dip still reads in capture |
 
-Result recorded as: static review done; runtime capture NOT_RUN; human comparison NOT_RUN.
+Illustrative design. Status to record: static review per project; runtime capture NOT_RUN; human comparison NOT_RUN.
 
 ## Edge cases and failure handling
 
-- **Respawn or character replacement.** Tracks belong to the old Animator. Clear cached tracks and marker connections on `CharacterRemoving`; reload on `CharacterAdded`.
+- **Respawn or character replacement.** Tracks belong to the old Animator. Clear cached tracks and marker connections on `CharacterRemoving`; reload on `CharacterAdded` (these Player events are not in an F2 row; confirm them on the Player reference before citing).
 - **Interrupt by a higher-priority clip.** The lower clip may still be playing underneath and reappear when the higher one ends. Stop it explicitly if it should not resume.
 - **Server rejects the action.** Play a short rejection or return-to-idle at Reaction priority instead of letting the full clip finish; coordinate with `gamedev-game-feel` prediction rules.
 - **Asset not yet approved or not permitted.** The clip may not load for players (B3-05, B3-06). Fall back to the default pose and log the missing asset ID; never block the action on presentation.

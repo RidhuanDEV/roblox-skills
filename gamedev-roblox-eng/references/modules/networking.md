@@ -1,6 +1,6 @@
 # Networking (`gamedev-networking`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R0-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R0-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -23,14 +23,14 @@ Does not own: the per-argument validation checklist and abuse review (`gamedev-s
 | Client intent that changes state (buy, equip, attack) | `RemoteEvent` | Reliable and ordered, including across RemoteEvent instances (B5-EN-24) | `UnreliableRemoteEvent`: may be lost |
 | Server → client state change that must arrive | `RemoteEvent`, or a replicated attribute/value | Reliable | Unreliable |
 | Continuous cosmetic stream (aim direction, look angle) | `UnreliableRemoteEvent` | For data that "changes continuously or isn't critical" (B5-EN-28); no delivery or order guarantee, 1,000-byte limit (B2-12) | Reliable: queues stale updates behind each other |
-| Client asks and needs an answer (shop price preview) | `RemoteFunction` `InvokeServer`, with a client-side timeout UI | Caller yields until the callback returns | `InvokeClient`: server can yield forever (B2-11) |
+| Client asks and needs an answer (shop price preview) | `RemoteFunction` `InvokeServer`, with a client-side timeout UI | Request/response initiated by the client; the server never waits on a client | `InvokeClient`: server can yield forever (B2-11) |
 | Server needs data from a client | Never ask. Push a request event; client replies with a normal event that the server validates | Avoids `InvokeClient` | n/a |
 
 **Remote granularity.** One remote per domain with a small `action` allow-list, or one remote per action. Choose per-action remotes when actions have very different rate limits; choose per-domain when they share one. Record the choice in an ADR (`gamedev-roblox-architect`).
 
-**Payload schema.** A payload is a flat table with string keys only (no mixed keys, B2-9), carrying identifiers the server looks up, never instances the server must trust or values the server should compute. Every payload has `v` (schema version). The server accepts the current version and, during a rollout, the previous one; anything else is dropped and counted. Clients and servers update together on a new server, but old servers keep running old code during a migration, so a client that joins an old server meets old code: keep remote names stable and add fields rather than repurpose them.
+**Payload schema.** A payload is a flat table with string keys only (no mixed keys, B2-9), carrying identifiers the server looks up, never instances the server must trust or values the server should compute. Every payload has `v` (schema version). The server accepts the current version and, during a rollout, the previous one; anything else is dropped and counted. Design for servers on different builds coexisting during an update (how long they coexist is not in an F2 row; check the current update process): keep remote names stable and add fields rather than repurpose them.
 
-**Delivery semantics you must design for.** Reliable remotes may still be delayed: engine throttling processes excess events later rather than dropping them (B5-EN-26), and events fired before a handler connects are queued (B5-EN-25). So a burst of stale intents can arrive together. Every intent therefore carries a client sequence number, and the server rejects sequence numbers that are not greater than the last accepted one for that player and action. Combine with the server-side rate limit (B2-10) so a burst is dropped, not replayed.
+**Delivery semantics you must design for.** Reliable remotes may still be delayed: engine throttling processes excess events later rather than dropping them (B5-EN-26), and events fired before a handler connects are queued (B5-EN-25). So a burst of stale intents can arrive together. Every intent therefore carries a client sequence number, and the server rejects sequence numbers that are not greater than the last accepted one for that player. One counter per client across all actions works because reliable remotes keep order across RemoteEvent instances (B5-EN-24); if the client keeps a counter per action, key the server table by player and action. Combine with the server-side rate limit (B2-10) so a burst is dropped, not replayed.
 
 **Responsiveness without trust** (X-EN-01 to X-EN-04):
 
@@ -83,6 +83,8 @@ end
 ```
 
 Clear `lastSeq[player]` on `PlayerRemoving`. A rejoining player starts a new client, so its sequence restarts at 1 on a fresh entry.
+
+Full sketch with typed payload schemas, a per-player token bucket and violation counting: [remote_guard.luau](../../examples/remote_guard.luau) (reference sketch — not run).
 
 ## Worked example
 

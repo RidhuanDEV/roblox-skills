@@ -1,6 +1,6 @@
 # Character design (`gamedev-character-design`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R1-R5 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R1-R5 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -32,7 +32,7 @@ Does not own:
 | Option | Strengths | Costs | Choose when |
 |---|---|---|---|
 | R15-compatible humanoid | 15 body parts and 15 joints (B5-AA-34); shares platform animations and avatar systems | Must respect body-part naming and rig hierarchy | NPCs that share animations with players; avatar targets |
-| R6-compatible humanoid | Classic blocky look; simple | Fewer joints, less expressive; R6 limits not documented on the overview pages (B5-AA-41) | Owner wants the classic look and the game is set to R6 |
+| R6-compatible humanoid | Classic blocky look; simple | R6 part count and limits are not documented on the overview pages (B5-AA-41): confirm the rig in Studio before planning animation or accessories | Owner wants the classic look and the game is set to R6 |
 | Custom rig (non-humanoid Model) | Any shape: vehicles, creatures, mascots; a character can be any Model (B5-AA-34) | Own animation set; no avatar compatibility | Non-humanoid roles |
 
 **Role readability.** Each role gets a unique combination of silhouette, proportion and one signature colour block, tested in solid fill (X-AA-01, X-AA-09).
@@ -65,7 +65,7 @@ Does not own:
 - A character can be any Model; standard avatar rigs use 15 body parts and 15 joints (B5-AA-34). [Characters](https://create.roblox.com/docs/characters)
 - Avatar body specifications (15 meshes, cages, 4 influences, 2048 texture cap for Marketplace) (B5-AA-36). Do not state a triangle total until the table is rechecked (B5-AA-37). [Character specifications](https://create.roblox.com/docs/art/characters/specifications)
 - General import ≠ avatar readiness (B3-07). [Import character bodies](https://create.roblox.com/docs/avatar/character-bodies/import)
-- Mesh-level limits apply to custom NPC meshes too: 20,000 triangles per mesh, 4 bone influences (B2-19). [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
+- Mesh-level limits apply to custom NPC meshes too: 20,000 triangles per mesh, at most 4 bone influences per vertex (B5-AB-01, B5-AB-03). [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications)
 - Model `LevelOfDetail` can keep distant models visible under streaming (B5-AA-27); the far silhouette is what players see. [Streaming](https://create.roblox.com/docs/workspace/streaming)
 
 ## Worked example
@@ -135,7 +135,7 @@ Line-up result: baker and courier boss confused in solid fill at 40 studs on a p
 - B5-AA-17: shadows off at low quality.
 - B5-AA-27: level of detail for distant models.
 - B3-07: general import does not establish avatar compliance.
-- B2-19: mesh triangle and influence limits.
+- B5-AB-01, B5-AB-03: mesh triangle and influence limits.
 - F2 claim 10: client code tolerates streaming.
 - X-AA-01: silhouette distinctness of classes (TF2).
 - X-AA-09: details support the main silhouette.

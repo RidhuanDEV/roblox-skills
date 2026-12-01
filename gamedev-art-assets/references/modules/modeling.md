@@ -67,47 +67,14 @@ Platform rule: one mesh may not exceed 20,000 triangles (B5-AB-01). Everything b
 2. **Block out at scale** against the greybox part or the calibration cube. *Output:* blockout `.blend` committed with revision.
 3. **Model to topology rules:** watertight, has volume, quads where possible (B5-AB-02); no hidden internal faces; consistent edge flow where it deforms. *Output:* mesh with a triangle count logged against the class budget.
 4. **UV and edges.** Unwrap; place hard edges only on UV seam boundaries (craft heuristic, X-AB-07); keep texel density per `gamedev-material-texture`. *Output:* UV layout screenshot and texel-density note.
-5. **Apply transforms and set pivot.** Rotation and scale applied (X-AB-03), no negative scale, pivot per the table. *Output:* transform check result from the sketch below.
+5. **Apply transforms and set pivot.** Rotation and scale applied (*craft practice*, X-AB-03, not fetched), no negative scale, pivot per the table. *Output:* transform check result from the export check sketch below.
 6. **Name.** `<Kit>_<Piece>_<Variant>` for objects, for example `DelivTown_Wall_Shopfront_A`; collision proxies `<Name>_Col`; no default names such as `Cube.001`. *Output:* outliner screenshot.
 7. **Export** with the project preset: Apply Scalings = FBX Unit Scale, Add Leaf Bones off, Bake Animation off unless animated, Path Mode Copy with Embed Textures (B5-AB-22). *Output:* `.fbx` plus `export.json` (preset, Blender version, source revision).
 8. **Import review in a sandbox** with Upload off: size against the calibration cube, facing, normals, hierarchy, Anchored as intended. *Output:* capture at gameplay distance and an import record for `gamedev-asset-review`.
 
-### Reference sketch — not run
+### Export check sketch — not run
 
-Blender Python (`bpy`) for steps 5 and 7. Parameter names follow X-AB-02 and must be checked against the installed Blender version before use.
-
-```python
-# reference sketch — not run. Validate selected meshes, then export FBX with the project preset.
-import bpy, json, math
-
-BUDGET = {"kit": 2000, "prop": 600, "hero": 5000}  # heuristic, replace with project table
-HARD_LIMIT = 20000                                 # Roblox per-mesh limit (B5-AB-01)
-
-def check(obj, asset_class):
-    issues = []
-    deps = bpy.context.evaluated_depsgraph_get()
-    mesh = obj.evaluated_get(deps).to_mesh()
-    mesh.calc_loop_triangles()
-    tris = len(mesh.loop_triangles)
-    if tris > HARD_LIMIT: issues.append(f"BLOCKER tris {tris} > {HARD_LIMIT}")
-    elif tris > BUDGET[asset_class]: issues.append(f"over budget {tris}")
-    if any(abs(s - 1.0) > 1e-4 for s in obj.scale): issues.append("scale not applied")
-    if any(abs(r) > 1e-4 for r in obj.rotation_euler): issues.append("rotation not applied")
-    if obj.matrix_world.determinant() < 0: issues.append("negative scale (flipped normals)")
-    if not mesh.uv_layers: issues.append("no UV map")
-    if obj.name.split(".")[-1].isdigit(): issues.append("default-style name")
-    obj.evaluated_get(deps).to_mesh_clear()
-    return {"name": obj.name, "tris": tris, "issues": issues}
-
-report = [check(o, "kit") for o in bpy.context.selected_objects if o.type == "MESH"]
-print(json.dumps(report, indent=2))
-if not any(i.startswith("BLOCKER") for r in report for i in r["issues"]):
-    bpy.ops.export_scene.fbx(
-        filepath="//export/DelivTown_Wall_Shopfront_A.fbx",
-        use_selection=True, apply_scale_options="FBX_SCALE_UNITS",
-        add_leaf_bones=False, bake_anim=False,
-        path_mode="COPY", embed_textures=True)
-```
+[`blender_export_check.py`](../../examples/blender_export_check.py) is a `bpy` reference sketch for the checks in steps 3-5, run before the step 7 export. For each selected mesh it reports applied scale and rotation, negative scale, triangle count, UV map presence and material count (reported only; no material-count rule is asserted, B5-AB-06), and writes a JSON fragment with the manifest's `metrics.triangles` and `transform.size_studs` fields for `gamedev-technical-artist`. The size it writes is converted with the factor from `calibration.md`; the manifest wants the size measured after import, so step 8 replaces it with the Studio readout. It has not been run, and the Blender API names were not checked against docs.blender.org (X-AB-01, X-AB-02 were not fetchable). Check them for your Blender version. The export option values in step 7 come from Roblox's export page (B5-AB-22), not from the Blender manual.
 
 ## Roblox implementation
 
@@ -151,7 +118,7 @@ if not any(i.startswith("BLOCKER") for r in report for i in r["issues"]):
 | `gamedev-material-texture` | UV layout, texel-density note, material slots, bake cage if any |
 | `gamedev-technical-artist` | Triangle count, pivot, collision proxy, export preset, `export.json` |
 | `gamedev-assets` | Source path, revision, author, intended destination; request for upload approval when needed |
-| `gamedev-asset-review` | Import record, captures, sketch report |
+| `gamedev-asset-review` | Import record, captures, export check report |
 | `gamedev-world` | Kit pieces with grid and pivot spec |
 | `gamedev-animation` | Rigged mesh meeting B5-AB-03 |
 
@@ -165,7 +132,7 @@ if not any(i.startswith("BLOCKER") for r in report for i in r["issues"]):
 
 ## Evidence required
 
-- **Static:** sketch report JSON (or equivalent manual checklist), `export.json`, `calibration.md`, outliner and UV screenshots.
+- **Static:** export check report JSON (or equivalent manual checklist), `export.json`, `calibration.md`, outliner and UV screenshots.
 - **Runtime:** sandbox import with size readout and captures at gameplay distance. NOT_RUN until done in Studio.
 - **Human:** silhouette read at gameplay distance by the art director. NOT_RUN until done.
 
@@ -176,5 +143,6 @@ if not any(i.startswith("BLOCKER") for r in report for i in r["issues"]):
 - B2-20, B3-04, B5-AB-24, B5-AB-25: formats, preview without upload, importer options, no documented triangle warning. [Importer](https://create.roblox.com/docs/studio/importer)
 - B5-AB-27, B5-AB-28: mesh not script-swappable; DoubleSided. [MeshPart](https://create.roblox.com/docs/reference/engine/classes/MeshPart)
 - B5-AB-29: Default fidelity weak at doorways. [CollisionFidelity](https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity)
+- B5-AB-06: one-material-per-mesh is NOT FOUND on the current page; material count is reported, not ruled on.
 - B5-AB-40: 1 stud = 28 cm. [Units](https://create.roblox.com/docs/physics/units)
-- X-AB-01, X-AB-02, X-AB-03: Blender export, bpy API, apply transforms. X-AB-04: glTF axes and metres. X-AB-07: hard edges and UV seams.
+- X-AB-01, X-AB-02, X-AB-03: Blender export, bpy API, apply transforms. Not fetched (HTTP 403); nothing here rests on them beyond the long-standing apply-transforms feature. X-AB-04: glTF axes and metres. X-AB-07: hard edges and UV seams (concept only).

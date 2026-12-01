@@ -1,6 +1,6 @@
 # Camera (`gamedev-camera`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -49,7 +49,7 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 6. **Device check.** Run the course in the Device Simulator on the smallest phone and on desktop (B5-UX-37). Output: screenshots at each obstacle.
 7. **Human check.** Hand to `gamedev-ux-researcher` with disorientation questions. Output: findings.
 
-### Transition table (template)
+### Transition table (template; blend and ease times are heuristics)
 
 | Event | Camera behaviour | Reduced motion |
 |---|---|---|
@@ -71,20 +71,20 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 
 ## Worked example
 
-**Obby stage 18: narrow tunnel with a low ceiling, then an outdoor jump sequence.**
+**Obby stage 18: narrow tunnel with a low ceiling, then an outdoor jump sequence.** Illustrative scenario; the behaviour below is the kind of finding to expect, not a recorded run.
 
-- Default follow camera, Zoom occlusion outside. Inside the tunnel (ceiling 8 studs, width 6) Zoom made the camera snap into the character's head on every turn.
+- Default follow camera, Zoom occlusion outside. Inside the tunnel (ceiling 8 studs, width 6) the risk is that Zoom pulls the camera into the character's head on every turn.
 - Decision: switch to Invisicam for the tunnel's area only; rejected alternative was widening the tunnel (level designer preferred the tight feel).
 - FOV stays 70; the speed-pad section adds +8 degrees over 0.3 s, removed under reduced motion.
 - Respawn after a fall: snap behind the character facing the next platform; no swoop from the fall point.
-- Corridor course results: corner and doorway pass on desktop in Studio; small-phone pass NOT_RUN until captured. Disorientation "not measured" until a human session.
+- Corridor course results: desktop and small-phone runs NOT_RUN until captured. Disorientation "not measured" until a human session.
 
 ## Edge cases and failure handling
 
 - **Death during cutscene:** restore the camera before the respawn transition runs.
 - **Skip pressed twice:** idempotent exit; the second press does nothing.
 - **Disconnect or teleport failure mid-cutscene:** on retry or rejoin the camera starts in default state.
-- **Teleport within a place:** the camera may lag behind the character for a frame; snap after moving the character.
+- **Teleport within a place:** the camera may lag behind the character for a frame (untested assumption); snap after moving the character and check in capture.
 - **Many lock-on targets:** prefer the target nearest screen centre; never switch automatically during an attack animation.
 - **Small phone:** the character occupies more of the screen; check that landing spots are visible.
 - **Gamepad camera sensitivity:** owned by `gamedev-controls`; this module sets the upper speed for comfort.
@@ -114,7 +114,7 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - Each camera state has defined entry, exit and restore behaviour, including death and skip.
 - The corridor course passes with no clipping into geometry and no loss of the character on the critical path.
 - Reduced motion removes shake, FOV pulses and blends, and the setting is reachable before the first cutscene.
-- Every cutscene is skippable and returns control within one second of skip.
+- Every cutscene is skippable and returns control within one second of skip (heuristic target).
 - FOV stays within the documented 1-120 range and the project's comfort range.
 
 ## Evidence required

@@ -1,6 +1,6 @@
 # Player psychology (`gamedev-player-psychology`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -42,7 +42,7 @@ No neuroscience mechanism claims ("dopamine loop", "brain reward hit") in specs.
 
 ### 2. Self-Determination Theory lens
 
-Ryan, Rigby and Przybylski found that experiences of autonomy, competence and relatedness in play each related to enjoyment and intent to keep playing (X-DA-06, **moderate**: adult samples, self-report). Use the three needs as review questions, not as guarantees.
+Ryan, Rigby and Przybylski report that perceived autonomy and competence in play were associated with enjoyment, and that in a survey of multiplayer players the SDT need measures predicted enjoyment and future play (X-DA-06, **moderate**: abstract level only, full text not read; not child samples; self-report). Relatedness is included below as part of SDT theory, with weaker support from this source than the other two. Use the three needs as review questions, not as guarantees.
 
 | Need | Design question | Supports | Undermines |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Flow describes absorption when challenge matches skill with clear goals and feed
 
 ### 5. Ethics guard
 
-The dark-pattern label is debated (X-DA-11, X-DA-12), so judge the concrete harm. Players may be children (phases-and-gates rules). The UK children's code advises against nudges that work against a child's interests and favours nudges toward wellbeing such as breaks (X-DA-13, regulatory benchmark, not a Roblox rule).
+The dark-pattern label is debated (X-DA-11, X-DA-12), so judge the concrete harm. Players may be children (phases-and-gates rules). The UK children's code advises against nudges that work against a child's interests and favours nudges toward wellbeing such as breaks (X-DA-13, regulatory benchmark, not a Roblox rule; verified from search excerpts only).
 
 | Pattern | Harm test | Decision |
 |---|---|---|
@@ -87,7 +87,7 @@ Any "reject" row found in a spec blocks the spec until the owner records a decis
 2. **SDT review** each loop step against the needs table. Output: needs map (step × need: supports / neutral / undermines).
 3. **Load review** each first-session beat. Output: load checklist with fails.
 4. **Ethics scan** against the guard table and the youngest age band. Output: ethics register (pattern, harm, decision, owner sign-off).
-5. **Write testable hypotheses** with observable measures. Output: hypothesis cards for `gamedev-ux-researcher`.
+5. **Write testable hypotheses** with observable measures. Output: hypothesis cards for `gamedev-ux-researcher` ([design-hypothesis-card.md](../../templates/design-hypothesis-card.md) carries the shared fields; the block below adds the evidence label and ethics check).
 6. **Review observations** after playtests; mark each hypothesis supported, not supported or inconclusive. Output: updated register.
 
 ### Hypothesis card
@@ -166,7 +166,7 @@ Not engine-specific for motivation itself. Roblox facts that change the analysis
 
 ## Sources
 
-- X-DA-06 — SDT needs relate to enjoyment and future play (moderate; adult self-report).
+- X-DA-06 — SDT autonomy and competence associated with enjoyment; need measures predicted future play (moderate; abstract level; not children; self-report).
 - X-DA-07, X-DA-08 — flow concept and game application (theory/viewpoint).
 - X-DA-09, X-DA-14 — cognitive load and practitioner UX translation.
 - X-DA-10 — objective reminders, simple language.

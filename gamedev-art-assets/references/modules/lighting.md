@@ -1,6 +1,6 @@
 # Lighting (`gamedev-lighting`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -35,7 +35,7 @@ The scene-approval and route-readability rule lives in [Art direction and world]
 |---|---|---|---|
 | `LightingStyle` | Soft: stylized, flat, softer lights and shadows | Realistic: most advanced lighting and shadows (B5-AA-03, B5-AA-05) | Art bible intent; Soft for graphic/flat styles |
 | `PrioritizeLightingQuality` | `true`: keep advanced shadows and shaders close up as quality drops | `false`: keep view distance (B5-AA-04) | `true` when lighting carries the mood in close spaces (interiors, horror); `false` for open worlds with distant landmarks |
-| Distance haze | `Atmosphere` (fog properties hidden when present, B5-AA-09) | Legacy fog properties without Atmosphere | Atmosphere by default; lower Offset blends distant objects into the sky (B5-AA-14) |
+| Distance haze | `Atmosphere` (fog properties hidden when present, B5-AA-09) | `Lighting` fog properties, no Atmosphere | Atmosphere by default; lower Offset blends distant objects into the sky (B5-AA-14) |
 | Shadows | `GlobalShadows` on | Off: no shadows, no indoor/outdoor distinction (B5-AA-08) | On unless the style is fully flat; reads must not depend on shadows either way |
 
 **Value hierarchy with light (heuristic).** Brightest lit area within a frame should be the next decision (exit, interactable, objective). Lit entrances on the critical path and brighter primary routes are standard level-design practice (X-AA-04); Roblox's curriculum uses local lights for reference points and direction (B5-AA-32).
@@ -53,7 +53,7 @@ The scene-approval and route-readability rule lives in [Art direction and world]
 | Need | Class | Note |
 |---|---|---|
 | Lamp, lantern, glow orb | `PointLight` | Spherical from a point; parent to Attachment or BasePart (B5-AA-12) |
-| Directed pool, doorway, stage | `SpotLight` | Cone; Angle up to 180 (B5-AA-12) |
+| Directed pool, doorway, stage | `SpotLight` | Cone (B5-AA-12) |
 | Window, screen, light panel | `SurfaceLight` | From a BasePart face (B5-AA-12) |
 
 Range is clamped to 120 studs and Brightness does not extend the lit region beyond Range (B5-AA-11, B5-AA-13). Use fewer lights, limit range and angle, and avoid shadows on moving objects (B5-AA-18).
@@ -66,7 +66,7 @@ Range is clamped to 120 studs and Brightness does not extend the lit region beyo
 4. **Local light pass.** Add lights only where the value pass failed or a mood needs a pool. Output: light inventory (class, parent, range, shadows on/off, purpose).
 5. **Hazard pass.** Each hazard checked in daylight, night, shadows-off and CVD simulation. Output: hazard matrix.
 6. **Post-processing pass.** Only effects the bible needs; Lighting-parented effects apply to all players, Camera-parented to one (B5-AA-15). Output: effect list with reason.
-7. **Device-tier check.** Same capture points on the lowest device at low graphics quality and on a desktop at high. Output: paired capture set and diffs.
+7. **Device-tier check.** Same capture points on the lowest device at low graphics quality (below level 4, where shadows are off, B5-AA-17) and on a desktop at high, with the graphics-quality level written on each capture. Output: paired capture set and diffs in the fill-in [lighting test sheet](../../templates/lighting-test-sheet.md), which also records the LightingStyle and PrioritizeLightingQuality settings and the route/hazard matrix.
 8. **Day/night check** (if used). Captures at 4 times; route and hazards pass at each. Output: time-of-day matrix.
 9. **Performance hand-off.** Output: light count per zone and shadow-casting list to `gamedev-performance`.
 

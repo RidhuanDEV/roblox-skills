@@ -138,7 +138,7 @@
       "acceptance": "Multi-intent request memilih owner tepat, tidak melompati gate atau memanggil router upstream bersamaan",
       "status": "pilot",
       "module_path": "gamedev-router/references/modules/orchestrator.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-designer",
@@ -151,7 +151,7 @@
       "acceptance": "Core loop diuji dengan prototype dan pemain memahami tujuan tanpa bantuan berlebihan",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/designer.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-roblox-architect",
@@ -164,7 +164,7 @@
       "acceptance": "Rojo/Studio tidak saling overwrite, client/server placement benar dan sandbox startup sukses",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/roblox-architect.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-luau",
@@ -177,7 +177,7 @@
       "acceptance": "Type/lint/test sesuai scope, cleanup teruji dan tidak ada error blocking",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/luau.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-assets",
@@ -190,7 +190,7 @@
       "acceptance": "Semua asset punya izin, ID, owner, source, status moderation dan hasil import",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/assets.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-modeling",
@@ -216,7 +216,7 @@
       "acceptance": "Layout approved dipertahankan, tidak ada spawn trap, holes atau streaming blocker",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/world.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-combat",
@@ -229,7 +229,7 @@
       "acceptance": "Hit/miss, cooldown, latency dan abuse cases lulus; human feel check",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/combat.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-vfx",
@@ -242,7 +242,7 @@
       "acceptance": "Efek sinkron dengan event, tidak menyembunyikan telegraph, lolos low tier",
       "status": "pilot",
       "module_path": "gamedev-feel/references/modules/vfx.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-animation",
@@ -255,7 +255,7 @@
       "acceptance": "Rig benar, no major clipping, marker dan hit timing konsisten",
       "status": "pilot",
       "module_path": "gamedev-feel/references/modules/animation.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-ui",
@@ -268,7 +268,7 @@
       "acceptance": "Critical flows keyboard/touch/gamepad bila target; no overlap, readable, task test",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/ui.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-testing",
@@ -281,7 +281,7 @@
       "acceptance": "Tidak memalsukan hasil, critical tests pass, coverage risiko dan skipped dicatat",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/testing.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-security",
@@ -294,7 +294,7 @@
       "acceptance": "Unauthorized calls tidak memberi reward/damage; no secrets; no critical findings",
       "status": "pilot",
       "module_path": "gamedev-security/references/modules/security.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-npc",
@@ -307,7 +307,7 @@
       "acceptance": "NPC recover dari path failure, state transitions valid, budget terukur",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/npc.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-boss",
@@ -320,7 +320,7 @@
       "acceptance": "No unavoidable failure tanpa desain yang disetujui; phase transition/reward safe",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/boss.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-progression",
@@ -333,7 +333,7 @@
       "acceptance": "Tidak ada dead-end, curve diuji, target milestone tercapai dalam playtest",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/progression.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-inventory",
@@ -346,7 +346,7 @@
       "acceptance": "Duplication/race/full inventory/reconnect test pass",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/inventory.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-quest",
@@ -359,7 +359,7 @@
       "acceptance": "Quest dapat diselesaikan, retry/leave/rejoin aman, reward idempotent",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/quest.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-networking",
@@ -372,7 +372,7 @@
       "acceptance": "Latency/disconnect and invalid remote cases; no trusted client reward",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/networking.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-data",
@@ -385,7 +385,7 @@
       "acceptance": "Failure tidak diam-diam overwrite save; load/save/rejoin and migration tested",
       "status": "pilot",
       "module_path": "gamedev-roblox-eng/references/modules/data.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-audio",
@@ -398,7 +398,7 @@
       "acceptance": "No clipping/overlap blocking cues, volume settings work, license verified",
       "status": "pilot",
       "module_path": "gamedev-feel/references/modules/audio.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-performance",
@@ -411,7 +411,7 @@
       "acceptance": "Target device measurement sesuai project budget; no unmeasured performance claim",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/performance.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-balancing",
@@ -424,7 +424,7 @@
       "acceptance": "No dominant unintended exploit, target difficulty validated and uncertainty noted",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/balancing.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-polish",
@@ -437,7 +437,7 @@
       "acceptance": "Top player pain points resolved, independent comparison with no new regression",
       "status": "pilot",
       "module_path": "gamedev-feel/references/modules/polish.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-monetization",
@@ -450,7 +450,7 @@
       "acceptance": "No deceptive UX, duplicate grants or live spend without approval",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/monetization.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-research",
@@ -463,7 +463,7 @@
       "acceptance": "Each material claim traceable; contradictory/weak evidence and date disclosed",
       "status": "pilot",
       "module_path": "gamedev-router/references/modules/research.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-creative-director",
@@ -476,7 +476,7 @@
       "acceptance": "Features align with pillars; owner approves changes to story/vision",
       "status": "pilot",
       "module_path": "gamedev-router/references/modules/creative-director.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-art-director",
@@ -489,7 +489,7 @@
       "acceptance": "Assets/screens follow approved art bible; no imitation of protected assets",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/art-director.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-player-psychology",
@@ -502,7 +502,7 @@
       "acceptance": "Hypotheses validated by observation; no dark patterns or unsupported neuroscience claims",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/player-psychology.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-ux-researcher",
@@ -515,7 +515,7 @@
       "acceptance": "Evidence separates observation from inference; no AI-as-human or fabricated sample",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/ux-researcher.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-interaction-designer",
@@ -528,7 +528,7 @@
       "acceptance": "Task flow works from all supported inputs, recovery and empty/error states checked",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/interaction-designer.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-accessibility",
@@ -541,7 +541,7 @@
       "acceptance": "No critical accessibility blocker in supported scope; limitations documented",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/accessibility.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-onboarding",
@@ -554,7 +554,7 @@
       "acceptance": "New player identifies goal and performs first action unaided per project criterion",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/onboarding.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-game-feel",
@@ -567,7 +567,7 @@
       "acceptance": "Human compares variants; input latency/response timing measured where possible",
       "status": "pilot",
       "module_path": "gamedev-feel/references/modules/game-feel.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-camera",
@@ -580,7 +580,7 @@
       "acceptance": "No blocking clipping/disorientation on critical paths, reduce shake option",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/camera.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-controls",
@@ -593,7 +593,7 @@
       "acceptance": "No unreachable action or stuck input in supported devices",
       "status": "pilot",
       "module_path": "gamedev-ui-ux/references/modules/controls.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-level-design",
@@ -606,7 +606,7 @@
       "acceptance": "New players navigate representative tasks; no empty scale without purpose",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/level-design.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-encounter-design",
@@ -619,7 +619,7 @@
       "acceptance": "Challenge supports intended skill and counterplay, playtest evidence",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/encounter-design.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-economy",
@@ -632,7 +632,7 @@
       "acceptance": "Supply/sink scenarios and exploit checks, no coercive mechanics",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/economy.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-narrative",
@@ -645,7 +645,7 @@
       "acceptance": "Matches owner-approved canon, localization-ready, no copied IP",
       "status": "pilot",
       "module_path": "gamedev-design/references/modules/narrative.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-concept-art",
@@ -658,7 +658,7 @@
       "acceptance": "Owner approves direction before production; avoid derivative copying",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/concept-art.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-character-design",
@@ -671,7 +671,7 @@
       "acceptance": "Distinct roles readable at gameplay distance, rig feasibility reviewed",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/character-design.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-material-texture",
@@ -684,7 +684,7 @@
       "acceptance": "Correct color space/material appearance, import and budget tested",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/material-texture.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-lighting",
@@ -697,7 +697,7 @@
       "acceptance": "Readable routes and hazards, no device tier regression",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/lighting.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-technical-artist",
@@ -710,7 +710,7 @@
       "acceptance": "Exports/imports reproducible, asset meets target constraints",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/technical-artist.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-asset-review",
@@ -723,7 +723,7 @@
       "acceptance": "All required fields and review evidence; rejected assets excluded",
       "status": "pilot",
       "module_path": "gamedev-art-assets/references/modules/asset-review.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-producer",
@@ -736,7 +736,7 @@
       "acceptance": "Every task has owner/dependency/acceptance; no scope creep bypass",
       "status": "pilot",
       "module_path": "gamedev-router/references/modules/producer.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-analytics",
@@ -749,7 +749,7 @@
       "acceptance": "Events deduplicated and validated; no fabricated analytics or unnecessary PII",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/analytics.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-liveops",
@@ -762,7 +762,7 @@
       "acceptance": "Rollback tested, updates approved, regressions monitored",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/liveops.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-release-governance",
@@ -775,7 +775,7 @@
       "acceptance": "No public publish/spend without owner confirmation; staging, backup and blocking QA pass",
       "status": "pilot",
       "module_path": "gamedev-qa-liveops/references/modules/release-governance.md",
-      "maturity": "draft"
+      "maturity": "reviewed"
     }
   ],
   "shadow_scope_phrases": [

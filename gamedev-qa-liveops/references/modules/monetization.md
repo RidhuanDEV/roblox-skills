@@ -1,6 +1,6 @@
 # Monetization (`gamedev-monetization`)
 
-> Maturity: draft · Parent: `gamedev-qa-liveops` · Phases: R1, R7-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-qa-liveops` · Phases: R1, R7-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -22,7 +22,7 @@ Does not own:
 | Product list: name, type, price, what it grants, duration | Draft with `gamedev-economy`, mark unapproved |
 | Target audience and content rating target | Assume children may play |
 | Whether any item is a paid random item or tradeable | Decides policy gating |
-| No-spend test path agreed with the owner | Purchase tests are BLOCKED until it exists (Studio purchases are not documented as free, B5-QA-18) |
+| No-spend test path agreed with the owner, plus a `spend` approval naming the build, target and expiry ([manifest v2 approvals](../../../gamedev-router/references/project-context.md#manifest-v2-fields-optional-additive)) | Purchase tests are BLOCKED until both exist (Studio purchases are not documented as free, B5-QA-18). A no-spend path still needs the `spend` approval, because it cannot be assumed free until observed |
 
 ## Decision framework
 
@@ -43,7 +43,7 @@ Rejected: selling a permanent perk as a developer product (needs custom ownershi
 |---|---|---|
 | Pay-to-continue | No purchase prompt at a fail state that loses progress unless the player pays; offer a free path of comparable time | Heuristic (router: no forced purchases) |
 | Confusing currencies | At most one premium currency; always show its Robux cost before purchase; no odd bundle sizes designed to leave remainders | Heuristic (router rule) |
-| Paid random items | Gate per player with `ArePaidRandomItemsRestricted`; block the flow if policy is unknown; disclose odds | Platform rule (B3-24) |
+| Paid random items | Gate per player with `ArePaidRandomItemsRestricted`; block the flow if policy is unknown; disclose odds | Policy fields: platform (B3-24). Odds disclosure: heuristic, not in a verified row |
 | Trading of paid items | Respect `IsPaidItemTradingAllowed` per player | Platform rule (B3-24) |
 | Subscription honesty | Benefits as described for the whole term; no extra tasks after payment; no off-platform purchase direction | Platform rule (B5-QA-15) |
 | Pressure tactics | No fake countdowns, no fake scarcity, no "friends bought this" prompts | Heuristic (X-QA-06 nudge techniques) |
@@ -63,7 +63,7 @@ Rejected: selling a permanent perk as a developer product (needs custom ownershi
 2. **Type check** against the decision table. Output: type column with reason; rejected alternatives noted.
 3. **Guardrail review** of each product and its prompt points (where and when the prompt appears). Output: guardrail checklist with PASS/FAIL per product.
 4. **Security link.** Send the product sheet to `gamedev-security`; confirm each developer product maps to the R1–R10 [failure matrix](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix). Output: security review reference.
-5. **No-spend path.** Agree with the owner how purchase flows are exercised without real spend (for example an approved test universe and accounts the owner controls), and what counts as evidence. Output: `purchase-test-path.md` with owner approval line.
+5. **No-spend path.** Agree with the owner how purchase flows are exercised without real spend (for example an approved test universe and accounts the owner controls), and what counts as evidence. Record the `spend` approval for the exact build; the matching artifact cases are `receipt-r1`…`receipt-r10` in [`evals/cases/receipts.json`](../../../evals/cases/receipts.json). Output: `purchase-test-path.md` with owner approval line.
 6. **Flow review** in the player's real path: before purchase, cancel, failure, delayed grant, rejoin after purchase, free trial expiry for passes. Output: flow test rows in the `gamedev-testing` record.
 7. **Release checklist** (below) to `gamedev-release-governance`. Output: signed checklist.
 
@@ -117,7 +117,7 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
 |---|---|---|
 | Granting on the client's purchase-finished signal | Spoofable, not durable | Server receipt or server ownership check |
 | Hardcoded "Only 99 R$!" in UI art | Wrong when price changes or is personalized | Read product info, render text |
-| Removing a product from the handler after it is retired | Unacknowledged receipts may still arrive (B4-08) | Keep every sold product grantable |
+| Removing a product from the handler after it is retired | No retry horizon is documented (B4-08 NOT FOUND), so an unacknowledged receipt must be assumed possible at any later join | Keep every sold product grantable |
 | "Testing" with the owner's real Robux | Spend without approval | Agreed no-spend path |
 | Countdown timers that reset on rejoin | Fake urgency aimed at children | Real end dates or none |
 | Second premium currency to obscure cost | Confusing currencies | One currency, Robux cost shown |
@@ -139,7 +139,8 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
 - No product fails a guardrail; rejected designs are recorded with the alternative.
 - Paid random items and tradeable paid items are gated per player, and unknown policy blocks the flow.
 - No displayed price is hardcoded.
-- Purchase flows are tested on an owner-approved no-spend path or reported BLOCKED.
+- Purchase flows are tested on an owner-approved no-spend path under a `spend` approval naming the build, or reported BLOCKED.
+- No document states or implies that Studio test purchases are free (B5-QA-18).
 - No duplicate grant path exists according to the security review.
 
 ## Evidence required

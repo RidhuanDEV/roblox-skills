@@ -1,6 +1,6 @@
 # Progression (`gamedev-progression`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R2-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R2-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -54,6 +54,24 @@ Rejected alternatives to record:
 7. **Dead-end audit.** For every state, confirm a next action exists: zero currency, failed stage, missed event, maximum level, reset just done. Output: dead-end checklist with PASS/FAIL per state.
 8. **Playtest plan.** Define milestone hits to measure in a playtest. Output: test plan handed to `gamedev-analytics` and `gamedev-testing`; results stay NOT_RUN until played.
 
+### Checking a rebirth design with the simulator (step 6)
+
+The economy simulator (`gamedev-design/scripts/economy_sim.py`, explained in [`gamedev-economy`](economy.md)) has no reset, but a rebirth loop can be approximated as a ladder: one tier per rebirth, `cost` = rebirth cost, `rate_multiplier` = new multiplier ÷ old multiplier, one `rate` source for base income, and one persona whose `minutes_per_day` is the step size (10 minutes here, so "day" N means minute 10N). Part B's two designs are encoded in [economy-rebirth-design1.json](../../templates/economy-rebirth-design1.json) and [economy-rebirth-design2.json](../../templates/economy-rebirth-design2.json). Run from the repository root:
+
+```text
+python -I -B gamedev-design/scripts/economy_sim.py gamedev-design/templates/economy-rebirth-design1.json
+python -I -B gamedev-design/scripts/economy_sim.py gamedev-design/templates/economy-rebirth-design2.json
+```
+
+Output on 2026-12-03 (120 steps of 10 minutes):
+
+| Config | Sources | Sinks | End balance | Rebirths (step bought) | Idle steps after ladder | Conservation |
+|---|---|---|---|---|---|---|
+| Design 1 | 305,000 | 223,696 | 81,304 | R1 (d10), R2 (d22), R3 (d39), R4 (d62), R5 (d97) | 23 | ok |
+| Design 2 | 2,962,000 | 131,875 | 2,830,125 | R1 (d10), R2 (d18), R3 (d24), R4 (d28), R5 (d32) | 88 | ok |
+
+Reading: steps between rebirths are 10, 12, 17, 23, 35 for design 1 (100, 120, 170, 230, 350 minutes against Part B's 100, 120, 162, 233, 350) and 10, 8, 6, 4, 4 for design 2 (Part B: 100, 75, 56, 42, 32 minutes). The differences are step rounding: purchases happen only at the end of a step. Design 2's end balance is about 35 times design 1's (2,830,125 ÷ 81,304 = 34.8) over the same play time, which is the runaway Part B predicts. Two limits: the simulator keeps the leftover balance that a real rebirth would reset, and "idle steps" here only means the five modelled rebirths are done, not that the game has no sink. Use it to compare designs, not to predict play time.
+
 ## Roblox implementation
 
 - Roblox's design guidance names the progression engine as the third step of a core loop (B5-DB-15). This is official guidance, not a rule.
@@ -83,7 +101,7 @@ Checks: linear cumulative = 100 × (L−1)L/2; quadratic = 20 × m(m+1)(2m+1)/6 
 
 Reading: if the owner's milestone is "median player reaches L10 in the first week of four 1-hour sessions" (4 h), linear (3.75 h) and piecewise fit, quadratic (4.75 h) misses, and exponential (1.7 h) front-loads. If the owner's maximum gap between level-ups is 3 hours, quadratic and exponential fail by L30 (14 h per level). Piecewise is chosen: it matches linear early, adds a flat band for zone 2 content, and keeps the last level near 2.5 h. The real earn rate usually rises with level; the effective pace is the ratio of cost growth to earn growth, so recompute with the measured rate.
 
-**Part B: simulator rebirth loop.** Base income 100 coins/min; a rebirth resets coins and upgrades. Run time to the k-th rebirth = cost ÷ income at the current multiplier (in-run upgrades ignored to isolate the loop).
+**Part B: simulator rebirth loop** (also run through the economy simulator; see Workflow). Base income 100 coins/min; a rebirth resets coins and upgrades. Run time to the k-th rebirth = cost ÷ income at the current multiplier (in-run upgrades ignored to isolate the loop).
 
 | Rebirth k | Design 1: cost 10,000 × 1.8^(k−1), multiplier 1 + 0.5 per rebirth | Run time | Design 2: cost × 1.5 each, multiplier × 2 each | Run time |
 |---|---|---|---|---|
@@ -137,7 +155,7 @@ Design 2 collapses: run time falls by 25% each cycle (0.75 = 1.5 ÷ 2), so rebir
 
 ## Evidence required
 
-- **Static:** milestone table, curve table with formulas, unlock graph, dead-end checklist, rebirth table.
+- **Static:** milestone table, curve table with formulas, unlock graph, dead-end checklist, rebirth table, and the simulator configs and output when rebirth is used.
 - **Runtime:** milestone funnel from a published test build; save/rejoin test of level-up and rebirth transitions. NOT_RUN.
 - **Human:** observed playtest times to first and third milestone with players unfamiliar with the game; whether pacing feels fair is not measured until then. NOT_RUN.
 

@@ -1,6 +1,6 @@
 # Visual effects (`gamedev-vfx`)
 
-> Maturity: draft · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -60,7 +60,7 @@ Roblox documents that one emitter can create up to 400 particles per second and 
 | Mid | Recent phones, tablets | ≤ 800 | ≤ 25 | ≤ 20 |
 | High | Desktop, console | ≤ 2000 | ≤ 60 | ≤ 50 |
 
-Estimate live particles as `rate × lifetime` for continuous emitters plus burst counts still alive. Prefer fewer, larger, well-shaped particles over many small ones only when they stay small on screen; otherwise fill-rate wins.
+Estimate live particles as `rate × lifetime` for continuous emitters plus burst counts still alive. Fewer particles is not automatically cheaper: a few particles that grow large on screen cost more fill-rate and overdraw than many small ones (B5-FE-16). Budget both the count and the large-particle column.
 
 ### Effect type choice
 
@@ -77,7 +77,7 @@ Estimate live particles as `rate × lifetime` for continuous emitters plus burst
 1. **Event-to-effect table.** One row per event: trigger (marker or confirmed event), layer, effect type, duration, reserved colour. Output: effect table.
 2. **Style sheet.** Shape and colour language approved by `gamedev-art-director`. Output: one-page style sheet with reserved colours.
 3. **Greybox effects.** Placeholder shapes at final timing. Output: timing capture per event.
-4. **Budget estimate.** Live particles and large-overdraw count per effect, summed for the worst scene. Output: budget sheet per tier.
+4. **Budget estimate.** Live particles and large-overdraw count per effect, summed for the worst scene, in the [VFX readability budget template](../../templates/vfx-readability-budget.md). Output: budget sheet per tier.
 5. **Author final effects.** Output: effect assets with pooling notes.
 6. **Reduced-effects variant.** Define the version used when reduced motion or a low-effects setting is on. Output: variant table.
 7. **Crowded-scene test** (below). Output: capture and pass/fail per telegraph.
@@ -97,7 +97,7 @@ Estimate live particles as `rate × lifetime` for continuous emitters plus burst
 - `Beam` renders a texture between two attachments; `FaceCamera` keeps it visible from any angle (B5-FE-11). `Trail` draws between and behind two moving attachments; `Lifetime` sets its duration in seconds (B5-FE-12).
 - Quality of beams, trails and particles varies with the player's graphics setting (B5-FE-13). A telegraph must stay readable at the lowest setting; if the engine thins particles there, the telegraph must not be particle-only.
 - Trigger presentation from animation markers (B3-10) on the client. The server decides outcomes.
-- **Pooling.** Keep one emitter per effect per owner and call `Emit` rather than cloning an emitter per event. For effects that must be cloned, parent to a container, schedule removal after the longest particle lifetime with `task.delay` (B2-2 lists the `task` library), and destroy on owner removal.
+- **Pooling.** Keep one emitter per effect per owner and call `Emit` rather than cloning an emitter per event. For effects that must be cloned, parent to a container, schedule removal after the longest particle lifetime with the `task` library (B2-2 verifies the library page; `task.delay` itself is not in an F2 row, so check its signature), and destroy on owner removal.
 - **Cleanup.** On character removal or prop destruction, disable emitters, clear or let them finish by design, and drop references.
 - Reduced effects: follow the shared substitution rule in [game-feel](game-feel.md) driven by `GuiService.ReducedMotionEnabled` (B3-16).
 
@@ -152,7 +152,7 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 - Budget sheet shows the worst scene within the heuristic tier budget or an approved exception from `gamedev-performance`.
 - Crowded-scene test passes for each critical telegraph on the low tier and with reduced effects.
 - No emitter, trail or beam remains after its owner is removed (instance count stable over 20 respawns).
-- No full-screen flash above three per second.
+- No effect produces more than three flashes in any one-second period (X-FE-10, web standard used by analogy); a failure blocks release.
 
 ## Evidence required
 

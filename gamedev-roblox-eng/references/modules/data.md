@@ -1,6 +1,6 @@
 # Data and persistence decisions (`gamedev-data`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R0-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R0-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -23,7 +23,7 @@ Does not own: purchase granting and trade escrow (`gamedev-security`, [02-purcha
 | Persist | Do not persist | Reason |
 |---|---|---|
 | Earned or bought progress: currency, items, unlocks, settings the player chose | Derived values (level from XP, totals) | Derived values drift; recompute on load |
-| Receipt ids (`PurchaseId`) | Live match state (health, position, cooldowns) | Receipts must survive forever (B1-3, B4-03); match state is lost on purpose at session end |
+| Receipt ids (`PurchaseId`) | Live match state (health, position, cooldowns) | Receipts are never pruned: no retry horizon is documented (B1-3, B4-03, B4-08; rule in [02-purchases-and-economy](../../../gamedev-security/references/02-purchases-and-economy.md#receipt-history-no-pruning)); match state is lost on purpose at session end |
 | Escrow entries of an in-flight trade | Cosmetic client preferences that can live client-side | Recovery needs them ([trades](../../../gamedev-security/references/02-purchases-and-economy.md#trades-and-gifts-between-two-players)) |
 
 **Key design.**
@@ -32,7 +32,7 @@ Does not own: purchase granting and trade escrow (`gamedev-security`, [02-purcha
 |---|---|---|
 | One key per player holding everything | Default | Atomicity is per key (B4-06): everything that must change together stays together |
 | Split keys per player (profile + large archive) | Data approaches the per-key limit of 4,194,304 characters (B5-EN-36) | Cross-key writes are not atomic; only cold, independent data moves out |
-| Shared global key (leaderboard total, event counter) | Rarely | Per-key throughput (4 MB/min write, B5-EN-36) and contention across all servers; prefer MemoryStore or ordered stores per design |
+| Shared global key (leaderboard total, event counter) | Rarely | Per-key throughput (4 MB/min write, B5-EN-36) and contention across all servers; prefer MemoryStore for live counters (B2-5, B2-6) |
 
 **Schema and migration.** A `version` field in every record. Migrations run on load, oldest first, as pure functions. A record newer than the code is refused, not saved (rule 2 in [02](../02-data-and-persistence.md#rules)). Removing a field takes two releases: stop reading it, then stop writing it.
 
@@ -114,5 +114,5 @@ All load, save, lock, shutdown, fast-hop and crash cases are the failure matrix 
 
 ## Sources
 
-- B1-3, B4-03: `PurchaseId` and purchase procedure. B1-4: `UpdateAsync` over `SetAsync`. B1-5, B1-6: request budget. B2-5, B2-6: MemoryStore. B4-01, B4-02, B4-04, B4-05, B4-06: session lock, nil abandon, sample caveat, save triggers, per-key atomicity.
+- B1-3, B4-03, B4-08: `PurchaseId`, purchase procedure, no documented retry horizon. B1-4: `UpdateAsync` over `SetAsync`. B1-5, B1-6: request budget. B2-5, B2-6: MemoryStore. B4-01, B4-02, B4-04, B4-05, B4-06: session lock, nil abandon, sample caveat, save triggers, per-key atomicity.
 - B5-EN-36: name, size and per-key throughput limits.

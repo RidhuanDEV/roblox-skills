@@ -1,0 +1,29 @@
+# GameDev evaluations
+
+Two kinds of evaluation live here. Neither replaces a human playtest or a real device.
+
+| Folder | What it checks | Runs where |
+|---|---|---|
+| `router/cases.jsonl` | Routing accuracy and safety per class (`tests/test_router_eval.py`) | CI, every change |
+| `cases/*.json` | Artifact-level cases: a real build, place, asset or capture is checked against expected outcomes | Only after the owner approves the target (test universe, device, playtest) |
+
+The router set is an **authoring set**: one author wrote both the phrases and the cases, so it is not held out. A held-out set written by someone independent is still owed (WP12).
+
+## Artifact case format
+
+Each file in `cases/` is a JSON array of cases:
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique, stable identifier |
+| `competency` | Registry competency that owns the case |
+| `source` | File and anchor holding the expected outcome (a failure matrix or module acceptance criterion) |
+| `row` | Row ID in that source, when there is one |
+| `target` | What must exist to run it (for example "test universe with two servers") |
+| `procedure` | Steps a tester follows |
+| `hard_veto` | `true` if a failure blocks release regardless of other scores (data loss, duplicate grant, exploit, child safety) |
+| `approval` | Operation that needs owner approval before running (see `project-context.md`) |
+| `status` | `NOT_RUN`, `PASS`, `FAIL` or `BLOCKED` |
+| `run` | Required unless `NOT_RUN`: `build`, `date`, `tester`, `evidence` (paths), `notes` |
+
+Rules: never set `PASS` without a `run` record and evidence. Append a new run instead of editing an old one. A `FAIL` on a `hard_veto` case blocks the G4/G6 gates. `tests/test_artifact_cases.py` enforces the format and keeps each case in step with its source row.

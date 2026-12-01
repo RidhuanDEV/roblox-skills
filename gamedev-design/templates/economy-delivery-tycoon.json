@@ -1,0 +1,25 @@
+{
+  "description": "Worked example from references/modules/economy.md: delivery tycoon, income held constant (pass 1). All values are design assumptions.",
+  "currency": "coins",
+  "start_balance": 200,
+  "days": 14,
+  "sources": [
+    {"id": "delivery", "type": "rate", "amount": 20},
+    {"id": "daily_login", "type": "daily", "amount": 100},
+    {"id": "daily_quest", "type": "per_action", "amount": 100, "cap_per_day": 3}
+  ],
+  "sinks": [
+    {"id": "van_repair", "type": "percent", "of": "delivery", "rate": 0.10}
+  ],
+  "ladder": [
+    {"id": "T2", "cost": 1500, "rate_multiplier": 1.0},
+    {"id": "T3", "cost": 4000, "rate_multiplier": 1.0},
+    {"id": "T4", "cost": 10000, "rate_multiplier": 1.0},
+    {"id": "T5", "cost": 25000, "rate_multiplier": 1.0}
+  ],
+  "personas": [
+    {"id": "low", "minutes_per_day": 20, "actions_per_day": {"daily_quest": 1}},
+    {"id": "median", "minutes_per_day": 60, "actions_per_day": {"daily_quest": 3}},
+    {"id": "high", "minutes_per_day": 180, "actions_per_day": {"daily_quest": 3}}
+  ]
+}

@@ -298,3 +298,16 @@ Adversarial review dispositions (all accepted):
 | M5 | Phrase index by first token, plus a 2,000-character cap. |
 | L1, L2 | Accepted as fail-closed limitations (a false out-of-scope or clarify, never a wrong route). |
 | L3 | Timestamp format documented. |
+
+## 12. Wave 3 execution record (2026-12-03, branch `feat/gamedev-v2`, uncommitted)
+
+| WP | Readiness | Evidence | Not measured |
+|---|---|---|---|
+| WP06 Engineering | REVIEWED (static) | 12 modules reviewed (eng, security, router). Fixes include an inventory capacity bug (`== 0` → `<= 0`), wrong stack arithmetic, an equip-state contradiction, a missing `seq` in `HitClaim`, and overstated ownership claims. 4 Luau sketches; ADR template; 23 cases | Luau not run or type-checked (no `luau-analyze`); all cases NOT_RUN |
+| WP07 UI/UX | REVIEWED (static) | 6 modules reviewed: unverified API semantics flagged, fabricated-looking study results relabelled illustrative, accessibility levels corrected. 4 templates | Device screenshots, human task tests |
+| WP08 Design | REVIEWED (static) + artifact-tested simulator | 11 modules reviewed: unsolvable solo puzzle fixed, boss reset edges, narrative beat persistence, overstated research. Simulator reproduces the economy module exactly (6 tests); rebirth and price-sweep configs; 5 templates; 19 cases | Live telemetry comparison; human playtests |
+| WP09 Art | REVIEWED (9/10) + artifact-tested validator | Validator with precision and recall tests (6); `technical-artist` schema mismatch with the real validator fixed; 4 templates; bpy sketch; 11 cases | Blender sketch not run; `modeling` left draft (Blender docs returned HTTP 403); imports and captures |
+| WP10 Feel | REVIEWED (static) | 5 modules reviewed (frame-budget direction error fixed: "halves" should be "doubles"; particle budget contradiction; photosensitivity rule). 4 templates; cases in `uiux-feel.json` | A/B captures with human observers |
+| WP12 (seed) | IMPLEMENTED | `evals/cases/`: 98 cases, 53 hard vetoes, tests enforce no result without a run record and evidence | Every case NOT_RUN pending owner-approved targets |
+
+The simulator falsified one Wave 1 correction: the high persona buys T5 on day 12, not "about 4 more days" later. The module now states the simulated result.

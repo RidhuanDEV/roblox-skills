@@ -1,0 +1,236 @@
+[
+  {
+    "id": "persistence-p1",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P1",
+    "fault": "Load fails after all retries",
+    "expected": "Player kicked; no session; data never overwritten. If the last attempt committed the lock despite the error, `releaseIfOwned` clears it (best effort; otherwise it expires)",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p2",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P2",
+    "fault": "Stored version newer than the code",
+    "expected": "`invalid` → kick; no write (no downgrade)",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p3",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P3",
+    "fault": "Stored shape corrupt (wrong types)",
+    "expected": "`invalid` → kick; no write",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p4",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P4",
+    "fault": "Fast hop: server B joins while server A still holds the lock",
+    "expected": "B waits; A releases on leave; B acquires. If A does not release within the wait, B kicks with no write",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p5",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P5",
+    "fault": "Server A crashes holding the lock",
+    "expected": "B is refused until `expiresAt`, then acquires; A's unsaved changes since the last autosave are lost (bounded by `AUTOSAVE_SECONDS`)",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p6",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P6",
+    "fault": "Server A's lock expired and B took over while A is still alive",
+    "expected": "A's next save is fenced; A stops writing and kicks; B's data is not overwritten",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p7",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P7",
+    "fault": "`UpdateAsync` throws after the write committed (ambiguous commit)",
+    "expected": "Retry finds its own token and writes the same data again; idempotent. On a release, a retry that finds no lock treats the release as done and never kicks a newer session",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p8",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P8",
+    "fault": "Autosave and leave-save overlap",
+    "expected": "Saves are serialized; the release is written last",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p9",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P9",
+    "fault": "Shutdown with many players",
+    "expected": "All sessions save concurrently; wait stops at the deadline; unsaved sessions keep the lock until expiry (P5)",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p10",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P10",
+    "fault": "Player leaves while loading",
+    "expected": "Lock acquired then released; no session left behind",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p12",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P12",
+    "fault": "Same-server rejoin while the old release is still retrying",
+    "expected": "The new session is never kicked or removed by the old one (identity checks on the `Player` and the session)",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p13",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P13",
+    "fault": "Player finishes loading after `BindToClose` started",
+    "expected": "`shuttingDown` makes the load release its lock immediately; no unreleased session",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p11",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P11",
+    "fault": "Request budget exhausted",
+    "expected": "Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  }
+]

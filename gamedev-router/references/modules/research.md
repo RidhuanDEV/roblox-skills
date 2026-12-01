@@ -1,6 +1,6 @@
 # Research (`gamedev-research`)
 
-> Maturity: draft · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-router` · Phases: R1-R8 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -62,7 +62,7 @@ arXiv moderation is explicitly not peer review (X-RS-08), so a preprint never be
 
 ## Roblox implementation
 
-- Primary sources are pages on `create.roblox.com/docs`. Class reference pages may return only a header when fetched as HTML; the `.md` export of the same page is the same official text (B5-RS-09, B5-RS-10 were verified that way).
+- Primary sources are pages on `create.roblox.com/docs`. Class reference pages can come back truncated when fetched as HTML; the `.md` export of the same page is the same official text (B5-RS-09 and B5-RS-10 were verified that way after a truncated HTML fetch).
 - A redirect is not the page you asked for: `/production/promotion/experience-guidelines` served the content-ratings page (B5-RS-15), so cite the page actually read.
 - Runtime behaviour (retry timing, quotas under load) stays unverified until a test in an approved test universe; documentation rows do not prove it (F2 batch 4 note).
 

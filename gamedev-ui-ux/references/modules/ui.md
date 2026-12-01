@@ -1,6 +1,6 @@
 # In-game UI (`gamedev-ui`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -34,7 +34,7 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 | Spacing | `space.1 … space.6` | 4, 8, 12, 16, 24, 32 px at reference | Applied through layout `Padding` and container insets |
 | Shape | `radius.sm/md`, `stroke.focus` | Corner 4 / 8 px; focus stroke 2-3 px, ≥ 3:1 against neighbours | Same focus treatment for gamepad selection and keyboard |
 | Icons | `icon.hud`, `icon.button`, `icon.inline` | 48, 36, 20 px | Icon plus label on first exposure |
-| Touch | `hit.min` | ~44-48 px equivalent at the device's scale, 8 px gap | Heuristic; confirm by mis-tap rate in playtest |
+| Touch | `hit.min` | ~44-48 px equivalent at the device's scale, 8 px gap | Heuristic, set above the 24 px WCAG 2.5.8 floor (X-UX-03, web reference); confirm by mis-tap rate in playtest |
 
 **Scale vs Offset (B5-UX-21, B5-UX-23):**
 
@@ -51,10 +51,10 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 
 ## Workflow
 
-1. **Token sheet.** Fill the table above with project values. Output: `ui/tokens.md` (or a `ModuleScript` of constants if `gamedev-luau` owns it).
-2. **Screen spec per screen.** For HUD, inventory, shop, settings, death/respawn, fill the state table below. Output: one spec table per screen.
+1. **Token sheet.** Fill the table above with project values using [the HUD token sheet template](../../templates/hud-token-sheet.md). Output: `ui/tokens.md` (or a `ModuleScript` of constants if `gamedev-luau` owns it).
+2. **Screen spec per screen.** For HUD, inventory, shop, settings, death/respawn, fill the state table below and one [screen spec](../../templates/screen-spec.md) per screen. Output: one spec per screen.
 3. **Device matrix.** For each screen, sketch phone portrait (if supported), phone landscape, tablet, desktop, TV. Output: wireframes over gameplay screenshots at real scale.
-4. **Build.** One `ScreenGui` per layer (HUD, menus, modals) ordered by `DisplayOrder` (property exists per B5-UX-19 page; no documented semantics, verify stacking in Studio); layout objects, not hand-positioned children. Output: StarterGui tree.
+4. **Build.** One `ScreenGui` per layer (HUD, menus, modals) ordered by `DisplayOrder` (not in an F2 row; verify the property and the stacking order in Studio before relying on it); layout objects, not hand-positioned children. Output: StarterGui tree.
 5. **Long-text pass.** Run Pseudolocalize and Elongate (B5-UX-38). Output: list of clipped or overflowing labels with fixes.
 6. **Screenshot review.** Capture each screen × state × device in the Device Simulator (B5-UX-37) with realistic data. Output: screenshot set scored with the rubric.
 7. **Hand to playtest.** Output: task list for `gamedev-ux-researcher`.
@@ -81,14 +81,14 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 
 ## Worked example
 
-**Obby HUD, phone landscape and portrait, simulator-style currency.**
+**Obby HUD, phone landscape and portrait, simulator-style currency.** Illustrative design; no capture has been made.
 
 - Always visible: stage "12 / 40" (`text.hud.primary`, top centre, Scale 0.5 with AnchorPoint 0.5,0), coin count (top right, `currency.coin` icon 48 px), checkpoint indicator.
 - Contextual: "Checkpoint saved" toast for 1.5 s; skip-stage offer only after 3 failures on the same stage, never during a jump.
 - In menus: shop, settings.
 - Touch zones kept clear: bottom-left quarter (thumbstick) and bottom-right jump area. The "Shop" button sits above the jump button, offset left (B5-UX-22).
 - Portrait: coin counter moves under the stage label in a vertical `UIListLayout`; the stage label never shrinks below 14 px.
-- Elongate at 1.4: "Checkpoint saved" in German overflows the 220 px toast; fix with automatic width (`AutomaticSize`, present on `GuiObject` per B5-UX-17 page sample) capped by `UISizeConstraint` at 60% of screen width, wrap to two lines.
+- Elongate at 1.4: "Checkpoint saved" in German overflows the 220 px toast; fix with automatic width (`AutomaticSize` is not in an F2 row: confirm it in Studio, otherwise size the toast from the measured text bounds) capped by `UISizeConstraint` at 60% of screen width, wrap to two lines.
 - Rubric result recorded per screenshot (below). Clarity is "not measured" until `gamedev-ux-researcher` runs the task "find how many stages are left".
 
 ### Screenshot rubric (0 fail, 1 partial, 2 pass)
@@ -138,7 +138,7 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - Every in-scope screen has a filled state table and a screenshot per state on each target device.
 - No UI element overlaps the default touch controls, the top bar, or the device cutout on the smallest target device.
 - No text below the token minimum; no truncated numbers at Elongate.
-- Every interactive control has default, pressed, selected/focused and disabled visuals.
+- Every interactive control has default, hover (mouse), pressed, selected/focused and disabled visuals.
 - Rubric score 2 on Clearance, Legibility and Colour independence for every screenshot.
 - Critical flows complete with each targeted input (verified by `gamedev-controls`).
 

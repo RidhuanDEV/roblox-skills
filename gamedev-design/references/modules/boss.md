@@ -1,6 +1,6 @@
 # Boss (`gamedev-boss`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -44,7 +44,7 @@ Does not own:
 ## Workflow
 
 1. **Boss card.** Role, player range, skills tested, reward rule, failure cost. Output: one-page card.
-2. **Phase graph.** States, triggers and transitions, including wipe and reset. Output: diagram (template below).
+2. **Phase graph.** States, triggers and transitions, including wipe and reset from every phase and transition. Output: diagram (template below) and the full spec in [boss-phase-spec.md](../../templates/boss-phase-spec.md).
 3. **Telegraph timing table.** Every attack with tell channels and the five timings. Output: table handed to `gamedev-vfx`, `gamedev-animation`, `gamedev-audio`.
 4. **Fairness spec.** Targeting, scaling by player count, server-owned timing. Output: fairness spec for `gamedev-networking` and `gamedev-npc`.
 5. **Interruption and rejoin rules.** Output: rule table (see Edge cases).
@@ -67,6 +67,8 @@ stateDiagram-v2
     Phase1 --> Reset: all players dead or left
     Phase2 --> Reset: all players dead or left
     Phase3 --> Reset: all players dead or left
+    Transition1 --> Reset: all players dead or left
+    Transition2 --> Reset: all players dead or left
     Reset --> Idle: HP and arena restored
     Defeated --> RewardHandoff: eligibility computed on server
     RewardHandoff --> [*]

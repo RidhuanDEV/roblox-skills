@@ -1,6 +1,6 @@
 # Technical artist (`gamedev-technical-artist`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -36,8 +36,8 @@ Values are *heuristic* starting points to be replaced after `gamedev-performance
 | Unique texture sets in a zone | 12 | 24 | 40 | Manifest sum |
 | Largest map size (default) | 512 | 1024 | 1024 | Manifest |
 | Meshes with Precise collision in a zone | 10 | 25 | 40 | Manifest |
-| Kit piece triangle cap | 1,000 | 2,000 | 2,000 | Export report |
-| Hero prop triangle cap | 3,000 | 5,000 | 8,000 | Export report |
+| Kit piece triangle cap | 2,000 | 2,000 | 2,000 | Export report |
+| Hero prop triangle cap | 5,000 | 5,000 | 8,000 | Export report |
 
 The asset is built once to the lowest supported tier's caps unless the project has an approved per-tier variant plan.
 
@@ -64,10 +64,10 @@ Rejected: Default fidelity on any mesh players walk through or under without a m
 ## Workflow
 
 1. **Publish the budget table** for the project from the template, signed by the owner at G1/G2. *Output:* `art/manifest/budgets.json`.
-2. **Publish export presets** (from the `gamedev-modeling` calibration) and the manifest schema below. *Output:* `art/manifest/schema.json`, `art/presets/`.
+2. **Publish export presets** (from the `gamedev-modeling` calibration) and start the manifest from the template described below, with `budgets` copied from `budgets.json`. *Output:* `art/manifest/manifest.json`, `art/presets/`.
 3. **Rig and export checks** for skinned assets: at most 4 influences per vertex, bones at scale 1,1,1, root at origin with no influences (B5-AB-03); one animation track per export (B5-AB-04). *Output:* rig check report per asset.
-4. **Set collision and LOD per asset** using the tables. *Output:* manifest `collision` and `lod` fields filled.
-5. **Run manifest validation** on every change (CI or a local script). *Output:* validation report; failures block review.
+4. **Set collision and LOD per asset** using the tables. *Output:* manifest `collision` field (validated) and a project `lod` note (not validated).
+5. **Run the validator** in development mode on every change, and with `--release` on release candidates (see below). *Output:* validation report (`--format json`); any error blocks review, and warnings go to `gamedev-asset-review` as items to check in engine.
 6. **Reproducibility check:** re-export one asset per batch from its recorded revision and preset; compare triangle count, bounds and file hash. *Output:* reproducibility log.
 7. **Hand measured scenes to `gamedev-performance`** and update budgets only from its measurements. *Output:* budget change record with the evidence path.
 
@@ -78,48 +78,44 @@ Rejected: Default fidelity on any mesh players walk through or under without a m
 - `RenderFidelity` Automatic distance bands: B5-AB-26. `ModelLevelOfDetail` and `ModelStreamingMode`: B5-AB-30, B5-AB-31. Client scripts must tolerate streaming (claim 10, batch 1).
 - Profiling: MicroProfiler (B3-19); memory on real hardware, not the emulator (B3-18).
 
-### Manifest schema (one entry per asset)
+### Asset manifest and validator
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "required": ["id", "sourcePath", "revision", "license", "author", "triCount",
-               "textures", "pivot", "scaleStuds", "collision", "moderationStatus"],
-  "properties": {
-    "id": { "type": "string", "pattern": "^[A-Za-z0-9]+(_[A-Za-z0-9]+)+$" },
-    "sourcePath": { "type": "string" },
-    "revision": { "type": "string", "description": "VCS commit or file hash of the source" },
-    "exportPreset": { "type": "string" },
-    "license": { "enum": ["project-original", "commissioned", "creator-store", "purchased", "ai-generated", "other"] },
-    "licenseEvidence": { "type": "string", "description": "Path to contract, receipt, listing capture or tool terms" },
-    "author": { "type": "string" },
-    "assetClass": { "enum": ["kit", "prop", "hero", "weapon", "character", "vfx"] },
-    "triCount": { "type": "integer", "minimum": 1, "maximum": 20000 },
-    "textures": { "type": "array", "items": { "type": "object",
-      "required": ["map", "width", "height"],
-      "properties": { "map": { "enum": ["Color", "Normal", "Roughness", "Metalness"] },
-                      "width": { "type": "integer" }, "height": { "type": "integer" },
-                      "sharedSet": { "type": "string" } } } },
-    "pivot": { "enum": ["bottom-corner-grid", "bottom-centre", "grip", "hinge-axis"] },
-    "scaleStuds": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-    "collision": { "enum": ["Box", "Hull", "Default", "PreciseConvexDecomposition", "proxy", "none"] },
-    "lod": { "type": "string" },
-    "robloxAssetId": { "type": ["string", "null"] },
-    "owner": { "enum": ["user", "group", "not-uploaded"] },
-    "moderationStatus": { "enum": ["not-uploaded", "pending", "approved", "rejected"] },
-    "fallbackId": { "type": ["string", "null"] }
-  }
-}
-```
+The manifest format is the one in [asset-manifest.example.json](../../templates/asset-manifest.example.json), checked by [validate_asset_manifest.py](../../scripts/validate_asset_manifest.py). It reads only the manifest file: it never opens Studio, contacts Roblox or inspects meshes, so every number must come from a real export or import.
 
-Validation rules beyond the schema: triangle count under the class cap from `budgets.json`; texture sides under the tier's largest-map cap unless an exception ID is present; `rejected` blocks inclusion in a build; `pending` blocks a release gate (B5-AB-32); `licenseEvidence` required unless `project-original`.
+| Field | Content | Checked |
+|---|---|---|
+| `budgets.<asset_class>` | `triangles`, `texture_max_px` from `budgets.json` | Used for `budget.*` findings |
+| `id` | Lowercase, 2-64 chars of letters, digits, `_ . -` (for example `town.wall_straight_8`), unique | `id.format`, `id.duplicate` |
+| `asset_class` | prop, character, weapon, environment, vehicle, ui, vfx, audio, animation | `class.unknown` |
+| `source.path`, `source.revision` | Source file and VCS revision or hash | `source.missing` |
+| `license.type` | original, commissioned, purchased, creator-store, ai-generated, cc0, cc-by, other; plus `proof`, `generator` and `owner_approved` (AI), `attribution` (CC BY) | `license.*` |
+| `metrics.triangles` | Exported triangles per mesh (from [blender_export_check.py](../../examples/blender_export_check.py) or the DCC count) | `metrics.triangles`, `platform.triangles` (B5-AB-01), `budget.triangles` |
+| `metrics.textures[]` | `file`, `map`, `max_px`, `normal_space` for normal maps | `platform.texture_format` (B5-AB-09), `platform.texture_size` above 4096 and warning `platform.texture_size_unclear` above 1024 (B5-AB-07, qualified), `platform.normal_space` (B5-AB-08, B5-AB-13), `budget.texture_size` |
+| `metrics.max_bone_influences` | Highest influences per vertex for skinned meshes | `platform.bone_influences` (B5-AB-03) |
+| `transform.size_studs`, `transform.pivot` | `[x, y, z]` measured after import next to a known object; pivot convention | `transform.size`, `transform.pivot` |
+| `collision` | Default, Box, Hull, PreciseConvexDecomposition, proxy, none | `collision.unknown` (B3-09, B5-AB-29) |
+| `roblox.moderation`, `roblox.owner`, `roblox.asset_id` | not-uploaded, pending, approved, rejected; user or group once uploaded | `moderation.unknown`, `roblox.owner` |
+| `review.status`, `review.reviewer`, `review.conditions`, `review.captures` | Filled by `gamedev-asset-review` | `review.unknown`, `release.*` |
+| `fallback` | Placeholder or previous version | `release.fallback` |
+
+Extra project fields (for example a `lod` note or `export_preset`) are allowed and ignored by the validator.
+
+**Two modes.**
+
+| Mode | Command | Use | Adds |
+|---|---|---|---|
+| Development | `python -I -B gamedev-art-assets/scripts/validate_asset_manifest.py art/manifest/manifest.json` | Every change, locally or in CI | Structure, platform limits, budgets. Missing licence proof is only a warning |
+| Release | same command with `--release` | Release-candidate builds and the G6 gate | Errors unless moderation is `approved`, an independent reviewer accepted the asset (with conditions listed), captures are attached and a fallback is named; missing licence proof becomes an error |
+
+`--format json` prints the findings for CI or the review record. Exit code 1 means at least one error. Each finding carries the F2 claim ID or "project policy" as its source.
+
+Known limits, handled by people, not the script: in development mode a `rejected` moderation state is not an error, so the build list is checked against rejected IDs by `gamedev-assets`; the checker does not confirm that a recorded number matches the file; triangle counts are per mesh, so the busiest-view total is measured by `gamedev-performance`.
 
 ## Worked example
 
-**Delivery-town vertical slice (non-combat), low tier first.** Busiest view: market square with 62 kit pieces (avg 1,050 tris), 30 props (avg 350), 4 vans (4,200 each) = 92,400 triangles visible, under the 150k low-tier line. Texture sets: 1 kit trim (1024), 1 prop atlas (1024), 1 van set (512), 5 sign variants via Overlay tint (no extra maps) = 3 unique sets. Collision: walls use three-box proxies for doorways; lamp posts Box; vans Hull. LOD: vans keep RenderFidelity Automatic; the clock tower landmark is a Model with LevelOfDetail SLIM so it stays visible across streaming. Manifest validation fails one entry: `DelivTown_Awning_B` has `triCount` 2,640 against the 2,000 kit cap; returned to `gamedev-modeling`.
+**Delivery-town vertical slice (non-combat), low tier first.** Busiest view: market square with 62 kit pieces (avg 1,050 tris), 30 props (avg 350), 4 vans (4,200 each) = 92,400 triangles visible, under the 150k low-tier line. Texture sets: 1 kit trim (1024), 1 prop atlas (1024), 1 van set (512), 5 sign variants via Overlay tint (no extra maps) = 3 unique sets. Collision: walls use three-box proxies for doorways; lamp posts Box; vans Hull. LOD: vans keep RenderFidelity Automatic; the clock tower landmark is a Model with LevelOfDetail SLIM so it stays visible across streaming. The project manifest sets `budgets.environment.triangles` to 2,000 (the kit cap). Development-mode validation reports one error: `ERROR   town.awning_b: budget.triangles - 2640 triangles exceeds the project budget of 2000 for environment [project policy]` (output checked against the validator with a probe manifest). The entry goes back to `gamedev-modeling`; review does not start until the run is clean.
 
-**Sword in a combat game.** `Weapon_Sword_Iron`, hero class, 2,300 tris, one 512 set, pivot `grip`, collision Box, owner `group`, moderation `pending`. Validation passes for the build but flags the release gate as blocked until `approved`.
+**Sword in a combat game.** `weapon.iron_sword`, `asset_class` weapon, 2,300 triangles against a 5,000 weapon budget, one 512 px albedo, pivot `grip`, collision Hull, `roblox.owner` group, `roblox.moderation` pending. Development mode: 0 errors. `--release`: `release.moderation` (B5-AB-32), plus `release.review` and `release.captures` until `gamedev-asset-review` records an accepted review with captures. The release gate stays blocked until moderation reads `approved`.
 
 ## Edge cases and failure handling
 
@@ -130,7 +126,9 @@ Validation rules beyond the schema: triangle count under the class cap from `bud
 | Low-end device not available for measurement | Mark memory NOT_RUN; do not claim low-tier readiness |
 | StreamingEnabled off | `ModelLevelOfDetail` does not apply (B5-AB-30); rely on RenderFidelity and density |
 | Rig with leaf bones or 5+ influences | Reject at export check; re-export with leaf bones off (B5-AB-22) |
-| Manifest entry missing licence evidence | Validation fails; route to `gamedev-assets` |
+| Manifest entry missing licence evidence | Warning `license.proof` in development mode, error with `--release`; route to `gamedev-assets` now, not at the gate |
+| Validator reports a texture above 1024 px as a warning | The platform limit is qualified (B5-AB-07): confirm in Studio that the detail shows, or reduce it; record the outcome in the review |
+| Recorded numbers do not match the file | The validator cannot detect it; the reproducibility check (step 6) and the reviewer's import are the control |
 
 ## Anti-patterns
 
@@ -153,13 +151,13 @@ Validation rules beyond the schema: triangle count under the class cap from `bud
 ## Acceptance criteria
 
 - `budgets.json` exists, names the lowest tier and is approved by the owner.
-- Every asset in the build has a manifest entry that passes schema and rule validation.
+- Every asset in the build has a manifest entry, and `validate_asset_manifest.py` reports 0 errors in development mode; release candidates report 0 errors with `--release`.
 - One re-export per batch reproduces triangle count and bounds exactly.
 - No asset in a release candidate is `pending` or `rejected`.
 
 ## Evidence required
 
-- **Static:** `budgets.json`, `schema.json`, validation report, reproducibility log, rig check reports.
+- **Static:** `budgets.json`, manifest, validator output in both modes, reproducibility log, rig check reports, export check reports.
 - **Runtime:** MicroProfiler and device memory captures of the busiest view. NOT_RUN until measured by `gamedev-performance`.
 - **Human:** owner approval of budgets and approved exceptions. NOT_RUN until signed.
 
@@ -174,4 +172,5 @@ Validation rules beyond the schema: triangle count under the class cap from `bud
 - B5-AB-22: leaf bones off. [Export requirements](https://create.roblox.com/docs/art/modeling/export-requirements)
 - B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
 - B3-18, B3-19: hardware memory and MicroProfiler. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
-- X-AB-01, X-AB-02: export settings and reproducible scripted export.
+- B5-AB-08, B5-AB-09, B5-AB-13: normal-map space and texture file formats checked by the validator. [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications)
+- X-AB-02: `bpy` names in the export check sketch (not fetched; unverified, check for your Blender version).

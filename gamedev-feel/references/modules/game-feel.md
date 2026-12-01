@@ -1,6 +1,6 @@
 # Game feel (`gamedev-game-feel`)
 
-> Maturity: draft · Parent: `gamedev-feel` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-feel` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -86,7 +86,7 @@ Jonasson and Purho (X-FE-03) and Nijman (X-FE-04) describe stacking small cues (
 | Hit-stop (freeze attacker and target animation) | 2–4 frames light, 5–8 heavy | Keep, capped at 3 frames; it is not camera motion |
 | Screen shake (camera offset) | 0.1–0.3 s, small amplitude, decays to zero | Remove. Replace with a brief flash on the target outline or a UI ring |
 | Camera punch / FOV kick | 3–6 frames | Remove. Replace with a static vignette pulse |
-| Full-screen flash | Avoid | Never; use localised highlight. Keep under three flashes per second (X-FE-10) |
+| Full-screen flash | Avoid | Never; use localised highlight. Never more than three flashes in any one-second period (X-FE-10, web standard used by analogy) |
 
 **Shared rule:** every motion cue has a static or localised substitute that carries the same information. When `GuiService.ReducedMotionEnabled` is true, use the substitute, and respond when the setting changes (B3-16). A game-level "reduce effects" toggle applies the same substitutes. Other modules link here instead of restating this rule.
 
@@ -95,11 +95,11 @@ Roblox has no documented built-in shake API on the pages checked (B5-FE-31). Sha
 ## Workflow
 
 1. **List verbs and pick three.** Output: verb list ranked by frequency.
-2. **Write the frame-data sheet.** Fill the table above for each verb. Output: sheet with every value marked heuristic and a version number.
+2. **Write the frame-data sheet.** Fill the table above for each verb using the [frame-data sheet template](../../templates/frame-data-sheet.md). Output: sheet with every value marked heuristic and a version number.
 3. **Write the latency trace.** For each verb, state what the player sees at input, at server send, at reply, at timeout. Output: cue timeline (input, acknowledgement, outcome, recovery), matching step 1 of the parent [SKILL](../../SKILL.md).
 4. **Agree the prediction contract.** With `gamedev-networking`, list what the client may show before confirmation and how it rolls back. Output: prediction table (predicted cue, confirm cue, reject cue, timeout).
 5. **Prototype one verb.** Implement only presentation in the sandbox. Output: build with a toggle between baseline and variant.
-6. **Run the A/B protocol** below. Output: comparison record.
+6. **Run the A/B protocol** below with the [A/B capture protocol template](../../templates/ab-capture-protocol.md). Output: comparison record.
 7. **Freeze or iterate.** Increment the sheet version. Output: sheet diff with evidence link.
 
 ### A/B comparison protocol
@@ -135,7 +135,7 @@ Result: static design complete; runtime capture NOT_RUN; human comparison NOT_RU
 
 ## Edge cases and failure handling
 
-- **Low FPS (≤30).** Frame budgets expressed in frames halve in wall time. Store tuning in seconds, derive frames at 60 for discussion only.
+- **Low FPS (≤30).** A budget counted in frames doubles in wall time at 30 fps (2 frames is ~33 ms at 60 fps but ~67 ms at 30 fps). Store tuning in seconds, derive frames at 60 for discussion only.
 - **High latency (≥250 ms round trip).** Acknowledgement stays local; outcome cues wait. Add a pending state if the reply exceeds the heuristic threshold so the player does not press again.
 - **Rejected prediction.** Reverse the predicted cue within 6 frames (heuristic) and play the reject cue; never leave a predicted reward visible.
 - **Respawn mid-action.** Clear buffered inputs and coyote timers on character removal.

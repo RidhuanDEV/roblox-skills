@@ -1,6 +1,6 @@
 # Inventory systems (`gamedev-inventory`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -61,6 +61,7 @@ Choose stacks for anything interchangeable; unique instances only when per-item 
 - Client intent arrives over a `RemoteEvent`, sender identified by the engine (B5-EN-27); validate per [01-remotes-and-authority](../../../gamedev-security/references/01-remotes-and-authority.md). The client sends slot numbers or uids, never counts to add.
 - Equipped visuals created from a model in `ServerStorage` are destroyed on unequip; `Instance:Destroy` disconnects their connections (B5-EN-30). Rebuild equipped visuals on `CharacterAdded` (B5-EN-23): the record stays `Equipped` across respawn.
 - Cross-player transfers are not atomic (B4-06); use the escrow protocol in [trades](../../../gamedev-security/references/02-purchases-and-economy.md#trades-and-gifts-between-two-players).
+- Full equip state machine with the five invariants, idempotent equip/unequip and injected visuals: [inventory_equip.luau](../../examples/inventory_equip.luau) (reference sketch — not run).
 
 Reference sketch — not run (pure stack add with capacity, all-or-nothing):
 
@@ -93,7 +94,7 @@ local function add(bag: Bag, stackMax: { [string]: number }, id: string, count: 
 	end
 	local freeSlots = bag.capacity - #bag.stacks
 	while remaining > 0 do
-		if freeSlots == 0 then
+		if freeSlots <= 0 then -- `<=` also stops a record that is already over capacity
 			return "full" -- nothing was changed
 		end
 		local put = math.min(max, remaining)
@@ -124,9 +125,9 @@ Start: 19 slots used; stacks include `Log ×3` and `Plank ×97`.
 1. Craft request (recipe `Plank`). Server checks: recipe exists, `Log ≥ 2`. Plan: remove 2 Log (stack becomes 1), add 4 Plank: 2 fill the 97 stack to 99, 2 need a new slot. Free slots: 20 − 19 = 1 → fits. Commit; `markChanged`. Result: `Log ×1`, `Plank ×99`, `Plank ×2`, 20/20 slots.
 2. Second craft: `Log ×1` < 2 → `"missing_items"`, no change.
 3. Player picks up 5 Planks (loot): stack `Plank ×2` → 7, fits without a new slot.
-4. Player buys a 60-Log bundle via developer product: needs 2 new slots (50 + 10), 0 free → the receipt handler must not grant partially. Per the security purchase rules it returns `NotProcessedYet` or credits a server mailbox, decided in an ADR before release; never a silent loss.
+4. Player buys a 60-Log bundle via developer product: 49 top up the `Log ×1` stack to 50, and the remaining 11 need one new slot; 0 free → `"full"`, nothing changed. The receipt handler must not grant partially. Per the security purchase rules it returns `NotProcessedYet` or credits a server mailbox, decided in an ADR before release; never a silent loss. A mailbox entry lives in the same player record as the `PurchaseId`, so grant and record still travel in one write ([02-purchases-and-economy](../../../gamedev-security/references/02-purchases-and-economy.md#developer-products)).
 
-Equip (a Saw, unique uid `s1`): request equip → `Stored → Equipping` (record marks slot pending), server clones the tool model and parents it to the character → `Equipped`. If the character is missing (died between request and apply), rollback `Equipping → Stored` and reply with the current state.
+Equip (a Saw, unique uid `s1`): request equip → checks pass (owned, equippable, slot free, no transition pending) → the record sets `equipped.Hand = "s1"` and calls `markChanged` without yielding; the slot enters `Equipping` in the server's per-session table (transition states are never saved) → server clones the tool model and parents it to the character → `Equipped`. If the character is missing (died between request and apply), the record stays equipped and the visual is built on the next `CharacterAdded`. If the visual cannot be built at all (model missing from `ServerStorage`), the record change is rolled back without yielding, `Equipping → Stored`, and the reply carries the current state.
 
 ## Edge cases and failure handling
 

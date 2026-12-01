@@ -1,6 +1,6 @@
 # Controls (`gamedev-controls`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -36,7 +36,7 @@ Rule: pick one binding system per project for gameplay actions; use `UserInputSe
 | Move | Default thumbstick | WASD | Left stick | — | No (platform) |
 | Jump | Default jump button | Space | ButtonA | — | No |
 | Primary action | Button right of jump | Left click | ButtonR2 | Optional | Yes |
-| Interact | Tap prompt | E | Prompt key (e.g. ButtonX) | Per prompt | Yes |
+| Interact | Tap prompt | E | The prompt's `GamepadKeyCode` (project choice; the default is not in an F2 row) | Per prompt | Yes |
 | Inventory | HUD button | Tab / I | ButtonY | No | Yes |
 | Back / close | Close button | Esc | ButtonB | No | No |
 
@@ -50,8 +50,8 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 2. **API decision.** Output: decision record with rejected option.
 3. **Context map.** Which actions exist on foot, in vehicles, in menus, in dialogue; which contexts block others. Output: context table with priorities.
 4. **Touch layout.** Place buttons over a gameplay screenshot on the smallest phone. Output: annotated screenshot with zones.
-5. **Glyph set.** Icons for each action per device. Output: glyph table; every label, prompt and tooltip uses it (B5-UX-26).
-6. **Hot-switch test.** Switch device mid-play and mid-hold. Output: test log.
+5. **Glyph set.** Icons for each action per device, sized from the icon rows of the [HUD token sheet](../../templates/hud-token-sheet.md). Output: glyph table; every label, prompt and tooltip uses it (B5-UX-26).
+6. **Hot-switch test.** Switch device mid-play and mid-hold; record the input map and focus order in each [screen spec](../../templates/screen-spec.md). Output: test log.
 7. **Stuck-input test.** Run the scenarios below. Output: test log.
 8. **Rebinding (if in scope).** Output: settings screen spec with conflict handling and reset to defaults.
 
@@ -66,12 +66,12 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 
 ## Worked example
 
-**Simulator: auto-collect tool plus sell, phone landscape, keyboard, gamepad.**
+**Simulator: auto-collect tool plus sell, phone landscape, keyboard, gamepad.** Illustrative design; not built or run.
 
 - Actions: Collect (hold), Sell (prompt at counter), Shop (HUD), Rebirth (menu only).
 - API: `ContextActionService` already used by the project's tools, so kept; Input Action System rejected to avoid two binding systems.
 - Collect: touch button 15% left of jump, keyboard left mouse, gamepad R2; bound on tool equip, unbound on unequip.
-- `PreferredInput` changes from Touch to Gamepad when the player pairs a controller: touch buttons hide, glyphs switch from "Tap" to the R2 icon within one frame of the change event, HUD layout does not move.
+- `PreferredInput` changes from Touch to Gamepad when the player pairs a controller: the game hides its custom touch buttons (this is game code, not documented engine behaviour), glyphs switch from "Tap" to the R2 icon within one frame of the change event, HUD layout does not move.
 - Stuck test: hold R2 to collect, open the shop with Y (menu context sinks R2). On close, collecting does not resume until R2 is pressed again.
 - Result: Studio emulator pass is NOT_RUN until executed; real-phone thumb reach is not measured until a playtest.
 

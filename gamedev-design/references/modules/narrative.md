@@ -1,6 +1,6 @@
 # Narrative design (`gamedev-narrative`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -102,10 +102,10 @@ Rules for localization-ready text (*craft heuristics*; the Roblox localization o
 |---|---|---|---|
 | B1 Arrival | First spawn | Environmental: dark lighthouse visible, wrecked dock | `story.beat = 1` |
 | B2 Keeper | 5th delivery | NPC line (2 lines max) | `story.beat = 2` |
-| B3 Choice | Keeper asks for oil or a song sheet | Two delivery options | `story.lightChoice = "oil" or "song"` |
+| B3 Choice | Keeper asks for oil or a song sheet | Two delivery options | `story.beat = 3` and `story.lightChoice = "oil" or "song"` (one write) |
 | B4 Merge | Either delivery completed | Lighthouse relights; colour differs by choice (warm vs blue) | `story.beat = 4` |
 
-State table for `gamedev-data`: `story.beat` (int, default 1), `story.lightChoice` (nil/"oil"/"song"). Rejoin at B3 with no choice made: show the choice again. Rejoin after choice, before delivery: keep choice, resume delivery. B4 relight is a world presentation per player; in a shared server, other players see their own state (decision recorded: per-player view, because shared relight would override others' story).
+State table for `gamedev-data`: `story.beat` (int, default 1), `story.lightChoice` (nil/"oil"/"song"). Rejoin with `story.beat = 2` (keeper met, no choice saved): show the choice again. Rejoin with `story.beat = 3`: keep the saved choice, resume its delivery. Beat and choice are saved together, so a saved choice without its beat cannot occur. B4 relight is a world presentation per player; in a shared server, other players see their own state (decision recorded: per-player view, because shared relight would override others' story).
 
 ## Edge cases and failure handling
 

@@ -1,6 +1,6 @@
 # Polish (`gamedev-polish`)
 
-> Maturity: draft · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-feel` · Phases: R3-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -92,7 +92,7 @@ Rejected alternative: "polish until it feels done". It has no end and no evidenc
 
 ### Before/after capture protocol (shared)
 
-Other modules link here instead of restating it.
+Other modules link here instead of restating it. A fill-in version is the [A/B capture protocol template](../../templates/ab-capture-protocol.md).
 
 | Field | Record |
 |---|---|
@@ -123,7 +123,7 @@ Not engine-specific beyond the testing tools: the polish pass is a process. Use 
 
 ## Worked example
 
-**Obby polish pass, 3-day time box.**
+**Obby polish pass, 3-day time box.** Illustrative scores, not measured data.
 
 | # | Item | F | S | Score | Fix | Owner |
 |---|---|---|---|---|---|---|

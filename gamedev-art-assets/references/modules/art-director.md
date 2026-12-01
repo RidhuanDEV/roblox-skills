@@ -1,6 +1,6 @@
 # Art director (`gamedev-art-director`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R1-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R1-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -34,7 +34,7 @@ Ask the owner when missing: "Which three words should a player use to describe h
 
 ## Decision framework
 
-**Style axis.** Choose one primary position and record the rejected ones.
+**Style axis.** Choose one primary position and record the rejected ones. Strengths and costs below are *craft heuristics*, not measured on Roblox.
 
 | Option | Strength | Cost on Roblox | Choose when |
 |---|---|---|---|
@@ -56,8 +56,8 @@ Ask the owner when missing: "Which three words should a player use to describe h
 ## Workflow
 
 1. **Collect the brief.** Output: one-page brief with pillars (from creative director), devices, rating target, read hierarchy.
-2. **Build the reference board.** Output: board with each image tagged *mood*, *shape*, *material* or *lighting*, plus source and the specific quality borrowed. Apply the ethics rules below.
-3. **Draft the art bible** using the template below. Output: `art-bible.md` (or the project's doc tool) at version 0.1.
+2. **Build the reference board.** Output: board with each image tagged *mood*, *shape*, *material* or *lighting*, plus source and the specific quality borrowed. Apply the reference-board ethics rules above.
+3. **Draft the art bible** from the fill-in [style bible template](../../templates/style-bible.md); the table below summarises its sections. Output: `art-bible.md` (or the project's doc tool) at version 0.1.
 4. **Commission one style target.** Hand the bible to `gamedev-concept-art` for a key frame and to `gamedev-world` for one dressed greybox room. Output: style-target capture at spawn, decision point and hazard.
 5. **Grayscale and colour-vision check** on the style target. Output: grayscale capture and a simulated deuteranopia/protanopia capture with pass/fail per read-hierarchy rank.
 6. **Owner review (G0 for direction, G2 for the vertical slice).** Output: decision record: approved, changes, or rejected, with the bible version.

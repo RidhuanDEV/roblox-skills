@@ -1,6 +1,6 @@
 # Game designer (`gamedev-designer`)
 
-> Maturity: draft · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-design` · Phases: R1-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -79,9 +79,9 @@ Every loop is a hypothesis: "Players in <audience> on <device> will <observable 
 1. **Pillars** — write 3 experience pillars, each a sentence the team can say "no" with. Output: pillars block in the one-page GDD.
 2. **Representative session** — describe one session minute by minute: arrive, first goal, first success, first choice, peak, exit hook. Output: session arc table.
 3. **Core loop** — fill the loop table with success, failure and recovery for each step. Output: loop table.
-4. **One-page GDD** — complete the template below. Output: `GDD.md` one page.
+4. **One-page GDD** — complete [one-page-gdd.md](../../templates/one-page-gdd.md). Output: `GDD.md` one page.
 5. **Smallest playable loop** — cut until one cycle can be played with placeholders in R2 (Roblox recommends fast, partial prototypes and paper prototyping first, B5-DA-08). Output: prototype scope list.
-6. **Falsification plan** — write the hypothesis, the measure, the pass bar agreed with the owner, and the disproving result. Output: hypothesis card.
+6. **Falsification plan** — write the hypothesis, the measure, the pass bar agreed with the owner, and the disproving result. Output: hypothesis card ([design-hypothesis-card.md](../../templates/design-hypothesis-card.md)).
 7. **Feature design specs** — one spec per system using the template below. Output: spec files handed to engineering.
 8. **Playtest and revise** — observe, record behaviour separately from opinions, revise one variable at a time. Output: playtest log and revision note.
 
@@ -99,23 +99,7 @@ Minute bands are a *heuristic* starting frame; set real bands from the prototype
 
 ### One-page GDD template
 
-```markdown
-# <Working title> — one-page GDD (v<n>, <date>)
-Owner: <name> · Phase: R<n> · Gate target: G<n>
-Fantasy (one sentence):
-Pillars: 1) … 2) … 3) …
-Audience / age band / content rating target:
-Devices (priority order):
-Core loop: goal → choice → outcome → feedback → next goal (one line each)
-Progression engine: what changes between loops
-Social layer: solo / co-op / shared space / competitive
-Session arc: (table link)
-Monetization limits: none | listed items, approved by owner
-Non-goals:
-Hypothesis: Players … will … because …
-Falsified if:
-Open decisions: (owner, due date)
-```
+Fill in [one-page-gdd.md](../../templates/one-page-gdd.md): fantasy, pillars, audience and rating target, devices, core loop, progression engine, social layer, session arc, monetization limits, non-goals, hypothesis, falsification and open decisions. A field that cannot be filled is an open decision with an owner and a date, not a guess.
 
 ### Feature design spec template
 
@@ -148,20 +132,22 @@ Platform rules that touch design and must be routed: once-only rewards and purch
 
 - Pillars: *Every trip is short*, *The island rewards knowing it*, *No one loses progress*.
 - Target aesthetics: Discovery, Submission.
-- Loop: goal = parcel with destination icon → choice = road (safe, 40 s) or cliff shortcut (risky, 25 s, can drop parcel) → outcome = delivered or dropped (respawn at depot with parcel, no loss) → feedback = coin pop + map reveals one tile → next goal = new parcel.
+- Loop: goal = parcel with destination icon → choice = road (safe, 40 s) or cliff shortcut (risky, 25 s, can drop parcel; times are design values) → outcome = delivered or dropped (respawn at depot with parcel, no loss) → feedback = coin pop + map reveals one tile → next goal = new parcel.
 - Hypothesis: "Phone players aged 9-12 will try the shortcut by their third trip because the cliff route is visible from the depot."
 - Falsified if: fewer than 3 of 6 observed testers try the shortcut by trip 3, or 2 or more testers cannot name the delivery goal after trip 1. (Sample of 6 and the thresholds are the owner's pass bar, not a statistic.)
-- Result after first test: 2/6 tried the shortcut; 4 testers never looked up from the road. Revision: move the cliff landmark into the default camera view at the depot (handoff to `gamedev-level-design`), retest with 6 new testers. Shortcut not added to the economy until the loop passes.
+- Result after first test (illustrative, to show the revision step; not a real session): 2/6 tried the shortcut; 4 testers never looked up from the road. Revision: move the cliff landmark into the default camera view at the depot (handoff to `gamedev-level-design`), retest with 6 new testers. Shortcut not added to the economy until the loop passes.
 
-### Genre playbook notes (patterns only; never copy a specific game)
+### Genre playbooks (patterns only; never copy a specific game)
 
-| Genre | Loop risk to test first | Design lever |
-|---|---|---|
-| Obby | Difficulty spikes cause exits | Checkpoint spacing, one new skill per section, visible next platform |
-| Tycoon/simulator | Waiting with nothing to decide | Insert a choice each upgrade tier; offline/idle states explicit |
-| Action RPG | Encounter content cost | One enemy type, three variations, before more types |
-| Social/roleplay | Nothing to do alone or in an empty server | Solo-meaningful role tasks; props that invite interaction |
-| Puzzle | One solution, stuck players leave | Hint ladder, optional skip with no reward |
+Every value below is a *heuristic* starting frame from general practice, not a Roblox rule or a measurement. Replace it with the project's own playtest results.
+
+| Genre | Core loop | Session arc | Key risks | First-session milestone (observable) |
+|---|---|---|---|---|
+| Obby | Read the next obstacle → attempt → fall or clear → checkpoint → next obstacle | Short stages with a checkpoint after each; a visible next stage at exit | Difficulty spikes cause exits; touch precision; content consumed faster than built | Clears the first checkpoint unaided and attempts the second section |
+| Tycoon / simulator | Collect → buy or upgrade → income or capacity rises → collect more | Quick first purchase, then a choice per upgrade tier; a goal visible at exit | Waiting with nothing to decide; inflation after the last tier (`gamedev-economy`); late prices shown too early | Makes the first purchase and states what the next one is for |
+| Action RPG | Take on an encounter → defeat or retreat → loot or XP → stronger build → harder encounter | One short expedition per session with a return to a safe hub | Encounter content cost; gear inflation; unreadable telegraphs on touch | Completes one encounter and equips or uses its reward |
+| Social / roleplay | Pick a role → do a role task or interact → others react → new status or prop | No fixed end; short role tasks that also work alone | Empty or hostile servers; nothing to do alone; moderation load and unfiltered text (route to `gamedev-security`) | Chooses a role and completes one role task without another player's help |
+| Puzzle | Observe → form a hypothesis → act → see the result → next room | One to three rooms per session with a save point between rooms | Single solution with no hint, so stuck players leave; text-heavy clues | Solves the first room with at most one hint |
 
 ## Edge cases and failure handling
 

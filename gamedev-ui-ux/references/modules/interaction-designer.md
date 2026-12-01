@@ -1,6 +1,6 @@
 # Interaction design (`gamedev-interaction-designer`)
 
-> Maturity: draft · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-ui-ux` · Phases: R2-R6 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -25,7 +25,7 @@ Does not own: visual tokens and screen layouts (`gamedev-ui`), device bindings a
 | Free, reversible | Equip, sort, toggle setting | Act immediately, show result, allow reversal | Confirm dialog: adds friction for no safety |
 | Spends soft currency | Buy a sword for 500 coins | One confirm step showing cost, balance after, and item; or hold-to-buy | Single tap buy: accidental spends on touch |
 | Spends Robux | Developer product | Roblox's purchase prompt is the confirm; do not add a second dialog that mimics it | Custom fake confirm styled like the platform's |
-| Consumes or destroys | Sell, delete, rebirth, reset stats | Confirm naming what is lost, plus undo window where the design allows (e.g. 10 s "Undo sell") | Confirm with generic "Are you sure?" |
+| Consumes or destroys | Sell, delete, rebirth, reset stats | Confirm naming what is lost, plus undo window where the design allows (e.g. 10 s "Undo sell", heuristic) | Confirm with generic "Are you sure?" |
 | Irreversible and large | Rebirth that resets progress | Two-step: explain consequences screen, then hold-to-confirm | Single dialog with default focus on Confirm |
 
 **Modal vs non-modal:**
@@ -52,7 +52,7 @@ In multiplayer the world does not stop. A modal over an active threat is a desig
 
 1. **Task inventory.** List tasks with frequency, pressure and risk class. Output: task table.
 2. **Flow per task.** Entry points, steps, exits, and every failure branch. Output: flow diagram (Mermaid or sketch).
-3. **State machine per screen.** States, events, transitions, and what back/cancel does in each. Output: state table (template below).
+3. **State machine per screen.** States, events, transitions, and what back/cancel does in each. Output: state table (template below), recorded in the screen's [screen spec](../../templates/screen-spec.md).
 4. **Affordance and feedback spec.** For each control: how it looks interactive, what happens on press, on success, on failure, and within what time. Output: feedback table.
 5. **Error prevention review.** Disable or explain impossible actions before the tap; separate destructive buttons from frequent ones. Output: list of prevented errors.
 6. **Recovery review.** Every destructive or spending action mapped to a row of the recoverability table. Output: recovery matrix.
@@ -75,7 +75,7 @@ Rules: the client never shows Granted before the server confirms; a double tap i
 ## Roblox implementation
 
 - `ProximityPrompt` configuration: `ActionText` and `ObjectText` name the action and the object; `KeyboardKeyCode` and `GamepadKeyCode` set the keys; `HoldDuration` sets hold; `MaxActivationDistance` sets range; `RequiresLineOfSight` defaults to true; touch players can tap the prompt directly (B5-UX-30).
-- Only one prompt per keycode shows at a time, chosen by camera direction (B5-UX-30): in crowded areas give conflicting prompts different keys or spread them out.
+- Only one prompt per keycode shows at a time (B5-UX-30); which one wins is not stated in the F2 row, so test it: in crowded areas give conflicting prompts different keys or spread them out.
 - `Triggered` passes the triggering player (B5-UX-31). The reference does not say where it fires; samples use it on both sides. Treat every effect with value (grant, spend, teleport) as a server decision and validate distance and state on the server (B1 claim 9; `gamedev-security`).
 - `Style` Custom lets the client draw its own prompt UI (B5-UX-31 sample); keep the input glyph correct per device (`gamedev-controls`).
 - Disable a prompt (`Enabled = false`) when the action is unavailable, as the seat sample does when occupied (B5-UX-31), or show why it is unavailable.
@@ -83,10 +83,10 @@ Rules: the client never shows Granted before the server confirms; a double tap i
 
 ## Worked example
 
-**Simulator "Sell backpack" at a world counter, phone and gamepad.**
+**Simulator "Sell backpack" at a world counter, phone and gamepad.** Illustrative design; not built or tested.
 
 - Prompt: `ObjectText` "Sell Counter", `ActionText` "Sell 340 coins of ore", `HoldDuration` 0.5 s (cost: items lost), range 10 studs.
-- Flow: walk up → prompt shows with E / ButtonX / tap glyph → hold → server validates distance and backpack contents → grants coins → toast "+340 coins" and backpack bar empties.
+- Flow: walk up → prompt shows with the configured `KeyboardKeyCode` / `GamepadKeyCode` glyph or a tap target → hold → server validates distance and backpack contents → grants coins → toast "+340 coins" and backpack bar empties.
 - Prevention: backpack empty → prompt text "Backpack empty" and `Enabled = false`, so no zero-coin sale.
 - Recovery: rare items (rarity ≥ epic) are excluded from bulk sell by default; a separate screen sells them with a confirm naming each item.
 - Failure: server rejects (moved out of range) → toast "Move closer to sell" and nothing lost.

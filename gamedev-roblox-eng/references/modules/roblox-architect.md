@@ -1,6 +1,6 @@
 # Roblox architecture (`gamedev-roblox-architect`)
 
-> Maturity: draft · Parent: `gamedev-roblox-eng` · Phases: R0-R5 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-roblox-eng` · Phases: R0-R5 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -53,12 +53,12 @@ Rojo deletes instances it does not know about when `$ignoreUnknownInstances` is 
 |---|---|---|
 | Small interactive model whose parts must arrive together (door, lever, NPC rig) | Atomic | Client waits for the model only, not each child |
 | Content needed everywhere for the whole session (lobby UI anchors) | Persistent, sparingly | Never streams out; costs memory on every device |
-| Per-player content (a player's own plot) | PersistentPerPlayer | Persistent for listed players, Atomic for others |
+| Per-player content (a player's own plot) | PersistentPerPlayer | The mode exists (B5-EN-19); its per-player behaviour is not in an F2 row, so confirm it in a two-client playtest before relying on it |
 | Scenery | Nonatomic (default) | Streams by distance |
 
 Streamed-out instances are parented to nil, not destroyed, and local-only changes can be lost (B5-EN-18). Client code must tolerate content coming and going (B1-10). Before a teleport-like move within the place, the server can call `Player:RequestStreamAroundAsync` for the destination (B5-EN-21).
 
-**6. Architecture decision record (ADR).** Use Nygard's structure (X-EN-12), one Markdown file per decision, numbered, never edited after acceptance (superseded instead):
+**6. Architecture decision record (ADR).** Use Nygard's structure (X-EN-12), one Markdown file per decision, numbered, never edited after acceptance (superseded instead). Full template: [architecture-decision-record.md](../../templates/architecture-decision-record.md). Minimum shape:
 
 ```markdown
 # ADR-003: Inventory is owned by InventoryService on the server
@@ -95,7 +95,7 @@ Non-combat: a delivery game. Players drive vans to drop off parcels for coins; o
 |---|---|---|---|
 | Coins, van unlocks | `PlayerData` session | Yes | Attribute on Player, set by server |
 | Active delivery (parcel id, destination id, deadline) | `DeliveryService` | No | RemoteEvent `DeliveryUpdated` |
-| Van physics | Client owner while driving (B5-EN-13) | No | Engine |
+| Van physics | Engine-assigned, typically the driver's client (B5-EN-13); designed as client-owned | No | Engine |
 | Drop-off zones | Studio-authored models in `Workspace/DropZones`, Atomic | n/a | Streamed |
 | Route arrow, minimap | Client | No | n/a |
 

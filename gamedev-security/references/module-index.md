@@ -6,7 +6,7 @@ anti-patterns, handoffs, acceptance criteria, evidence and sources.
 
 | Competency | Module | Maturity | Phases | Load when |
 |---|---|---|---|---|
-| `gamedev-security` | [security](modules/security.md) | draft | R0-R8 | exploits, remote validation, receipts, threat model · *keamanan, exploit, anti-cheat* |
+| `gamedev-security` | [security](modules/security.md) | reviewed | R0-R8 | exploits, remote validation, receipts, threat model · *keamanan, exploit, anti-cheat* |
 
 Maturity: `draft` = written to the contract, not yet independently reviewed; `reviewed` = independent review passed;
 `verified-artifact` = the module's runtime or human evidence was actually produced.

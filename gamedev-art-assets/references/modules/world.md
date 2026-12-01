@@ -1,6 +1,6 @@
 # World building (`gamedev-world`)
 
-> Maturity: draft · Parent: `gamedev-art-assets` · Phases: R2-R5 · Last reviewed: 2026-12-01
+> Maturity: reviewed · Parent: `gamedev-art-assets` · Phases: R2-R5 · Last reviewed: 2026-12-03
 
 ## Purpose and boundary
 
@@ -62,7 +62,7 @@ Rule: a surface whose dimensions are a gameplay metric stays a part or a mesh wi
 5. **Metrics regression check.** Walk the route, jump every gap, check spawns and checkpoints, compare against the sheet. Output: metrics check log.
 6. **Landmarks and storytelling pass.** Output: landmark captures from 3 positions; story-prop list per zone.
 7. **Streaming composition.** Group decor into Models by layout area; choose ModelStreamingMode per model (B5-AA-25); set LevelOfDetail on landmarks (B5-AA-27). Output: streaming map (model → mode, reason).
-8. **Package and reuse.** Publish stable kit pieces as packages where the team reuses them (B5-AA-33). Output: package list with owner account.
+8. **Package and reuse.** Publish stable kit pieces as packages where the team reuses them (B5-AA-33). Publishing a package uploads to Roblox, so it needs an owner approval naming the owning group or user through `gamedev-assets`; package ownership cannot be transferred later. Output: package list with owner account and approval record.
 9. **Zone roll-out.** Repeat 4-7 per zone. Output: zone sign-off sheet.
 
 ## Roblox implementation
@@ -126,6 +126,7 @@ Obby variant: same workflow for a 30-stage obby; every platform is a part with i
 | `gamedev-roblox-architect` / `gamedev-networking` | Streaming map with mode choices |
 | `gamedev-performance` | Instance counts and dense-view capture positions |
 | `gamedev-asset-review` | Acquired kits and packages with owners |
+| `gamedev-assets` | Package publish requests naming the owning group or user, for upload approval |
 
 ## Acceptance criteria
 
