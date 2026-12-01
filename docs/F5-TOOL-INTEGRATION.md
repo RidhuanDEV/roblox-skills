@@ -21,6 +21,12 @@ The CLI opened a disposable local `.rbxlx` file in Edit mode. Studio MCP identif
 
 The Windows automation connection failed and the Studio MCP action list contained no native Script Sync control. Native watches and conflict resolution remain **NOT RUN**. Rojo live sync remains **NOT RUN**. The separate Studio-first F8 pilot kept Script Sync and Rojo inactive. SHA-256 checks matched its recorded R0, R2, and R3 artifacts. [Studio CLI](https://create.roblox.com/docs/studio/cli) · [Native Script Sync](https://create.roblox.com/docs/scripting/sync) · [Rojo](https://create.roblox.com/docs/projects/rojo)
 
+## Rojo CLI build and rollback
+
+The approved sandbox used the official Rojo v7.7.1 Windows x64 release. GitHub verified the ZIP against the release attestation. The ZIP and `rojo.exe` SHA-256 values matched the audited artifact before execution. [Rojo v7.7.1 release](https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1)
+
+`rojo build` emitted a local place containing a single `SyncProbe` ModuleScript. `rojo sourcemap` mapped the script to its source file under `ReplicatedStorage/F5Owned`. After replacing `F5_ORIGINAL` with `F5_UPDATED`, a rebuild contained the new value. Restoring the original source and rebuilding produced a byte-identical place with SHA-256 `c15ae96fcdad51c41413f31e9308058f4e8eb1ea8c99508eaf2371268c49d9d7`. The temporary workspace was removed. The probe used the CLI build path. Native Script Sync and Rojo live sync in Studio remain **NOT RUN**.
+
 ## Blender MCP write and rollback
 
 The isolated test used Blender 4.5.17 LTS and the previously audited `mcp-for-blender` 2.4.0 add-on. The add-on hash matched before startup. Blender ran with factory startup and offline mode in a disposable profile, with a task-owned loopback listener and an ephemeral stdio MCP server.
