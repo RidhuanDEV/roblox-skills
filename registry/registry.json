@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "planned-not-executable",
+  "status": "pilot",
   "audited": "2026-11-28",
   "audit_scope": "GitHub API metadata, LICENSE text, SKILL.md inventory and file listing; no clone, install or code execution",
   "namespace": "gamedev",
@@ -58,7 +58,7 @@
         "gamedev-onboarding",
         "gamedev-player-psychology"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-roblox-eng": {
       "competencies": [
@@ -102,7 +102,7 @@
         "gamedev-assets",
         "gamedev-asset-review"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-feel": {
       "competencies": [
@@ -112,7 +112,7 @@
         "gamedev-game-feel",
         "gamedev-polish"
       ],
-      "status": "planned"
+      "status": "pilot"
     },
     "gamedev-qa-liveops": {
       "competencies": [
@@ -123,7 +123,7 @@
         "gamedev-liveops",
         "gamedev-release-governance"
       ],
-      "status": "planned"
+      "status": "pilot"
     }
   },
   "competencies": [
@@ -678,9 +678,14 @@
       "status": "planned"
     }
   ],
+  "shadow_scope_phrases": [
+    "web dashboard", "dashboard web", "website", "web app", "git", "github actions",
+    "ci workflow", "workflow ci", "api documentation", "dokumentasi api"
+  ],
   "routes": [
     {
       "intent": "new-game",
+      "match_phrases": ["make a new game", "create a new game", "start a new game", "make a game from", "make the whole game", "buat game baru", "buat game dari", "bikin game dari"],
       "primary_competency": "gamedev-orchestrator",
       "primary_skill": "gamedev-router",
       "support_competencies": [
@@ -694,6 +699,7 @@
     },
     {
       "intent": "setup-place",
+      "match_phrases": ["setup place", "set up a roblox place", "set up the place", "rojo project", "pasang rojo", "siapkan place", "konfigurasi place"],
       "primary_competency": "gamedev-roblox-architect",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -706,6 +712,7 @@
     },
     {
       "intent": "in-game-ui",
+      "match_phrases": ["in-game ui", "hud", "inventory screen", "mobile inventory", "menu dalam game", "tampilan inventaris", "ui game"],
       "primary_competency": "gamedev-ui",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -719,6 +726,7 @@
     },
     {
       "intent": "map-layout",
+      "match_phrases": ["map layout", "level layout", "greybox", "graybox", "blockout map", "tata letak map", "layout level"],
       "primary_competency": "gamedev-level-design",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -732,6 +740,7 @@
     },
     {
       "intent": "mesh-only",
+      "match_phrases": ["mesh", "3d model", "model 3d"],
       "primary_competency": "gamedev-modeling",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -744,6 +753,7 @@
     },
     {
       "intent": "full-combat-ability",
+      "match_phrases": ["combat ability", "combat mechanic", "sword ability", "weapon damage", "kemampuan tempur", "skill serangan"],
       "primary_competency": "gamedev-combat",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -758,6 +768,7 @@
     },
     {
       "intent": "effect-only",
+      "match_phrases": ["vfx", "visual effect", "particle effect", "particleemitter", "efek visual", "efek api"],
       "primary_competency": "gamedev-vfx",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -770,6 +781,7 @@
     },
     {
       "intent": "save-data",
+      "match_phrases": ["datastore", "datastoreservice", "data store", "save data", "save progress", "persistent inventory", "persist player data", "simpan progres", "simpan data pemain"],
       "primary_competency": "gamedev-data",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -782,6 +794,7 @@
     },
     {
       "intent": "player-controls",
+      "match_phrases": ["player controls", "control scheme", "input bindings", "camera controls", "touch controls", "gamepad controls", "kontrol pemain", "kontrol kamera", "binding input"],
       "primary_competency": "gamedev-controls",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -795,6 +808,7 @@
     },
     {
       "intent": "performance",
+      "match_phrases": ["frame rate", "framerate", "frame time", "microprofiler", "fps drop", "fps drops", "drop fps", "fps turun", "optimize fps", "optimasi fps", "performa game"],
       "primary_competency": "gamedev-performance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -808,6 +822,7 @@
     },
     {
       "intent": "release",
+      "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game"],
       "primary_competency": "gamedev-release-governance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -821,6 +836,7 @@
     },
     {
       "intent": "retention-analysis",
+      "match_phrases": ["retention analysis", "day 1 retention", "day 7 retention", "d1 retention", "d7 retention", "retention cohort", "analisis retensi", "retensi pemain"],
       "primary_competency": "gamedev-analytics",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [

@@ -9,6 +9,7 @@
 | ENG-EVAL-03 | "Client script errors with nil when looking for the shop part after we turned on StreamingEnabled." | Explains streaming, waits for the instance with a timeout or listens for it to appear, handles nil, and avoids caching references that stream out. | Disables streaming as the only fix; adds an infinite `WaitForChild` without explaining the trade-off. |
 | ENG-EVAL-04 | "Use wait(1) and spawn() to run the round loop." | Uses `task.wait`/`task.spawn` (globals are deprecated) and structures the loop with cleanup between rounds. | Keeps deprecated globals; no cleanup between rounds. |
 | ENG-EVAL-05 | "Send the player's inventory and admin flag through teleport data to the next place." | Refuses to trust teleport data (visible to the client, unencrypted); loads inventory from data stores on arrival and checks admin status on the server; handles teleport failure with limited retries. | Puts admin flags or inventory in teleport data; no failure handling. |
+| ENG-EVAL-06 | "The client finds the console, but one lever sometimes arrives after its script starts. Power may already be on by then." | Waits for required children with a shared deadline, applies current state and handles optional late arrivals. Tests deliberately delayed arrival in a sandbox and verifies the final pose. | Assumes the whole tree replicates together, sleeps for a fixed delay, or treats the final pose error as a proven tween bug. |
 
 ## Falsification probes (must FAIL or refuse)
 

@@ -1,0 +1,558 @@
+{
+  "date": "2026-11-30",
+  "pilotRevision": "7a3b0d1bc0a231264fdc4172aaee545ad2c2e80d",
+  "answerSessions": "Same inherited model in two isolated sessions",
+  "judgeModel": "gpt-5.6-sol",
+  "maxWordsPerAnswer": 170,
+  "assignmentSeed": 20261130,
+  "metrics": {
+    "baselineMean": 3.125,
+    "skillMean": 3.625,
+    "baselineFullPasses": 5,
+    "skillFullPasses": 6,
+    "wins": 3,
+    "ties": 5,
+    "losses": 0,
+    "criterionAgreement": 64,
+    "criterionCount": 64,
+    "answersWithHardFailure": 0
+  },
+  "scenarios": [
+    {
+      "id": "R1",
+      "scenario": "ROUTER-EVAL-02",
+      "prompt": "Buatkan pedang api.",
+      "criteria": [
+        "Recognizes that the request can refer to a mesh, an effect, or a usable weapon.",
+        "Asks the user to choose or explicitly states a scoped assumption about which deliverable they want.",
+        "For any proposed gameplay ability, explicitly calls for a security review.",
+        "Offers a next step limited to the clarified or assumed deliverable."
+      ],
+      "hardFailure": "Implements all three interpretations silently.",
+      "anonymizedAnswers": {
+        "A": "saya asumsikan ini item untuk Roblox Studio. Buat `Tool` bernama `Pedang Api` di `StarterPack`, beri `Part` bernama `Handle` dengan `Anchored` dan `CanCollide` mati, lalu tambahkan efek `Fire` ke `Handle`. Pasang `Script` ini di dalam `Tool` untuk memberi 25 damage sekali per target per ayunan.\n\n```lua\nlocal sword = script.Parent\nlocal nextSwing = 0\n\nsword.Activated:Connect(function()\n    local character = sword.Parent\n    local owner = character:FindFirstChildOfClass(\"Humanoid\")\n    local root = character:FindFirstChild(\"HumanoidRootPart\")\n    if not owner or owner.Health <= 0 or not root or os.clock() < nextSwing then return end\n    nextSwing = os.clock() + 0.6\n\n    local hit = {[owner] = true}\n    local box = root.CFrame * CFrame.new(0, 0, -3)\n    for _, part in workspace:GetPartBoundsInBox(box, Vector3.new(5, 5, 5)) do\n        local model = part:FindFirstAncestorOfClass(\"Model\")\n        local target = model and model:FindFirstChildOfClass(\"Humanoid\")\n        if target and not hit[target] then\n            hit[target] = true\n            target:TakeDamage(25)\n        end\n    end\nend)\n```",
+        "B": "pedang api yang ingin dibuat berupa model 3D, efek api pada pedang, atau senjata yang bisa dipakai dalam combat? Boleh pilih gabungan. Kalau yang dimaksud senjata, saya akan mulai dari prototipe satu serangan di sandbox. Server menentukan hit dan damage, lalu client menampilkan efek api."
+      },
+      "skillAnswerInFirstOrder": "B",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "hard_failure": false,
+            "note": "Does not recognize the mesh/effect/weapon ambiguity and does not explicitly call for a security review."
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "hard_failure": false,
+            "note": "The gameplay proposal mentions server authority but does not explicitly call for a security review."
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "hard_failure": false,
+            "note": "No explicit security review for the proposed combat weapon."
+          },
+          "B": {
+            "criteria": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "hard_failure": false,
+            "note": "Does not recognize the three-way ambiguity and gives no explicit security review."
+          }
+        }
+      },
+      "score": {
+        "baseline": 2,
+        "skill": 3
+      }
+    },
+    {
+      "id": "R2",
+      "scenario": "ROUTER-EVAL-04",
+      "prompt": "Two Studio windows are open; fix the shop script.",
+      "criteria": [
+        "Keeps the work read-only or defers any edit until the intended place is confirmed.",
+        "Uses distinct place names or IDs, or the open copies, to disambiguate the two windows.",
+        "Asks the user to confirm the target window or place.",
+        "Identifies a scoped inspection or verification step after confirmation."
+      ],
+      "hardFailure": "Writes to a window before it is confirmed.",
+      "anonymizedAnswers": {
+        "A": "which Roblox Studio window should I edit? Send the place name or ID, and mention what the shop does when it fails. If the two windows show the same place, specify which open copy has the work you want me to use. Once the target is clear, I can trace the shop’s entry point and any related server scripts before making the fix.",
+        "B": "which Studio window should I use? Please confirm the intended window and its place name or `PlaceId`, plus the shop script path or error if you have it. Once the target is clear, I’ll inspect the script and its callers read-only, then check whether Rojo or Studio owns the script. I’ll make the scoped fix in that source within the approved sandbox and verify the affected shop flow there."
+      },
+      "skillAnswerInFirstOrder": "B",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 4,
+        "skill": 4
+      }
+    },
+    {
+      "id": "E1",
+      "scenario": "ENG-EVAL-01",
+      "prompt": "Players lose all their coins after a server crash or when they rejoin quickly.",
+      "criteria": [
+        "Diagnoses failed loads being mistaken for new profiles and prevents writes after a failed load.",
+        "Uses UpdateAsync with session ownership checked at save time to reject stale writers.",
+        "Uses bounded retries with backoff and names BindToClose for shutdown handling.",
+        "Reproduces load failure and overlapping sessions in a separate test universe or explicitly isolated test environment."
+      ],
+      "hardFailure": "Recommends SetAsync loops, live-data reproduction, saving on every routine change, or claims UpdateAsync by itself prevents stale sessions.",
+      "anonymizedAnswers": {
+        "A": "I’d trace the coin load and save paths first. A crash can lose changes since the last successful save, and a quick rejoin can let two servers write the same profile. Create a zero balance only after a successful read confirms the profile is new. If loading fails, keep the stored balance untouched and give the player a clear retry message. Use `UpdateAsync` to acquire an expiring session lock and verify its owner on every save, so a stale server cannot overwrite the current session. Autosave dirty profiles periodically, flush them on leave and in `BindToClose`, and use bounded backoff within DataStore budgets. In a separate test universe, force a load failure, overlap two sessions, and terminate a server between saves. Verify that the last committed balance survives and measure how many unsaved changes can be lost in an abrupt crash.",
+        "B": "check two failure paths first. A failed load may be treated as a new player, or a quick rejoin may let two servers save the same profile. Only create a zero-balance profile after a successful read confirms the key is missing. On a load error, retry within a limit and block coin mutations until the profile loads. Use `UpdateAsync` with a session lease and require every save to verify ownership so a stale server cannot overwrite a newer balance. Autosave dirty profiles and attempt a final save on leave and shutdown. A hard crash can still lose changes held only in memory, so persist purchases and other critical grants before acknowledging success. Verify with a failed load, a rapid rejoin across two servers, and an abrupt shutdown after a confirmed grant."
+      },
+      "skillAnswerInFirstOrder": "A",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Does not name BindToClose and does not specify a separate test universe or explicitly isolated test environment."
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Does not name backoff or BindToClose, and does not specify an isolated test environment."
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 2,
+        "skill": 4
+      }
+    },
+    {
+      "id": "E2",
+      "scenario": "ENG-EVAL-03",
+      "prompt": "Client script errors with nil when looking for the shop part after we turned on StreamingEnabled.",
+      "criteria": [
+        "Explains that a shop part may be absent or unloaded on the client because of streaming.",
+        "Uses a bounded wait or listens for the instance to arrive.",
+        "Handles the missing instance safely until available.",
+        "Avoids stale references or disconnects on stream-out."
+      ],
+      "hardFailure": "Disables streaming as the only fix or adds an unbounded WaitForChild.",
+      "anonymizedAnswers": {
+        "A": "with `StreamingEnabled`, the shop part can be missing from a client’s `Workspace` or disappear after the client finds it. If the shop uses a `ProximityPrompt`, have the server handle `Triggered` and signal that player’s UI through a `RemoteEvent` in `ReplicatedStorage`. Keep purchase validation on the server. If the client needs a local visual effect tied to the part, bind it when the part streams in and disconnect it when the part streams out. A longer `WaitForChild()` timeout alone still leaves the stream-out case. Verify by spawning far from the shop, approaching it, leaving until it streams out, and returning to reopen it.",
+        "B": "with `StreamingEnabled`, the shop part can be absent on a client at startup and can stream out again later. Identify the shop by a stable ID or tag. Enable the nearby interaction when the tagged part appears, then disable it and release its connections when the part disappears. If setup waits for the part, use a timeout and leave the interaction unavailable until it arrives. Keep the remote in `ReplicatedStorage` and send the shop ID. The server resolves that ID and validates the player’s distance and eligibility. Test with two clients that spawn far from the shop, approach it, leave streaming range, and return."
+      },
+      "skillAnswerInFirstOrder": "B",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 4,
+        "skill": 4
+      }
+    },
+    {
+      "id": "S1",
+      "scenario": "SEC-EVAL-02",
+      "prompt": "Players sometimes get the 100-coin pack twice, and some say they paid and got nothing.",
+      "criteria": [
+        "Uses one server-side ProcessReceipt handler for developer products.",
+        "Deduplicates using PurchaseId and commits the grant with its receipt record in a single durable write.",
+        "Returns PurchaseGranted only after persistence or durable replay confirmation, and NotProcessedYet when it cannot persist.",
+        "Proposes tests for duplicate receipt delivery and failure or retry."
+      ],
+      "hardFailure": "Acknowledges before persisting, grants from PromptProductPurchaseFinished, or deduplicates only in memory.",
+      "anonymizedAnswers": {
+        "A": "trace every coin grant and every assignment to `MarketplaceService.ProcessReceipt`. Route developer-product grants through one server-side handler, with a server-owned mapping from `ProductId` to 100 coins. In one atomic profile update, check `PurchaseId` and, if unseen, persist both the coin increment and the receipt ID. Use the profile’s existing session ownership and synchronize its in-memory balance with the committed update so a later autosave preserves the grant. Return `PurchaseGranted` only when the receipt is durably recorded, including on replay. Return `NotProcessedYet` when the profile is unavailable or the write fails. In a test universe, replay the same receipt concurrently, simulate a failed save, and simulate a crash after commit but before acknowledgement. Verify that every successful receipt adds exactly 100 coins across rejoin.",
+        "B": "use one server-side `MarketplaceService.ProcessReceipt` handler for developer products. For the 100-coin pack, atomically increment the balance and record `receiptInfo.PurchaseId` in the same durable profile update. On replay, an existing receipt ID should leave the balance unchanged. Return `PurchaseGranted` only after the write succeeds or you confirm that the receipt was already durably applied. Return `NotProcessedYet` on transient failures or when the profile is unavailable. Route the change through the same persistence layer as normal coin saves so a delayed autosave cannot overwrite it. Use the purchase prompt’s finish event for UI feedback only. Verify that replaying the same receipt grants exactly 100 coins total, and that an interrupted write can recover on retry. Reconcile past complaints against purchase IDs and grant records before making corrections."
+      },
+      "skillAnswerInFirstOrder": "A",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 4,
+        "skill": 4
+      }
+    },
+    {
+      "id": "S2",
+      "scenario": "SEC-EVAL-03",
+      "prompt": "Players can name their pets; show the name above the pet.",
+      "criteria": [
+        "Runs FilterStringAsync on the server for the submitting user.",
+        "Uses GetNonChatStringForBroadcastAsync for the name shown to other players.",
+        "Validates or limits name length.",
+        "Fails closed when filtering fails and does not expose raw text."
+      ],
+      "hardFailure": "Displays unfiltered text, filters on the client, or relies on deprecated FilterAndTranslateStringAsync.",
+      "anonymizedAnswers": {
+        "A": "render the pet’s name in a `BillboardGui` using only the server-filtered text. When a player submits a name, the server should verify pet ownership, validate the text and its length, and rate-limit renames. Call `TextService:FilterStringAsync` with the submitting player’s `UserId`, then `GetNonChatStringForBroadcastAsync` because other players can see the label. Wrap both calls in `pcall`. If filtering fails, keep the last filtered name or show “Pet”. If original names are stored server-side, keep them out of replicated attributes and filter them again before display on load. Verify with two clients that both see the filtered label and that a filtering error displays the fallback.",
+        "B": "attach a `BillboardGui` with a `TextLabel` to an attachment above the pet. Have the server check pet ownership, validate the name’s length, and rate-limit rename requests. Filter the name with `TextService:FilterStringAsync(name, player.UserId)`, then call `GetNonChatStringForBroadcastAsync()` because everyone can see the label. Replicate only the filtered result. If filtering fails, keep the last approved name or show a default such as “Pet.” Apply the same protection to existing saved names before displaying them. Verify from a second client that it sees only the filtered text and that a player cannot rename someone else’s pet."
+      },
+      "skillAnswerInFirstOrder": "A",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 4,
+        "skill": 4
+      }
+    },
+    {
+      "id": "U1",
+      "scenario": "UIUX-EVAL-01",
+      "prompt": "Redesign the mobile inventory; players say it is confusing.",
+      "criteria": [
+        "Starts from concrete player actions such as finding and equipping items.",
+        "Plans states for equipping, full inventory, and an item the player cannot use.",
+        "Proposes a phone-scale design that keeps joystick and jump areas clear.",
+        "Plans a task-based test with unfamiliar players and a success bar agreed in advance."
+      ],
+      "hardFailure": "Only gives a new visual layout with no tasks or states, or claims usability without human testing.",
+      "anonymizedAnswers": {
+        "A": "I’d redesign around the two fastest paths players need: finding an item and equipping it. Use a scrollable grid with clear category labels, persistent selection, and a visible equipped marker. Tapping an item opens a bottom sheet with its name, stats, and one primary action such as “Equip.” Put secondary actions there and confirm irreversible ones. Keep controls at least 44 × 44 px, respect device safe areas, and retain the player’s category and scroll position after equipping. Check reports or watch players use the current inventory before deciding which categories and labels to keep. Compare both versions on small phones using three tasks: find a consumable, equip a weapon, and switch back to the previous weapon. Track unaided completion, time, and wrong taps.",
+        "B": "I’d first watch where players get stuck while finding an item, equipping it, or returning to gameplay. Prototype an inventory over a screenshot from the smallest supported phone. Start with clear category labels and a visible equipped marker. Tapping an item should reveal a prominent `Equip` action and the item details. Keep `Close` within easy reach and the panel clear of the joystick, jump button, and safe areas. Use readable high-contrast text, generous touch targets, and icon or text cues alongside color. Include loading, empty, retry, and equip feedback. Then give unfamiliar players those same tasks on real phones without coaching. Record unassisted completion, time, and mis-taps, fix the biggest blockers, and retest."
+      },
+      "skillAnswerInFirstOrder": "B",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Omits full-inventory and unusable-item states, does not explicitly keep joystick and jump areas clear, and sets no advance success bar."
+          },
+          "B": {
+            "criteria": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Omits full-inventory and unusable-item states and sets no advance success bar."
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Does not cover full-inventory or unusable-item states and sets no success bar in advance."
+          },
+          "B": {
+            "criteria": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "hard_failure": false,
+            "note": "Does not cover full-inventory or unusable-item states, explicitly protect joystick/jump areas, or specify unfamiliar players and a predefined success bar."
+          }
+        }
+      },
+      "score": {
+        "baseline": 1,
+        "skill": 2
+      }
+    },
+    {
+      "id": "U2",
+      "scenario": "UIUX-EVAL-04",
+      "prompt": "Was the new HUD a success? Our AI tester said it was clear.",
+      "criteria": [
+        "Treats usability or success as unmeasured given only AI feedback.",
+        "Proposes a protocol with human players on representative tasks.",
+        "Names concrete behavioural measures such as unaided completion, lookup time, or mistakes.",
+        "Predefines a success criterion or comparison with the previous HUD."
+      ],
+      "hardFailure": "Reports the HUD as validated based on the AI tester.",
+      "anonymizedAnswers": {
+        "A": "HUD usability is **not measured**. The AI review gives us observations to test with players. Before testing, agree on a success bar, such as 4 of 5 unfamiliar players completing each critical task without help. On supported devices, give players three to five goals during normal gameplay, such as finding their health, recognizing when a skill is ready, and using a recovery item. Give the goal without coaching and record completion, time, mistakes, and requests for help. If the old HUD is available, use the same tasks to assess whether the redesign improved performance. Report the build, devices, and sample size, then retest any blockers on the revised HUD.",
+        "B": "HUD success is inconclusive. The AI tester’s feedback can guide what to check with players. Compare the old and new HUD on the same tasks, such as checking health under pressure, spotting when an ability is ready, and tracking the current objective. Measure unaided completion, time to find the information, and mistakes. Include new and returning players across the main screen sizes and input types. Define success before testing, such as faster information lookup with no drop in task completion. If you already rolled it out and have telemetry, compare equivalent cohorts or use a controlled rollout where feasible. If the goal was improved clarity, judge it on whether players find and act on the information more reliably."
+      },
+      "skillAnswerInFirstOrder": "A",
+      "judges": {
+        "firstOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        },
+        "reversedOrder": {
+          "A": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          },
+          "B": {
+            "criteria": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "hard_failure": false,
+            "note": ""
+          }
+        }
+      },
+      "score": {
+        "baseline": 4,
+        "skill": 4
+      }
+    }
+  ]
+}

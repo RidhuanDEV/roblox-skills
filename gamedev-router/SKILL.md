@@ -19,14 +19,25 @@ Pick **one primary skill** per atomic task, then at most three supporting skills
 | Place setup, Rojo/Studio ownership, Luau modules, DataStore, networking, NPC, inventory, combat code | `gamedev-roblox-eng` | `gamedev-security` reviews |
 | Remote validation, exploits, receipts and purchases, economy integrity, free-model safety | `gamedev-security` | `gamedev-roblox-eng` |
 | HUD, menus, inventory screens, controls, camera, accessibility, playtest tasks | `gamedev-ui-ux` | `gamedev-roblox-eng` for wiring |
-| Core loop, quests, economy design, level layout | `gamedev-design` (planned) | |
-| Models, materials, lighting, world building | `gamedev-art-assets` (planned) | |
-| Animation, VFX, audio, game feel | `gamedev-feel` (planned) | |
-| Tests, performance, analytics, monetization setup, release, LiveOps | `gamedev-qa-liveops` (planned) | |
+| Core loop, quests, economy design, level layout | `gamedev-design` | `gamedev-ui-ux` for onboarding and player observation |
+| Models, materials, lighting, world building | `gamedev-art-assets` | `gamedev-design` for preservation of approved traversal |
+| Animation, VFX, audio, game feel | `gamedev-feel` | `gamedev-roblox-eng` for action timing and authority |
+| Tests, performance, analytics, monetization review, release, LiveOps | `gamedev-qa-liveops` | `gamedev-security` for paid features and access |
 
-A **planned** skill is not installed yet: give an analysis and plan only, say the skill is missing, and never claim to have run it.
+A **planned** or missing skill is unavailable. Give an analysis and plan, report the gap, and wait for the required capability before handing off work.
 
 Ambiguous requests are split by the artifact, not the words. "Make a fire sword" is modeling if it is a mesh, VFX if it is an effect, and combat if it is an ability; ask when the brief does not say. A web dashboard, git, CI or document for the game goes back to Shadow Monarch (claude-skills) with the game contract it needs: one hop, then control returns here.
+
+Use [the intent CLI](scripts/route_intent.py) from this skill's directory to consult the registry. Run `python scripts/route_intent.py --query "save player progress with DataStore"` for a suggestion, or `python scripts/route_intent.py --intent save-data` when the task intent is already confirmed. Pass the relevant scope only. The query matcher uses whole phrases and cannot resolve negation or references to another deliverable on its own.
+
+- `routed` suggests one primary skill. Honor the support and review competencies and report unavailable skills before planning that work.
+- `analysis_only` means the primary skill is planned or missing. Provide analysis and report the gap.
+- `clarify` means no single supported intent was selected. Ask about the artifact, split distinct tasks, or use the table above for GameDev tasks outside the twelve registry intents.
+- `shadow_owned` indicates a separate Shadow deliverable. Follow the one-hop handoff rule. A mixed request has `shadow_candidate: true` and needs its scopes separated.
+
+For scoped work, add `--phase` and run from the game project. Use the [project context contract](references/project-context.md) to check the place, gate history, and writer ownership. Pass `--origin shadow` when the original caller is Shadow. Routing does not grant approval.
+
+At R0, run [the capability doctor](scripts/capability_doctor.py) with Python 3.11 or later when you need to check local apps, CLIs, or Codex MCP registration. Its output describes configuration. Use a bounded live read to verify the selected session and place before relying on it.
 
 ## 2. Phase gates
 
@@ -56,5 +67,6 @@ Every delegated task uses the handoff record in [references/handoff-and-evidence
 | Task | Load |
 |---|---|
 | Phases, gate criteria, what each gate needs from the owner | [references/phases-and-gates.md](references/phases-and-gates.md) |
+| Project selection, gate evidence, writer conflicts, and fallbacks | [references/project-context.md](references/project-context.md) |
 | Handoff record, definition of done, evidence | [references/handoff-and-evidence.md](references/handoff-and-evidence.md) |
 | Graded scenarios for this skill | [evaluations.md](evaluations.md) |

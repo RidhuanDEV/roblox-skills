@@ -5,4 +5,5 @@ __pycache__/
 Thumbs.db
 # local audit downloads never belong in the repo
 quarantine/
+/.handoff/
 *.rbxl.lock
