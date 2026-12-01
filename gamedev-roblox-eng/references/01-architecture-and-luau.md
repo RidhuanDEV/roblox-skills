@@ -54,7 +54,9 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 ```
 
-## Streaming
+## Client replication and streaming
+
+When a client receives a container, its required descendants can still be in transit. Wait for each required dependency within one startup budget. Subscribe to state changes and apply the current state after dependencies are ready. For optional descendants, apply the current state whenever they appear. In a sandbox, delay a required child deliberately and verify that the client recovers and renders the correct state. [Replication order](https://create.roblox.com/docs/scripting/attributes#replication-order)
 
 With StreamingEnabled, parts of the Workspace may not exist on a client yet, and they can stream out again. Client scripts must be "tolerant of parts streaming in and out" ([streaming](https://create.roblox.com/docs/workspace/streaming)): wait for what they need (`WaitForChild` with a timeout, or listen for the instance to appear), handle `nil`, and never cache a reference that may stream out. Server scripts see the whole place.
 

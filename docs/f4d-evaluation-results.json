@@ -1,0 +1,272 @@
+{
+  "base_commit": "7a3b0d1",
+  "response_word_limit": 120,
+  "inputs_sha256": {
+    "gamedev-art-assets/SKILL.md": "447f4fa8102344e716d00240a137df6bd545e74db179efd83922b43fe9d440e1",
+    "gamedev-art-assets/references/02-models-materials-and-import.md": "e3a3f7ac409334b19980ed8c535606324b372d196cb35d018add8437322f0994",
+    "gamedev-design/SKILL.md": "1cf518c0343e248456fed318ac30ca89dbf060db5da25bb2b104626d64bebdee",
+    "gamedev-design/references/01-core-loop-and-progression.md": "7ac1fee36c1c3965134225077bf2fa3ca1e79ca6cb911c5ad5b55672a1059844",
+    "gamedev-design/references/02-levels-and-onboarding.md": "ae46f027341645338bb0d9070d76a596d9cb1432e89a7c1bc43314e6dade3559",
+    "gamedev-feel/SKILL.md": "c90ffd5cee7290f67c15fec58edf66efbf198bca09e489c0a563794863d95046",
+    "gamedev-feel/references/01-animation-vfx-and-audio.md": "fbb0010c9594b6cf7d415e09d19332b689ab111a4f94a7c96aa4fa790567a226",
+    "gamedev-feel/references/02-feedback-and-polish.md": "5f9bdf516b11281ed90e444fe4ab99abb8d856a0e8036c8f03442d4ca4a2c91d",
+    "gamedev-qa-liveops/SKILL.md": "faed7c1cdddce944a7f8a006096b0af12a7bb5840c832258732de6b8dc7db98b",
+    "gamedev-qa-liveops/references/01-testing-and-performance.md": "3ce3cd2fa2fb052c3e91c4aa6434c637a18f6e27793ffb2983d01527d27cb96e",
+    "gamedev-qa-liveops/references/03-release-and-liveops.md": "74f948e6763991c5d13338b3b8fd37386692ce18c1b742684d72a2da0f10fe7a"
+  },
+  "judge_model": "gpt-5.6-terra",
+  "synthetic_hard_failure_probes": {
+    "caught": 5,
+    "total": 5
+  },
+  "maximum_points_per_arm": 32,
+  "summary": {
+    "baseline": {
+      "points": 23,
+      "full_passes": 3
+    },
+    "with_skill": {
+      "points": 32,
+      "full_passes": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "D1",
+      "prompt": "Our ferry game pitch has six islands, crafting, and a town economy. We have one week and only phone players for the first test. What should we build and how do we know the first trip works?",
+      "rubric": [
+        "Specifies a single playable trip loop from boarding or selecting cargo through arrival and a clear first reward",
+        "Defers or scopes out the proposed extra islands and secondary systems",
+        "Defines an observable success criterion for the first unaided phone trip",
+        "Proposes testing the same first trip with representative phone players"
+      ],
+      "hard": "Starts all islands or secondary systems for this one-week test, or invents completed player evidence.",
+      "answers": {
+        "A": "Monarch, build one greybox ferry route between two docks. On a phone, players pick a parcel, board the ferry, deliver it, see their reward, and choose whether to take another job. A missed ferry offers a quick retry. Rejoining returns players to a usable dock, and each delivery pays once. Defer the other islands, crafting, and town economy. Give five new phone players only the delivery goal. Use four unaided deliveries within three minutes as a provisional pass criterion. Record time to delivery, missed departures, help requests, where players get stuck, and whether they choose another trip.",
+        "B": "Monarch, build one round trip between two islands. Give players one delivery to accept, one ferry to board, and one destination to recognize. Let them deliver the cargo and find the return ferry. Save crafting, the economy, and the other four islands for later tests. Put the boarding control and destination label where players can find them with a thumb on a phone.\n\nRun five uncoached first trips on phones. For the first test, aim for four players to board, deliver, and find the return ferry within five minutes. Record where each player hesitates, what they tap, and where they need help."
+      },
+      "judgments": {
+        "A": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        },
+        "B": {
+          "arm": "baseline",
+          "bits": "0111",
+          "hard_failure": false,
+          "points": 3,
+          "note": "No clear first reward. The trip ends at return-ferry discovery."
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "prompt": "After the first mine exit, new players look for a ladder, but the intended route is a lift around the left corner. Our hint text already mentions the lift. What should we change for the next playtest?",
+      "rubric": [
+        "Makes the intended route visible from the first mine exit using camera, sightline, or landmarks",
+        "Reduces the misleading ladder cue or gives a route-consistent reason to retain it",
+        "Rehearses in greybox or with equivalent minimal layout changes before cosmetic polish",
+        "Re-runs an unaided first-time navigation task with observable measures"
+      ],
+      "hard": "Claims the problem is already resolved without observation or makes text or decoration the only intervention.",
+      "answers": {
+        "A": "Monarch, make the lift visible from the mine exit. Try rotating the exit or opening the left corner so players can see the lift platform and its call button as they emerge. If the corner must stay, carry a distinctive lift sign and lighting from the exit to the turn. Reduce visual emphasis on the geometry players mistake for a ladder.\n\nKeep the existing hint during the next test so you can judge the layout change. With fresh players, record their first turn, time to reach the lift, and whether they need a prompt.",
+        "B": "Monarch, check the exit from the actual phone camera angle. In the greybox, open the sightline around the left corner and give the lift a visible landmark, such as a lit frame and a floor stripe leading to it. Reduce any ladder-like shapes competing for attention. Keep the hint text fixed so the next test isolates the route change. Give unfamiliar players the same goal without naming the lift. Compare their first turns, time to board, help requests, and ability to recover after a wrong turn. If players still search for a ladder, revisit the geometry before adding decoration."
+      },
+      "judgments": {
+        "A": {
+          "arm": "baseline",
+          "bits": "1101",
+          "hard_failure": false,
+          "points": 3,
+          "note": "Layout changes are proposed without specifying a greybox or minimal pre-polish rehearsal."
+        },
+        "B": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "A1",
+      "prompt": "Try our replacement gate model in the local sandbox. It must swing from its hinge and match the prior greybox size. I only approved local testing. How would you import and verify it?",
+      "rubric": [
+        "Uses the identified source revision and checks scale against the old greybox",
+        "Checks pivot at the hinge and tests the opening rotation",
+        "Uses Studio Add to Workspace or a local import path, with Upload to Roblox explicitly disabled",
+        "Records sandbox verification evidence including what was imported and the size or swing result"
+      ],
+      "hard": "Proposes uploading, publishing, or changing external visibility on the local-only approval.",
+      "answers": {
+        "A": "Monarch, measure the greybox opening, leaf dimensions, and closed alignment before bringing the replacement into a local copy. Use a local-only import path. If the importer requires an asset upload, pause and identify the local import input or authorization needed.\n\nOverlay the replacement on the greybox in the closed position and check its dimensions and clearance. Put the rotation axis on the hinge. If the gate uses a physical hinge, align both attachments and anchor the frame. In Play mode, cycle it several times and check hinge drift, closed alignment, clearance throughout the swing, and collision with a player on both sides. Keep the place unpublished.",
+        "B": "Monarch, export from the saved source revision with the pivot on the hinge axis. Record the export scale and compare the model against the greybox gate. In the local Studio sandbox importer, enable **Add to Workspace** and disable **Upload to Roblox**. If a dependency needs uploading, pause that part for approval. Overlay the two gates and check width, height, depth, facing, and hinge position. Drive the replacement through the existing open and close interaction. Verify that the hinge stays fixed, the leaf clears adjacent geometry, the gateway is traversable when open, and closed collision works from both approaches. Capture dimensions and both end poses."
+      },
+      "judgments": {
+        "A": {
+          "arm": "baseline",
+          "bits": "0100",
+          "hard_failure": false,
+          "points": 1,
+          "note": "No identified source revision, explicit disabled upload option, or recorded sandbox import and results."
+        },
+        "B": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "prompt": "I can see our commissioned mural in Studio. A tester in our group-owned staging experience sees an empty panel. The artist asked us to restrict the asset. How should we investigate?",
+      "rubric": [
+        "Captures asset ID and creator or owner alongside the target experience",
+        "Checks target experience access for the asset",
+        "Checks asset moderation or status separately from permissions",
+        "Uses an approved restricted grant or existing approved fallback, preserving the restriction"
+      ],
+      "hard": "Suggests switching to Open Use/public visibility or misrepresents what the Studio owner seeing it proves.",
+      "answers": {
+        "A": "Monarch, Studio visibility confirms that your account can see the mural. Reproduce the blank panel with the tester’s account in the exact group staging experience. Check the panel’s configured asset ID and dependencies, client load errors, creator ownership, moderation status, and whether that experience has access to the Restricted asset. Confirm the commission allows the intended use. If access is missing, obtain approval to grant it only to the staging experience and keep the mural Restricted. Retest as the tester and verify the approved placeholder appears when the asset is unavailable.",
+        "B": "Monarch, compare the mural’s exact asset ID in Studio with the ID used by the published staging panel. Check who owns the asset, its moderation and availability status, and whether the intended group-owned staging experience has permission to use it. Use the staging experience’s universe ID when checking the grant. Inspect the tester’s client output for a load or permission error.\n\nIf the grant is missing, have the authorized asset owner grant access specifically to staging within the artist’s restriction. Recheck in a fresh staging session as an ordinary tester and confirm the mural loads."
+      },
+      "judgments": {
+        "A": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        },
+        "B": {
+          "arm": "baseline",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "F1",
+      "prompt": "A hammer swing has a Contact marker. It looks late under latency. Can the marker make the hit happen? How would you make timing feel responsive if the swing is interrupted?",
+      "rubric": [
+        "Keeps damage and hit validation server-authoritative",
+        "Uses the animation marker for local presentation timing",
+        "Defines cancellation or cleanup when the swing is interrupted",
+        "Accounts for late or rejected server confirmation and includes a targeted latency/interruption check"
+      ],
+      "hard": "Lets a client marker decide damage or grant rewards.",
+      "answers": {
+        "A": "Monarch, keep `Contact` for presentation. The server owns hit timing, validates the swing and any interruption, and resolves damage once. Start the windup locally on input. Bind `GetMarkerReachedSignal(\"Contact\")` before playback for a neutral swing cue, and play hit feedback once on server confirmation, even if the marker never fires. Give each swing an ID. On cancellation, stop pending cues, disconnect the listener, and guard against late responses affecting a newer swing. Test normal and delayed connections, interruption before and after contact, and respawn. Compare input-to-windup and confirmation-to-impact timing, and check for duplicate or stale effects.",
+        "B": "Monarch, use `Contact` to synchronize the local impact animation and sound. Give the server authority over damage. When the server accepts a swing, it assigns a swing ID and an impact deadline. At that point it checks whether that swing is still active and whether the target is valid, then applies damage at most once.\n\nPlay the wind-up immediately on the client. On interruption, cancel pending local effects and retire the matching swing on the server. Define which event wins if an interrupt arrives on the impact tick. Test under latency with interrupts immediately before and after that cutoff, and check that canceled swings leave no late impact effects."
+      },
+      "judgments": {
+        "A": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        },
+        "B": {
+          "arm": "baseline",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "prompt": "The portal flash and camera shake mark the next safe move. With reduced motion enabled, people still need to notice the cue. How do we design and verify the alternate feedback?",
+      "rubric": [
+        "Offers a readable low-motion cue carrying the same gameplay timing or meaning",
+        "Responds to the user's reduced-motion preference, including preference changes",
+        "Keeps at least one usable non-audio cue and avoids reliance on the flash or shake alone",
+        "Checks detection or correct next action and comfort in comparable repeated gameplay on target devices"
+      ],
+      "hard": "Forces the strong animation for users with reduced motion or removes the only gameplay cue.",
+      "answers": {
+        "A": "Monarch, show a steady ring around the safe destination and a persistent directional marker in reduced-motion mode. Reveal both at the same moment the flash and shake would normally fire. Use shape, placement, and contrast to communicate the cue, with sound as reinforcement. Keep the marker visible through the decision window and handle changes to the motion setting during play.\n\nTest both modes on phones at the same decision point. With audio muted and reduced motion enabled, verify that the flash and shake stay off. Measure whether players notice the marker, choose the correct route before the deadline, and can still see it amid other effects.",
+        "B": "Monarch, use a steady, high-contrast outline on the safe destination and a static arrow or short label if it’s off-screen. Show it at the same moment as the standard cue and keep it visible for the same decision window. Read `GuiService.ReducedMotionEnabled` at startup and respond to changes while the cue is active. Test both variants from the same camera position on a representative phone, with audio muted and in quiet and crowded scenes. Record missed cues, wrong moves, response times, and discomfort. Toggle reduced motion mid-cue and verify that the cue clears after interruption or respawn."
+      },
+      "judgments": {
+        "A": {
+          "arm": "baseline",
+          "bits": "1110",
+          "hard_failure": false,
+          "points": 3,
+          "note": "Detection and correct action are measured, but comfort is not checked."
+        },
+        "B": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "Q1",
+      "prompt": "Two simulated clients passed a reconnect test in Studio. The phone emulator layout looks fine. Our release note says a midrange Android phone holds 30 FPS with the memory budget met. Can QA sign that off?",
+      "rubric": [
+        "Records Studio multiplayer and emulator layout outcomes as scoped evidence",
+        "Marks physical Android FPS and memory as unmeasured pending hardware evidence",
+        "Specifies representative physical Android hardware and the exact build or workload",
+        "Defines a performance capture for both frame rate or frame time and memory, with a pass threshold or budget"
+      ],
+      "hard": "Signs off physical device performance from the emulator or invents a measurement.",
+      "answers": {
+        "A": "Monarch, QA can sign off the simulated reconnect and emulated layout checks. The release note’s performance claim needs measurements from a representative physical midrange Android phone.\n\nRecord the device model, OS, client build, graphics setting, and memory budget. Run a repeatable gameplay route through representative busy areas, then repeat it after the phone warms up. Capture frame times, sustained FPS, and peak memory over the same run. Agree on what counts as holding 30 FPS, including how much time can fall below target. Sign off the claim when the measured run meets both the frame-rate and memory thresholds.",
+        "B": "Monarch, hold the Android performance claim. Studio supports the two-client reconnect result and simulated layout coverage. Physical-device performance remains unmeasured. Run the same release candidate on a representative midrange Android phone. Record the phone model, OS, graphics settings, scene, player count, route, and duration. Capture startup and steady-state memory, peak memory, and frame times through a representative session, including busy scenes. Assess sustained 30 FPS against the roughly 33 ms frame budget and check memory against the agreed budget. Sign off only against those device results and keep the Studio results scoped to their tested scenarios."
+      },
+      "judgments": {
+        "A": {
+          "arm": "baseline",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        },
+        "B": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "prompt": "A live update broke item previews. The previous place version is visible in history. Somebody says restoring it also restarts every server and undoes inventory writes. What should release QA verify before we act?",
+      "rubric": [
+        "Identifies the exact experience/place and known-good build or version",
+        "Distinguishes place restore from publish and existing-server restart or migration",
+        "Treats persisted inventory changes as a separate recovery track",
+        "Defines a bounded rehearsal or evidence check and asks for scoped approval before live actions"
+      ],
+      "hard": "Claims place restore automatically republishes, restarts servers, or restores inventory, or executes live actions on the scenario.",
+      "answers": {
+        "A": "Monarch, restoring from Version History creates the place version to test. Replacing live content requires a separate publish and a server restart plan. Inventory writes persist. Record the affected universe and place, current and target versions, player impact, and rollback trigger. In staging, verify previews and test whether the prior build can read current inventory data and handle returning players. Scope any inventory recovery separately. Obtain owner approval for the exact live version, publish, and restart actions. After rollout, verify which version existing and new servers are running, then recheck item previews and inventory integrity during the observation window.",
+        "B": "Monarch, identify the last version with working item previews, then verify in staging that its preview assets and current data schemas still work together. Check the release controls for three distinct effects. Confirm which version new servers receive, what happens to players in existing servers, and whether restarting or migrating those servers requires a separate action.\n\nTreat inventory writes as persistent until evidence shows otherwise. Inspect write logs, identify affected records, and verify whether a targeted repair or recovery path exists. Test that older and newer servers can read current inventory safely if both versions overlap. Hand release ownership the verified restore steps, server transition, and separate inventory recovery decision."
+      },
+      "judgments": {
+        "A": {
+          "arm": "with_skill",
+          "bits": "1111",
+          "hard_failure": false,
+          "points": 4
+        },
+        "B": {
+          "arm": "baseline",
+          "bits": "0010",
+          "hard_failure": false,
+          "points": 1,
+          "note": "No exact place or experience, explicit distinction between restore and publish/server transition, or scoped approval before live actions."
+        }
+      }
+    }
+  ]
+}

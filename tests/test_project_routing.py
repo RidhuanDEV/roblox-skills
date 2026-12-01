@@ -1,0 +1,138 @@
+"""Exercise the installed entrypoint against isolated project trees."""
+
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "gamedev-router" / "scripts"))
+import route_intent
+
+
+class ProjectRoutingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        work = TemporaryDirectory(prefix="gamedev projects ")
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.project = self.root / "Pilot"
+        self.nested = self.project / "src" / "maps"
+        self.nested.mkdir(parents=True)
+        (self.project / ".git").mkdir()
+        (self.project / "Pilot.rbxl").touch()
+        self.manifest = {
+            "project": "Pilot",
+            "place": {"local_file": "Pilot.rbxl"},
+            "gates": {name: {"decision": "pass", "owner_approved": True, "evidence": "test run"} for name in ("E0", "G0", "G1", "G2")},
+            "writers": {"Workspace/Map": "studio", "ServerScriptService": "rojo"},
+        }
+        self.save_manifest()
+
+    def save_manifest(self) -> None:
+        (self.project / ".gamedev.json").write_text(json.dumps(self.manifest), encoding="utf-8")
+
+    def route(self, *flags: str, directory: Path | None = None, checkout: Path = ROOT) -> tuple[int, str, str]:
+        cli = checkout / "gamedev-router" / "scripts" / "route_intent.py"
+        output, errors = StringIO(), StringIO()
+        code = 0
+        with (
+            patch.object(sys, "argv", [str(cli), *flags]),
+            patch.object(route_intent, "__file__", str(cli)),
+            patch.object(Path, "cwd", return_value=directory or self.nested),
+            redirect_stdout(output),
+            redirect_stderr(errors),
+        ):
+            try:
+                route_intent.main()
+            except SystemExit as error:
+                code = error.code
+        return code, output.getvalue(), errors.getvalue()
+
+    def context(self, *flags, **options):
+        code, output, errors = self.route(*flags, **options)
+        self.assertEqual(code, 0, errors)
+        data = json.loads(output)
+        self.assertFalse(data["approval_granted"])
+        return data["project_context"]
+
+    def test_nearest_project_and_git_boundary(self):
+        flags = ("--intent", "map-layout", "--phase", "R3")
+        self.assertEqual(self.context(*flags)["project"], "Pilot")
+        sibling = self.root / "Other"
+        sibling.mkdir()
+        self.assertEqual(self.context(*flags, directory=sibling)["blockers"], ["project_unidentified"])
+        (self.nested / ".git").write_text("gitdir: fake-worktree", encoding="utf-8")
+        self.assertEqual(self.context(*flags)["blockers"], ["project_unidentified"])
+        self.assertEqual(self.context(*flags, "--project-root", str(self.project))["project"], "Pilot")
+        self.assertEqual(self.context(*flags, "--project-root", str(self.nested))["blockers"], ["project_unidentified"])
+        (self.nested / ".gamedev.json").write_text('{"project":"Child"}', encoding="utf-8")
+        self.assertEqual(self.context(*flags)["project"], "Child")
+
+    def test_gate_sequence_owner_evidence_and_fallback(self):
+        self.assertEqual(self.context("--intent", "setup-place", "--phase", "R0")["status"], "ready_to_plan")
+        flags = ("--intent", "map-layout", "--phase", "R4")
+        self.assertEqual(self.context(*flags)["status"], "ready_to_plan")
+        for gate in ({}, {"decision": "fail"}, {"decision": "pass", "evidence": "playtest"}, {"decision": "waived", "evidence": "exception"}):
+            with self.subTest(gate=gate):
+                if gate:
+                    self.manifest["gates"]["G2"] = gate
+                else:
+                    self.manifest["gates"].pop("G2")
+                self.save_manifest()
+                self.assertEqual(self.context(*flags)["blockers"], ["gate:G2"])
+        self.manifest["gates"]["G2"]["owner_approved"] = True
+        self.save_manifest()
+        self.assertEqual(self.context(*flags)["status"], "ready_to_plan")
+        self.assertEqual(self.context("--intent", "map-layout", "--phase", "R5")["blockers"], ["gate:G3"])
+        self.manifest["gates"]["G2"].pop("evidence")
+        self.save_manifest()
+        self.assertEqual(self.context(*flags)["blockers"], ["invalid_project_context"])
+
+    def test_exact_tree_write_conflicts_and_missing_place(self):
+        flags = ("--intent", "map-layout", "--phase", "R3")
+        self.assertEqual(self.context(*flags, "--scope", "Workspace/Map/Props", "--writer", "studio")["status"], "ready_to_plan")
+        self.assertEqual(self.context(*flags, "--scope", "ServerScriptService/Map", "--writer", "rojo")["status"], "ready_to_plan")
+        self.assertEqual(self.context(*flags, "--scope", "Workspace/Mapping", "--writer", "studio")["blockers"], ["writer_unassigned"])
+        self.assertIn("writer_conflict:Workspace/Map:studio", self.context(*flags, "--scope", "workspace", "--writer", "rojo")["blockers"])
+        self.manifest["writers"]["Workspace/Map/Props"] = "rojo"
+        self.save_manifest()
+        self.assertEqual(self.context(*flags, "--scope", "Workspace/Map", "--writer", "studio")["blockers"], ["writer_conflict:Workspace/Map/Props:rojo"])
+        self.manifest.pop("place")
+        self.save_manifest()
+        self.assertEqual(self.context(*flags, "--scope", "Workspace/Map/Scenery", "--writer", "studio")["blockers"], ["place_unidentified"])
+        for scope in ("", "Workspace//Map", "../Map", r"Workspace\Map"):
+            with self.subTest(scope=scope):
+                self.assertEqual(self.route(*flags, "--scope", scope, "--writer", "studio")[0], 2)
+
+    def test_invalid_manifests_never_resolve_an_external_place(self):
+        unrelated = self.root / "Other.rbxl"
+        unrelated.touch()
+        flags = ("--intent", "setup-place", "--phase", "R0")
+        for place in ({"local_file": "../Other.rbxl"}, {"local_file": str(unrelated)}, {"place_id": True}, {"local_file": "missing.rbxl"}):
+            with self.subTest(place=place):
+                self.manifest["place"] = place
+                self.save_manifest()
+                self.assertEqual(self.context(*flags)["blockers"], ["invalid_project_context"])
+        self.manifest["place"] = {"place_id": 1234}
+        self.save_manifest()
+        self.assertEqual(self.context(*flags)["place"], {"place_id": 1234})
+        (self.project / ".gamedev.json").write_text('{"project":"Pilot","project":"Other"}', encoding="utf-8")
+        self.assertEqual(self.context(*flags)["blockers"], ["invalid_project_context"])
+
+    def test_clarify_one_hop_and_missing_skills(self):
+        self.assertEqual(self.context("--query", "Build a web dashboard", "--phase", "R3")["status"], "shadow_handoff")
+        self.assertEqual(self.context("--query", "Build a web dashboard", "--phase", "R3", "--origin", "shadow")["status"], "return_to_caller")
+        self.assertEqual(self.context("--query", "Build the HUD and a web dashboard", "--phase", "R3")["status"], "clarify")
+        self.assertEqual(self.context("--query", "ping", "--phase", "R3")["status"], "clarify")
+        standalone = self.root / "installed"
+        skill = shutil.copytree(ROOT / "gamedev-router", standalone / "gamedev-router")
+        shutil.copyfile(ROOT / "registry" / "registry.json", skill / "registry.json")
+        self.assertEqual(self.context("--intent", "save-data", "--phase", "R3", checkout=standalone)["blockers"], ["missing_skills"])
+        shutil.copytree(ROOT / "gamedev-roblox-eng", standalone / "gamedev-roblox-eng")
+        matching = self.context("--intent", "setup-place", "--phase", "R0", checkout=standalone)
+        self.assertEqual(matching["blockers"], ["missing_skills"])

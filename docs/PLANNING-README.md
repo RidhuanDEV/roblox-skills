@@ -8,7 +8,7 @@
 
 GameDev adalah paket skill independen untuk membuat game dari ide sampai LiveOps. Pemilik menentukan cerita, target experience, approval dan playtesting; AI melakukan riset, desain, implementasi, asset production, QA dan iterasi. GameDev bukan fork Shadow Monarch dan tidak bergantung kepadanya untuk bekerja. Integrasi lintas paket bersifat opsional dan eksplisit.
 
-Dokumen utama: [GAMEDEV-MASTER-PLAN.md](GAMEDEV-MASTER-PLAN.md). Registry rancangan: [registry.json](../registry/registry.json) (menggantikan `router.yaml`; 8 skill, 50 kompetensi sebagai modul). Registry ini rencana, bukan router executable. Lihat **Revisi 1.1** di master plan: Revisi 1.2: GameDev tinggal di repo sendiri (roblox-skills) sebagai 8 folder `gamedev-*` di root.
+Lihat [GAMEDEV-MASTER-PLAN.md](GAMEDEV-MASTER-PLAN.md) untuk arsitektur GameDev. [Registry](../registry/registry.json) memetakan 50 kompetensi ke delapan skill. [CLI F4c](../gamedev-router/scripts/route_intent.py) membaca 12 intent dari registry untuk mengusulkan pemilik tugas. Revisi 1.2 menempatkan GameDev di repo `roblox-skills` dengan satu folder per skill.
 
 ## Quick start untuk developer
 

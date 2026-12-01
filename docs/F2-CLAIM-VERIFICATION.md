@@ -15,7 +15,7 @@ Batches 1-2 · checked 28 November 2026 · Method: each claim was read on create
 | 6 | Per-server request limits scale with players | VERIFIED | "based on the number of players in that server"; default "60 + numPlayers × 40" | same |
 | 7 | Player text shown to others must be filtered with `TextService:FilterStringAsync` | **Resolved in batch 2 (B2-13, B2-14)** | Batch 1 read a truncated page summary that placed the method under "Deprecated". The full page shows `FilterStringAsync` as current | [TextService](https://create.roblox.com/docs/reference/engine/classes/TextService) |
 | 8 | `PolicyService` fields such as `ArePaidRandomItemsRestricted` | VERIFIED in part | Sample: `result.ArePaidRandomItemsRestricted` warns "Player cannot interact with paid random item generators"; `IsEligibleToPurchaseCommerceProduct` also shown | [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) |
-| 8b | `IsPaidItemTradingAllowed` field | **NOT FOUND** | Not on the PolicyService page; do not use it | same |
+| 8b | `IsPaidItemTradingAllowed` field | **Resolved in batch 3 (B3-24)** | The initial class-page lookup did not establish this field. The dedicated Roblox policy guide confirms it. | [Paid random items policy](https://create.roblox.com/docs/production/monetization/paid-random-items) |
 | 9 | The server validates every remote argument | VERIFIED | "Every piece of data sent from a client must be validated by the server before it's used." | [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary) |
 | 10 | With StreamingEnabled, client code cannot assume Workspace content exists | VERIFIED | "client scripts should be tolerant of parts streaming in and out" | [Streaming](https://create.roblox.com/docs/workspace/streaming) |
 | 11 | Cross-experience pass and developer product sales disabled from 30 May 2026 | VERIFIED | "Starting May 30, 2026, cross-game developer product sales will be disabled." Same wording for passes. The date has passed | [Developer products](https://create.roblox.com/docs/production/monetization/developer-products), [Passes](https://create.roblox.com/docs/production/monetization/game-passes) |
@@ -24,7 +24,7 @@ Batches 1-2 · checked 28 November 2026 · Method: each claim was read on create
 ## Corrections to the plan
 
 - **Text filtering (claim 7): resolved by batch 2.** Use `TextService:FilterStringAsync`, then `TextFilterResult:GetNonChatStringForBroadcastAsync` (shown to everyone) or `GetNonChatStringForUserAsync` (per user). Do not use the deprecated `FilterAndTranslateStringAsync` or `GetChatForUserAsync`. Chat through TextChatService is filtered automatically. Lesson: a truncated or summarized page is not evidence; read the full page before marking a claim.
-- **PolicyService (claim 8b).** Use only fields shown on the PolicyService page.
+- **PolicyService (claim 8b): resolved by batch 3.** Use the fields documented in the dedicated per-player policy guide and apply each field to its own flow.
 - **Callback override (claim 2b).** Skills say "assign exactly one `ProcessReceipt` handler per server", not what happens on a second assignment.
 
 ## Limits of this batch
@@ -62,6 +62,48 @@ Notes for skill authors:
 - `execute_luau` runs arbitrary code in Studio. `gamedev-roblox-eng` treats it as a sandbox write that needs scope approval, as in master plan section 6.4.
 - Two pages were truncated during reading (MarketplaceService in batch 1, content ratings in batch 2). Verdicts rest only on verbatim text; summarized remainders were discarded.
 
-## Next batches
+## Batch 3: design, assets, game feel, and QA/LiveOps
 
-Batch 3 when a pilot skill needs it: Open Cloud scopes, analytics events, badges, avatar and UGC rules, localization, PolicyService fields per region. Repeat batches 1 and 2 before each release, because these pages change.
+Checked 30 November 2026 against Roblox Creator Hub. Each of the 23 distinct official Markdown exports passed local file validation with the reference verifier. The evidence below is paraphrased. The verdict covers the documented behavior and conditions, with runtime checks still pending.
+
+| # | Claim | Verdict | Evidence boundary and source |
+|---|---|---|---|
+| B3-01 | Roblox's onboarding guidance uses an early player funnel to identify drop-off. | VERIFIED | Measure meaningful goals in the first session. Use the retention dashboard's returning-player metric for D1 reporting. [Onboarding](https://create.roblox.com/docs/production/game-design/onboarding) |
+| B3-02 | A server-side script can award a badge with `BadgeService:AwardBadgeAsync()`. | VERIFIED | `GetBadgeInfoAsync()` returns `IsEnabled`. An enabled badge is eligible to be awarded, subject to the documented award requirements. [Badges](https://create.roblox.com/docs/production/publishing/badges) |
+| B3-03 | Localization tables support optional keys and context. | VERIFIED | Keys enable lookup through localization APIs. Context can distinguish translations of the same source text for different objects. [Manual translations](https://create.roblox.com/docs/production/localization/manual-translations) |
+| B3-04 | The Studio Importer can place a model for iteration without adding a new asset to inventory. | VERIFIED | Disable **Upload to Roblox** and keep **Add to Workspace** selected for the model preview. Treat the preview as an edit to the sandbox. [Importer](https://create.roblox.com/docs/studio/importer) |
+| B3-05 | Restricted assets require applicable permission and opening access is irreversible for the affected types. | VERIFIED | Verify the actual asset type, settings, and destination game. The privacy documentation describes Open Use as irreversible and gives type-specific defaults. [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy) |
+| B3-06 | A pending imported asset may be invisible or unusable for players in a published game. | VERIFIED | Roblox reviews uploaded assets. An asset waiting for approval is unavailable to players until approved. [Assets](https://create.roblox.com/docs/projects/assets) |
+| B3-07 | A character body import and avatar readiness require separate checks. | VERIFIED | Successful general 3D import does not establish compliance with the character body specifications for avatar use or sale. [Import character bodies](https://create.roblox.com/docs/avatar/character-bodies/import) |
+| B3-08 | `SurfaceAppearance` accepts separate PBR maps for base color, metalness, normals, and roughness. | VERIFIED | The engine exposes `ColorMap`, `MetalnessMap`, `NormalMap` and `RoughnessMap`. No universal texture dimension was inferred. [SurfaceAppearance](https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance) |
+| B3-09 | Collision fidelity selects the collision representation of a mesh. | VERIFIED | The enum includes `Box`, `Hull` and `PreciseConvexDecomposition`. A route's suitability still needs a movement and performance check. [CollisionFidelity](https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity) |
+| B3-10 | A listener on `AnimationTrack:GetMarkerReachedSignal()` observes a named animation marker. | VERIFIED | The animation events guide shows the marker listener in a LocalScript. A marker is useful for presentation timing. Authority for game outcomes is a separate design decision. [Animation events](https://create.roblox.com/docs/animation/events) |
+| B3-11 | Animation priority and track weight affect overlapping animation tracks. | VERIFIED | The engine evaluates higher priorities first per affected joint. Tracks at equal priority blend according to weight. [AnimationPriority](https://create.roblox.com/docs/reference/engine/enums/AnimationPriority) |
+| B3-12 | `ParticleEmitter:Emit(count)` emits a burst. Enabled emitters with a nonzero `Rate` also emit continuously. | VERIFIED | Use the method for one-time cues and the emitter properties for sustained effects. [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) |
+| B3-13 | Disabling continuous emission leaves existing particles alive until their lifetime expires. | VERIFIED | `Clear()` removes already-emitted particles immediately, regardless of whether they came from continuous emission or a burst. [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) |
+| B3-14 | A `Sound` under an `Attachment` emits at that position. | VERIFIED | The sound objects guide distinguishes point-source, volumetric, and non-positional placement. Check the current project's audio system before wiring a cue. [Sound objects](https://create.roblox.com/docs/sound/objects) |
+| B3-15 | `SoundGroup.Volume` adjusts the volume of assigned sound objects as a multiplier. | VERIFIED | It can control a group such as music or effects in projects that use sound objects. [SoundGroup](https://create.roblox.com/docs/reference/engine/classes/SoundGroup) |
+| B3-16 | `GuiService.ReducedMotionEnabled` reflects Roblox's Reduce Motion preference. | VERIFIED | The engine reference recommends responding when the property changes. The game chooses a readable low-motion version of its cues. [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) |
+| B3-17 | Test and Test Here run separate client and server simulations. Server & Clients can run multiple clients. | VERIFIED | Use the latter mode to observe what a second client sees. Neither mode supplies human usability evidence. [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes) |
+| B3-18 | The device emulator cannot accurately measure target hardware memory usage. | VERIFIED | Use emulation for layout and controls, then measure memory on representative devices. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware) |
+| B3-19 | The MicroProfiler shows frame tasks and can display labeled script spans. | VERIFIED | Wrap the relevant work in paired `debug.profilebegin()` and `debug.profileend()` calls when a label is needed. [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) |
+| B3-20 | Roblox funnel events require a server in a published game. | VERIFIED | The guide documents `LogOnboardingFunnelStepEvent()` and `LogFunnelStepEvent()`. Studio can check local logic, while actual ingestion requires a published test environment. [Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) |
+| B3-21 | D1, D7 and D30 retention track returning users from their first-play cohort. | VERIFIED | Recent D7/D30 cohorts can be empty while the observation window matures. Treat those cells as unavailable. [Retention](https://create.roblox.com/docs/production/analytics/retention) |
+| B3-22 | Restoring a prior place version does not publish that version automatically. | VERIFIED | Replacing live content requires a separate publish and the documented server restart. Plan persistent data recovery separately. [Version History](https://create.roblox.com/docs/projects/version-history) |
+| B3-23 | Open Cloud keys support minimum required permissions and game restriction where the scope allows it. | VERIFIED | Select just the permissions needed and restrict the target games when supported. Keep key management and live operations subject to separate approval. [Manage API keys](https://create.roblox.com/docs/cloud/auth/api-keys) |
+| B3-24 | The policy response includes `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed`. | VERIFIED | The dedicated per-player policy guide confirms both fields. Apply restrictions to the relevant player and block the affected flow when eligibility is unknown. [Paid random items policy](https://create.roblox.com/docs/production/monetization/paid-random-items) |
+
+### Claims excluded or qualified
+
+- **Asset uploads are always private.** The general Assets page and the dedicated asset privacy guide describe different scopes and defaults. Check the setting, asset type, and destination permissions individually.
+- **Publishing and restoring are the same operation.** Version History separates them. Keep publish and live restart approval distinct from a local verification or restore rehearsal.
+- **Funnel events from Studio prove dashboard ingestion.** Studio cannot send these events. Mark ingestion and dashboard latency as unmeasured until verified in an approved published test environment.
+- **Batch 1 claim 8b.** The earlier class-page lookup did not establish the field. B3-24 verifies `IsPaidItemTradingAllowed` against the dedicated policy guide. It provides no basis for inferring a player's policy from a country list.
+
+## Pilot follow-up
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| F9-01 | Replication order does not guarantee that a client receiving an instance also has all required descendants. | VERIFIED | Roblox describes waiting for client dependencies and observing state changes. The pilot reproduced a late lever and verified the corrected final pose. [Replication order](https://create.roblox.com/docs/scripting/attributes#replication-order) |
+
+Recheck the relevant engine and policy claims before release.

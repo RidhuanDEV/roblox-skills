@@ -2,22 +2,24 @@
 
 Agent skills for building Roblox games with Claude Code, Codex, Gemini CLI and Antigravity: Luau engineering, server authority and security, in-game UI/UX, art and assets, game feel, design, QA and LiveOps. Free and open source under the [MIT License](LICENSE).
 
-> **Status: pilot.** Four skills are ready to try: `gamedev-router`, `gamedev-roblox-eng`, `gamedev-security` and `gamedev-ui-ux`. The other four are planned. Every engine and policy fact in the skills cites a page checked in [docs/F2-CLAIM-VERIFICATION.md](docs/F2-CLAIM-VERIFICATION.md). See [docs/BACKLOG.md](docs/BACKLOG.md).
+> **Status: pilot.** All eight skills are available in the checkout. See the written evaluations of the [original four skills](docs/F7-PILOT-EVALUATION.md) and the [four expansion skills](docs/F4D-EXPANSION-EVALUATION.md), the [Roblox claim verification](docs/F2-CLAIM-VERIFICATION.md#batch-3-design-assets-game-feel-and-qaliveops), and the [backlog](docs/BACKLOG.md).
 
 ## The 8 skills
 
 | Skill | Covers |
 |---|---|
-| `gamedev-router` (pilot) | Entry point: brief to task plan, phase gates, owner approvals, research |
+| `gamedev-router` | Entry point: brief to task plan, phase gates, owner approvals, research |
 | `gamedev-design` | Core loop, narrative, quests, progression, economy, balancing, level and encounter design, onboarding |
-| `gamedev-roblox-eng` (pilot) | Place architecture, Luau, networking, DataStore, NPC, inventory, combat systems |
-| `gamedev-security` (pilot) | Server authority, remote validation, receipts, exploit and economy integrity |
-| `gamedev-ui-ux` (pilot) | In-game UI, interaction, controls, camera, accessibility, playtest research |
+| `gamedev-roblox-eng` | Place architecture, Luau, networking, DataStore, NPC, inventory, combat systems |
+| `gamedev-security` | Server authority, remote validation, receipts, exploit and economy integrity |
+| `gamedev-ui-ux` | In-game UI, interaction, controls, camera, accessibility, playtest research |
 | `gamedev-art-assets` | Art direction, modeling, materials, lighting, world building, asset provenance |
 | `gamedev-feel` | Animation, VFX, audio, game feel, polish |
 | `gamedev-qa-liveops` | Testing, performance, analytics, monetization, release, LiveOps |
 
 The 50 underlying competencies and their sources are in [registry/registry.json](registry/registry.json).
+
+See the [changelog](CHANGELOG.md) for package changes and verification evidence.
 
 ## Install
 
@@ -37,13 +39,42 @@ cd roblox-skills
 
 The script copies every `gamedev-*` folder into `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.gemini/skills` and `~/.gemini/config/skills`. It replaces only `gamedev-*` folders, leaves other skills alone, honours `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and removes an existing junction or symlink as a link without touching what it points to. Restart your agent afterwards. To use a skill explicitly, mention it, for example `/gamedev-roblox-eng` in Claude Code.
 
+For a release rehearsal, set `GAMEDEV_PROFILE_ROOT` to an existing absolute temporary directory. Both installers place all five skill roots underneath it and ignore `CLAUDE_CONFIG_DIR` and `CODEX_HOME` for that run. Use a native Windows path in PowerShell and a shell path in Bash.
+
+Before updating, keep a copy of the prior `gamedev-*` folders in the target profiles or retain the previous source checkout. Roll back by restoring those folders or reinstalling from that checkout. If the update introduced skill folders absent from the previous version, remove only those identified additions before restoring. Run the installed router and verify the bundled registry after either operation.
+
+## Route a GameDev task
+
+From the checkout, use Python 3.10 or later to run the read-only classifier.
+
+```bash
+python gamedev-router/scripts/route_intent.py --query "save player progress with DataStore"
+python gamedev-router/scripts/route_intent.py --intent save-data
+```
+
+The installer copies the registry into the installed router skill so the same script works there. The result suggests an owner for one of twelve intents, identifies planned or missing skills, or asks for clarification. The routing result carries no approval for Studio or other external actions.
+
+For project-aware checks, run the same CLI from the game project with `--phase R3` and a [project manifest](gamedev-router/references/project-context.md). Add `--scope Workspace/Map --writer studio` to check ownership for a planned edit.
+
+## Check tool capabilities
+
+Use Python 3.11 or later to inventory local apps, CLIs, and Codex MCP tool allowlists.
+
+```bash
+python gamedev-router/scripts/capability_doctor.py
+```
+
+The doctor reads `config.toml` from `CODEX_HOME` or `~/.codex`. Use `--codex-config` for another file. It reports discovered binaries and configured allowlists without starting apps, executing tools, or printing transport commands and credentials. Verify the live connection and exact sandbox separately. See [F5 integration evidence](docs/F5-TOOL-INTEGRATION.md).
+
 ## Test
 
 ```bash
 python -m unittest discover -s tests
 ```
 
-The tests check every skill's frontmatter, links and graded scenarios, that the registry matches the folders, and that every create.roblox.com page a skill cites was verified in F2 or listed in the plan.
+The tests check skill frontmatter, links, graded scenarios, registry consistency and Roblox citations. They also exercise intent routing, project gates, writer conflicts, and clean install, update, and rollback in temporary profiles.
+
+[GitHub Actions](.github/workflows/ci.yml) is configured for the same suite with Python 3.13 on Ubuntu, Windows, and macOS ARM64 for pull requests into `main` and pushes to `main`.
 
 ## Works alone or with Shadow Monarch
 

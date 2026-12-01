@@ -105,6 +105,29 @@ class SkillContractTests(unittest.TestCase):
                     with self.subTest(file=str(path.relative_to(ROOT)), url=url):
                         self.assertIn(url.rstrip(".,"), known, "cite only pages checked in F2 or listed in the plan")
 
+    def test_expansion_skill_sources_are_verified_in_f2_batch_three(self) -> None:
+        expansion = {"gamedev-design", "gamedev-art-assets", "gamedev-feel", "gamedev-qa-liveops"}
+        ledger = (ROOT / "docs" / "F2-CLAIM-VERIFICATION.md").read_text(encoding="utf-8")
+        batch_three = ledger.split("## Batch 3:", 1)[1]
+        verified = {
+            url
+            for row in batch_three.splitlines()
+            if row.startswith("| B3-") and "| VERIFIED |" in row
+            for url in ROBLOX_DOC_RE.findall(row)
+        }
+        self.assertLessEqual(expansion, {skill.name for skill in SKILLS})
+        for skill in SKILLS:
+            if skill.name not in expansion:
+                continue
+            links = {
+                url
+                for path in skill_files(skill)
+                for url in ROBLOX_DOC_RE.findall(path.read_text(encoding="utf-8"))
+            }
+            with self.subTest(skill=skill.name):
+                self.assertTrue(links)
+                self.assertLessEqual(links, verified)
+
     def test_no_personal_paths(self) -> None:
         for path in ROOT.rglob("*"):
             if ".git" in path.parts or not path.is_file() or path.suffix not in {".md", ".py", ".json", ".ps1", ".sh"}:
