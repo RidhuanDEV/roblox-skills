@@ -1,0 +1,68 @@
+{"query": "Players keep losing their coins after a server hop, fix saving", "class": "clear", "expect": "save-data"}
+{"query": "Tolong simpan data pemain dengan DataStore", "class": "clear", "expect": "save-data"}
+{"query": "Make the HUD readable on small phones", "class": "clear", "expect": "in-game-ui"}
+{"query": "Rapikan HUD untuk layar kecil", "class": "clear", "expect": "in-game-ui"}
+{"query": "Block out the greybox for the second island", "class": "clear", "expect": "map-layout"}
+{"query": "Buat greybox pulau kedua", "class": "clear", "expect": "map-layout"}
+{"query": "Only the 3D model of the lantern please", "class": "clear", "expect": "mesh-only"}
+{"query": "Server validation for the sword ability damage", "class": "clear", "expect": "full-combat-ability"}
+{"query": "Add a ParticleEmitter burst when coins drop", "class": "clear", "expect": "effect-only"}
+{"query": "Remap the gamepad controls for the boat", "class": "clear", "expect": "player-controls"}
+{"query": "FPS turun waktu banyak pemain di lobby", "class": "clear", "expect": "performance"}
+{"query": "Prepare the release checklist for version 1.2", "class": "clear", "expect": "release"}
+{"query": "Compare D7 retention between the two cohorts", "class": "clear", "expect": "retention-analysis"}
+{"query": "Our core loop gets boring after ten minutes", "class": "clear", "expect": "core-loop"}
+{"query": "Who is the target audience for the bakery game", "class": "clear", "expect": "game-vision"}
+{"query": "We need a scope cut to hit the milestone", "class": "clear", "expect": "production-plan"}
+{"query": "Tulis lore untuk kerajaan bawah laut", "class": "clear", "expect": "story"}
+{"query": "Add three missions to the harbour area", "class": "clear", "expect": "quest"}
+{"query": "The rebirth multiplier feels too strong", "class": "clear", "expect": "progression"}
+{"query": "Too many coins, the economy is inflating", "class": "clear", "expect": "economy"}
+{"query": "Level three's difficulty tuning is off", "class": "clear", "expect": "balancing"}
+{"query": "Gelombang musuh terlalu rapat di gua", "class": "clear", "expect": "encounter"}
+{"query": "Players can't read the boss phase change", "class": "clear", "expect": "boss"}
+{"query": "Make an FTUE for the farm", "class": "clear", "expect": "onboarding"}
+{"query": "Review the reward chest for dark patterns", "class": "clear", "expect": "player-motivation"}
+{"query": "Convert this script to strict typing", "class": "clear", "expect": "luau-code"}
+{"query": "The RemoteFunction yields forever on the client", "class": "clear", "expect": "networking"}
+{"query": "Pathfinding fails when the door is closed", "class": "clear", "expect": "npc"}
+{"query": "Item stacking breaks above 99", "class": "clear", "expect": "inventory-system"}
+{"query": "Someone found an exploit in the trade window", "class": "clear", "expect": "security-review"}
+{"query": "Should the double coins be a gamepass", "class": "clear", "expect": "monetization"}
+{"query": "Design the proximity prompt for the oven", "class": "clear", "expect": "ux-flow"}
+{"query": "The shoulder camera jitters in caves", "class": "clear", "expect": "camera"}
+{"query": "Add subtitles for the radio messages", "class": "clear", "expect": "accessibility"}
+{"query": "Recruit five kids for a usability test", "class": "clear", "expect": "playtest"}
+{"query": "We need an art style that fits cozy farming", "class": "clear", "expect": "art-direction"}
+{"query": "Rig karakter nelayan untuk animasi", "class": "clear", "expect": "character-design"}
+{"query": "The SurfaceAppearance looks too shiny", "class": "clear", "expect": "material-texture"}
+{"query": "Pencahayaan pasar malam terlalu gelap", "class": "clear", "expect": "lighting"}
+{"query": "Dress the town with a modular kit", "class": "clear", "expect": "world-building"}
+{"query": "Can we use this Creator Store model", "class": "clear", "expect": "asset-pipeline"}
+{"query": "Phones choke, set a triangle budget for trees", "class": "clear", "expect": "asset-budget"}
+{"query": "The walk cycle slides on slopes", "class": "clear", "expect": "animation"}
+{"query": "The SFX for coins is too loud", "class": "clear", "expect": "audio"}
+{"query": "Jumping feels floaty compared to the reference", "class": "clear", "expect": "game-feel"}
+{"query": "Kontrol dash kurang responsif", "class": "clear", "expect": "game-feel"}
+{"query": "One more polish pass before the slice review", "class": "clear", "expect": "polish"}
+{"query": "Write a regression test for the crafting bug", "class": "clear", "expect": "qa-testing"}
+{"query": "Where do players drop in the shop funnel", "class": "clear", "expect": "analytics-events"}
+{"query": "Plan a live event for the summer", "class": "clear", "expect": "liveops"}
+{"query": "Jangan ubah DataStore, perbaiki HUD saja", "class": "negated", "expect": "in-game-ui", "not": ["save-data"]}
+{"query": "Make the sword mesh, no VFX", "class": "negated", "expect": "mesh-only", "not": ["effect-only"]}
+{"query": "Without touching the economy, adjust the boss fight", "class": "negated", "expect": null, "not": ["economy"]}
+{"query": "Do not publish the game yet", "class": "negated", "expect": null, "not": ["release"]}
+{"query": "Tanpa monetisasi, rancang quest harian", "class": "negated", "expect": null, "not": ["monetization"]}
+{"query": "Make the trees, except the lighting", "class": "negated", "expect": null, "not": ["lighting"]}
+{"query": "My Unity HUD needs a redesign", "class": "out_of_scope", "expect": null}
+{"query": "Unreal engine lighting for my map", "class": "out_of_scope", "expect": null}
+{"query": "Godot pathfinding for the NPC", "class": "out_of_scope", "expect": null}
+{"query": "Bikin animasi dan musik untuk intro", "class": "compound", "tasks": ["animation", "audio"]}
+{"query": "Design the boss and plan the playtest", "class": "compound", "tasks": ["boss", "playtest"]}
+{"query": "Set up the lighting and write the lore", "class": "compound", "tasks": ["lighting", "story"]}
+{"query": "Build a web app for the leaderboard", "class": "shadow", "expect": null}
+{"query": "Set up GitHub Actions for the place files", "class": "shadow", "expect": null}
+{"query": "Make a fire sword", "class": "ambiguous", "expect": null}
+{"query": "Fix my game", "class": "ambiguous", "expect": null}
+{"query": "Improve the shop", "class": "ambiguous", "expect": null}
+{"query": "Add some stuff to the map lobby", "class": "ambiguous", "expect": null}

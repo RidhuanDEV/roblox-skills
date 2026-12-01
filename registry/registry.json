@@ -780,7 +780,9 @@
   ],
   "shadow_scope_phrases": [
     "web dashboard", "dashboard web", "website", "web app", "git", "github actions",
-    "ci workflow", "workflow ci", "api documentation", "dokumentasi api"
+    "ci workflow", "workflow ci", "api documentation", "dokumentasi api",
+    "landing page", "react", "backend", "saas", "mobile app", "login form", "express api", "rest api", "web api",
+    "mobile banking", "nodejs", "node js", "django", "laravel", "nextjs", "next js", "aplikasi web"
   ],
   "routes": [
     {
@@ -922,7 +924,7 @@
     },
     {
       "intent": "release",
-      "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game"],
+      "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game", "publish game", "publish public"],
       "primary_competency": "gamedev-release-governance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -946,6 +948,421 @@
       ],
       "review_competencies": [
         "gamedev-ux-researcher"
+      ]
+    },
+    {
+      "intent": "core-loop",
+      "match_phrases": ["core loop", "game loop", "game design document", "gdd", "dokumen desain game", "loop inti"],
+      "primary_competency": "gamedev-designer",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-player-psychology",
+        "gamedev-producer"
+      ],
+      "review_competencies": [
+        "gamedev-creative-director"
+      ]
+    },
+    {
+      "intent": "game-vision",
+      "match_phrases": ["game vision", "experience pillars", "design pillars", "target audience", "visi game", "pilar desain"],
+      "primary_competency": "gamedev-creative-director",
+      "primary_skill": "gamedev-router",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-research"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "production-plan",
+      "match_phrases": ["milestone", "milestones", "production schedule", "scope cut", "risk register", "jadwal produksi", "potong scope"],
+      "primary_competency": "gamedev-producer",
+      "primary_skill": "gamedev-router",
+      "support_competencies": [
+        "gamedev-orchestrator",
+        "gamedev-creative-director"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "story",
+      "match_phrases": ["storyline", "lore", "narrative", "narasi", "alur cerita", "dialogue tree", "naskah dialog"],
+      "primary_competency": "gamedev-narrative",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-quest"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "quest",
+      "match_phrases": ["quest", "quests", "daily quest", "mission", "missions", "misi", "quest harian", "misi harian"],
+      "primary_competency": "gamedev-quest",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-data",
+        "gamedev-narrative"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "progression",
+      "match_phrases": ["progression", "progression system", "xp curve", "level curve", "rebirth", "prestige system", "sistem progresi", "kurva level"],
+      "primary_competency": "gamedev-progression",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-economy",
+        "gamedev-balancing"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "economy",
+      "match_phrases": ["economy", "in game economy", "currency balance", "sources and sinks", "ekonomi", "mata uang"],
+      "primary_competency": "gamedev-economy",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-balancing",
+        "gamedev-progression"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "balancing",
+      "match_phrases": ["balancing", "game balance", "difficulty curve", "difficulty tuning", "tingkat kesulitan", "balance game"],
+      "primary_competency": "gamedev-balancing",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-economy",
+        "gamedev-analytics"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "encounter",
+      "match_phrases": ["encounter design", "enemy placement", "enemy waves", "penempatan musuh", "gelombang musuh"],
+      "primary_competency": "gamedev-encounter-design",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-balancing",
+        "gamedev-level-design"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "boss",
+      "match_phrases": ["boss", "boss fight", "boss battle", "boss phase", "fase boss", "desain boss"],
+      "primary_competency": "gamedev-boss",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-encounter-design",
+        "gamedev-combat",
+        "gamedev-vfx"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "onboarding",
+      "match_phrases": ["onboarding", "tutorial", "ftue", "first time user experience", "new player experience", "tutorial awal", "pengalaman pemain baru"],
+      "primary_competency": "gamedev-onboarding",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-ux-researcher",
+        "gamedev-ui"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "player-motivation",
+      "match_phrases": ["player motivation", "dark pattern", "dark patterns", "motivasi pemain", "psikologi pemain"],
+      "primary_competency": "gamedev-player-psychology",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-ux-researcher"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "luau-code",
+      "match_phrases": ["luau", "modulescript", "module script", "strict typing", "luau types"],
+      "primary_competency": "gamedev-luau",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-roblox-architect"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "networking",
+      "match_phrases": ["remoteevent", "remote event", "remotefunction", "replication", "client prediction", "network lag", "replikasi", "lag jaringan"],
+      "primary_competency": "gamedev-networking",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-luau",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "npc",
+      "match_phrases": ["npc", "npcs", "pathfinding", "enemy ai", "musuh ai", "ai musuh"],
+      "primary_competency": "gamedev-npc",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-networking",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "inventory-system",
+      "match_phrases": ["inventory system", "item stacking", "equip item", "equip items", "sistem inventaris", "stack item"],
+      "primary_competency": "gamedev-inventory",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-data",
+        "gamedev-ui"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "security-review",
+      "match_phrases": ["exploit", "exploits", "exploiter", "exploiters", "anti cheat", "anticheat", "remote validation", "celah keamanan", "cheater"],
+      "primary_competency": "gamedev-security",
+      "primary_skill": "gamedev-security",
+      "support_competencies": [
+        "gamedev-networking"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "monetization",
+      "match_phrases": ["monetization", "monetisation", "game pass", "gamepass", "developer product", "dev product", "monetisasi"],
+      "primary_competency": "gamedev-monetization",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-economy"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "ux-flow",
+      "match_phrases": ["user flow", "task flow", "proximity prompt", "proximityprompt", "alur interaksi", "alur ui"],
+      "primary_competency": "gamedev-interaction-designer",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-ui",
+        "gamedev-controls"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "camera",
+      "match_phrases": ["camera clipping", "camera collision", "camera mode", "shoulder camera", "lock on camera", "kamera tembus", "kamera menembus", "mode kamera"],
+      "primary_competency": "gamedev-camera",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-controls",
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "accessibility",
+      "match_phrases": ["accessibility", "colorblind", "color blind", "colour blind", "subtitles", "reduced motion", "aksesibilitas", "buta warna"],
+      "primary_competency": "gamedev-accessibility",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-ui",
+        "gamedev-controls"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "playtest",
+      "match_phrases": ["playtest", "playtesting", "usability test", "user test", "uji pemain", "uji coba pemain"],
+      "primary_competency": "gamedev-ux-researcher",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-onboarding",
+        "gamedev-testing"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "art-direction",
+      "match_phrases": ["art direction", "art style", "style guide", "art bible", "style bible", "concept art", "gaya visual", "konsep art"],
+      "primary_competency": "gamedev-art-director",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-concept-art",
+        "gamedev-creative-director"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "character-design",
+      "match_phrases": ["character design", "character rig", "character model", "desain karakter", "rig karakter"],
+      "primary_competency": "gamedev-character-design",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-modeling",
+        "gamedev-animation"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "material-texture",
+      "match_phrases": ["texture", "textures", "texturing", "surfaceappearance", "pbr", "materialvariant", "tekstur", "material pbr"],
+      "primary_competency": "gamedev-material-texture",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "lighting",
+      "match_phrases": ["lighting", "lightingstyle", "day night cycle", "pencahayaan", "siang malam"],
+      "primary_competency": "gamedev-lighting",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-art-director",
+        "gamedev-performance"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "world-building",
+      "match_phrases": ["environment art", "environment design", "terrain", "modular kit", "set dressing", "dunia game", "lingkungan game"],
+      "primary_competency": "gamedev-world",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-level-design",
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "asset-pipeline",
+      "match_phrases": ["import asset", "asset import", "upload asset", "creator store", "asset license", "impor aset", "lisensi aset"],
+      "primary_competency": "gamedev-assets",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": [
+        "gamedev-asset-review"
+      ]
+    },
+    {
+      "intent": "asset-budget",
+      "match_phrases": ["lod", "level of detail", "collision fidelity", "triangle budget", "asset budget", "budget aset"],
+      "primary_competency": "gamedev-technical-artist",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-modeling",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-asset-review"
+      ]
+    },
+    {
+      "intent": "animation",
+      "match_phrases": ["animation", "animations", "idle animation", "walk cycle", "animation priority", "animasi", "animasi idle", "animasi jalan"],
+      "primary_competency": "gamedev-animation",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-character-design",
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "audio",
+      "match_phrases": ["audio", "sound effect", "sound effects", "sfx", "music", "musik", "ambience", "soundgroup", "suara", "efek suara"],
+      "primary_competency": "gamedev-audio",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "game-feel",
+      "match_phrases": ["game feel", "feels sluggish", "feels heavy", "feels floaty", "responsiveness", "input lag", "hit stop", "hitstop", "screen shake", "terasa berat", "terasa lambat", "kurang responsif", "tidak responsif"],
+      "primary_competency": "gamedev-game-feel",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-controls",
+        "gamedev-animation",
+        "gamedev-performance"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "polish",
+      "match_phrases": ["polish pass", "polishing", "game juice", "juice", "perapian"],
+      "primary_competency": "gamedev-polish",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "qa-testing",
+      "match_phrases": ["test plan", "unit test", "unit tests", "multi client test", "regression test", "rencana pengujian", "pengujian"],
+      "primary_competency": "gamedev-testing",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "analytics-events",
+      "match_phrases": ["analytics events", "funnel", "funnel events", "custom events", "event tracking", "analitik"],
+      "primary_competency": "gamedev-analytics",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-liveops"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "liveops",
+      "match_phrases": ["liveops", "live ops", "live event", "seasonal event", "game update", "event musiman", "update game"],
+      "primary_competency": "gamedev-liveops",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-analytics",
+        "gamedev-data"
+      ],
+      "review_competencies": [
+        "gamedev-release-governance"
       ]
     }
   ],

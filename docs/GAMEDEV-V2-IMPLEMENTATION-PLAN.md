@@ -276,3 +276,25 @@ Findings during Wave 1:
 - The current modeling specifications no longer show F2 row B2-19 ("one material per mesh"). Recheck B2-19 before release (B5-AB-06).
 - Asset privacy defaults conflict between two official pages (B5-AB-33). Modules check per asset type.
 - `ui-ux-design` and `adaptive-design` are now backed by VERIFIED rows (B5-UX-26, B5-UX-28).
+
+## 11. Wave 2 execution record (2026-12-03, branch `feat/gamedev-v2`, uncommitted)
+
+| WP | Readiness | Evidence | Not measured |
+|---|---|---|---|
+| WP04 | VERIFIED-LOCAL, adversarially REVIEWED | 48 intents; all 50 competencies reachable. Authoring eval set (`evals/router/cases.jsonl`, 68 cases): clear 47/50 = 94% exact; negated, out-of-scope, compound, shadow and ambiguous classes all 100%. 12 of the 13 original audit probes reach the desired class; the 13th is now fixed too. Regression test for every reviewer finding. A 2,000-character worst case takes about 3 ms. | A held-out set written by someone independent (WP12). Typo tolerance (none: typos fall back to clarify). Semantics beyond phrases, for example "players can't read the boss phase" is wrongly treated as a negation (fails safe). Python 3.10 runtime. |
+| WP05 | VERIFIED-LOCAL, adversarially REVIEWED | Manifest v2: evidence digests with downstream reopening, build warnings, leases, case-ambiguous scope rejection, approvals bound to operation, target, build and case-sensitive scope. v1 manifests unchanged. GOV-01 approval split documented in the router SKILL.md. | Live Studio session or place identity (cannot be seen from a manifest; documented as a required live recheck). Real lock enforcement (no executor; documented as advisory). |
+
+Adversarial review dispositions (all accepted):
+
+| Finding | Fix |
+|---|---|
+| H1 | Intents before a cue are negated when nothing follows the cue (e.g. "the HUD should not change"). |
+| H2 | Added informal cues (`jgn`, `tdk`, `ga`, `gk`, `ngga`, `gausah`, `skip`, `dont`, `cannot`, `nor`, `avoid`, `exclude`...). Contractions are handled only for known auxiliaries, so words like "want" and "point" are untouched. |
+| H3 | Engine tokens are matched by pattern (`unity3d`, `ue5`, `uefn`, `godot4`, `bevy`, `phaser`...). |
+| H4 | The engine guard always runs. Work moved to another engine is out of scope; work ported into Roblox is routed; otherwise the router asks. |
+| M1, M2 | Approval scopes compare case-sensitively. An approval must name the build when one is recorded, and must name a scope or `*` when a scope is requested. |
+| M3 | Web-stack phrases go to Shadow, so mixed requests are clarified instead of silently routed. |
+| M4 | Negation stops at a new deliverable that has its own verb, and carries over a bare list ("jangan buat VFX dan audio"). |
+| M5 | Phrase index by first token, plus a 2,000-character cap. |
+| L1, L2 | Accepted as fail-closed limitations (a false out-of-scope or clarify, never a wrong route). |
+| L3 | Timestamp format documented. |

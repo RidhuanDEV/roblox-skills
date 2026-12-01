@@ -28,12 +28,13 @@ A **planned** or missing skill is unavailable. Give an analysis and plan, report
 
 Ambiguous requests are split by the artifact, not the words. "Make a fire sword" is modeling if it is a mesh, VFX if it is an effect, and combat if it is an ability; ask when the brief does not say. A web dashboard, git, CI or document for the game goes back to Shadow Monarch (claude-skills) with the game contract it needs: one hop, then control returns here.
 
-Use [the intent CLI](scripts/route_intent.py) from this skill's directory to consult the registry. Run `python scripts/route_intent.py --query "save player progress with DataStore"` for a suggestion, or `python scripts/route_intent.py --intent save-data` when the task intent is already confirmed. Pass the relevant scope only. The query matcher uses whole phrases and cannot resolve negation or references to another deliverable on its own.
+Use [the intent CLI](scripts/route_intent.py) from this skill's directory to consult the registry. Run `python scripts/route_intent.py --query "save player progress with DataStore"` for a suggestion, or `python scripts/route_intent.py --intent save-data` when the task intent is already confirmed. Pass the relevant scope only. The query matcher uses whole English and Indonesian phrases for 48 intents. It drops intents negated within their clause ("jangan", "tanpa", "bukan", "without", "not"...) and lists them in `negated`. When a request names several deliverables joined by "and"/"dan", it proposes `tasks` with one owner each. It still cannot read intent beyond phrases: a negation cue elsewhere in the clause can hide a wanted intent ("players can't read the boss phase"). Confirm with `--intent` when in doubt.
 
-- `routed` suggests one primary skill. Honor the support and review competencies and report unavailable skills before planning that work.
+- `routed` suggests one primary skill. Honor the support and review competencies and report unavailable skills before planning that work. Load only the files in `modules` (primary first), not every module.
 - `analysis_only` means the primary skill is planned or missing. Provide analysis and report the gap.
-- `clarify` means no single supported intent was selected. Ask about the artifact, split distinct tasks, or use the table above for GameDev tasks outside the twelve registry intents.
-- `shadow_owned` indicates a separate Shadow deliverable. Follow the one-hop handoff rule. A mixed request has `shadow_candidate: true` and needs its scopes separated.
+- `clarify` means no single supported intent was selected. If `tasks` is non-empty, confirm that split with the owner and route each task separately with `--intent`. Otherwise, ask about the artifact or use the table above.
+- `shadow_owned` indicates a separate Shadow deliverable. Follow the one-hop handoff rule and pass the fields in `shadow_contract`. A mixed request has `shadow_candidate: true` and needs its scopes separated.
+- `out_of_scope` means the request names another engine (Unity, Unreal, Godot...). Say so; do not apply Roblox guidance to it. A request that names Roblox and another engine without saying which one is the target returns `clarify` with `engine` set: ask which engine the work is for.
 
 For scoped work, add `--phase` and run from the game project. Use the [project context contract](references/project-context.md) to check the place, gate history, and writer ownership. Pass `--origin shadow` when the original caller is Shadow. Routing does not grant approval.
 
@@ -45,13 +46,13 @@ Work moves through the phases in [references/phases-and-gates.md](references/pha
 
 ## 3. Approvals
 
-Read, plan, review and edit inside an approved sandbox scope by default. Everything in the table below needs a separate, explicit approval that names the exact target:
+Read, plan and review by default. Editing needs an owner-approved sandbox write scope. Everything in the table below needs a separate, explicit approval that names the exact target, and approval for one row never implies another: a sandbox write approval does not cover running code or a playtest. Record approvals in the project manifest and check them with `--operation`. A recorded approval is evidence of a decision, never an execution grant, so recheck with the owner when in doubt.
 
 | Action | Default |
 |---|---|
 | Delete instances or files, mass rewrite, overwrite save data | Ask first; take a backup |
 | Install a plugin, package or tool; run an unknown installer or code from a free model | Ask after an audit |
-| Run code in Studio through the MCP server (`execute_luau`) or start a playtest | Inside the approved sandbox scope only |
+| Run code in Studio through the MCP server (`execute_luau`) or start a playtest | Ask each time, naming the exact place, scope and build; never covered by a write approval |
 | Upload assets, use a paid generator, spend Robux, create paid products | Ask with cost and destination |
 | Publish privately or publicly, change access or monetization settings | Ask; private approval does not cover public |
 | Access live player data or Open Cloud production writes | Default deny |

@@ -93,9 +93,9 @@ python gamedev-router/scripts/route_intent.py --query "save player progress with
 python gamedev-router/scripts/route_intent.py --intent save-data
 ```
 
-The installer copies the registry into the installed router skill so the same script works there. The result suggests an owner for one of twelve intents, identifies planned or missing skills, or asks for clarification. The routing result carries no approval for Studio or other external actions.
+The installer copies the registry into the installed router skill so the same script works there. The result suggests an owner for one of 48 English and Indonesian intents covering all 50 competencies, and lists the module files to load. It also drops negated intents ("model 3D pedang, jangan buat VFX"), proposes one task per deliverable for compound requests, flags other engines as out of scope, identifies planned or missing skills, or asks for clarification. The routing result carries no approval for Studio or other external actions. Routing accuracy on the authoring set is reported by `tests/test_router_eval.py`; an independent held-out set is still pending.
 
-For project-aware checks, run the same CLI from the game project with `--phase R3` and a [project manifest](gamedev-router/references/project-context.md). Add `--scope Workspace/Map --writer studio` to check ownership for a planned edit.
+For project-aware checks, run the same CLI from the game project with `--phase R3` and a [project manifest](gamedev-router/references/project-context.md). Add `--scope Workspace/Map --writer studio` to check ownership for a planned edit. Add `--operation playtest` (or another listed operation) to check for a recorded, unexpired owner approval for that exact place, scope and build.
 
 ## Check tool capabilities
 
