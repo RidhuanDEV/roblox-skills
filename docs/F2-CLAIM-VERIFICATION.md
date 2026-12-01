@@ -100,6 +100,22 @@ Checked 30 November 2026 against Roblox Creator Hub. Each of the 23 distinct off
 - **Funnel events from Studio prove dashboard ingestion.** Studio cannot send these events. Mark ingestion and dashboard latency as unmeasured until verified in an approved published test environment.
 - **Batch 1 claim 8b.** The earlier class-page lookup did not establish the field. B3-24 verifies `IsPaidItemTradingAllowed` against the dedicated policy guide. It provides no basis for inferring a player's policy from a country list.
 
+## Batch 4: persistence and receipts (WP01)
+
+Checked 1 December 2026 by reading the four pages below on create.roblox.com. The evidence quotes the page. Runtime behaviour is unverified: the failure matrices in the two skills stay NOT_RUN until an approved test-universe run.
+
+| # | Claim | Verdict | Evidence (quoted) and source |
+|---|---|---|---|
+| B4-01 | Only one server may hold a player's data in memory; the session lock is written atomically in the same `UpdateAsync` | VERIFIED | "it is imperative that no more than one server is able to load a player's data into memory"; the lock is written "atomically ... inside the same UpdateAsync() call". [Player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing) |
+| B4-02 | Returning `nil` from the transform abandons the write | VERIFIED | "It is also possible to abandon the write based on the value read by returning nil in the transformation callback." Same page |
+| B4-03 | Purchase procedure: check `PurchaseId`, award, record, write, then `PurchaseGranted`; otherwise `NotProcessedYet` | VERIFIED | "Verify the PurchaseId has not already been recorded as handled"; "Record the PurchaseId as handled in the player's in-memory player data"; "Write the player's in-memory player data to the DataStore"; return PurchaseGranted "if the request is successful. If not, return NotProcessedYet." Same page |
+| B4-04 | The official sample is a reference, not proven at scale | VERIFIED | "This code is provided for reference purposes only and has not proven itself over a long period of time in a popular game." Same page |
+| B4-05 | Save periodically, on leave, on shutdown and at purchase checkpoints, with an interval shorter than the lock expiry | VERIFIED | "Save it periodically, when the player leaves, when the server shuts down, and at critical checkpoints such as purchase processing." "Choose a periodic save interval that stays within your request limits and is shorter than any session-lock expiration." The sample "uses 180 seconds". [Best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) |
+| B4-06 | Atomicity is per key | VERIFIED | "Keep data that must change atomically in the same key." Same page |
+| B4-07 | The MarketplaceService sample does not fully cover cross-server failures; `BindReceiptHandler` dedupes on `TransferRequestId` | VERIFIED | Sample comment: "does not completely mitigate cross-server data failure scenarios"; BindReceiptHandler sample: "use DataStoreService:UpdateAsync() on the TransferRequestId to prevent double-granting when the same receipt is delivered to multiple servers." [MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) |
+| B4-08 | A retry horizon for unacknowledged receipts is documented | NOT FOUND | Neither MarketplaceService nor player-data-purchasing states a retry count, interval or expiry. Basis for the no-pruning rule. |
+| B4-09 | The GlobalDataStore class page documents transform re-invocation or nil cancel | NOT FOUND | The `UpdateAsync` entry gives only the signature. Cite B4-02 for nil cancel; do not claim re-invocation semantics. [GlobalDataStore](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore) |
+
 ## Pilot follow-up
 
 | ID | Claim | Status | Evidence |

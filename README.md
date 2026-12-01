@@ -37,11 +37,20 @@ cd roblox-skills
 ./install.sh
 ```
 
-The script copies every `gamedev-*` folder into `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.gemini/skills` and `~/.gemini/config/skills`. It replaces only `gamedev-*` folders, leaves other skills alone, honours `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and removes an existing junction or symlink as a link without touching what it points to. Restart your agent afterwards. To use a skill explicitly, mention it, for example `/gamedev-roblox-eng` in Claude Code.
+The script copies every `gamedev-*` folder into `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.gemini/skills` and `~/.gemini/config/skills`. It replaces only `gamedev-*` folders, leaves other skills alone, honours `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and replaces an existing junction or symlink as a link without touching what it points to. Python `__pycache__` folders are not copied. Restart your agent afterwards. To use a skill explicitly, mention it, for example `/gamedev-roblox-eng` in Claude Code.
 
-For a release rehearsal, set `GAMEDEV_PROFILE_ROOT` to an existing absolute temporary directory. Both installers place all five skill roots underneath it and ignore `CLAUDE_CONFIG_DIR` and `CODEX_HOME` for that run. Use a native Windows path in PowerShell and a shell path in Bash.
+The install is transactional. First, every skill is copied into a `.gamedev-staging-*` folder in each skill root and compared with the source. Then the current folders are moved to `.gamedev-backup-*` and the staged ones are renamed into place. If any step fails, every root already changed is restored and the run exits with an error. A successful run removes its own staging and backup folders. If an interrupted run left either folder behind, the next run refuses to start and tells you where the previous copy is.
 
-Before updating, keep a copy of the prior `gamedev-*` folders in the target profiles or retain the previous source checkout. Roll back by restoring those folders or reinstalling from that checkout. If the update introduced skill folders absent from the previous version, remove only those identified additions before restoring. Run the installed router and verify the bundled registry after either operation.
+| Option | Bash | PowerShell |
+|---|---|---|
+| Show what would change, write nothing | `./install.sh --dry-run` | `./install.ps1 -DryRun` |
+| Install for selected hosts only (default `all`) | `./install.sh --target claude --target codex` | `./install.ps1 -Target claude,codex` |
+
+Targets are `claude`, `codex`, `agents`, `gemini`, `gemini-config` and `all`.
+
+For a release rehearsal, set `GAMEDEV_PROFILE_ROOT` to an existing absolute temporary directory. Both installers place all selected skill roots underneath it and ignore `CLAUDE_CONFIG_DIR` and `CODEX_HOME` for that run. Use a native Windows path in PowerShell and a shell path in Bash.
+
+To roll back to an earlier version after a successful update, reinstall from that version's checkout. If the update introduced skill folders absent from the previous version, remove only those identified additions. Run the installed router and verify the bundled registry afterwards.
 
 ## Route a GameDev task
 

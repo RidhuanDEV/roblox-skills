@@ -11,6 +11,8 @@
 
 ### Changed
 
+- **Persistence and purchases (P0 review findings SEC-01, SEC-02 and ENG-01; P1 finding SEC-03).** The engineering data example is replaced by a session-locked reference design. It fences every save on a lock token, autosaves within the lock expiry, serializes saves, bounds shutdown, and never saves after a failed or unrecognised load. The receipt handler grants and records the `PurchaseId` in one write, made by the lock holder, before acknowledging. Receipt pruning is withdrawn. Two-player trades now use an escrow protocol instead of being described as atomic. Both designs carry failure matrices whose runtime status is NOT_RUN, and they are not cleared for real purchases until those matrices pass in a test universe. The claims are recorded in [F2 batch 4](docs/F2-CLAIM-VERIFICATION.md#batch-4-persistence-and-receipts-wp01).
+- **Installers (OPS-01, OPS-02).** Installs are staged and verified, then swapped in by rename, with rollback across all roots on failure. Interrupted runs are detected and nothing is deleted automatically. New options: `--dry-run`/`-DryRun` and `--target`/`-Target`. Running with no options installs to every host, as before. `__pycache__` folders are no longer copied.
 - Roblox engineering now covers required and optional instances that replicate after their parent and applies the current power state after binding.
 - QA guidance records the owner decision and reported playtest against the tested build and keeps device evidence explicit.
 - Installers accept `GAMEDEV_PROFILE_ROOT` for isolated verification. See the [installation and rollback instructions](README.md#install).

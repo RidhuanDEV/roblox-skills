@@ -12,7 +12,7 @@ Assume every client is modified. Exploiters can fire any remote with any argumen
 1. **Validate every remote argument on the server.** "Every piece of data sent from a client must be validated by the server before it's used" ([client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)). Check type, range, finiteness, ownership and game state. Pattern: [references/01-remotes-and-authority.md](references/01-remotes-and-authority.md).
 2. **Rate-limit on the server**, never only on the client.
 3. **The server computes outcomes.** The client never sends an amount, a damage value, a price or an "I won".
-4. **Purchases are idempotent and saved before they are acknowledged.** One `ProcessReceipt` handler per server; grant at most once per `PurchaseId`; return `PurchaseGranted` only after the grant is saved, otherwise `NotProcessedYet` so Roblox retries. See [references/02-purchases-and-economy.md](references/02-purchases-and-economy.md).
+4. **Purchases are idempotent and saved before they are acknowledged.** One `ProcessReceipt` handler per server; only the server holding the player's session lock grants; grant and `PurchaseId` record go in one write; return `PurchaseGranted` only after that write is durable, otherwise `NotProcessedYet` so Roblox retries. Never prune recorded `PurchaseId`s, and never call a cross-key trade atomic. See [references/02-purchases-and-economy.md](references/02-purchases-and-economy.md).
 5. **Nothing secret replicates.** No admin lists, keys or server logic in `ReplicatedStorage`, `Workspace` or `StarterPlayer`.
 6. **Filter text you do not control** before showing it to others, and never insert free-model code without inspecting it. See [references/03-content-and-asset-safety.md](references/03-content-and-asset-safety.md).
 
@@ -20,7 +20,7 @@ Assume every client is modified. Exploiters can fire any remote with any argumen
 
 1. Inventory every `RemoteEvent`, `RemoteFunction` and `UnreliableRemoteEvent`, and for each handler record: arguments, validation, rate limit, the state it changes, and who may call it.
 2. Trace every currency, item and progress change back to a server decision. Any change driven by a client value is a finding.
-3. Check purchases: one `ProcessReceipt`, `PurchaseId` dedupe, saved before `PurchaseGranted`, game pass checks done on the server.
+3. Check purchases: one `ProcessReceipt`, a session lock with fenced saves, `PurchaseId` dedupe in the same key as the grant, saved before `PurchaseGranted`, no receipt pruning, game pass checks done on the server.
 4. Check exposure: what is replicated, what free models and plugins were inserted, what text is shown to others.
 5. Report findings ranked **Critical** (client-authoritative rewards or damage, purchases granted outside `ProcessReceipt` or twice, secrets replicated), **High** (missing validation or rate limit on a state-changing remote, unfiltered text shown to others, `InvokeClient`), **Medium**, **Low**. Each finding gives the script and line, the exploit, and the fix.
 

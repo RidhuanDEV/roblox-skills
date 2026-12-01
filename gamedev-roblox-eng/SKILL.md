@@ -13,7 +13,7 @@ Server-authoritative Luau that survives real players: late joiners, respawns, di
 2. **`--!strict` in every new module**, with explicit types on module APIs and remote payloads. Narrow `unknown` with `typeof` instead of asserting types.
 3. **Use the `task` library.** The global `wait`, `spawn` and `delay` are deprecated ([globals](https://create.roblox.com/docs/reference/engine/globals/RobloxGlobals)). `task.spawn` runs now; `task.defer` runs after the current code finishes ([task](https://create.roblox.com/docs/reference/engine/libraries/task)).
 4. **Clean up what you connect.** Disconnect per-player and per-character connections and clear per-player tables on `PlayerRemoving`; handle players already in the game when a script starts.
-5. **Never overwrite data you could not read.** A failed load leaves the stored data untouched. Details in [references/02-data-and-persistence.md](references/02-data-and-persistence.md).
+5. **Never overwrite data you could not read or do not own.** A failed load leaves the stored data untouched, and only the server holding the player's session lock may save. Details and the failure matrix in [references/02-data-and-persistence.md](references/02-data-and-persistence.md).
 6. **One writer per subtree.** Decide which folders Rojo owns and which Studio owns before editing. MCP edits and Rojo sync never touch the same scripts.
 
 ## Procedure
