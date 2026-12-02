@@ -32,6 +32,12 @@ Does not own: the per-argument validation checklist and abuse review (`gamedev-s
 
 **Delivery semantics you must design for.** Reliable remotes may still be delayed: engine throttling processes excess events later rather than dropping them (B5-EN-26), and events fired before a handler connects are queued (B5-EN-25). So a burst of stale intents can arrive together. Every intent therefore carries a client sequence number, and the server rejects sequence numbers that are not greater than the last accepted one for that player. One counter per client across all actions works because reliable remotes keep order across RemoteEvent instances (B5-EN-24); if the client keeps a counter per action, key the server table by player and action. Combine with the server-side rate limit (B2-10) so a burst is dropped, not replayed.
 
+**Ordering is about when handlers start, not finish.** A handler that yields (data store call, `WaitForChild`, `task.wait`) lets the same player's next request start, so check-yield-apply approves both. Claim the cooldown or an in-progress mark before the first yield, and test two requests arriving during a yield (IN-eng-1-032). For an intent that the client may retry, the client generates the idempotency key once at the moment of the tap and reuses it on every retry; the server returns the stored result when the payload matches and rejects a reused key with a different payload (IN-design-1-080).
+
+**Recipients are chosen on the server.** `FireClient` for private facts (inventory, quest detail, a player's own hand or fog-of-war view); broadcast only shared world facts; pick nearby recipients on the server instead of broadcasting for clients to filter, because anything sent is readable (B5-RS-02; IN-eng-1-036, IN-peripheral-2-002, IN-peripheral-1-090). Do not mirror replicated properties through remotes.
+
+**Bandwidth** (craft, IN-eng-1-099, IN-feel-1-055): send changes, not full state; throttle input streams (heuristic: aim at most ~20 Hz) and send only past a change threshold plus one trailing send; batch small server messages once per frame; send ids as small numbers. Cosmetic streams on an `UnreliableRemoteEvent` carry a wrapping 16-bit sequence and the receiver drops a packet as stale when `(seq - prev) % 65536 > 32768` (IN-eng-2-045). Measure real payload sizes before choosing unreliable delivery and never batch into it (B2-12).
+
 **Responsiveness without trust** (X-EN-01 to X-EN-04):
 
 | Technique | Use | Roblox note |
@@ -58,6 +64,8 @@ Does not own: the per-argument validation checklist and abuse review (`gamedev-s
 - Attribute and instance replication order is not guaranteed across objects; same-type changes generally arrive in order (B5-EN-41). If two values must be seen together, send them in one remote payload or one table, not two attributes.
 - Synchronized time: `Workspace:GetServerTimeNow` gives roughly the same timestamp on clients and server and is monotonic, but is "not secure" (B5-EN-29). Use it to schedule client presentation (countdowns); never accept a client-reported time without clamping it on the server.
 - `Player:GetNetworkPing` returns round-trip latency in seconds (B5-EN-22): useful for bounding lag compensation and for telemetry.
+- Teleports to a private match server: `ReserveServer`, `ReserveServerAsync` and `TeleportToPrivateServer` are deprecated; generate a GUID with `HttpService:GenerateGUID` and pass it as `TeleportOptions.ReservedServerId` to `TeleportAsync` (B6-EN-01). `ReservedServerAccessCode` and `ShouldReserveServer` on `TeleportOptions` are deprecated (B6-EN-02). One `TeleportAsync` call moves at most 50 players, so split larger groups (B6-EN-04). Set only one routing field per teleport; whether combining them errors is not documented (B6-EN-03).
+- Teleport flow (craft unless cited): travel requests from clients are a validated, rate-limited remote whose destination comes from a server allow-list, never a client place id (IN-mixed-1-025); save and release the session lock before teleporting, and the destination waits for the lock instead of reading a stale copy (B4-01; IN-mixed-1-027); teleport data carries only hints (B2-7). Generate the reserved-server id once and reuse it on every retry, or the party splits (IN-design-4-031, adapted to B6-EN-01). Allocate a match server race-free: each server proposes an id, an `UpdateAsync` keeps any unexpired record, every allocator uses the returned winner (IN-mixed-1-029, IN-peripheral-1-013). Write match config under that id before teleporting (IN-eng-1-115). Retry by failure kind with a cap: longer wait for flood, short for transient, no retry for invalid destination (B2-8; IN-eng-1-116). A successful call names a destination, not an arrival: keep "teleporting" and "arrived" states, the latter written by the destination server, and re-queue players whose teleport failed (IN-mixed-1-026, IN-design-5-075, IN-mixed-1-030).
 
 Reference sketch — not run (sequence and version gate; per-argument checks follow the security pattern):
 
@@ -110,6 +118,9 @@ At 250 ms round trip: the client predicts a sprout at cell 17 immediately (seq 4
 | Streaming | An instance reference in a payload can be nil on the server side or stream out on the client; send ids, resolve on the receiving side (B5-EN-18) |
 | Exploiter payloads | Wrong types, NaN, huge strings, mixed tables: dropped by `parse`; counted per player for review |
 | Unreliable message lost | Next update supersedes it; never carry state that must arrive |
+| Two requests from one player during a yield | Cooldown or in-progress mark claimed before the yield; second request rejected (IN-eng-1-032) |
+| Disconnect in a multiplayer mode | Rules decided per mode before build: timeout, rejoin to the same match, AI takeover or forfeit, rewards for those left behind (IN-design-3-079) |
+| "Lag" reports from playtests | Reproduce under simulated loss, jitter and latency; many are confusing mechanics, not network faults; ship netcode changes behind a server-side switch (IN-design-3-078) |
 
 ## Anti-patterns
 
@@ -119,6 +130,8 @@ At 250 ms round trip: the client predicts a sprout at cell 17 immediately (seq 4
 - **One giant remote with a free-form `action` string.** Unbounded surface. Instead an allow-list or per-action remotes.
 - **Relying on the client to rate-limit.** Instead server-side limits (B2-10).
 - **Replaying history to late joiners.** Slow and order-fragile. Instead a snapshot.
+- **Shared modules that assume one local player** (a `LocalPlayer` singleton in code the server also requires). Retrofitting multiplayer then means rewriting them. Instead pass the player in (IN-peripheral-1-005).
+- **Broadcasting private data and hiding it in the client UI.** It is still readable. Instead `FireClient` to the owner (IN-peripheral-2-002).
 
 ## Handoffs
 
@@ -149,4 +162,7 @@ At 250 ms round trip: the client predicts a sprout at cell 17 immediately (seq 4
 
 - B1-9: validate all client data. B2-9: payload rules. B2-10: server-side rate limits. B2-11: `InvokeClient` hazard. B2-12: unreliable delivery and size. B3-17: multi-client testing.
 - B5-EN-18: streamed-out instances. B5-EN-22: `GetNetworkPing`. B5-EN-24 to B5-EN-28: remote ordering, queueing, throttling, sender identity, unreliable use. B5-EN-29: `GetServerTimeNow`. B5-EN-41: replication order.
+- B6-EN-01 to B6-EN-04: teleport deprecations, routing fields, 50-player cap. B4-01: session lock before teleport.
+- Wave 4 upstream insights (paraphrased): IN-eng-1-032, IN-design-1-080 (yield races, idempotency keys); IN-eng-1-036, IN-peripheral-2-002, IN-peripheral-1-090 (recipients); IN-eng-1-099, IN-feel-1-055, IN-eng-2-045 (bandwidth); IN-mixed-1-025, IN-mixed-1-027, IN-design-4-031, IN-mixed-1-029, IN-peripheral-1-013, IN-eng-1-115, IN-eng-1-116, IN-mixed-1-026, IN-design-5-075, IN-mixed-1-030, IN-peripheral-1-037, IN-eng-2-069 (teleports); IN-design-3-079, IN-design-3-078, IN-peripheral-1-005.
+- Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - X-EN-01: prediction and reconciliation. X-EN-02: entity interpolation. X-EN-03: lag compensation concept. X-EN-04: authoritative server rationale.

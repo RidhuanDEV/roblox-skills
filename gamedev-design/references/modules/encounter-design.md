@@ -48,6 +48,22 @@ Does not own:
 
 **Counterplay.** Each threat has at least one response the player can choose (wait, route around, jump, block, sneak past), as the Level Design Book recommends offering several responses (X-DB-08).
 
+**Reaction budget (*heuristic*).** Telegraph lead ≥ reaction time (about 250 ms on mobile) + touch input latency (50 to 100 ms) + the dodge's startup + a 100 ms margin. With a 50 ms dodge startup that is 250 + 100 + 50 + 100 = 500 ms on touch, so a 400 ms swing can only be memorised, not read. Fix it with a longer startup or an earlier cue, not more player HP (IN-eng-1-053). This is the per-attack floor; the boss module's 0.8 s starting floor sits above it.
+
+**Threat ratio.** Track time-to-die ÷ time-to-kill per encounter at p10, p50 and p90 player power (IN-eng-1-054, source bands): below 1 it is a DPS check the median player fails; above about 6 there is no threat and players stop dodging. Example: the player dies in 12 s of focused fire and clears the room in 4 s, ratio 3. If sustained healing reaches about 60% of incoming DPS, fights stall: add an enrage or anti-heal.
+
+**Attack tokens.** Cap simultaneous attackers with a global token pool: an enemy needs a token for its attack, tokens have cooldowns, the count rises with difficulty (for example 2 on normal, 3 on hard), larger enemies claim more than one, and an enemy directly in front of the player may claim one rather than stand idle (IN-design-3-046, practitioner account from DOOM 2016; IN-eng-1-124). Count simultaneous attackers in playtests. Wave completion is counted once, idempotently, per wave.
+
+**Ranged enemies.** In PvE shooters, wait 0.3 to 0.6 s after an enemy spots the player before its first shot, telegraph big attacks, and allow some deliberate early misses so enemies do not feel like aimbots (IN-design-1-037, source heuristic).
+
+**Spawning from a budget.** Spawn from a threat budget that grows with depth, spent from a depth-filtered list, with a rare (about 5%) out-of-depth pick for memorable spikes. Give loot its own budget. Keep a safe radius around the spawn point so the first seconds cannot decide a run (IN-design-1-044).
+
+**One question per enemy.** Before drafting an enemy, name the slot it fills (a roster gap or a failed balance check) and the single question it asks, phrased as how the player must change positioning or loadout; two questions mean the design has split. Mix weak, tactical and armoured jobs in one fight so it needs more than one answer (IN-design-6-033). Before presenting a new ability, tabulate every unit in that area (role, target shape, damage type, tell length, damage, extra) and reject twins that share shape, type and tell; offer two or three options that differ in shape or tell, not only damage, and write effect text in one fixed target-then-effect template (IN-design-6-056).
+
+**Tower-defense defaults (*heuristic*).** Target "first along the path" rather than "closest"; a leak costs lives and the bounty; selling refunds 50 to 80%; preview the next wave; introduce each new enemy type alone, one wave before mixing it in (IN-design-1-053). Wave pressure math is in [`gamedev-balancing`](balancing.md).
+
+**When an arena fails.** Players retreat, hold doorways, snipe from range or kite (practitioner account from DOOM). To rein in an overpowered weapon, limit its strengths rather than adding weaknesses, and do not tell playtesters what changed (IN-design-3-071).
+
 ## Workflow
 
 1. **Encounter card.** Purpose, tested skill, mechanics used, max players, failure cost. Output: one-page card.
@@ -112,6 +128,8 @@ Safe standing time is 2.5 s of each 3 s cycle; the warning is 1.0 s. Whether 1.0
 - **Interruption.** A player who leaves during a wave must not leave the encounter unwinnable for others; scale or end the wave.
 - **Device variance.** Touch players lose camera control while jumping on some layouts; check each hazard's visibility from a touch player's typical camera angle.
 - **Late arrival.** A player who joins during an active encounter needs a defined entry point (wait at the checkpoint or join the current segment).
+- **Tokens held by a despawned enemy.** Tokens return to the pool on death, despawn and streaming-out, or the pool drains and enemies freeze.
+- **Player count changes mid-wave.** Token count and threat budget are recomputed at wave start, not mid-wave, so a leaver does not spike the remaining players.
 
 ## Anti-patterns
 
@@ -123,6 +141,9 @@ Safe standing time is 2.5 s of each 3 s cycle; the warning is 1.0 s. Whether 1.0
 | Long climax with no checkpoint before it | One error costs minutes; quitting rises | Checkpoint at every rest beat |
 | Constant maximum intensity | Fatigue; no contrast for the climax | Sawtooth with rest beats |
 | Client-timed hazards | Players desync and see different safe windows | Server owns timing; clients present it |
+| Every enemy attacks at once | The player cannot read who to dodge | Attack-token pool with a difficulty-scaled count |
+| Tell shorter than the touch reaction budget | Memorisation only on phones | Lead ≥ reaction + latency + startup + margin |
+| New enemy that only changes damage | Same answer as an existing enemy | Name its slot and question; reject twins |
 
 ## Handoffs
 
@@ -145,6 +166,9 @@ Safe standing time is 2.5 s of each 3 s cycle; the warning is 1.0 s. Whether 1.0
 - No more than two consecutive segments at intensity 4+ without a rest beat.
 - Shared mechanisms cannot trap a player permanently.
 - In an observed playtest, players identify the threat that defeated them (human; NOT_RUN until done).
+- Every attack's tell lead meets the reaction budget for the slowest target input, with the arithmetic shown.
+- Each encounter records its time-to-die ÷ time-to-kill at p10, p50 and p90 power, inside the agreed band.
+- Combat encounters state an attack-token count per difficulty.
 
 ## Evidence required
 
@@ -162,3 +186,7 @@ Safe standing time is 2.5 s of each 3 s cycle; the warning is 1.0 s. Whether 1.0
 - F9-01: replication order of descendants.
 - B3-09, B3-12, B3-14, B3-16, B3-17, B3-20: collision fidelity, particle bursts, positional sound, reduced motion, testing modes, funnel events.
 - B5-DB-18: no Roblox difficulty-curve page; pacing rules here are heuristics.
+- IN-design-1-037, IN-design-1-044, IN-design-1-053 (upstream A, Apache-2.0): first-shot delay, threat budgets, tower-defense defaults.
+- IN-design-3-046, IN-design-3-071, IN-eng-1-124 (upstream K, MIT): attack tokens, arena failure signs.
+- IN-design-6-033, IN-design-6-056 (upstream W, MIT): enemy slot and question; ability twins.
+- IN-eng-1-053, IN-eng-1-054 (upstream B, MIT): reaction budget; time-to-die ÷ time-to-kill.

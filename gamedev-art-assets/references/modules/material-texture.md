@@ -51,6 +51,10 @@ The texture specifications page states both 4096×4096 and 1024×1024 limits wit
 
 Square, power-of-two maps (*heuristic*; Roblox also says square textures work best for custom materials, B5-AB-20).
 
+Roblox's page gives two sizing guidelines that do not agree: 256 px for small 5×5-stud objects (512 for 10×10, 1024 for 20×20), and 256 px for every 2×2×2 unit space with a table maximum of 1024 px at 8×8×8 (B7-14). Treat both as starting points, pick one per project, and decide by the texel density the gameplay camera needs. Most images need at most 512 px unless they fill much of the screen, and 1024 costs four times the memory of 512 (B6-AR-12, B5-AA-20). This is official guidance, not a limit. The platform maximum stays qualified (B5-AB-07). Export every map of one PBR set at the same size (*craft*). An upstream claim that Roblox upscales smaller maps to the largest was not found on the texture page (B6-AR-04, IN-art-1-060).
+
+**Atlases and trim sheets by co-visibility.** Pack shared atlases by what appears on screen together, not by asset type, so one zone loads few texture sets (IN-art-1-020).
+
 ### Texel density
 
 *Heuristic, project-set (X-AB-06):* one density per asset class, held across the kit so neighbouring pieces match.
@@ -61,6 +65,8 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 | Hero prop, weapon (seen close) | 128-256 px per stud |
 | Background, never approached | 16-32 px per stud |
 
+**Derive the target from the real camera (*heuristic*).** The screen height in studs at play distance *d* is 2 × *d* × tan(vertical FOV ÷ 2). Divide the screen height in pixels by it to get pixels per stud on screen, and author at about two to three times that. Example: 1080 px tall, FOV 70°, closest normal camera 15 studs: 2 × 15 × tan 35° ≈ 21 studs, so ≈ 51 px per stud on screen and an authoring target of 100-150 px per stud. Recompute when the camera changes. Turn detail under about two screen pixels into a flat colour spot. Compare kit or generated pieces at that camera, never in the DCC viewport (IN-art-1-019, IN-mixed-1-046).
+
 ## Workflow
 
 1. **Agree the map set and channel use.** ColorMap, NormalMap, MetalnessMap, RoughnessMap (B3-08). Formats per B5-AB-08: albedo RGB 24-bit, normal RGB OpenGL tangent space, roughness and metalness single-channel 8-bit. *Output:* map-set note per asset.
@@ -70,7 +76,18 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 5. **Bake or author normals in OpenGL tangent space** (B5-AB-08, B5-AB-13). If the baker outputs DirectX convention, flip the green channel before export (*craft practice*, X-AB-07). *Output:* normal map and the baker setting recorded.
 6. **Export** as .png or .tga for separately uploaded maps (B5-AB-09), or embed in the FBX per the modeling preset. *Output:* map files named `<Asset>_<Map>.png`.
 7. **Assemble in a sandbox.** `SurfaceAppearance` under the `MeshPart`; choose `AlphaMode` Overlay for tintable surfaces or Transparency for cut-outs (B5-AB-14). Tiling surfaces: `MaterialVariant` under `MaterialService` (B5-AB-16). *Output:* sandbox model with the material assembled.
-8. **Lighting-view check.** Capture under three presets from `gamedev-lighting` (bright day, dusk or low light, interior), at gameplay distance and close-up, on the lowest target device tier when available. *Output:* six captures plus notes for `gamedev-asset-review`.
+8. **Lighting-view check.** Capture under three presets from `gamedev-lighting` (bright day, dusk or low light, interior), at gameplay distance and close-up, on the lowest target device tier when available. Keep the review setup fixed, with the same lights, exposure and grading for before and after, and never brighten albedo to make up for a dull scene (IN-mixed-1-067). *Output:* six captures plus notes for `gamedev-asset-review`.
+
+### Intake of sourced or generated maps
+
+| Situation | Rule | Source |
+|---|---|---|
+| CC0 or scanned PBR set | Take the OpenGL normal-map variant, never the DirectX one (B5-AB-08). A set without a separate metal map is non-metal: leave metalness black. Painted or rusty "metal" often has a black metal channel | IN-art-1-089, IN-design-5-093 |
+| glTF packed metallic-roughness texture (roughness in green, metal in blue) | Inspect the channels, then split them into two greyscale maps for the separate `RoughnessMap` and `MetalnessMap` slots (B3-08). Used as one map, it gives metal everywhere or nowhere. Snap metalness to 0 or 1 after inspecting the mask (B5-AB-15) | IN-art-1-043, IN-art-1-032 |
+| Accessory ColorMap | Force alpha to opaque unless a cut-out is intended | IN-art-1-043 |
+| Cut-out images (decals, particle textures, ImageLabels, leaf cards) | Bleed the edge colour outward: give each invisible pixel the colour of its closest visible neighbour, so filtering and mips do not pull the old background in. Check for fringes on the **final encoded file at the size the game draws it** over a contrasting background, because lossy re-encoding brings halos back | IN-art-1-001, IN-art-1-018 |
+| Stylised leaf cards | White leaf texture on a transparent background, `AlphaMode` Transparency (B5-AB-14) on a `DoubleSided` card mesh (B5-AB-28). Tint per bush with the SurfaceAppearance colour, and use a white roughness map for a matte look. Check leaf edges for dark fringes at distance | IN-art-1-057 |
+| Cleaning textures on a finished asset | Keep the mesh, UVs, rig and atlas layout. Work on versioned copies with hashes. Diagnose albedo, normal and packed maps separately. A generative image edit is a candidate only: reject island drift, repacking, added text or identity changes, and never use generated output as normal or roughness data | IN-mixed-1-068 |
 
 ## Roblox implementation
 
@@ -80,6 +97,7 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 - `MaterialVariant` works only under `MaterialService` (B5-AB-16); its ColorMap alpha is unused and `StudsPerTile` scales the texture (B5-AB-17). A material override changes every instance of the base material in the place, including physical properties (B5-AB-19). Map writes are plugin-security per the property metadata (B5-AB-18, qualified).
 - Separately uploaded textures: .png, .jpg, .tga or .bmp (B5-AB-09). Use lossless formats for normal maps (*heuristic*: JPEG artefacts show as lighting noise).
 - The texture specifications also list an emissive mask format (B5-AB-08). This module does not name a `SurfaceAppearance` property for it; verify before use.
+- *Pending verification, do not rely on these:* that pixelated resampling works on SurfaceAppearance, Decal and Texture but not on MeshPart textures, terrain or MaterialVariant (IN-art-1-023); that terrain uses a MaterialVariant only after a per-base-material override call, with the terrain colour multiplying the map (IN-art-1-051); that HDRIs cannot be skies, custom fonts cannot be uploaded and UI images have no SVG support (IN-art-1-087). Test each in a sandbox before planning around it.
 
 ## Worked example
 
@@ -98,6 +116,8 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 | Global override applied by mistake | Every part of that base material changes, including physics (B5-AB-19) | Revert; apply the variant per part |
 | Image moderation pending | Players cannot see the asset until it is approved (B5-AB-32) | Ship only after approval; `gamedev-assets` tracks status and fallback |
 | Low-end device | Blurry or missing detail | Check on the lowest tier capture; reduce unique maps before reducing the trim sheet |
+| Light or dark halo round cut-outs | Old background colour in semi-transparent edge pixels | Bleed the edge colour and re-check the final encoded file (IN-art-1-001, IN-art-1-018) |
+| Metal everywhere after importing a glTF set | Packed metallic-roughness map used as one map | Split the channels (IN-art-1-043) |
 
 ## Anti-patterns
 
@@ -139,4 +159,7 @@ Square, power-of-two maps (*heuristic*; Roblox also says square textures work be
 - B5-AB-16, B5-AB-17, B5-AB-18: MaterialVariant placement, alpha, StudsPerTile, write security. [MaterialVariant](https://create.roblox.com/docs/reference/engine/classes/MaterialVariant)
 - B5-AB-19, B5-AB-20: material overrides, square textures. [Materials](https://create.roblox.com/docs/parts/materials)
 - B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
+- B5-AB-28, B5-AA-20: DoubleSided cards; memory scales with pixels. B7-14, B6-AR-04, B6-AR-12: two official sizing guidelines; upscaling not found; 512 px guidance.
+- Upstream insights, paraphrased: IN-art-1-001 (upstream A, Apache-2.0); IN-art-1-018, IN-art-1-019, IN-art-1-020 (upstream B, MIT); IN-art-1-032, IN-art-1-043, IN-art-1-057, IN-art-1-060 (upstream L, MIT); IN-art-1-089, IN-design-5-093 (upstream T, MIT); IN-mixed-1-046 (upstream W, MIT); IN-mixed-1-067, IN-mixed-1-068 (upstream X, MIT). Pending verification: IN-art-1-023 (upstream E, MIT), IN-art-1-051 (upstream L, MIT), IN-art-1-087 (upstream T, MIT).
 - X-AB-05: albedo without lighting, value range, binary metallic (linear greyscale encoding not confirmed). X-AB-06: texel density (concept only). X-AB-07: normal-map conventions (concept only; not fetched).
+- Also integrated here: IN-art-1-079.

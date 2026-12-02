@@ -81,6 +81,22 @@ The dark-pattern label is debated (X-DA-11, X-DA-12), so judge the concrete harm
 
 Any "reject" row found in a spec blocks the spec until the owner records a decision.
 
+### 6. Retention without pressure
+
+**Streak forgiveness from day one.** A strict streak almost never survives. If a player returns on 85% of days, the chance of an unbroken 30-day streak is 0.85^30 = 0.76%. Allowing forgiven misses (binomial, 30 days, miss chance 0.15; our recomputation of the source's figures, IN-design-2-018):
+
+| Forgiven misses in 30 days | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Streak survives | 0.76% | 4.8% | 15.1% | 32.2% | 52.4% |
+
+Use a weekly free freeze and a 24 to 48 h repair window, count a meaningful action rather than a join, and make the break screen show what was kept, never shame. The repair is never sold (see the ethics table). This replaces "reset and wipe", which the ethics guard rejects.
+
+**Reminders only for player-caused reasons** (IN-design-2-022): a timer the player started is done, their streak is at risk, a teammate needs help. Cap frequency, respect quiet hours, and ask for notification permission only after such a reason exists. Never send only happy players to a rating or feedback prompt. With minors in the audience: no open chat, no cash-like referral rewards, no late-night reminders.
+
+**No hidden paywalls or rigged outcomes.** Never rig spawns or drops to make fails look close, and never ship content that cannot be cleared without a purchased boost; both read as hidden paywalls and erode trust in every later stage. Hard content may be a monetization surface only when a free clear path exists and has been verified (IN-design-2-027). Never rig matchmaking around spending: no engineered defeats ahead of an offer and no easy wins as a reward for buying, and publish the matching principles; unlabelled bots in competitive modes are deception that corrupts ratings and may create consumer-protection exposure (IN-design-2-060). Bots are fine for practice, first matches and casual backfill, never in ranked, leaderboards, prize or guild modes; they are labelled as AI on results and history, never given fake player names, never change rating, and never scheduled to lose around a sale offer (IN-design-3-001).
+
+**Honest probability.** Players misread odds: 3:1 feels certain and two lost 2:1 rolls feel rigged. Tools that keep randomness readable are shuffle bags, pity timers and nested weighted tables (rules in [`gamedev-economy`](economy.md)). Decide honesty up front: hidden handicaps were noticed and read as cheating; random rewards are acceptable, randomly taking away what players earned is not (IN-design-3-052). Independent misses multiply (three 10% misses in a row is 0.1%), but that alone does not say how often players see it without attempt counts and pace, and it is no argument for a hidden guaranteed-hit streak breaker, which is a separate trust decision (IN-design-6-032). Separate input correction from result correction: larger edge hit areas and input buffering serve intent; silently forcing a success after a miss streak changes the odds and needs a recorded owner decision (IN-peripheral-1-028).
+
 ## Workflow
 
 1. **Collect the motivation claim** from the spec. Output: claim list with evidence labels.
@@ -127,6 +143,7 @@ Not engine-specific for motivation itself. Roblox facts that change the analysis
 - **Shared device or account**: do not infer age from behaviour; use the rating and policy services only via engineering.
 - **Mixed-age server**: social features default to the youngest-safe behaviour.
 - **Inconclusive playtest**: keep the claim as hypothesis; do not upgrade the label.
+- **Streak day boundary.** The streak keys on the server's UTC day index ([`gamedev-progression`](progression.md)); a player whose local midnight differs is never penalised by it, and the repair window absorbs one boundary mistake.
 
 ## Anti-patterns
 
@@ -137,6 +154,9 @@ Not engine-specific for motivation itself. Roblox facts that change the analysis
 | Flow as acceptance criterion | Not directly observable | Use retries, quits and time per section |
 | Loss aversion as a retention tool | Pressure, especially for children | Non-expiring progress and catch-up |
 | Generalising adult study results to 9-year-olds | Population mismatch (X-DA-06 limitation) | Label moderate at best; observe the target age |
+| Paid streak repair or a countdown on a repair offer | Monetises loss aversion under time pressure | Free weekly freeze and repair window |
+| Matchmaking tuned around purchases | Engagement rigging; deceptive | Published matching principles; skill-only matching |
+| Unlabelled bots or fake player names | Deception; corrupts ratings | Label bots as AI; no rating change |
 
 ## Handoffs
 
@@ -157,6 +177,9 @@ Not engine-specific for motivation itself. Roblox facts that change the analysis
 - Ethics register has zero unresolved "reject" rows before G2.
 - Each hypothesis has an observable measure and a disproving result.
 - After a playtest, each hypothesis is marked supported / not supported / inconclusive with evidence (registry acceptance).
+- Every streak has written forgiveness (freeze, repair window) and a break screen that shows what was kept.
+- Every reminder names its player-caused trigger, its cap and its quiet hours; none targets minors at night.
+- No content requires a purchase to clear, and no opponent or drop selection depends on purchases or offers.
 
 ## Evidence required
 
@@ -177,3 +200,7 @@ Not engine-specific for motivation itself. Roblox facts that change the analysis
 - B2-17 — content rating tiers.
 - B3-24 — paid random item policy fields.
 - B3-16 — reduced motion preference.
+- IN-design-2-018, IN-design-2-022, IN-design-2-027, IN-design-2-060 (upstream B, MIT): streak forgiveness math, reminder rules, hidden paywalls, engagement-rigged matching.
+- IN-design-3-001 (upstream B, MIT): bot policy.
+- IN-design-3-052 (upstream K, MIT): misread odds and honesty.
+- IN-design-6-032 (upstream W, MIT); IN-peripheral-1-028 (upstream W, MIT): honest probability; input versus result correction.

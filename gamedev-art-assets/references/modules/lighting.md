@@ -60,10 +60,10 @@ Range is clamped to 120 studs and Brightness does not extend the lit region beyo
 
 ## Workflow
 
-1. **Lighting brief.** Output: zone list with mood, time of day, key decision point, hazards, landmarks.
-2. **Global pass.** Set LightingStyle, PrioritizeLightingQuality, ClockTime, Ambient/OutdoorAmbient, environment scales, Atmosphere. Output: property table saved in the repo or design doc (values, reason).
-3. **Value pass in grayscale.** Desaturate captures at each decision point. Output: grayscale captures marked pass/fail against the read hierarchy.
-4. **Local light pass.** Add lights only where the value pass failed or a mood needs a pool. Output: light inventory (class, parent, range, shadows on/off, purpose).
+1. **Lighting brief.** Write one mood sentence per zone. Output: zone list with mood, time of day, key decision point, hazards, landmarks.
+2. **Global pass, in this order (*craft*, IN-art-1-045, IN-peripheral-1-093).** (a) Set LightingStyle and PrioritizeLightingQuality, and choose the colour-grading baseline before tuning any brightness or bloom. (b) Aim the sun with ClockTime (B5-AA-16; the latitude setting upstream also uses is not in a verified row here) so the spawn camera sees lit faces, not shadow sides. (c) Set Ambient/OutdoorAmbient, environment scales and Atmosphere. Colours tuned before the sun is aimed get redone. Output: property table saved in the repo or design doc (values, reason).
+3. **Value pass in grayscale.** Desaturate captures at each decision point. For night scenes, check each view by the share of near-black pixels in the lower frame, not by mean luminance: a frame can pass a mean band with its far half crushed (IN-art-1-050). Put a light near every viewpoint players reach, near and far, and keep silhouettes against the sky where players navigate by skyline. Output: grayscale captures marked pass/fail against the read hierarchy.
+4. **Local light pass.** Add lights only where the value pass failed or a mood needs a pool. Window-lit interiors: turn CastShadow off on glass that would block the sun patch, and fake the bounce with one or two PointLights near where the light enters rather than fill lights everywhere (IN-art-1-048; *craft*). Output: light inventory (class, parent, range, shadows on/off, purpose).
 5. **Hazard pass.** Each hazard checked in daylight, night, shadows-off and CVD simulation. Output: hazard matrix.
 6. **Post-processing pass.** Only effects the bible needs; Lighting-parented effects apply to all players, Camera-parented to one (B5-AA-15). Output: effect list with reason.
 7. **Device-tier check.** Same capture points on the lowest device at low graphics quality (below level 4, where shadows are off, B5-AA-17) and on a desktop at high, with the graphics-quality level written on each capture. Output: paired capture set and diffs in the fill-in [lighting test sheet](../../templates/lighting-test-sheet.md), which also records the LightingStyle and PrioritizeLightingQuality settings and the route/hazard matrix.
@@ -103,6 +103,8 @@ Obby world "Lantern Ridge" (non-combat), night setting, mobile-first, 30 stages.
 - **Streaming pop-in.** Lights inside unstreamed models are absent on the client (F2 claim 10): a route that depends on a distant light fails until it streams in. Put critical route light near the player or in Atmosphere/ambient.
 - **Day/night transitions.** Test at dawn and dusk where values are lowest-contrast; hazards must pass at every captured time.
 - **Photosensitivity.** Flashing or strobing lights go to `gamedev-accessibility` and `gamedev-vfx` for review.
+- **Edit-mode captures.** Bloom and some light pools may not show in Studio Edit captures at a low Editor Quality Level. Judge post effects and night pools from a playtest frame or a device, never from Edit captures alone (IN-art-1-049, IN-peripheral-1-093).
+- **Smooth day/night across clients.** An upstream pattern computes ClockTime on each client from the server clock instead of writing it from the server every frame. It is *pending verification* and depends on ClockTime replication, which is itself qualified (B5-AA-38). Hand the mechanism to `gamedev-luau` and verify it with Server & Clients (B3-17) (IN-art-1-022).
 
 ## Anti-patterns
 
@@ -113,6 +115,8 @@ Obby world "Lantern Ridge" (non-combat), night setting, mobile-first, 30 stages.
 | Brightness turned up to light a larger area | Brightness stays within Range | Adjust Range (max 120) or add a light |
 | Shadow-casting lights everywhere | Cost; disappears on low tiers | Shadows only where they help, never on moving objects |
 | Bloom and colour grading to fix a flat scene | Hides value problems, hurts readability | Fix value hierarchy first, effects last |
+| Tuning colours before aiming the sun | Every colour is redone once the sun moves | Mood sentence, sun, ambient, then effects (IN-art-1-045) |
+| Judging a night scene by mean brightness | Crushed far halves pass | Near-black share per view (IN-art-1-050) |
 | Hazards marked only by red light | CVD and night failure | Hue plus pattern plus shape |
 
 ## Handoffs
@@ -159,3 +163,4 @@ Obby world "Lantern Ridge" (non-combat), night setting, mobile-first, 30 stages.
 - X-AA-04: lighting for wayfinding; albedo range heuristic.
 - X-AA-02: value and colour temperature (Gurney; not read this wave).
 - X-AA-07: colour alone.
+- Upstream insights, paraphrased: IN-art-1-045, IN-art-1-048, IN-art-1-049, IN-art-1-050 (upstream L, MIT); IN-peripheral-1-093 (upstream A, Apache-2.0). Pending verification: IN-art-1-022 (upstream E, MIT).

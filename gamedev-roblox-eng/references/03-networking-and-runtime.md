@@ -25,6 +25,7 @@ Design remote contracts in `ReplicatedStorage` as small typed payloads: names an
 ## Teleports
 
 - Teleport data sent with the teleport is visible to the client: "Don't pass secure data using this method; the data is visible to the client and unencrypted." Pass only non-sensitive hints, and load authoritative state from data stores on arrival.
+- Private match servers: `ReserveServerAsync` and access codes are deprecated; pass a server-generated GUID as `TeleportOptions.ReservedServerId` to `TeleportAsync`, at most 50 players per call (wave 4 checks B6-EN-01, B6-EN-04). Details in [modules/networking.md](modules/networking.md).
 - Teleports fail. Handle `TeleportService.TeleportInitFailed` and retry a limited number of times, because "Some failures benefit from retries, particularly those involving reserved servers".
 
 ## Runtime habits

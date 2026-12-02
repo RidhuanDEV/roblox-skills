@@ -64,6 +64,31 @@ Rejected alternative: "cut polish and QA to keep content". It ships more content
 7. **Rescope when needed.** Output: rescope note using the decision tree, cuts listed, new baseline.
 8. **Close the milestone.** Output: definition-of-done checklist marked met / not met / not measured.
 
+### Stage gates and kill criteria
+
+- Each stage answers one question inside a timebox, with exit and kill criteria signed before work starts; criteria written after the data arrives always pass. At the gate choose pass, kill, pivot or one extension with a narrower question. A second extension is usually a delayed kill (IN-design-2-051).
+- A prototype states one falsifiable question in its header, fakes everything else, and ends in a recorded decision on its code: delete, harvest or keep (IN-design-4-020, IN-design-2-054). It must run on the target device class, not only in the editor. A vertical-slice gate also needs a measured content cost per level, event or item (IN-design-2-054).
+- **A finished slice** is not a scaffold, a clean build or a good screenshot. It completes start, play, outcome and retry around the central interaction, and its handoff says what was observed and what was not (IN-peripheral-1-078).
+
+### Scope and schedule
+
+- Triage each feature: if the core loop works without it, it is a stretch goal; if players would not notice its absence, cut it. Reserve roughly the last fifth of the schedule for verification and shipping, and have a working build early (*upstream heuristic*, IN-design-1-076).
+- Rank features against a marked cut line, and make each new one say which feature it pushes out. On a slip, offer options in order: cut, re-sequence, move the date, add help. Moving a gate date needs whoever signed the stage plan, and WON'T items are written down (IN-design-4-020, IN-design-2-055).
+- Track newly discovered work in projections, never plan on unfilled roles, exclude overtime from velocity, limit work in progress and fix defects when found (IN-design-4-021).
+- Seed the risk register with the recurring ones: one person owns the economy or data layer, a third-party service shuts down, content throughput falls below calendar demand, a platform policy rejection (IN-design-2-055).
+
+### The owner's playtime is the bottleneck
+
+Automated checks never prove that combat, motion or juice is good. Accept feel-bearing work no faster than the owner can play it, with at least one unassisted human attempt on a target device per acceptance and a written reason. Work that passes every check can still be rejected in play (IN-design-1-078, IN-design-2-053).
+
+### One home per fact
+
+A tuning number lives in its feature spec, and everything else links to it. Decision rows are numbered, never reused, and superseded rows stay with a pointer (IN-design-1-073). Read the diff and config history before asking the owner for changed numbers, and keep notes on cut features with the reason, because cut ideas return (IN-design-1-075).
+
+### Scoring readiness
+
+Builders do not grade themselves. A separate read-only pass scores one fixed place version and commit. Carry every earlier finding forward until it is closed with evidence on this subject (IN-qa-uiux-sec-1-036). Anchor scores to evidence: built without a gate, a passing gate on this exact build, or a measured device run with a re-runnable artifact. A gate from an older build caps the score, and an open blocker caps its dimension and is never averaged away (IN-qa-uiux-sec-1-035).
+
 ## Roblox implementation
 
 Not engine-specific for scheduling. Four Roblox facts change the plan and must be scheduled as tasks, not assumed:
@@ -149,3 +174,4 @@ Security review and save-data tests were not candidates for cutting.
 - X-RS-03: Keith, vertical slice and iterative scope management.
 - X-RS-04: Scrum Guide 2020, Definition of Done; undone work does not ship.
 - X-RS-09: ISO 31000:2018, risk process (identify, analyze, treat, monitor).
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-design-1-073, IN-design-1-075, IN-design-1-076, IN-design-1-078, IN-design-2-051, IN-design-2-053, IN-design-2-054, IN-design-2-055, IN-design-4-020, IN-design-4-021, IN-peripheral-1-078, IN-qa-uiux-sec-1-035, IN-qa-uiux-sec-1-036.

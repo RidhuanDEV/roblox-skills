@@ -93,6 +93,40 @@ Definitions: volume starts dropping after RollOffMinDistance and the sound is in
 
 `PlaybackSpeed` changes speed and pitch together; 2 plays twice as fast and an octave higher (B5-FE-21). Keep variation small so the cue stays recognisable.
 
+**Event spec for every frequent cue** (heuristics from IN-feel-1-022, IN-feel-1-089, IN-peripheral-1-088):
+
+| Field | Starting value |
+|---|---|
+| Variants | 3-5, from separate takes, random without immediate repeat |
+| Voices | A fresh voice per play from a capped pool (about 4, steal oldest); restarting one playing sound cuts the previous hit |
+| Retrigger guard | 30-55 ms minimum between plays of the same cue |
+| Pitch randomisation | Unpitched sounds at most one semitone; pitched sounds never |
+| Chains | One semitone up per step, reset after about 600 ms idle |
+
+**Impact SFX build** (IN-feel-1-085): layer front (transient), body (weight) and tail (space) on separate frequency bands. Trim onset to zero, because a late onset reads as input lag. Frequent hits keep a body of about 120 ms or less. Give impacts a mid or high click layer so they survive phone speakers that lose the bass (IN-feel-1-024).
+
+**SFX or music sting** (IN-feel-1-084): level-ups, rewards and hits strike on the frame and glow for 0.6-1.5 s as SFX. Only rare wins become music stings, length scaling with rarity (upstream: frequent wins 1.5-3 s, boss wins 8-20 s).
+
+**Rising reward series** (IN-feel-1-090): play one sample at stepped pitch along a major scale (`PlaybackSpeed` = 2^(semitones/12), B5-FE-21). Never shift one sample beyond an octave, where the timbre breaks; use per-octave samples instead. Long repetitions can fade gradually (one shipped game lowers footsteps over a long walk).
+
+### Mix by game state, not by loudness
+
+- **Threat priority** (IN-design-4-014): compute a threat score (distance, aim at the player, recent damage) that places one enemy in a high bucket, a few in medium and the rest low, and drive gain or filtering per bucket. Process friendly and enemy versions of the same sound differently. Use context snapshots (combat, storm) and lower ambience as enemy count rises.
+- **Ducking without a compressor** (IN-feel-1-002): tween a dedicated duck group between Music and Master, never the Music group itself, so ducking never overwrites the player's music slider. Duck music under voice (IN-peripheral-1-095).
+- **Player sliders** (IN-feel-1-001): map the 0-1 slider perceptually (square it before applying it as gain) and hard-mute at 0. A raw linear slider puts most audible change in the bottom fifth of its travel. One upstream (IN-peripheral-1-095) maps linearly; this package chooses the perceptual curve and records the choice. SoundGroup volume range is 0-10 (B5-FE-22).
+- **Group references** (IN-peripheral-1-095): check every sound's group by name in a static test; a missing or mistyped group silently plays at the master level.
+
+### Adaptive music (craft)
+
+| Technique | Use | Rule |
+|---|---|---|
+| Vertical layering | Intensity rises within one state | Stems of equal length started together; fade layers over 0.5-1.5 s, never cut (IN-feel-1-005, IN-design-3-059) |
+| Horizontal resequencing | State changes (explore to combat) | Switch at the next bar, between parallel sections |
+| Stingers | One-off events | Layered over the bed without altering the loop |
+| Quantised player sounds | Rhythm-heavy games | Snap triggered musical sounds to the beat so actions never sound off-time; test telegraph audibility afterwards |
+
+Drive intensity from a smoothed 0-1 value (frame-rate-independent blend `1 − exp(−k·dt)`) with hysteresis, for example enter the combat layer above 0.6 and leave below 0.4, so the music does not flip at a threshold (IN-feel-1-006). Schedule beat-synced cues from the audio clock, never frame time; stems started by separate players drift over long loops (IN-feel-1-007; the Roblox scheduling calls reported upstream are not verified). Silence is a tool: start levels with 2-4 s without music, and make the most-heard loop (hub or menu) long, upstream suggests at least 2:30, with alternates, since a short menu loop is the main source of repetition fatigue (IN-feel-1-023).
+
 ### Loudness (heuristic targets)
 
 EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define how to measure loudness in LUFS and true peak. They are broadcast references, not Roblox rules. Use them to keep source files consistent before import. The values below are heuristics for this package, not targets from either standard:
@@ -100,6 +134,10 @@ EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define ho
 - Normalise each category's source files to a consistent integrated loudness within ±2 LU of each other inside that category.
 - Keep true peak below −1 dBTP in source files to avoid clipping after summing.
 - Set relative balance in the mix with SoundGroup volume, not by re-exporting files.
+
+Whole-game targets differ by device class. Upstream A reports a console-platform guideline of about −24 LUFS integrated for home and console and about −18 LUFS for handheld and mobile, true peak ≤ −1 dBTP, ±2 LU (IN-feel-1-003); upstream B notes that mobile games often mix hotter, about −16 to −14 LUFS (IN-feel-1-024). Streaming-music targets are not game targets. Neither guideline is in the research register yet, so pick one documented project target, write down why, and measure it on a 2-10 minute representative gameplay capture rather than with per-bus meters that show peaks only (IN-feel-1-004).
+
+**Listening order** for mobile-heavy audiences (IN-feel-1-024, IN-feel-1-089): phone speaker, cheap earbuds, then good headphones and a mono downmix. Then a person listens for audible pumping and for music transitions landing on the beat. Before sign-off run a fatigue pass: ten typical sessions in a row.
 
 ## Workflow
 
@@ -118,7 +156,12 @@ EBU R 128 (X-FE-08) and the ITU-R BS.1770 measurement method (X-FE-09) define ho
 - Parent positional cues to an `Attachment` on the emitter (B3-14). Set RollOff properties per the spatial plan (B5-FE-18, B5-FE-19).
 - Assign every `Sound` to one leaf `SoundGroup`; drive player sliders by setting the group's volume (B3-15, B5-FE-22).
 - Ducking via a compressor side-chain on the low-priority group (B5-FE-23); tune per project and verify by capture.
-- If the project uses `AudioPlayer`, it is routed by wires to an output (B5-FE-25, qualified); do not apply the SoundGroup plan to it without checking the equivalent objects.
+- If the project uses `AudioPlayer`, it is routed by wires to an output (B5-FE-25, qualified); do not apply the SoundGroup plan to it without checking the equivalent objects. Set the sound with `AudioPlayer.Asset`; `AssetId` is deprecated (B6-UX-01; IN-feel-1-037). A reported 2025 change to AudioPlayer volume is unverified: recheck old levels by capture.
+- **Listener.** The SoundService property is `DefaultListenerLocation` (B6-UX-02), not `ListenerLocation` as one upstream names it. Its items are Default, None, Character and Camera with no documented behaviour (B6-UX-03), and upstream reports a silent playtest when Default leaves no listener (IN-feel-1-063). Set Camera or Character explicitly and prove the path (next item).
+- **Prove the graph before anyone listens** (IN-feel-1-069, IN-peripheral-2-067): every wire connected, the path reaches the device output, the player reports playing with an advancing position, and a measured level is above a floor at gameplay distances. Load counters and "is playing" flags do not prove sound: a build can report every sound playing and still be silent. The measurement calls named upstream (analyzer taps, audibility queries, playback loudness) are not in an F2 row; confirm them on the reference before use. A person still judges balance and tone.
+- **Who plays the sound.** Prefer the server signalling an event and each client playing the sound locally, so each client applies its own volume settings (IN-feel-1-035; the replication flag behind this is not documented).
+- **First-use latency.** Preload the first-use sounds of a scene during loading, but not every asset, since preloading everything slows joins (IN-feel-1-025; the preload call is not in an F2 row).
+- **Footsteps.** Trigger from `Footstep_L` / `Footstep_R` markers (B3-10) with materials folded into a few sound sets; keep a stride-distance fallback from root velocity (one practitioner measured about 4.4 studs per step for the default run) because move-direction input can read zero under scripted movement (IN-feel-1-064).
 - Supported import formats are .ogg, .mp3, .flac and .wav (B2-20). Uploaded audio goes through moderation and may be unavailable until approved (B3-06); privacy and permissions follow B3-05.
 - Fallback: if a sound fails to load, the game still functions and the visual equivalent still shows.
 
@@ -144,7 +187,8 @@ Mix rule: delivery timer ducks Music and World by the tuned amount. Runtime and 
 - **Crowded server.** Twenty players' footsteps mask a telegraph. World bus is ducked by telegraphs, and RollOffMaxDistance keeps far players quiet.
 - **Phone speakers.** Bass-only telegraphs vanish; give telegraphs mid-frequency content.
 - **Respawn.** Looped sounds parented to the old character must stop; looped UI or music must not restart twice.
-- **Rapid triggers.** Cap concurrent instances of the same cue (heuristic: 3) to avoid clipping and phasing.
+- **Rapid triggers.** Cap concurrent instances of the same cue (heuristic: 3-4, steal oldest, per the event spec) to avoid clipping and phasing.
+- **Hit-stop.** A frozen picture does not freeze audio; see the time-ownership rules in [game-feel](game-feel.md).
 - **Asset unavailable** (pending moderation, permission). Play nothing, keep the visual equivalent, log the ID.
 - **Settings persistence.** If volume settings are saved, `gamedev-data` owns the save path.
 
@@ -158,6 +202,10 @@ Mix rule: delivery timer ducks Music and World by the tuned amount. Runtime and 
 | Unknown-source audio "from a free pack" | Licence and takedown risk | Provenance table before import |
 | Loudness fixed by turning sounds up | Clipping and an arms race between cues | Normalise sources, balance with groups |
 | Mixing Sound and AudioPlayer stacks ad hoc | Two routing models, ducking and sliders miss half the sounds | Choose one stack per project or document the bridge |
+| Ducking by tweening the Music group | Overwrites the player's slider value | A separate duck group |
+| Restarting one Sound for rapid hits | Cuts the previous hit | A capped voice pool |
+| Beat-synced cues on frame time | Drifts from the music | Schedule from the audio clock |
+| "It reports playing" as proof | Silent builds pass | Measure output |
 
 ## Handoffs
 
@@ -178,6 +226,9 @@ Mix rule: delivery timer ducks Music and World by the tuned amount. Runtime and 
 - Telegraph cues remain audible in the busiest scene capture (peak below clipping).
 - Muted-play pass finds no critical cue without a visual equivalent.
 - No looped sound survives its owner's removal.
+- Every frequent cue has an event spec (variants, voice cap, retrigger guard); no cue plays twice within its guard in a scripted burst.
+- Ducking leaves the player's slider values unchanged (scripted test).
+- A measured-output test proves at least one cue per bus is audible in a build.
 
 ## Evidence required
 
@@ -193,3 +244,5 @@ Mix rule: delivery timer ducks Music and World by the tuned amount. Runtime and 
 - B3-14: point source under an attachment. B3-15: SoundGroup volume. [SoundGroup](https://create.roblox.com/docs/reference/engine/classes/SoundGroup)
 - B2-20: audio import formats. B3-05, B3-06: asset privacy and moderation. B3-10: markers.
 - X-FE-06: cue functions. X-FE-07: music states and variation. X-FE-08, X-FE-09: loudness measurement reference. X-FE-11: visual equivalents for audio.
+- B6-UX-01, B6-UX-02, B6-UX-03: AudioPlayer Asset vs deprecated AssetId; DefaultListenerLocation naming; ListenerLocation items (qualified).
+- Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-001, IN-feel-1-002, IN-feel-1-003, IN-feel-1-004, IN-feel-1-005, IN-feel-1-006, IN-feel-1-007, IN-peripheral-1-088, IN-peripheral-1-095, IN-peripheral-2-067 (upstream A, Apache-2.0); IN-feel-1-022, IN-feel-1-023, IN-feel-1-024, IN-feel-1-025 (upstream B, MIT); IN-feel-1-035, IN-feel-1-037 (upstream E, MIT); IN-feel-1-063, IN-feel-1-064, IN-feel-1-069 (upstream L, MIT); IN-feel-1-084, IN-feel-1-085, IN-feel-1-089, IN-feel-1-090 (upstream W, MIT); IN-design-3-059, IN-design-4-014 (upstream K, MIT).

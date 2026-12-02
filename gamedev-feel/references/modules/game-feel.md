@@ -90,7 +90,46 @@ Jonasson and Purho (X-FE-03) and Nijman (X-FE-04) describe stacking small cues (
 
 **Shared rule:** every motion cue has a static or localised substitute that carries the same information. When `GuiService.ReducedMotionEnabled` is true, use the substitute, and respond when the setting changes (B3-16). A game-level "reduce effects" toggle applies the same substitutes. Other modules link here instead of restating this rule.
 
-Roblox has no documented built-in shake API on the pages checked (B5-FE-31). Shake is a camera offset applied by the camera owner (`gamedev-camera`) in render-step work, which is the documented place for camera updates (B5-FE-26).
+Roblox has no documented built-in shake API on the pages checked (B5-FE-31). Shake is a camera offset applied by the camera owner (`gamedev-camera`) in render-step work, which is the documented place for camera updates (B5-FE-26). The trauma model, shake limits and the player intensity setting live in the camera module's shake spec; this module only requests a trauma amount per tier.
+
+### Feedback tiers (heuristic starting values)
+
+Assign every feedback event a tier and fire the whole bundle from one call so proportion stays consistent (IN-feel-1-008). Frequent verbs stay in tiers 1-2 so rare, decisive moments keep headroom (IN-feel-1-026, IN-peripheral-1-082). Combos escalate one dimension per step, capped.
+
+| Tier | Example | Hit-stop | Shake trauma added | Zoom punch | Particles (per play) | Screen-area budget |
+|---|---|---|---|---|---|---|
+| 1 Tap | Pickup, light hit, UI confirm | 0-40 ms | 0 | none | 0-4 | Local to the object |
+| 2 Medium | Landed attack, landing from height | 40-80 ms | 0.1-0.2 | none | 6-12 | Small |
+| 3 Strong | Heavy hit, finisher | 80-150 ms | 0.3-0.5 | 2-4 % | 12-24 | Medium |
+| 4 Max | Boss phase break, rare win | 150-250 ms plus brief slow motion | 0.7-1.0 | 4 % | 20-40 | Large, once |
+
+Hit-stop, shake, flash and slow motion are reserved for tiers 3-4 (IN-feel-1-087). Before a max moment, clear the room with 0.1-0.3 s of dipped sound and light so the payoff lands. On small phone screens timing cues (hit-stop, a short shake) carry impact better than particle density (IN-mixed-1-071). Juice has a dose: Kao 2020, as reported upstream (IN-feel-1-045, not in the research register), found both no juice and extreme juice worse than moderate. Build none, moderate and heavy variants and A/B them; check that no effect hides telegraphs, hitboxes or selection states.
+
+### Time ownership and hit-stop
+
+- **One owner per clock.** Hit-stop, slow motion, pause and cutscenes all touch time. Decide which clock each system reads (scaled game time, real time, physics) and give each effect an owner (IN-design-3-066).
+- **Recompute, never restore.** The owner recomputes freeze state each frame from live inputs (paused, freeze time left, pace). Never save a previous speed and restore it later: that overwrites a pause or slow motion that started meanwhile. This applies to restoring `AnimationTrack` speed after hit-stop (`AdjustSpeed`, B5-FE-03). Cap stacked freezes at about 300 ms (IN-feel-1-028).
+- **Overlaps.** Tag each hit-stop request with an incrementing id; only the newest may end the freeze. Test: two hits 30 ms apart, assert state returns to normal after the longer stop (IN-feel-1-010).
+- **Scope.** Freeze attacker and target only (one practitioner reports about 115 ms) while effects, camera and UI keep running, so the game does not look frozen (IN-feel-1-047, IN-mixed-1-058). Hit-stop is presentation and never touches server simulation.
+- **Audio does not freeze.** A long freeze plays the impact sound over a still picture. Keep freezes short (under about 0.15 s), buffer input through them, and let the sound tail cover the freeze (IN-feel-1-011).
+- **Bodies.** Visual squash and camera offsets stay out of collision (IN-peripheral-1-082).
+
+### Forgiveness, buffering and jumps
+
+- **Count windows in ticks or timestamps** measured in game time, so the window freezes during pause and hit-stop; never float countdowns, which drop a tick at some rates. Consume buffer and coyote windows when the action fires (one press, one action); refresh coyote time only while not rising; if the buffered press was already released, fire a short hop; clear buffers on death, cutscene and scene change; if two buffered actions become legal on one tick, resolve by a fixed priority (IN-design-1-038, IN-eng-1-010).
+- **Jump tuning from felt values** (IN-feel-1-017, IN-design-1-039, IN-peripheral-1-002): choose peak height `h` and time to apex `t`, derive gravity `2h/t²` and launch speed `2h/t`; heavier fall gravity after the apex (upstream 1.5-2×); a tap hop about 30 % of a full jump; air control below ground control. Floatiness usually comes from apex hang or a low terminal fall speed. Label every number a starting value; never give universal frame counts. A default Humanoid jump uses world gravity with jump height or power settings (not in an F2 row), so asymmetric fall gravity on one character needs an added force; verify the properties before citing them.
+- **Corner correction:** when a rising jump clips a ceiling corner by a few units, nudge sideways into free space and keep upward speed, capped so real ceilings still stop. Wall-jump starting values: wall-coyote 0.08-0.12 s, steering lock 0.10-0.15 s after the kick; one jump branch per press (IN-feel-1-018).
+- **Forgiveness devices** (IN-feel-1-043): a short hold (about 0.3 s) on costly buttons such as restart; hazard hitboxes smaller than the art; pickup hitboxes larger, with magnetism.
+- **Forgiveness is not fudging** (IN-design-6-027): input forgiveness (buffering, snapping, generous hit areas) is a feel tweak. Silently forcing a success after a miss streak changes the rules and player trust; it needs explicit owner approval, not a feel change. A correction never retargets, double-fires or spends.
+- **Commitment** (IN-feel-1-040): long committed recovery suits deliberate combat; instant cancellable actions raise the skill ceiling. Decide per game which moves commit and give the strongest moves the longest recovery.
+
+### Never block the next input
+
+A 600 ms celebration on a verb used 20 times a minute costs 12 s of every minute (IN-feel-1-027). Celebrations run in parallel with control or are skippable; win screens accept tap-to-continue within about 2 s. Prefer consistent latency over lower but jittery latency: Normoyle et al. 2014, as reported upstream (IN-feel-1-042, not in the research register), found jittered delay noticed more often than larger constant delay. Frame spikes and uneven server replies are jitter; never promise a single "fine below N ms" number.
+
+### Haptics
+
+Fire within one frame of the visual and sound onset, rate-limit to about 10 per second, on cascades vibrate only for the first and biggest step, and always offer a toggle (IN-feel-1-031, heuristics). Use `HapticEffect` (B5-UX-15); `HapticService` is deprecated (B6-UX-16). Device support is not verified; treat haptics as optional presentation.
 
 ## Workflow
 
@@ -110,6 +149,10 @@ Roblox has no documented built-in shake API on the pages checked (B5-FE-31). Sha
 4. Players run both in counterbalanced order (half see A first) without being told which is the "new" one.
 5. Record task success, errors (missed jumps, mistimed inputs), time to complete, and a forced choice "which felt more in control?" with a reason.
 6. Decide with the pre-written rule, for example: keep B if errors drop and no player reports discomfort. Small samples are directional, not significant; say so.
+
+### Effects from predicted state
+
+Effects triggered from predicted state must be cancellable. Irreversible ones (rewards, kill feed, one-shot sounds) fire only from confirmed server state. Attacks against other players need a wind-up, because their inputs cannot be predicted (IN-eng-1-110). The prediction design itself belongs to `gamedev-networking`.
 
 ## Roblox implementation
 
@@ -153,6 +196,10 @@ Result: static design complete; runtime capture NOT_RUN; human comparison NOT_RU
 | Tuning by feel alone, one person | The tuner adapts to their own build | A/B protocol with players who did not tune it |
 | Frame-count timers without `deltaTime` | Halved speed on 30 fps devices | Time in seconds scaled by `deltaTime` |
 | Copying numbers from a reference game | Different camera, scale and input | Use references to choose a profile, then tune |
+| Restoring a saved speed after hit-stop | Overwrites a pause or slow motion that began meanwhile | One owner recomputes freeze state each frame |
+| Hit-stop on every hit | A mob freezes the game; feedback blocks input | Tiers; hit-stop only from tier 3, only on local-player hits |
+| Float countdown timers for buffers | Drops a tick at some frame rates | Timestamps or whole ticks in game time |
+| Silent "pity" success after misses | Changes the rules behind the player's back | Owner-approved, disclosed design change |
 
 ## Handoffs
 
@@ -173,6 +220,9 @@ Result: static design complete; runtime capture NOT_RUN; human comparison NOT_RU
 - Every motion cue has a documented substitute that is active when reduced motion is on.
 - Curves and timers use `deltaTime`; a 30 fps capture shows the same timing in seconds as 60 fps within one frame.
 - A/B record exists for every frozen sheet change.
+- Every feedback event has a tier, and tier-3/4 cues are not triggered by any verb used more than once per second.
+- Two hit-stops 30 ms apart and a pause during hit-stop both return to normal speed (scripted test).
+- No celebration blocks input on a verb used more than once per ten seconds.
 
 ## Evidence required
 
@@ -190,3 +240,6 @@ Result: static design complete; runtime capture NOT_RUN; human comparison NOT_RU
 - B3-16: ReducedMotionEnabled. [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService)
 - F2 claim 9: server validates client data. [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 - X-FE-01: Swink model. X-FE-03, X-FE-04: layered impact cues. X-FE-05: cancel windows. X-FE-10: flash limits and motion from interactions. X-FE-12: coyote time and buffering as forgiveness.
+- B5-UX-15: HapticEffect. B6-UX-16: HapticService deprecated.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-008, IN-feel-1-010, IN-feel-1-011, IN-feel-1-017, IN-feel-1-018, IN-design-1-038, IN-design-1-039, IN-eng-1-010, IN-peripheral-1-002, IN-peripheral-1-082 (upstream A, Apache-2.0); IN-feel-1-026, IN-feel-1-027, IN-feel-1-028, IN-feel-1-031 (upstream B, MIT); IN-design-3-066, IN-feel-1-040, IN-feel-1-042, IN-feel-1-043, IN-feel-1-045, IN-feel-1-047 (upstream K, MIT; the studies it reports are not yet in the research register); IN-feel-1-087, IN-design-6-027, IN-mixed-1-058, IN-mixed-1-071 (upstream W, MIT).
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-eng-1-110.

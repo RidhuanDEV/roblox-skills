@@ -39,6 +39,45 @@ The asset review record fields are defined in [Models, materials, and import](..
 | AI-generated (`ai-generated`) | Tool name, version, prompt record, the tool's terms on commercial use and ownership | Rights uncertain (X-AA-10); Roblox overview pages do not cover it (B5-AB-37) | Owner decision recorded as `owner_approved: true` with `generator`; never assumed safe. No prompts naming a living artist, studio or protected character (see `gamedev-concept-art`) |
 | Unknown origin | None | No right to use | **Rejected** |
 
+### Find or build
+
+Look for a licensed asset first where building is slow or code-built results look poor: foliage, rocks, vehicles, creatures, furniture, PBR materials, icon sets, sound. Build blockouts, obby parts, terrain shapes, UI layout and anything unique to the game. Offer the owner two to four candidates, each with source, licence and size facts (triangles, texture size, duration). Never invent an asset ID, URL or licence: every ID in a proposal must come from a tool result or a capture (IN-art-1-084, IN-design-5-090, IN-peripheral-1-025).
+
+### Licence gate for third-party assets
+
+Treat every Roblox game as commercial, because it can earn Robux (IN-art-1-088, IN-design-5-091):
+
+| Licence | Decision |
+|---|---|
+| CC0, or a commercial licence that allows game use | Allowed with the licence capture |
+| CC BY | Allowed only with a Title-Author-Source-Licence row in the repo credits file and an in-game credits screen. Write addresses out, because players cannot follow a web link from the experience |
+| NonCommercial (any variant) | **Rejected** |
+| ShareAlike, NoDerivatives, GPL for art | Avoid. Decimating or recolouring can count as an adaptation |
+| Special terms (no redistribution, engine-locked) | Read them. Never republish a no-redistribution asset to the Creator Store. Scans sold for one engine need a licence that allows use outside it (IN-mixed-1-038) |
+
+Content from another engine does not import as-is: export static meshes as FBX and rebuild materials. Engine-specific data (Unreal Blueprints, Nanite) does not transfer (IN-mixed-1-038). Never source reference or production audio from ripped commercial game files. Use official talks, owned recordings or licensed libraries (IN-feel-1-091).
+
+### Generated assets (image, 3D, audio)
+
+Generation is an approved source only after the owner has decided it, per asset family. These rules come before any call:
+
+| Rule | Why |
+|---|---|
+| **Paid calls need owner approval of count and cost before the call.** Quote first with a dry run, reserve the quote in an append-only spend ledger, meter spend from the ledger rather than the account balance, and keep one spend cap per vendor that an agent can never raise. Log the actual spend (IN-art-1-008, IN-mixed-1-043, IN-mixed-1-055, IN-feel-1-083) | Unapproved spend; double billing |
+| A timed-out job may still bill: poll or resume it, never resubmit (IN-art-1-008, IN-mixed-1-055) | Paying twice |
+| Check the generator's licence per exact checkpoint on every axis: commercial versus non-commercial variant, revenue or MAU thresholds, excluded territories, and dependencies run at inference. Any failing axis blocks the checkpoint (IN-art-1-016) | A permissive model can depend on a research-only component |
+| Record the plan tier at generation time per asset. Rights usually follow the tier at that moment, so upgrading later does not license earlier output (IN-art-1-017) | Assets from a free tier stay unlicensed |
+| Record the model ID you requested and the one the vendor reports. On a mismatch, stop and block that model. Pin dated model IDs, not aliases, and note each model's shutdown date (IN-art-1-014) | Provenance has to be reproducible |
+| Keep each prompt file next to its output as the AI-use record, and log dropped takes too (IN-mixed-1-043, IN-feel-1-083) | Disclosure and audit |
+| Run generation agents from a folder outside the game repository (IN-art-1-015) | Repo agent instructions and code rules leak into prompts |
+| Model anything with letters (signs, posters, doors) by hand. Ask generators for flat, unlit base colour (IN-mixed-1-043) | Generators invent fake text and bake in lighting |
+| Before you accept a cut-out, confirm the file has an alpha channel and that not every pixel is opaque. Cut backgrounds with a real matte (IN-art-1-002) | Generators paint a fake checkerboard instead of transparency |
+| Never use a voice model of a real person without their written consent (IN-feel-1-083) | Likeness and consent |
+
+### Placeholders
+
+Log every placeholder, generated or borrowed, in the manifest. Add a project field such as `"placeholder": true`, which the validator ignores, and make its replacement a release check that `gamedev-assets` runs before G6. Untracked placeholders ship (IN-art-1-029).
+
 ### Ownership and privacy
 
 | Choice | Effect | Decision |
@@ -88,6 +127,11 @@ A clean development run means the records are complete enough to review, not tha
 - Creator Store: without explicit permission an asset does not load in Studio or at runtime; composite models with others' Restricted assets cannot be distributed; selling requires an individual account (B5-AB-36). Restricted practices in scripts are listed in B2-16.
 - Upload owner selection at upload time is not documented on the pages checked (B5-AB-38); confirm the Creator selection in Studio with the owner before uploading.
 - The Asset Manager lists only assets imported into the open game (B5-AB-39), so it is not a project-wide inventory. The manifest is.
+- The Importer does not de-duplicate meshes. Upload each mesh once and duplicate it in Studio. Re-uploading the same file creates a new asset ID and breaks instancing (B6-AR-11, B6-AR-10).
+- Upload automation keys get the minimum scopes and game restriction where the scope allows it (B3-23). As craft practice: use a dedicated account that holds only the group permissions it needs, set an IP allow-list and expiry where available, and pass the key to tools through a user-only temporary file, so it never shows in process lists, logs or dry-run output. Never ask the owner to paste a key into chat (IN-art-1-081, IN-peripheral-1-070).
+- Third-party downloads: extract archive members by content, never as links, because a symlink member can point a "texture" at a system file. Refuse links, folders and oversized members, strip control characters from names, and record the source metadata, checksum and credits row (IN-peripheral-1-070).
+- Keep asset IDs that code uses in one named Luau module in the repo, so scripts use names and never raw numbers. Keep imported templates where code expects them (ServerStorage or ReplicatedStorage), not in Workspace (IN-art-1-083; *craft*).
+- Load checks: `ContentProvider:PreloadAsync` takes an optional callback that receives each asset's content ID and fetch status (B6-AR-01). Record that status instead of trusting a normal return: the class page does not say what the method does when an asset fails. Whether it covers SurfaceAppearance or MaterialVariant content is not documented (B6-AR-02), so verify those by rendering them. A greybox fallback showing in that test counts as a failed asset check (IN-design-6-004).
 
 ## Worked example
 
@@ -107,6 +151,10 @@ A clean development run means the records are complete enough to review, not tha
 | Restricted dependency not uploaded by the team | Do not distribute composite models containing it (B5-AB-36) |
 | Upload partially fails (some files) | Record which IDs exist; retry only the failed files under the same approval |
 | Accidental Open Use | Irreversible (B5-AB-34): report to owner immediately and record it |
+| Paid generation timed out | Poll or resume the same job ID; never resubmit. Reconcile the ledger against the vendor's job record (IN-art-1-008) |
+| Vendor reports a different model ID than requested | Stop and block that model. Outputs from the mismatched run are not accepted (IN-art-1-014) |
+| Placeholder still in the build at a release gate | Release check fails until it is replaced or the owner accepts it in writing (IN-art-1-029) |
+| Spend cap reached | Stop and report the ledger total. Only the owner can raise a cap |
 
 ## Anti-patterns
 
@@ -115,6 +163,8 @@ A clean development run means the records are complete enough to review, not tha
 - **Switching to Open Use to fix a permission error.** Irreversible. Instead grant the specific universe after approval.
 - **Using the Asset Manager as inventory.** It is per game (B5-AB-39). Instead keep the manifest.
 - **Storing account credentials or cookies in the asset record.** Never; record IDs and evidence paths only.
+- **"We upgraded the plan, so the old generations are licensed now."** Rights usually follow the tier at generation time (IN-art-1-017). Instead record the tier per asset and regenerate on the licensed tier.
+- **Inventing a plausible asset ID or licence in a proposal.** Instead cite only IDs and licences that a tool result or capture shows (IN-peripheral-1-025).
 
 ## Handoffs
 
@@ -146,3 +196,5 @@ A clean development run means the records are complete enough to review, not tha
 - B3-05, B5-AB-33, B5-AB-34, B5-AB-35: privacy, irreversibility, grants, covered types. [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy)
 - B2-16, B5-AB-36, B5-AB-37: restricted practices, loading permission, overview is not a licence. [Creator Store](https://create.roblox.com/docs/production/creator-store)
 - X-AA-10: AI copyrightability is an open legal question (index page only).
+- B3-23: Open Cloud key scopes. B6-AR-01, B6-AR-02, B6-AR-10, B6-AR-11: preload callback, preload coverage not documented, instancing, no mesh de-duplication.
+- Upstream insights, paraphrased: IN-art-1-002 (upstream A, Apache-2.0); IN-art-1-008, IN-art-1-014, IN-art-1-015, IN-art-1-016, IN-art-1-017 (upstream B, MIT); IN-art-1-029 (upstream K, MIT); IN-art-1-081, IN-art-1-083, IN-art-1-084, IN-art-1-088, IN-design-5-090, IN-design-5-091, IN-design-6-004, IN-peripheral-1-025, IN-peripheral-1-070, IN-mixed-1-038 (upstream T, MIT); IN-mixed-1-043, IN-mixed-1-055, IN-feel-1-083, IN-feel-1-091 (upstream W, MIT).

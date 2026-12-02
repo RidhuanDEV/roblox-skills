@@ -77,6 +77,14 @@ Rejected alternative: a numeric quality score. It hides a single BLOCKER behind 
 | 13 | Moderation | Status approved for release; pending or rejected has a tested fallback | Status + fallback capture |
 | 14 | Safety | External models reviewed by `gamedev-security` | Security note |
 | 15 | Reproducible | Re-export from recorded revision matches | Reproducibility log |
+| 16 | Import fidelity | Expected dimensions, facing and colours recorded before import match after import. Scripts and audits find parts by class or recursive name, never by a fixed hierarchy path (IN-design-5-030) | Before/after record |
+| 17 | Named parts | Every name scripts reference (wheels, doors, sockets) still exists after import and after any merge or optimisation pass, and those parts are marked as protected from merging (IN-peripheral-2-062) | Name list diff |
+| 18 | Generated content | Per-batch symbol audit: no unrequested religious or cultural symbols, flags, lettering or corner watermarks, keyed to the file hash (IN-art-1-013). Generated views of hidden sides were reviewed by eye (IN-art-1-009) | Audit sheet with hashes |
+| 19 | Capture validity | Before/after captures share camera vectors, viewport size, lighting, animation time and play mode. Blank, still-loading or near-uniform frames (one luminance band over about 95% of pixels) are rejected and re-captured, not judged (IN-design-6-003, IN-art-1-039) | Capture settings note |
+
+**Generated or image-to-3D GLB triage, before import (*craft*, IN-art-1-032).** These typically arrive about one unit across, with every material double-sided, metallic factor 1 with painted partial metalness, and large JPEG maps. Rescale to studs, set single-sided, and snap metalness to 0 or 1 after inspecting the mask (B5-AB-15). External libraries' "faces" or "polycount" figures are not triangle counts, and many CC0 scans far exceed the per-mesh cap: treat the numbers as hints and let the export check decide (IN-design-5-095).
+
+**Rejections stay sticky.** A reviewer's semantic rejection (wrong object, fused prop, mirrored crest) cannot be cleared by a later green automated pass, only by a new attempt that a human approves. Verdicts from an agent or a vision model are advisory and never count as acceptance (IN-art-1-012).
 
 ### Mapping validator findings to the review
 
@@ -92,7 +100,7 @@ Rejected alternative: a numeric quality score. It hides a single BLOCKER behind 
 | `id.*`, `class.unknown`, `source.missing`, `metrics.*`, `transform.*`, `collision.unknown`, `moderation.unknown`, `review.unknown`, `roblox.owner`, `manifest.shape`, `budgets.shape` | Not reviewable | Records incomplete: return to the author before any visual check |
 | `release.review`, `release.conditions`, `release.captures`, `release.fallback` | Expected before this review signs | They clear when this review fills `review.*` and `gamedev-assets` names the fallback |
 
-A clean run never replaces checklist rows 1, 2, 5-7, 11-15: visual read, materials under light, imported size, pivot snap, collision walk test, approval, privacy, moderation fallback, security and reproducibility need people and Studio.
+A clean run never replaces checklist rows 1, 2, 5-7, 11-19: visual read, materials under light, imported size, pivot snap, collision walk test, approval, privacy, moderation fallback, security and reproducibility need people and Studio.
 
 
 ## Roblox implementation
@@ -129,6 +137,9 @@ Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-
 | Asset updated after acceptance | New revision, new review; old acceptance does not carry over |
 | Evidence path missing | Row fails as "no evidence", not as pass |
 | Conditions miss their gate | Escalate to `gamedev-producer`; conditional becomes reject at that gate |
+| A capture comes back dark or uniform | A covered or background Studio window returns dark frames that simple image checks pass. Re-capture with the window in front (IN-art-1-039) |
+| A symbol or watermark is found late in a generated library | Re-audit every asset from the same generator batch by hash before any release (IN-art-1-013) |
+| Agent or vision model says "pass" on a rejected asset | Ignore it as a verdict. The rejection stands until a human approves a new attempt (IN-art-1-012) |
 
 ## Anti-patterns
 
@@ -150,7 +161,7 @@ Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-
 
 ## Acceptance criteria
 
-- Every asset in a build has a signed review record with a verdict and all 15 checklist rows filled or marked not applicable with a reason.
+- Every asset in a build has a signed review record with a verdict and all checklist rows (1-19) filled or marked not applicable with a reason.
 - No asset with a BLOCKER is in the build; rejected assets appear in the manifest as excluded.
 - Every validator finding on a reviewed asset is mapped to a severity in the record, and release candidates show 0 errors with `--release`.
 - Every condition has an owner, a fix and a due gate.
@@ -171,3 +182,5 @@ Verdict: kit accepted with conditions for G2 (awning reduced before G3, lamp re-
 - B5-AB-34: Open Use and grants irreversible. [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy)
 - B3-04: preview without upload. [Importer](https://create.roblox.com/docs/studio/importer)
 - B3-18: device memory needs real hardware. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)
+- B5-AB-15: metalness 0 or 100% (official guidance).
+- Upstream insights, paraphrased: IN-art-1-009, IN-art-1-012, IN-art-1-013 (upstream B, MIT); IN-art-1-032, IN-art-1-039 (upstream L, MIT); IN-design-5-030 (upstream M, MIT); IN-design-5-095, IN-design-6-003 (upstream T, MIT); IN-peripheral-2-062 (upstream A, Apache-2.0).

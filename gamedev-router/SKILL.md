@@ -63,6 +63,14 @@ The Studio MCP server is built into Roblox Studio and exposes tools such as `exe
 
 Every delegated task uses the handoff record in [references/handoff-and-evidence.md](references/handoff-and-evidence.md): target, scope, non-goals, acceptance criteria, approvals, writer locks, evidence and rollback. A task is done when there is evidence (diff, test output, capture), the acceptance criteria are checked and the gate is updated. AI review is not a human playtest: never report enjoyment, usability or "feels good" without a human result.
 
+## Delivery gate
+
+Before delivering anything from this skill, run [the rules](references/RULES.md) and report one line per applicable Hard Gate rule, plus each Purpose-Gate rule used: the rule ID, PASS, FAIL or NOT_RUN, and the concrete evidence (file and line, test output, capture). Write NOT_RUN where proof needs an approved runtime test or a human. A FAIL means do not deliver: fix it and run the gate again. Another workflow's summary never replaces this report.
+
+## Audit mode
+
+When asked to review existing work, change nothing. Write numbered findings to `gamedev-audit/audit-NNN-YYYY-MM-DD.md` in the game project, with numbers rising across audits. Each finding has a rule ID, a location, a one-line reason and a priority from the rule's tier (Hard Gate HIGH, Purpose-Gate MEDIUM, Quality Lock LOW). Fix only the numbers the owner approves, then write a follow-up report.
+
 ## Reference guide
 
 | Task | Load |
@@ -70,5 +78,7 @@ Every delegated task uses the handoff record in [references/handoff-and-evidence
 | Phases, gate criteria, what each gate needs from the owner | [references/phases-and-gates.md](references/phases-and-gates.md) |
 | Project selection, gate evidence, writer conflicts, and fallbacks | [references/project-context.md](references/project-context.md) |
 | Handoff record, definition of done, evidence | [references/handoff-and-evidence.md](references/handoff-and-evidence.md) |
+| Tiered rules for the delivery gate and audits | [references/RULES.md](references/RULES.md) |
+| Live tool checks before any Studio, Rojo or Blender write | [references/tool-bridge.md](references/tool-bridge.md) |
 | Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios for this skill | [evaluations.md](evaluations.md) |

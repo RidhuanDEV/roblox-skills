@@ -88,6 +88,17 @@ class SkillContractTests(unittest.TestCase):
                     with self.subTest(file=str(path.relative_to(ROOT)), link=target):
                         self.assertTrue((path.parent / target).exists())
 
+    def test_links_stay_inside_installed_skills(self) -> None:
+        """Only gamedev-* folders are installed, so a link to docs/, evals/ or tests/ would be dead."""
+        for skill in SKILLS:
+            for path in skill_files(skill):
+                for target in LINK_RE.findall(path.read_text(encoding="utf-8")):
+                    if "://" in target or target.startswith(("#", "mailto:")):
+                        continue
+                    resolved = (path.parent / target.split("#")[0]).resolve()
+                    with self.subTest(file=str(path.relative_to(ROOT)), link=target):
+                        self.assertTrue(resolved.relative_to(ROOT).parts[0].startswith("gamedev-"))
+
     def test_every_skill_has_graded_scenarios_and_failure_probes(self) -> None:
         for skill in SKILLS:
             with self.subTest(skill=skill.name):

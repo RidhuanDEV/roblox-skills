@@ -47,6 +47,18 @@ Default: server-only for PvE; client-propose + bounded rewind for PvP, decided i
 - If the design instead has the client send a timestamp from `Workspace:GetServerTimeNow`, the server clamps it to `[now − MAX_REWIND, now]`; that time source is "not secure" (B5-EN-29).
 - Range tolerance: base range + a small slack (heuristic) for movement within one history sample.
 
+**Ranged attacks** (craft, IN-eng-1-034, IN-eng-1-109, IN-eng-1-015, IN-peripheral-2-045, IN-feel-1-015):
+
+| Projectile | Use | Server check |
+|---|---|---|
+| Hitscan | Instant weapons | Server rebuilds the shot from its own state: muzzle near the server-observed character, fire-rate cooldown, ammo, direction within a tolerance of the claim, then its own raycast. The client's hit instance or hit position is never the result |
+| Simulated projectile | Visible travel | Server steps a ray along each step's segment (previous to current position) with gravity and a max range, so fast shots cannot tunnel through thin walls |
+| Physical part | Slow, physics-interactive objects only | Ownership set deliberately; damage still judged on the server (B5-EN-15) |
+
+For third-person aim, use two casts: the camera cast picks the target position, and a second cast from the weapon checks whether anything close to the muzzle is in the way. Clients draw pooled tracers locally; the server tells nearby clients only an effect name and a start, velocity and `GetServerTimeNow` stamp, and holds no effect instances (B5-EN-29; IN-feel-1-065). Weapon fire timers accumulate (`next += interval`) instead of resetting to now, so guns do not fire slower at low frame rates, but never bank shots during idle gaps (IN-design-1-034).
+
+**Ability use is one commit.** Validate cost and every target, then pay and commit in one non-yielding step; re-validate targets when the effect resolves and define what happens if a target died or left (IN-design-1-032). Each ability state undoes what it started on every exit path (completion, interrupt, death, cancel, leave), and an interrupt's refund is defined (IN-eng-1-126, IN-peripheral-2-100). Chained effects resolve through an explicit queue with a depth cap and a logged stop, and effects in the same tick resolve in a fixed, documented order, never hash-map iteration order (IN-design-1-031, IN-peripheral-2-094).
+
 **Damage idempotency.** Every accepted attack gets a server attack id. A target can be damaged at most once per attack id (or N times for multi-hit moves, tracked by count). Repeated hit claims, duplicated remotes and replays change nothing.
 
 ## Workflow
@@ -70,7 +82,7 @@ Validation order for a hit claim on the server (stop at the first failure):
 5. Distance from attacker root to the target's rewound position ≤ range + slack; optional line-of-sight with `WorldRoot:Raycast` (returns a result or nil, B5-EN-43).
 6. Apply damage on the server: `Humanoid:TakeDamage`, which does not apply under a ForceField (B5-EN-12), or the game's own health system.
 
-Server-only detection can use `GetPartBoundsInRadius` during `Active` (returns BaseParts, B5-EN-43) and map parts to characters on the server. The engine can assign a character's physics to its client (B5-EN-13), Roblox cannot verify client-owned physics (B5-EN-15), and an exploiter can take network ownership of their own character (B5-RS-02), so character positions can be manipulated. Validation bounds limit the damage; movement validation is `gamedev-security` scope.
+Server-only detection can use `GetPartBoundsInRadius` during `Active` (returns BaseParts, B5-EN-43) and map parts to characters on the server. Overlap queries return several parts per target: deduplicate by character model before validating, so one swing hits a target once, not once per limb (IN-eng-1-040, IN-design-4-048). Exclude the attacker's own character from every query and keep non-solid zone parts out of queries (IN-peripheral-2-044). A melee intent can carry no arguments at all: the server picks the combo step from its own clock; stun or knockback cancels the victim's queued swing and refuses its requests for a bounded window (IN-design-4-048). On the client, queries see only streamed-in parts, so long-range line of sight belongs on the server (B1-10; IN-eng-2-020). Collision groups are registered once with `PhysicsService:RegisterCollisionGroup` and assigned through each part's `CollisionGroup` property; the older part-group methods are deprecated and the engine allows 32 groups (B6-EN-34). The engine can assign a character's physics to its client (B5-EN-13), Roblox cannot verify client-owned physics (B5-EN-15), and an exploiter can take network ownership of their own character (B5-RS-02), so character positions can be manipulated. Validation bounds limit the damage; movement validation is `gamedev-security` scope.
 
 Reference sketch — not run (rewind lookup and idempotent damage):
 
@@ -147,6 +159,8 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 | High ping spikes | Rewind cap bounds unfairness; report hit rate per latency band |
 | Exploiter: teleporting character | Range check uses server-side history; movement validation in `gamedev-security` |
 | NPC attackers | Same machine, intents generated by `gamedev-npc` on the server; no remote |
+| Honest attack rejected by jitter | Server cooldown check allows a small tolerance (heuristic: accept at ~90% of the cooldown) (IN-eng-1-088) |
+| Kill credit | Record the attacker on the victim at damage time for credit and rewards (IN-eng-1-088) |
 
 ## Anti-patterns
 
@@ -156,6 +170,9 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 - **Damage on Touched from client-owned parts.** Unverifiable (B5-EN-15). Instead server-side queries or validated claims.
 - **Animation markers as hit authority.** Markers are presentation timing (B3-10). Instead server timers.
 - **Applying damage per remote message.** Duplicates double-hit. Instead per attack id.
+- **Accepting the client's hit position or hit instance.** Instead the server rebuilds and casts the shot (IN-eng-1-034).
+- **Animation markers reported by the client as hit proof.** At most a visual timing hint; the server's window decides (B3-10; IN-peripheral-1-019).
+- **Hitboxes nobody can see.** Instead a development-only overlay that draws hitboxes, switched off in release; player hurtboxes slightly smaller than the silhouette, enemy hitboxes no larger than the visible weapon (heuristic, IN-eng-1-056, IN-peripheral-2-058).
 
 ## Handoffs
 
@@ -186,4 +203,7 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 
 - B1-9: validate client data. B2-9: payload rules. B2-10: server-side rate limits. B3-10: animation markers as presentation timing. B3-17: multi-client testing.
 - B5-EN-12: `Died`, `TakeDamage` and ForceField. B5-EN-13, B5-EN-15: automatic ownership assignment; client-owned physics unverifiable. B5-RS-02: exploiters can take network ownership of their character. B5-EN-18: streaming. B5-EN-22: `GetNetworkPing`. B5-EN-29: `GetServerTimeNow` not secure. B5-EN-37, B5-EN-38: server authority feature (named, unverified). B5-EN-43: `Raycast`, `GetPartBoundsInRadius`.
+- B6-EN-34: collision-group methods and the 32-group cap.
+- Wave 4 upstream insights (paraphrased): IN-eng-1-034, IN-eng-1-109, IN-eng-1-015, IN-peripheral-2-045, IN-feel-1-015, IN-feel-1-065, IN-design-1-034 (ranged); IN-design-1-032, IN-eng-1-126, IN-peripheral-2-100, IN-design-1-031, IN-peripheral-2-094 (ability commit and order); IN-eng-1-040, IN-design-4-048, IN-peripheral-2-044, IN-eng-2-020 (queries); IN-eng-1-088, IN-peripheral-1-019, IN-eng-1-056, IN-peripheral-2-058.
+- Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - X-EN-01: prediction. X-EN-02: entity interpolation. X-EN-03: lag compensation and its fairness trade-off. X-EN-06: state machines.

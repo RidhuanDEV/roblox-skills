@@ -41,6 +41,12 @@ Does not own:
 
 **Escalation rule (*heuristic*).** Later phases combine learned attacks or shorten tells, but never below a minimum tell floor set per device class after testing. Starting floor for testing: 0.8 s (design value, not measured).
 
+**Boss sheet thesis.** A full boss sheet pairs a thesis (one emotion plus its contradiction) with what each phase expresses and how the arena changes: the gimmick is the boss's personality, and the phases are the order in which its composure breaks. End every draft with the dropped alternatives so the owner can pivot (IN-design-6-038).
+
+**What a boss examines.** A chapter boss examines at least two mechanics taught earlier in its chapter, never one introduced in the fight (the matrix lives in [`gamedev-progression`](progression.md); IN-design-2-007). A boss tests logic or execution, but not both at the same instant. Scaling damage dealt to the player makes a mode punishing rather than demanding; prefer faster or smarter threats. Count the time from failure back to control as part of the difficulty, and show progress reached at death (IN-design-3-076, practitioner account).
+
+**Gate targets by attempt (*heuristic*).** Source targets: a chapter boss wins 30 to 60% of first attempts and 85 to 90% cumulatively by attempt 3 to 5; a final boss 20 to 40% first time and at least 80% by attempt 5 to 8. Checkpoint between phases; the fail screen names the cause and offers one suggestion; follow every boss with a low-tension rest unit (IN-design-2-008). Arithmetic for a flat per-attempt win rate p: cumulative by attempt n = 1 − (1 − p)^n. At p = 0.45: 1 − 0.55³ = 83.4% by attempt 3 and 1 − 0.55⁴ = 90.8% by attempt 4, inside the chapter band. Real players improve between attempts, so measure the split by attempt number rather than assuming a flat rate.
+
 ## Workflow
 
 1. **Boss card.** Role, player range, skills tested, reward rule, failure cost. Output: one-page card.
@@ -150,6 +156,8 @@ Reward contract (handed to `gamedev-data` and `gamedev-security`): eligibility i
 - Every edge case in the table has a rule, and the reward contract names its key and failure behaviour.
 - Multi-client run shows all clients see the same tell before the same attack (runtime; NOT_RUN until done).
 - Observed players can name the attack that defeated them (human; NOT_RUN until done).
+- The boss card states the mechanics it examines; each was taught earlier in the chapter.
+- First-attempt and cumulative win-rate targets are written before testing and compared per attempt number (runtime or human; NOT_RUN until measured).
 
 ## Evidence required
 
@@ -169,3 +177,6 @@ Reward contract (handed to `gamedev-data` and `gamedev-security`): eligibility i
 - B3-16: Reduce Motion preference.
 - B3-17: Studio Server & Clients testing.
 - B4-01, B4-05: session-locked saves for rewards.
+- IN-design-2-007, IN-design-2-008 (upstream B, MIT): chapter mechanics exam; win-rate targets by attempt.
+- IN-design-3-076 (upstream K, MIT): punishing versus demanding; logic or execution; time back to control.
+- IN-design-6-038 (upstream W, MIT): boss sheet thesis and dropped alternatives.

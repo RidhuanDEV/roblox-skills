@@ -65,6 +65,36 @@ A checklist across all actions, done once per pass.
 | Reduced motion | Does every motion cue have its substitute? |
 | Muted play | Does every critical cue have a visual equivalent? |
 | Respawn and interrupt | Do all cues clean up on respawn and cancel? |
+| Audio-visual pairs | Does every graphic arrival have a matching sound and every sting a visual twin? (IN-design-6-046) |
+| Caused transitions | Does a visible event trigger each transition, such as an impact or a passing shape, rather than a stock dissolve, glitch, VHS or light-leak overlay? (IN-design-6-046) |
+| Small and silent | Does each cue read at about 360 px wide with sound off? (IN-design-6-046) |
+| Earned keep | Do players miss the effect when it is switched off? Alternate each effect on and off on device; cut what nobody misses (IN-feel-1-032) |
+
+### Sync gate (heuristic, frame-stepped from a capture)
+
+| Check | Pass |
+|---|---|
+| Picture contact, sound front, hit-stop start and shake start | Same frame (IN-feel-1-088) |
+| Sound onset against visual contact | Within one frame (about 17 ms at 60 fps). Upstream cites broadcast detection limits of roughly 45 ms early and 125 ms late; sound early is noticed sooner than sound late (IN-feel-1-088, IN-mixed-1-072; the broadcast recommendation is not in the research register) |
+| Trigger source | Sound and visual fire from the same confirmed event, never from separate timers (IN-mixed-1-072) |
+| Haptic onset | Within one frame of the visual (rules in [game-feel](game-feel.md)) |
+
+Measure offsets in the capture; do not judge sync by ear.
+
+### Title and name-card motion (heuristic, IN-design-6-045)
+
+| Phase | Value |
+|---|---|
+| Enter | About 0.27-0.4 s |
+| Exit | Faster, about 0.2-0.27 s |
+| Hold | At least 1.5 s, or one second per three words |
+| Stagger between related elements | 2-4 frames |
+| Overshoot | Only for things with mass, never on text or numbers |
+| After landing | Hold still; no drift |
+
+### Live tuning
+
+Put every feel parameter (hit-stop, shake, easing, particle counts) on a live tuning panel, for example instance attributes read at runtime, so tuning needs no republish (IN-feel-1-032). Values that ship are copied back into the frame-data sheet with a version.
 
 ### Stop criteria
 
@@ -155,6 +185,8 @@ Day 1: items 1–2 with baseline and after captures. Day 2: item 3 plus consiste
 | Declaring "feels great" from the developer's own play | The developer has adapted | Human comparison or "not measured" |
 | Polish without a time box or stop rule | Never ends, blocks release | Stop criteria and carry-forward list |
 | Skipping reduced motion and muted play in regression | Accessibility regresses silently | Include both in every regression run |
+| Judging sync by ear | Offsets of a few frames go unnoticed by the tuner | Frame-stepped sync gate |
+| Keeping every effect added during the pass | Noise grows; telegraphs drown | On/off test; cut what nobody misses |
 
 ## Handoffs
 
@@ -174,6 +206,7 @@ Day 1: items 1–2 with baseline and after captures. Day 2: item 3 plus consiste
 - Consistency checklist completed once per pass.
 - Pass summary states which stop criteria were met and lists unmeasured items explicitly.
 - No open item scores 12 or more at G4/G5 without an owner-approved exception.
+- Every changed impact passes the sync gate in a frame-stepped capture.
 
 ## Evidence required
 
@@ -187,3 +220,4 @@ Day 1: items 1–2 with baseline and after captures. Day 2: item 3 plus consiste
 - B3-18: emulator cannot measure device memory. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)
 - B3-19: MicroProfiler labels. [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
 - X-FE-03: layered feedback as polish. X-FE-01: polish as part of game feel.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-032 (upstream B, MIT); IN-feel-1-088, IN-mixed-1-072, IN-design-6-045, IN-design-6-046 (upstream W, MIT).

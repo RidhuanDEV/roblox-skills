@@ -35,6 +35,8 @@ Choose stacks for anything interchangeable; unique instances only when per-item 
 4. An equipped item is also owned and not in escrow.
 5. Every change has a reason code (source/sink), per the economy integrity rule in `gamedev-security`.
 
+Wave 4 additions (craft): every unique instance stores the id of the server transaction that created it (purchase id, drop event, craft), so duplicated items can be traced and rolled back selectively (IN-eng-1-068). While an item's effect resolves, it sits in a separate "in use" container, so no other effect can move or duplicate it; invariant 3 is asserted after every action in long randomised bot runs (IN-design-1-030). Equipment stats are stored as base values plus a modifier list keyed by source item uid, so unequip removes exactly what equip added; the rule for current health when maximum health changes (keep, clamp, or keep the ratio) is fixed in an ADR so gear swaps are not free heals (IN-design-1-048). Definitions are pure data keyed by stable ids and link to each other by id, never by nested references (IN-peripheral-2-010).
+
 **Full bag policy.**
 
 | Option | Choose when | Rejected |
@@ -149,6 +151,7 @@ Equip (a Saw, unique uid `s1`): request equip → checks pass (owned, equippable
 - **Partial grants on a full bag.** Instead all-or-nothing plan-then-commit.
 - **Yield between read and write** (e.g. `WaitForChild` mid-operation). Opens interleaving. Instead finish the record change, then do engine work.
 - **Two-player trade as two saves called "atomic".** Instead escrow (B4-06).
+- **Crafting that consumes inputs before checking the output fits.** Inputs are lost to a full bag. Instead plan the whole craft, counting slots freed by consumed inputs, then commit (IN-design-1-049; the worked example above follows this).
 
 ## Handoffs
 
@@ -180,3 +183,5 @@ Equip (a Saw, unique uid `s1`): request equip → checks pass (owned, equippable
 - B2-3, B2-4: parallel execution only under Actors; no writes while desynchronized. B3-17: multi-client testing. B4-01: one server holds the session. B4-06: atomicity per key.
 - B5-EN-23: character events. B5-EN-27: sender identity on remotes. B5-EN-30: Destroy disconnects.
 - X-EN-06: state machines for equip transitions.
+- Wave 4 upstream insights (paraphrased): IN-eng-1-068, IN-design-1-030, IN-design-1-048, IN-peripheral-2-010, IN-design-1-049.
+- Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.

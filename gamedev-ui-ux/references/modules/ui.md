@@ -40,7 +40,7 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 
 | Option | Use for | Trade-off |
 |---|---|---|
-| Scale for position, Offset plus `UIScale` for size | HUD widgets, buttons | Consistent physical size; needs one `UIScale` driver per `ScreenGui` |
+| Scale for position, Offset plus `UIScale` for size | HUD widgets, buttons | Consistent physical size. Put the `UIScale` on the widget or panel that needs it, not on the whole `ScreenGui`: a UIScale scales its parent and every child (B6-UX-09), practitioners report whole-GUI scaling breaking layouts, and Roblox gives no guidance either way (B6-UX-10). Shell panels in Scale capped by `UISizeConstraint` on the outer container; thumb targets and text in Offset (IN-qa-uiux-sec-2-053) |
 | Scale for both, with `UIAspectRatioConstraint` | Panels, portraits, item cards | Adapts to any screen; text needs `UITextSizeConstraint` |
 | Pure Offset | Rejected for top-level layout | Breaks on phone portrait and TV |
 | `TextScaled` everywhere | Rejected as default | Uneven sizes across labels; use only inside constrained boxes with min and max |
@@ -48,6 +48,92 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 **Diegetic or not (X-UX-08):** world-space signs and labels suit information the player looks at in place (a shop counter price); screen-space suits information needed at all times (health, currency). Do not move critical state into the world on phones, where it becomes too small.
 
 **Avoid the web-dashboard look:** no grids of identical cards with drop shadows, no sidebars, no thin grey type, no stock gradients. Use the game's shapes, materials and icon language; group by player task, not by data type.
+
+### HUD decision inventory (craft heuristic)
+
+Before drawing a HUD, list every candidate element with the in-session decision it serves, how often it is read, and what a misread costs (IN-qa-uiux-sec-1-044). An element that serves no in-session decision moves to a menu.
+
+| Element | Decision it serves | Read frequency | Cost of misreading | Placement |
+|---|---|---|---|---|
+| Health | Fight or flee | Every few seconds in combat | Death | Fixed screen-space, tier 1 |
+| Ability cooldown | Use now or wait | Every few seconds | Wasted turn | Fixed, near the thumb that fires it |
+| Currency | Can I afford the next upgrade | Between rounds | Wasted trip to shop | Fixed corner |
+| Quest text | Where to go next | On arrival at a hub | Wandering | Contextual, collapses after reading |
+
+Rules:
+
+- Keep the whole combat HUD, contextual elements included, to about 5-7 elements (heuristic, IN-qa-uiux-sec-1-044). Each always-visible element beyond the first three needs a written reason tied to a decision in the inventory (Purpose-Gate GD-UX-R10 in [RULES.md](../RULES.md)).
+- Values read continuously (health, ammo, timers) sit at fixed screen-space positions. A world-space widget whose size changes with camera distance is a red flag for critical state (IN-design-4-012). Off-screen objective and teammate markers clamp to the screen edge, point toward the target and scale with distance; any diegetic element carrying critical state has a screen-space fallback (IN-qa-uiux-sec-1-005).
+- Tier-1 state reads by shape or fill as well as colour (IN-qa-uiux-sec-1-044).
+- Reserve space for changing numbers: test 9 to 10, 99 to 100, 999 to 1,000 and the longest translation, so neighbours never shift (IN-peripheral-1-084).
+
+### HUD patterns (recipes)
+
+**Health bar with a ghost segment** (IN-qa-uiux-sec-1-047, IN-peripheral-2-076): the main fill snaps to the true value at once. On damage, a trailing ghost segment holds about 0.3-0.5 s then eases down to the new value; on heal, the ghost leads and the main fill catches up. Smooth with a frame-rate-independent blend (`1 − exp(−rate·dt)`), stop updating once settled, and add a non-colour low-health cue (pulse outline or icon) that obeys reduced motion.
+
+**Damage and number pops** (IN-feel-1-013, IN-peripheral-2-077, IN-qa-uiux-sec-1-046): pool a fixed number of labels. Merge rapid non-crit hits on one target within about 100-200 ms into one rising number and always merge damage-over-time ticks. Cap concurrent labels; when full, evict the smallest non-crit, never a crit, and never queue (a late number is wrong information). Crits differ on two channels (size plus weight or icon). Each pop rises, fades and eases out with a small random horizontal drift so stacked hits fan out. Skip targets behind the camera. On phones show fewer, larger numbers on key beats (IN-mixed-1-071).
+
+**Notification queue** (IN-qa-uiux-sec-1-045, IN-peripheral-2-078):
+
+| Class | Interrupts? | During combat | Time to live (heuristic) | Coalesce |
+|---|---|---|---|---|
+| Critical warning (low health, zone closing) | Yes, preempts the oldest low-priority toast | Shown | Until resolved | No |
+| Earned reward | No | Held until combat ends | 2-3 s | Same key within ~1.5 s sums ("+3 Gems" becomes "+7 Gems") |
+| Social (friend joined) | No | Held | 2-3 s | Yes |
+| Feature unlock | No | Held | 3-4 s | No |
+
+At most about three visible at once. Loot pop-ups never cover the next decision (IN-peripheral-1-084).
+
+**Big numbers** (IN-design-1-066, IN-design-3-034): format for display only and never parse a formatted string back. Round first; if the rounded value reaches 1000 of a unit, move to the next suffix (999,950 shows "1.0M", not "1000.0K"). Keep three significant digits for constant width, K/M/B/T then two-letter groups, plain integers below 1,000 in the first session, an optional scientific toggle for veterans, and the same scheme on both sides of any have/need comparison. Timers, counters and prices use tabular (fixed-width) digits so the layout does not jitter; which Roblox fonts have tabular figures must be checked in Studio (IN-qa-uiux-sec-1-079).
+
+### Component state matrix
+
+Every interactive control specifies these states before build (IN-qa-uiux-sec-1-080; craft floor adapted from the owner's antislop rules). A missing state gets invented differently by each feature.
+
+| State | Visual rule | Notes |
+|---|---|---|
+| Default | Token colours, label plus icon | |
+| Hover (mouse only) | Lighter fill or raised stroke | Never the only way to discover an action |
+| Pressed | Scale to about 0.92-0.96 within 50-80 ms, ease-out (IN-feel-1-030) | Logical state changes immediately; the tween is presentation |
+| Focused / selected (gamepad, keyboard) | `stroke.focus` ring ≥ 3:1 against neighbours | Same treatment for gamepad selection and keyboard |
+| Disabled | Visible, reduced contrast, label still ≥ 4.5:1, reason shown | Never hidden silently |
+| Locked | Lock icon plus requirement text ("Reach level 5") | |
+| Loading / pending | Spinner replaces the label; second press does nothing | |
+| Badge | Capped ("99+"), only for actionable items, cleared on view | |
+| Empty | What to do next, with a route | |
+
+### UI motion timing sheet (heuristic starting values)
+
+From IN-feel-1-030 and IN-qa-uiux-sec-1-010; record the project's values in the token sheet and replace with measured ones.
+
+| Motion | Duration | Easing | Reduced motion |
+|---|---|---|---|
+| Button press | 50-80 ms to 0.92-0.96 scale | Out | Colour change only |
+| Popup enter | 200-300 ms | Out, slight overshoot (Back) | Instant, fade ≤ 100 ms or none |
+| Popup exit | 20-30 % faster than enter | In | Instant |
+| Reward fly-to-wallet | 400-800 ms, 30-60 ms stagger, then a counter punch | Out | Counter updates in place |
+| Counter roll-up | Skippable by tap | Linear or Out | Final value at once |
+
+Rules: cancel the previous tween before starting another on the same panel (B5-FE-30), hide a panel only when its close tween completes normally, fade one `CanvasGroup` rather than every descendant, and switch instantly when `ReducedMotionEnabled` is true (B3-16). Server-critical state never waits for a tween. Spring and Bezier easing styles were reported failing in tweens upstream (IN-design-5-037); until checked, use established styles such as Back or Elastic.
+
+### Shop and item cards (IN-qa-uiux-sec-1-082, IN-peripheral-1-027)
+
+- State exact quantities ("120 Gems", not "Gem pack"). The price button is the most contrasted element; align price buttons on one baseline per row; one hero offer per screen.
+- Prices come from product info at runtime (B5-QA-16), never baked into art.
+- Type, rarity and cost read through separate channels: position plus colour plus icon, frame shape or pip count. Never colour alone, and never by deleting all text.
+- Check the name, art, effect hierarchy before chasing a "collectable feel".
+
+### Copy rules (IN-design-4-013)
+
+UI copy names an action or a state in the game's own terms. Tooltip numbers are read from the same data the simulation uses, never typed by hand. Keep a glossary so one mechanic has one name. Text screens: roughly 5-15 words per line, chunked near the action, and text animation never slows a fast reader.
+
+### Tokens as modes
+
+Event reskins and a high-contrast theme are token modes: a theme swap touches tokens, not instances (IN-qa-uiux-sec-1-083). Components reference no raw colours, and a missing token renders loudly (for example magenta) so review catches it. Where the project uses Roblox UI styling, a StyleSheet with rules linked to each ScreenGui by a StyleLink can hold the token set (B6-UX-14; IN-qa-uiux-sec-2-009). A value set directly on an instance appears to override the styled value (B6-UX-14 implies this), so code never sets a styled property (IN-qa-uiux-sec-2-056). Named query conditions (preferred input, text size, reduced motion) are not on the styling page; verify them before relying on them.
+
+### Nine-slice panels (IN-qa-uiux-sec-1-081, IN-art-1-005)
+
+Resizable panels use 9-slice images. Slice borders cover corner radius plus stroke plus shadow on each side (often asymmetric); ornaments stay out of stretch zones; tile patterned centres with a tile that divides the minimum panel size; shrink flat centres to a few pixels. Labels, numbers and focus states stay code-native, never painted into the image. Verify corners at several sizes. The `ImageLabel` slice properties are not in an F2 row; confirm them in Studio.
 
 ## Workflow
 
@@ -57,7 +143,10 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 4. **Build.** One `ScreenGui` per layer (HUD, menus, modals) ordered by `DisplayOrder` (not in an F2 row; verify the property and the stacking order in Studio before relying on it); layout objects, not hand-positioned children. Output: StarterGui tree.
 5. **Long-text pass.** Run Pseudolocalize and Elongate (B5-UX-38). Output: list of clipped or overflowing labels with fixes.
 6. **Screenshot review.** Capture each screen × state × device in the Device Simulator (B5-UX-37) with realistic data. Output: screenshot set scored with the rubric.
-7. **Hand to playtest.** Output: task list for `gamedev-ux-researcher`.
+7. **Stress pass.** Fill every screen with maximum values (nine-digit balances, 24-character names, 99:59:59 timers), the empty and error states, +40 % pseudo-localised strings and enlarged text; each run keeps the smallest phone and the longest language. Fix layout, not copy. Declutter rules never hide the player's own items (IN-qa-uiux-sec-1-078). Output: stress captures with fixes.
+8. **Layout check at real viewport sizes.** For phone portrait and landscape, tablet, ultrawide and console, flag any visible element whose rectangle leaves the screen, sits under the top bar or a cutout, overlaps the default touch controls or the chat area, is below `hit.min`, or clips text; and any menu that opens with nothing selected for a gamepad player (IN-peripheral-2-014, IN-qa-uiux-sec-2-069). Output: per-device list with PASS/FAIL.
+9. **HUD composite check.** Capture the live HUD over an empty scene and overlay it on each clean environment shot of the critical path; confirm no landmark, hazard or route cue sits under a HUD panel (IN-mixed-1-049). Output: composite images with any collisions marked.
+10. **Hand to playtest.** Output: task list for `gamedev-ux-researcher`, including the five-second screenshot quiz and icon comprehension at in-game size (IN-design-4-012).
 
 ### Screen state specs (template, fill per project)
 
@@ -78,6 +167,15 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - Text that must never be translated (player names, brand words) gets `AutoLocalize = false` (B5-UX-40). Images with embedded text are not auto-captured (B5-UX-39): avoid them for UI text.
 - Player-entered text displayed to others is filtered first (B2-13, B2-14; `gamedev-security`).
 - Platform guidance to follow (official, B5-UX-26, B5-UX-28): only relevant elements on screen, consistent visual decisions, fonts readable on mobile, labels and prompts that match the active input.
+- **Layers and insets.** Interactive HUD and menus go in a ScreenGui whose `ScreenInsets` keeps them clear of the notch and top bar; only full-bleed decorative backgrounds bleed under insets (IN-qa-uiux-sec-1-017, IN-qa-uiux-sec-2-003). The enum items exist without described semantics (B5-UX-19), so verify each layer on a notched phone. Never hard-code a top-bar margin: a practitioner measured a top-bar inset different from an older published value (IN-qa-uiux-sec-2-054); read `GuiService.TopbarInset` (B5-UX-18, sample only) or use the safe inset.
+- **Breakpoints.** Choose breakpoints from the root's `AbsoluteSize` where the composition stops being usable, not from device names. On narrow screens reflow (sidebar becomes a category strip, details open as a separate state) instead of shrinking the desktop panel (IN-qa-uiux-sec-1-011).
+- **Buttons.** Wire actions to `GuiButton.Activated`; it passes the triggering `InputObject` (B6-UX-12, qualified), so confirm in the emulator that it fires for touch, mouse and gamepad selection in your build before removing other handlers (IN-qa-uiux-sec-2-004). Build the whole ScreenGui tree before parenting it to `PlayerGui` so it lays out once.
+- **Layout-owned children.** `UIListLayout` and `UIGridLayout` own their children's position (B5-UX-24, B5-UX-25). For a hover pop or nudge inside a list, animate an inner wrapper or a `UIScale`, not the laid-out element (IN-peripheral-2-016, IN-qa-uiux-sec-2-006).
+- **Respawn.** Decide `ResetOnSpawn` deliberately per ScreenGui: persistent HUD, shop and inventory usually keep it false (IN-qa-uiux-sec-1-009). The property exists without a published description (B6-UX-11); whether a Folder parent cancels it is NOT FOUND, so test death mid-menu by waiting for a new character instance. Code that holds a reference to a destroyed clone causes duplicate or vanished UI; reacquire from `PlayerGui` and disconnect old bindings.
+- **Subscribe and read.** An event-driven HUD renders the current value once when it subscribes, because change signals do not replay earlier state; otherwise it shows its placeholder until the first change (IN-qa-uiux-sec-1-002, IN-peripheral-2-053). Subscribe to changes instead of polling every frame. The UI reads an authoritative model and sends intents (IN-peripheral-1-084).
+- **Invisible blockers.** A transparent full-screen frame can swallow taps meant for the world or the buttons below. Audit decorative overlays and HUD roots so they do not capture input; check each property's effect in Studio, since the input-capture properties are not in an F2 row (IN-peripheral-2-015). A panel left invisible but active after a fast open-close is the same bug (IN-qa-uiux-sec-1-010).
+- **Performance.** Pop effects animate a `UIScale` rather than `Size` so layout does not reflow; closed menus are hidden (`Visible` false or the ScreenGui disabled), not destroyed and rebuilt; `CanvasGroup` is reserved for panels that fade, and heavy gradient or stroke use on dynamic UI is profiled (IN-qa-uiux-sec-2-006; CanvasGroup cost not verified).
+- **Item previews.** A `ViewportFrame` has its own `Ambient`, `LightDirection` and `LightColor` (B6-UX-15). Upstream reports that it does not render particles, beams or trails; that is not documented, so check in Studio and never promise the in-world effect look in a shop preview without a capture (IN-design-5-081).
 
 ## Worked example
 
@@ -112,7 +210,11 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - **Slow asset load:** icons load late on weak connections; every `ImageLabel` has a background shape and text label so the slot is never an empty box.
 - **Localization overflow:** numbers never truncate; labels wrap before they shrink.
 - **Many toasts at once:** queue with a cap; drop low-priority ones.
-- **Respawn:** a GUI may be rebuilt when the character respawns depending on its settings (not verified in this batch); keep persistent HUD state in a client store, not in the GUI instance, and test a death mid-menu.
+- **Respawn:** a GUI may be rebuilt when the character respawns depending on its settings (B6-UX-11: behaviour not described); keep persistent HUD state in a client store, not in the GUI instance, and test a death mid-menu.
+- **Fast open then close:** cancel the open tween, finish the close, and assert the panel no longer captures input.
+- **Scrolling lists:** test scrolling to both ends with empty and full content; a fixed canvas size cuts content off (automatic canvas sizing is reported upstream but not verified, IN-qa-uiux-sec-1-013).
+- **Device switch to gamepad with nothing selected:** the menu must set a selection when the player switches; rules in `gamedev-controls`.
+- **Chat area:** on phones no button goes in the top-left chat area; Studio test modes can hide chat, so a layout clear in Studio may be covered on a phone (IN-qa-uiux-sec-2-060).
 
 ## Anti-patterns
 
@@ -122,6 +224,12 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - **Zero shown while loading.** Players think they lost currency. Instead use a placeholder state.
 - **Full-screen panels for small tasks.** Hides the world and the threat. Instead use a side sheet for quick equips.
 - **Dashboard styling.** Reads as a tool, not a game. Instead use the art direction's shapes and icons.
+- **Critical value in world space only.** Shrinks with distance and streams out. Instead a fixed screen-space position plus an optional diegetic echo.
+- **Reward toasts during combat.** Bury the critical warning. Instead the priority queue above.
+- **Numbers that change width.** HUD jitters every second. Instead tabular digits and reserved space.
+- **Hand-typed tooltip numbers.** Drift from the real values after a balance patch. Instead read the simulation's data.
+- **Animating a laid-out child directly.** The layout overwrites it on the next sort. Instead animate a wrapper or a `UIScale`.
+- **Treating a mock or an agent run as usability evidence.** A mock can pass direction checks (look, hierarchy, readability) only; usability, timing and completeness need the engine build and people. When a fix touches an owner-approved value (size, colour, timing), report it for the owner's decision instead of changing it silently (IN-qa-uiux-sec-2-110).
 
 ## Handoffs
 
@@ -141,6 +249,10 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - Every interactive control has default, hover (mouse), pressed, selected/focused and disabled visuals.
 - Rubric score 2 on Clearance, Legibility and Colour independence for every screenshot.
 - Critical flows complete with each targeted input (verified by `gamedev-controls`).
+- Every HUD element appears in the decision inventory with the decision it serves; no more than the agreed persistent count during combat without a written reason.
+- Stress pass and layout check at real viewport sizes have no open FAIL.
+- No component references a raw colour; a removed token shows as the loud fallback in a test capture.
+- Notification queue never shows a reward toast over an active critical warning (scripted test).
 
 ## Evidence required
 
@@ -159,3 +271,6 @@ Does not own: task flows, confirmations and screen state machines (`gamedev-inte
 - X-UX-03: contrast and target-size reference ratios (web standard used as heuristic).
 - X-UX-07: attention and readability rationale for hierarchy.
 - X-UX-08: diegetic / non-diegetic categories.
+- B3-16, B5-FE-30, B5-QA-16: reduced motion, explicit tween cancel, runtime product info.
+- B6-UX-09, B6-UX-10, B6-UX-11, B6-UX-12, B6-UX-14, B6-UX-15: wave-4 checks (UIScale scope, ResetOnSpawn undocumented, Activated qualified, styling, ViewportFrame lighting).
+- Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-1-044, IN-design-4-012, IN-qa-uiux-sec-1-005, IN-peripheral-1-084 (HUD inventory and stability; upstreams B, K, A: MIT, MIT, Apache-2.0); IN-qa-uiux-sec-1-047, IN-peripheral-2-076, IN-feel-1-013, IN-peripheral-2-077, IN-qa-uiux-sec-1-046, IN-mixed-1-071, IN-qa-uiux-sec-1-045, IN-peripheral-2-078 (HUD recipes; upstreams B, A, W: MIT, Apache-2.0, MIT); IN-design-1-066, IN-design-3-034, IN-qa-uiux-sec-1-079 (numbers; upstreams A, B: Apache-2.0, MIT); IN-qa-uiux-sec-1-080, IN-feel-1-030, IN-qa-uiux-sec-1-010, IN-design-5-037 (states and motion; upstreams B, A, M); IN-qa-uiux-sec-1-082, IN-peripheral-1-027, IN-design-4-013 (cards and copy; upstreams B, W, K); IN-qa-uiux-sec-1-083, IN-qa-uiux-sec-2-009, IN-qa-uiux-sec-2-056, IN-qa-uiux-sec-1-081, IN-art-1-005 (tokens and nine-slice; upstreams B, E, L, A); IN-qa-uiux-sec-1-078, IN-peripheral-2-014, IN-qa-uiux-sec-2-069, IN-mixed-1-049 (stress, layout and composite checks; upstreams B, A, L, W); IN-qa-uiux-sec-1-017, IN-qa-uiux-sec-2-003, IN-qa-uiux-sec-2-054, IN-qa-uiux-sec-1-011, IN-qa-uiux-sec-2-004, IN-peripheral-2-016, IN-qa-uiux-sec-2-006, IN-qa-uiux-sec-1-009, IN-qa-uiux-sec-1-002, IN-peripheral-2-053, IN-peripheral-2-015, IN-design-5-081, IN-qa-uiux-sec-2-053, IN-qa-uiux-sec-1-013, IN-qa-uiux-sec-2-060, IN-qa-uiux-sec-2-110 (implementation and review; upstreams A, E, L, N, W: Apache-2.0 for A, MIT otherwise).

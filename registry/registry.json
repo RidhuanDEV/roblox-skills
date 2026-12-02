@@ -1371,7 +1371,7 @@
       "id": "E",
       "repo": "EL4CTEO/roblox-skills",
       "license": "MIT",
-      "commit": "551483fcdf17",
+      "commit": "551483fcdf17", "commit_sha": "551483fcdf17ce35ca7c2f0c1947e20f8429fdfc",
       "decision": "adapt-with-attribution",
       "note": "23 SKILL.md, names match the plan; ships install.ps1/install.sh/setup-tools.sh and CI: read, never run",
       "f1": {
@@ -1390,7 +1390,7 @@
       "id": "N",
       "repo": "nonlooped/roblox-suite",
       "license": "MIT",
-      "commit": "c714ea480985",
+      "commit": "c714ea480985", "commit_sha": "c714ea4809857161350995c70b30a878024010b9",
       "decision": "adapt-with-attribution",
       "note": "16 SKILL.md incl. an upstream 'roblox' router: never activate it",
       "f1": {
@@ -1419,7 +1419,7 @@
       "id": "L",
       "repo": "scenario-labs/skills",
       "license": "MIT",
-      "commit": "3c4d18cd0be2",
+      "commit": "3c4d18cd0be2", "commit_sha": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
       "decision": "adapt-with-attribution",
       "note": "Engine knowledge only; generative services may charge",
       "f1": {
@@ -1438,7 +1438,7 @@
       "id": "B",
       "repo": "bindaksu/gamedev-skills",
       "license": "MIT",
-      "commit": "1ec60d3ba658",
+      "commit": "1ec60d3ba658", "commit_sha": "1ec60d3ba6585021c8d16a5c6db77c8c14425d9e",
       "decision": "adapt-with-attribution",
       "note": "",
       "f1": {
@@ -1456,7 +1456,7 @@
       "id": "K",
       "repo": "sbenson2/game-development",
       "license": "MIT",
-      "commit": "de100b6f8c16",
+      "commit": "de100b6f8c16", "commit_sha": "de100b6f8c16edd4164a0e899e8650ec2c53fec3",
       "decision": "adapt-with-attribution",
       "note": "Validate each research claim",
       "f1": {
@@ -1473,7 +1473,7 @@
       "id": "A",
       "repo": "gamedev-skills/awesome-gamedev-agent-skills",
       "license": "Apache-2.0",
-      "commit": "c6ca6c41c839",
+      "commit": "c6ca6c41c839", "commit_sha": "c6ca6c41c839b68319ffc08430b99ab768debc32",
       "decision": "adapt-with-attribution",
       "note": "Apache-2.0: keep NOTICE, state changes",
       "f1": {
@@ -1504,7 +1504,7 @@
       "id": "W",
       "repo": "twglhk/gamedev-agent-skills",
       "license": "MIT",
-      "commit": "1a6de03b29c2",
+      "commit": "1a6de03b29c2", "commit_sha": "1a6de03b29c204bb4244d023800b48285cc8394d",
       "decision": "adapt-with-attribution",
       "note": "Godot-specific parts do not transfer",
       "f1": {
@@ -1522,7 +1522,7 @@
       "id": "T",
       "repo": "WojciechJelen/roblox-dev-kit",
       "license": "MIT",
-      "commit": "5da828771029",
+      "commit": "5da828771029", "commit_sha": "5da8287710294664aa203455e323d2e500cad8f3",
       "decision": "adapt-with-attribution",
       "note": "No auto upload",
       "f1": {
@@ -1557,7 +1557,7 @@
       "id": "M",
       "repo": "MSayib/roblox-dev-skill",
       "license": "MIT",
-      "commit": "e9cc5ba84d33",
+      "commit": "e9cc5ba84d33", "commit_sha": "e9cc5ba84d33dad46d8d25717c44e495363b6ab9",
       "decision": "adapt-with-attribution",
       "note": "Single SKILL.md plus installers (install.cmd/ps1/sh): read, never run",
       "f1": {
@@ -1578,7 +1578,7 @@
       "id": "X",
       "repo": "setcodes/gamedev-skills",
       "license": "MIT",
-      "commit": "096c224aa498",
+      "commit": "096c224aa498", "commit_sha": "096c224aa498a789fa99d476583029fcb9f538e1",
       "decision": "adapt-with-attribution",
       "note": "",
       "f1": {

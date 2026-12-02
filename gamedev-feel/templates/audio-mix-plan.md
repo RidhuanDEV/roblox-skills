@@ -24,6 +24,14 @@ SoundGroups nest into a mix tree and apply a 0–10 volume multiplier (B5-FE-22,
 |---|---|---|---|---|---|---|---|---|
 | | | | | | | | | |
 
+### Event spec for frequent cues (heuristic)
+
+| Cue | Variants (separate takes) | Voice cap / steal | Retrigger guard (ms) | Pitch random (unpitched only, ≤ 1 semitone) | Chain step / reset (ms) |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Slider curve: <perceptual (squared) / linear, with reason>. Duck group between Music and Master: <name>. Group references checked by name: <PASS / FAIL / NOT_RUN>.
+
 ## 3. Ducking
 
 A compressor side-chain can duck lower-priority groups; values depend on the audio (B5-FE-23).
@@ -70,3 +78,7 @@ Import formats: .ogg, .mp3, .flac, .wav (B2-20). Uploaded audio is moderated and
 | Muted play: every telegraph and feedback cue has a visual equivalent | | |
 | No looped sound survives its owner's removal (respawn test) | | |
 | Phone speaker check: telegraphs have mid-frequency content | | |
+| Measured output above a floor for one cue per bus (not "is playing") | | |
+| Listener set explicitly (`DefaultListenerLocation` Camera or Character) for the audio API stack | | |
+| Whole-game loudness on a 2-10 min capture against the project target | | |
+| Fatigue pass: ten typical sessions in a row | | |

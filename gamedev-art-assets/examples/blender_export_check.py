@@ -7,6 +7,9 @@ For each selected mesh it reports:
   - triangle count of the evaluated mesh (modifiers applied), against the Roblox per-mesh limit
   - UV map presence
   - material slot count (reported only: a one-material-per-mesh rule was NOT re-confirmed, F2 B5-AB-06)
+It also lists selected curve/text objects that must be converted to mesh first, scene objects that a
+selection-limited export would silently skip (hidden or unselectable), and required part names that code
+depends on (REQUIRED_PARTS; empty by default) whose count does not match.
 
 It writes `<blend name>.export_check.json` next to the .blend file. Each entry's `manifest_fragment` uses the
 field names of gamedev-art-assets/templates/asset-manifest.example.json (`metrics.triangles`,
@@ -27,6 +30,10 @@ MESH_TRIANGLE_LIMIT = 20_000  # F2 B5-AB-01: "Individual meshes can not exceed 2
 TOLERANCE = 1e-4
 # Set from calibration.md. Example: modelling in metres with 1 stud = 0.28 m (F2 B5-AB-40) gives 1 / 0.28.
 STUDS_PER_BLENDER_UNIT = 1 / 0.28
+# Parts that code looks up by name, as {name prefix: exact count}. Example for a car: {"Wheel_": 4}.
+# Fill from the asset brief; a missing or miscounted part blocks the export (IN-art-1-076).
+REQUIRED_PARTS = {}
+CONVERT_FIRST = {"CURVE", "FONT", "SURFACE", "META"}
 
 
 def check_object(obj, depsgraph):
@@ -78,6 +85,22 @@ def check_object(obj, depsgraph):
     }
 
 
+def scene_warnings(selected):
+    """Objects a selection-limited export would miss, and required parts that are missing."""
+    convert_first = [obj.name for obj in bpy.context.selected_objects if obj.type in CONVERT_FIRST]
+    skipped = [
+        obj.name
+        for obj in bpy.context.scene.objects
+        if obj.type == "MESH" and (obj.hide_get() or obj.hide_select or not obj.visible_get())
+    ]
+    required = {}
+    for prefix, expected in REQUIRED_PARTS.items():
+        found = len([obj for obj in selected if obj.name.startswith(prefix)])
+        if found != expected:
+            required[prefix] = {"expected": expected, "found": found}
+    return {"convert_to_mesh_first": convert_first, "hidden_or_unselectable_meshes": skipped, "required_parts_mismatch": required}
+
+
 def main():
     depsgraph = bpy.context.evaluated_depsgraph_get()
     selected = [obj for obj in bpy.context.selected_objects if obj.type == "MESH"]
@@ -89,6 +112,7 @@ def main():
         "blender_version": bpy.app.version_string,
         "studs_per_blender_unit": STUDS_PER_BLENDER_UNIT,
         "objects": [check_object(obj, depsgraph) for obj in selected],
+        "scene": scene_warnings(selected),
     }
     text = json.dumps(report, indent=2)
     print(text)
@@ -97,6 +121,8 @@ def main():
         out.write_text(text, encoding="utf-8")
         print(f"Wrote {out}")
     blockers = [o["object"] for o in report["objects"] if any(i.startswith("BLOCKER") for i in o["issues"])]
+    if report["scene"]["required_parts_mismatch"]:
+        blockers.append("required parts " + json.dumps(report["scene"]["required_parts_mismatch"]))
     if blockers:
         print("Do not export: " + ", ".join(blockers))
 

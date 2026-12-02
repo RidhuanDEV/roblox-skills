@@ -48,6 +48,18 @@ The owner (Game Director) owns the vision, story and taste. This competency draf
 6. **Owner decision.** Output: G0 entry with approved pillars and brief (owner approval recorded; the AI does not approve).
 7. **Feature review (R2-R8).** Output: per proposed feature, a pillar check: pass / drift (with which pillar) / owner decision needed.
 
+### Resolving conflicts between disciplines
+
+Decide the winning metric and the guardrail for each conflicting pair before work starts. Upstream's order, for the owner to accept or change: player trust and legal first, stability over features, server authority over convenience, readability over spectacle, retention over short-term monetization. If one round does not settle it, the single accountable owner decides and records the evidence that would reverse the decision (IN-design-2-015).
+
+### Coherence review
+
+Restate the intent in two lines, walk one representative session beat by beat, list what each discipline contributes, and mark contradictions, separating intended friction from accidental friction. Report beat, intended, observed, disciplines in conflict, smallest change and evidence. A common flag: the same prop is usable in one room and decoration in the next (IN-design-3-072). Then read what the rewards pay most for as one sentence about the world. If it contradicts the pillars, decide openly whether that is meant (IN-design-3-058).
+
+### Escaping a clone
+
+List five things the genre takes for granted, then remove or fully invert one (none or reversed, never just "less"). List where that makes play trivial, unfair or dull, and design a mechanic that meets the constraint head-on instead of restoring the familiar system (IN-design-6-030). Cut every habitual system that does not make the constraint shine, derive win and loss from it, and greybox one stage. Count the unplanned tricks playtesters find: zero means the constraint is still decoration (IN-design-6-031).
+
 ## Roblox implementation
 
 - Content rating is set through the Content Ratings Questionnaire, answered for the most mature content in the game (B2-17, B5-RS-12). The pillars and brief state the target rating so later features are checked against it.
@@ -131,3 +143,4 @@ Scores are a structured opinion, not evidence of fun. Whether A is enjoyable is 
 - X-RS-02: Schell, essential experience framing for pillars.
 - X-RS-07: ICO Age Appropriate Design Code, child-audience principles.
 - X-RS-10: Fullerton, playcentric comparison of concepts through play.
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-design-2-015, IN-design-3-058, IN-design-3-072, IN-design-6-030, IN-design-6-031.

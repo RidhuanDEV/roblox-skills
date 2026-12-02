@@ -60,6 +60,10 @@ Mapping: `platform.*` errors, any `license.*` finding (warning included) and rej
 | 13 | Moderation approved for release; otherwise fallback tested in the game view | Status and fallback capture | |
 | 14 | External models reviewed by `gamedev-security` | Security note | |
 | 15 | Re-export from the recorded revision matches | Reproducibility log | |
+| 16 | Expected dimensions, facing and colours recorded before import match after import | Before/after record | |
+| 17 | Every part name scripts reference survives import and optimisation | Name list diff | |
+| 18 | Generated content: symbol and watermark audit by file hash; hidden-side views checked by eye | Audit sheet | |
+| 19 | Captures share fixed camera, viewport, lighting and play mode; no blank or uniform frames | Capture settings note | |
 
 ## 5. Decision
 
@@ -72,4 +76,4 @@ Mapping: `platform.*` errors, any `license.*` finding (warning included) and rej
 | Signed by | |
 | Date | |
 
-A licence or provenance BLOCKER, or a moderation-rejected asset, can never be accepted with conditions.
+A licence or provenance BLOCKER, or a moderation-rejected asset, can never be accepted with conditions. A semantic rejection stays until a human approves a new attempt; an agent or vision-model "pass" is advisory only.

@@ -39,6 +39,26 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 
 **Comfort rules (craft heuristic, X-UX-01, X-UX-02):** no camera roll during normal play; no forced rotation the player did not ask for during gameplay; shake short and optional; avoid a difference between controller movement and camera movement or make it optional (X-UX-01, Intermediate).
 
+### Custom camera recipe (when the default is not enough)
+
+| Part | Rule | Source |
+|---|---|---|
+| Smoothing | Frame-rate independent: blend factor `1 − exp(−rate·dt)` or a critically damped spring, never a fixed lerp fraction per frame. Prove it by stepping the follow code at two dt values (1/30 and 1/144) and comparing how far the camera trails | IN-eng-1-001 |
+| Rig | Yaw and pitch on a pivot; collision push-in handled separately; clamp pitch (about −80 to +45 degrees for an orbit) so the view cannot flip or bury in the floor; occlusion probe radius slightly larger than the near-plane half-size | IN-eng-1-003 |
+| Look-ahead | Ease the look-ahead offset itself toward its goal so reversing direction does not whip the view | IN-eng-1-004 |
+| Several targets | Centre on the targets' bounding box and fit it with dolly or FOV, clamped to a min and max | IN-eng-1-004 |
+| Mouse versus stick | Never multiply mouse delta by dt; only stick input is a rate. When zoomed, scale look sensitivity by `tan(zoomFov/2) / tan(normalFov/2)` | IN-design-1-036 |
+| Recoil | An offset that decays to zero, never written into the look angle, so recovery never fights the player | IN-design-1-036 |
+| Respawn and in-place teleport | Hard cut and reset smoothing state so the camera does not slingshot across the map | IN-eng-1-002 |
+
+### Shake spec (this module applies shake; `gamedev-game-feel` requests it)
+
+- **Layering.** Shake is an additive offset applied after the smoothed follow, never written into the follow target (IN-eng-1-002).
+- **Trauma model.** Events add to a 0-1 trauma value (never reset it); trauma decays linearly; offset = max × trauma² × smooth noise (summed sines or seeded noise per axis), never fresh random values per frame, which buzz. Decay on real time so shake does not freeze off-centre during hit-stop (IN-feel-1-009, IN-mixed-1-058).
+- **Shape.** In 3D prefer rotation to translation, which feels worse and can push the camera into walls. For a single hit, shake along the hit vector. Shake when the player is hit is much weaker than when the player lands a hit (IN-feel-1-044, IN-feel-1-029).
+- **Limits (heuristic).** Offset relative to the shorter screen side: phones up to 1.5 % (from 0.5 %), large screens up to 3 % (from 1 %); rotation capped at 1-3 degrees (IN-feel-1-029).
+- **Player control.** Output is multiplied by one global intensity (0-100 %, checklist A20 in `gamedev-accessibility`), scaling the output, not the event inputs; intensity is 0 when reduced motion is on (B3-16; IN-feel-1-012).
+
 ## Workflow
 
 1. **State list.** Every camera state and who triggers entry and exit. Output: state table with transitions and blend times.
@@ -97,6 +117,9 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - **Shake on every hit with no setting.** Causes discomfort. Instead short shake, a setting, and none under reduced motion.
 - **Scriptable camera with no restore path.** Camera stuck after a cutscene. Instead save and restore state in one place.
 - **Using `Interpolate`.** Deprecated. Instead tween the CFrame.
+- **Fixed lerp fraction per frame.** Camera trails differently at 30 and 144 fps. Instead the exponential blend.
+- **Shake written into the follow target.** The camera drifts and smoothing amplifies it. Instead an additive offset after follow.
+- **Random offset per frame.** Buzzes instead of shaking. Instead smooth noise driven by trauma.
 - **Invisicam everywhere.** Reveals secrets. Instead choose per area.
 
 ## Handoffs
@@ -116,6 +139,8 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - Reduced motion removes shake, FOV pulses and blends, and the setting is reachable before the first cutscene.
 - Every cutscene is skippable and returns control within one second of skip (heuristic target).
 - FOV stays within the documented 1-120 range and the project's comfort range.
+- A custom camera trails the same distance (within one stud, heuristic) when stepped at dt 1/30 and 1/144.
+- Shake intensity 0 % and reduced motion both produce zero camera offset in a capture.
 
 ## Evidence required
 
@@ -135,3 +160,4 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - F2 batch 1 claim 10: streaming tolerance.
 - X-UX-01: camera/controller movement mismatch guideline (Intermediate); flicker avoidance.
 - X-UX-02: motion and visual distraction guidance.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-eng-1-001, IN-eng-1-002, IN-eng-1-003, IN-eng-1-004, IN-design-1-036, IN-feel-1-009, IN-feel-1-012 (upstream A, Apache-2.0); IN-feel-1-029 (upstream B, MIT); IN-feel-1-044 (upstream K, MIT); IN-mixed-1-058 (upstream W, MIT).

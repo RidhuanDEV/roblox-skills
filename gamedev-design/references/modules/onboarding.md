@@ -54,6 +54,10 @@ Delay non-essential information to later sessions (B5-DA-05; "progressive disclo
 | Deferred | Contextual, on first encounter | Rebirth, trading, settings |
 | Later session | Second session or later | Seasonal events |
 
+### Unlock pacing after the first session (*heuristic*)
+
+Cap each area at two or three new things to try, and announce a newly opened feature through places and targets that physically appear in the world rather than a system popup (IN-design-6-007). Through the first five sessions, unlock at most one new system per session; nothing unlocks in a session that just ended in failure; each unlock gets one guided use plus a comprehension event; target 70% or more of eligible players using the feature within two sessions, and treat less as a failed unlock moment (IN-qa-uiux-sec-1-086). The full unlock spine lives in [`gamedev-progression`](progression.md).
+
 ## Workflow
 
 1. **List essential verbs** — the minimum the player must do to complete one loop. Output: verb list (usually 1-3).
@@ -143,6 +147,7 @@ Observation result (illustrative format; real results are NOT_RUN): milestone 4 
 - No essential milestone depends only on reading text.
 - Returning players skip completed milestones.
 - New players identify the goal and perform the first action unaided per the owner's criterion (registry acceptance).
+- After the first session, no session unlocks more than one new system through session 5, and no unlock fires right after a failure.
 
 ## Evidence required
 
@@ -162,3 +167,5 @@ Observation result (illustrative format; real results are NOT_RUN): milestone 4 
 - X-DA-10 — interactive tutorials, practice without failure, replayable instructions.
 - X-DA-04 — blind playtests, minimal prompting.
 - X-DA-09, X-DA-14 — cognitive load basis.
+- IN-design-6-007 (upstream W, MIT): two or three new things per area; in-world announcements.
+- IN-qa-uiux-sec-1-086 (upstream B, MIT): one unlock per session, comprehension event, adoption target.

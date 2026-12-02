@@ -63,7 +63,18 @@ Over-the-world check: capture each HUD element over the brightest and darkest sc
 | `icon.button` | Buttons, glyphs (`gamedev-controls`) | | | | | | | |
 | `icon.inline` | Inside text | | | | | | | — |
 
-## 6. Review
+## 6. Motion tokens (heuristic starting values from the `gamedev-ui` timing sheet)
+
+| Token | Use | Duration (ms) | Easing | Reduced-motion version |
+|---|---|---|---|---|
+| `motion.press` | Button press scale | 50-80 | Out | Colour change only |
+| `motion.popup.in` | Popup enter | 200-300 | Out / Back | Instant or short fade |
+| `motion.popup.out` | Popup exit | 20-30 % faster than in | In | Instant |
+| `motion.reward.fly` | Reward to wallet | 400-800, stagger 30-60 | Out | Counter updates in place |
+
+Missing-token fallback colour (renders loudly in review): <e.g. magenta>. Token modes in use (default, high contrast, event reskin): <list>.
+
+## 7. Review
 
 | Check | Result (PASS / FAIL / NOT_RUN) | Evidence path |
 |---|---|---|

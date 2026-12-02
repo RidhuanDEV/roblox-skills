@@ -44,6 +44,15 @@ Does not own:
 | Signature colour block | One large block in a role colour, plus a shape cue | Quest givers: teal scarf + floating icon |
 | Pose | Default idle pose tells personality | Mayor: hands behind back |
 
+**Brief gate before drawing (IN-design-6-009, IN-design-6-011, IN-design-6-034).**
+
+| Character type | Must be written before any art | Rule |
+|---|---|---|
+| Enemy or creature | Role, core action, tell, weakness (plus phases for bosses) | If any field is blank, do not draw. Derive the enemy from **one core action a camera could hold**: attack verbs, telegraph, idle habits and key-art pose all follow from it. If that action could belong to any monster, rewrite it. Give each type one learnable sense and a family body mark, and make every weakness something the player can exploit |
+| Hero or player-facing lead | Name, role, weapon or tool, action verb, signature skill and its motion | Build from a known archetype plus one twist (power source, cost, ordinary flaw, inversion, unexplained gap, how the world treats them). Swap test: drop the hero into the archetype's original story, and if nothing changes, the twist is too small. Keep the genre's costume markers (IN-design-6-041) |
+
+**Read levers for leads and enemies (*craft*).** Give a hero exactly one large body feature or held object that shows their power from across the play area; a second competing feature dilutes the read. Check silhouettes in the attack or action pose as well as idle. Any detail smaller than a hand at gameplay scale becomes a single colour spot or goes (IN-design-6-040). Enemy candidates must differ from the area's other enemies **by shape and by motion**. Keep colours reserved for the hero off enemies (IN-design-6-035).
+
 **Costume layering.** Plan layers from body to accessories: base body → fitted clothing → outer layer → accessories → hand-held props. For avatar targets, layered clothing relies on cages (B5-AA-36). For NPCs, merge layers where the silhouette does not need separation.
 
 **NPC vs avatar targets.** A general import does not prove avatar compliance (B3-07). Avatar bodies are 15 meshes with outer cages, at most 4 joint influences per vertex, Marketplace textures up to 2048×2048 (B5-AA-36). Treat avatar sale as a separate deliverable with its own review and owner approval.
@@ -51,12 +60,20 @@ Does not own:
 ## Workflow
 
 1. **Cast sheet.** Output: table of roles, gameplay function, distance seen, rig target.
-2. **Silhouette line-up.** All roles side by side in solid fill at in-game size. Output: line-up with pairwise confusion notes.
-3. **Rig feasibility review** with `gamedev-technical-artist` and `gamedev-animation`. Output: per character: rig type, joint list impact, accessories that must not intersect animations.
+2. **Silhouette line-up.** All roles side by side in solid fill at in-game size, at the real game camera, beside the area's other characters. Start enemies as pure-black thumbnails for the owner to shortlist, posed mid core action, and drop anything resembling a famous monster (IN-design-6-009). Pair silhouette picks with a rough realistic concept, because many reviewers cannot judge silhouettes alone (IN-design-6-035). Before showing a candidate, run a black-out line-up against every current roster member (no two shapes alike), a greyscale value check against the ground and a cover-the-caption genre read. Show one candidate per card at identical size and camera, never a grid (IN-design-6-042). Output: line-up with pairwise confusion notes.
+3. **Rig feasibility review** with `gamedev-technical-artist` and `gamedev-animation`. Known auto-rig faults to check (*craft*): no forearm roll, so IK hands leave palms facing forward. Add a palm-roll channel and forearm twist bones that share the twist, or wrists pinch. Do not trust imported bone local axes; measure limb direction from joint positions (IN-mixed-1-051). Chin and jaw often get heavy neck weight, so the chin skews when the head tilts: reassign everything above the jaw plane to the head with a short falloff, and stress-pose shoulders, elbows, knees and neck. For crowd enemies seen from afar, merge finger weights into the hand and drop the finger bones (IN-mixed-1-066). Rebind bulky auto-rigged attachments such as backpacks to a spine bone so arm motion does not warp them (IN-mixed-1-055). Output: per character: rig type, joint list impact, accessories that must not intersect animations, range-of-motion render sheet.
 4. **Costume layering plan.** Output: layer chart per character with what is separate, merged or caged.
 5. **Pose sheet.** Idle, walk key, interact, one signature pose, viewed front and three-quarter. Output: pose sheet checked for silhouette clarity in each pose.
 6. **Turnaround and callouts** with scale against a ~5-stud classic avatar reference (B5-AA-35). Output: production sheet.
+6a. **Concept-to-model check.** Before modelling, shrink the approved concept to gameplay size next to the existing cast. After meshing, compare concept and in-game render as equal-height black silhouettes with a difference overlay. Skipping this left upstream monsters unrecognisable (IN-mixed-1-054). Output: overlay image.
 7. **Gameplay-distance capture** in Studio with the greybox lighting: near, decision distance, far, plus a crowd of varied avatars. Output: capture set.
+
+### Accessories (avatar items)
+
+- Rigid accessories are capped at 4,000 triangles. Each accessory type and body scale has a maximum size measured from the attachment point (B6-AR-08). Read the current size table before modelling. The accessory page does not mention a live validation-rules API (B6-AR-09).
+- Size a hat by its crown opening, not its brim: filling the size box with the brim left a crown narrower than the default head upstream. Then confirm the whole item still fits the type's box (IN-art-1-034).
+- Wear-test on several body types (classic, Rthro, Rthro narrow) while walk, run and emote clips play, and look for the item overlapping the torso or limbs. An idle-pose test misses raised hands, wide brims meeting shoulders and back items swinging into legs (IN-art-1-036).
+- *Pending verification, do not rely on these:* fitting-tool side effects and hand-set MeshSize (IN-art-1-037); validation from six orthographic views with an opacity threshold (IN-art-1-038); client-side AddAccessory creating no joint (IN-art-1-040); ValidateUGCAccessoryAsync limits (IN-art-1-044); R6 avatars always loading as R6 rigs (IN-design-5-047).
 8. **Owner approval.** Output: decision record. Avatar targets go to a separate approval.
 
 ## Roblox implementation
@@ -100,6 +117,9 @@ Line-up result: baker and courier boss confused in solid fill at 40 studs on a p
 | Capes, long hair or tails without rig review | Clipping and animation breakage | Rig feasibility review before modelling |
 | Saturated full-body colour on every NPC | Clashes with avatars; no hierarchy | One signature block; rest from base palette |
 | Approving from a T-pose | Silhouette changes in motion | Pose sheet and in-motion capture |
+| Drawing an enemy before its core action, tell and weakness exist | Art without a gameplay read | Brief gate first (IN-design-6-009) |
+| Two big competing features on a hero | Neither reads at distance | One large feature or held object (IN-design-6-040) |
+| Sizing a hat by the brim | Crown too narrow for the head | Size by the crown opening (IN-art-1-034) |
 
 ## Handoffs
 
@@ -140,3 +160,5 @@ Line-up result: baker and courier boss confused in solid fill at 40 studs on a p
 - X-AA-01: silhouette distinctness of classes (TF2).
 - X-AA-09: details support the main silhouette.
 - X-AA-07: colour not alone.
+- B6-AR-08, B6-AR-09: rigid accessory 4,000-triangle cap and per-type sizes; no validation-rules API on the page.
+- Upstream insights, paraphrased: IN-art-1-034, IN-art-1-036 (upstream L, MIT); IN-design-6-009, IN-design-6-011, IN-design-6-034, IN-design-6-035, IN-design-6-040, IN-design-6-041, IN-design-6-042, IN-mixed-1-051, IN-mixed-1-054, IN-mixed-1-055 (upstream W, MIT); IN-mixed-1-066 (upstream X, MIT); IN-art-1-033 (upstream L, MIT; verified as B6-AR-08). Pending verification: IN-art-1-037, IN-art-1-038, IN-art-1-040, IN-art-1-044 (upstream L, MIT); IN-design-5-047 (upstream M, MIT).

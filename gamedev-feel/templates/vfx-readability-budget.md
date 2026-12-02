@@ -40,7 +40,15 @@ Driven by `GuiService.ReducedMotionEnabled` (B3-16) and an in-game toggle, follo
 
 Photosensitivity: no effect produces more than three flashes in any one-second period (X-FE-10, web standard used by analogy). A failure blocks release.
 
-## 5. Crowded-scene check
+## 5. Freeze-frame review per impact (heuristic times)
+
+| Effect | 0.05 s reads? | Flash gone by 0.15 s? | ≥ 3 layers at peak? | No layer pops at full opacity? | Nothing left after max lifetime? | Bright and dark backdrop? | Capture path |
+|---|---|---|---|---|---|---|---|
+| | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | |
+
+Live effect instances at minute 1 / minute 10 of a scripted session: <n> / <n>.
+
+## 6. Crowded-scene check
 
 | Field | Value |
 |---|---|

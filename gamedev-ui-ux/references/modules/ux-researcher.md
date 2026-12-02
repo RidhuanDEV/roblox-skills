@@ -52,6 +52,32 @@ Does not own: fixes (the owning module per finding), live analytics and funnels 
 
 Intended challenge (a hard jump) failing is not a usability problem unless the player cannot tell what to do or why they failed.
 
+**Decision rule before each study** (IN-qa-uiux-sec-2-112, IN-qa-uiux-sec-1-087): write which observations would support, weaken or leave the hypothesis unresolved, the threshold that changes the decision, and what the test cannot establish. In the report keep observed behaviour, player interpretation and designer explanation apart; counts from a small convenience sample describe that sample only.
+
+**Death classification for challenge games** (IN-design-3-055; a critic's framing, used as a heuristic):
+
+| Kind | Meaning | Action |
+|---|---|---|
+| Precision | Fair execution failure; the player saw and understood the threat | None, it is the challenge |
+| Unfair | The player could not see or infer the threat | Fix or state the design reason |
+| Punishment | A heavy loss for one failure | Review with `gamedev-designer` |
+| Arbitrary gate | Progress needs knowledge the game never gave | Fix or state the design reason |
+
+**Feel words are unreliable** (IN-feel-1-046): testers disagree on what "floaty" or "heavy" means. Ask them to show the moment, then inspect the numbers behind it (the frame-data sheet in `gamedev-game-feel`). Ask about discomfort privately; some testers will not admit nausea in front of others.
+
+**Targeted protocols:**
+
+| Protocol | Procedure | Pass rule (heuristic) |
+|---|---|---|
+| HUD glance test (IN-qa-uiux-sec-1-048) | Show a frozen gameplay frame for about 250 ms, then ask tier-1 questions: health state, is the ability ready, where is the threat | Most answers correct (upstream suggests about 85 %); report n/N. Also log deaths attributed to "didn't see low health" and missed ready abilities |
+| Five-second screenshot quiz (IN-design-4-012) | Five seconds on a HUD capture, then "what does each icon mean?" with fresh players at in-game size | Each tier-1 icon named by most players |
+| Friction log (IN-qa-uiux-sec-1-087) | Fresh-account playthrough on a mid-tier device in real time; each entry timestamped and typed (wait, clarity, feedback, interrupt, workload, consistency, error recovery, dead end) with severity 0-4 | Feeds the polish backlog; labelled internal unless a player ran it |
+| Muted and hearing-cue test (IN-qa-uiux-sec-2-014) | Developers know every sound; test visual or haptic equivalents with deaf or hard-of-hearing players, or failing that, fresh testers who only ever play muted | Every telegraph noticed without sound |
+| Return check (IN-qa-uiux-sec-2-014) | A player returning after a long gap finds controls, current objective and a recent save unaided | Unaided n/N |
+| Discoverability in live play (IN-qa-uiux-sec-2-062) | Record an invisible marker (an analytics event) on a feature's first use and compare with sessions; owned with `gamedev-analytics` | Compared against a threshold set before release |
+
+Moderated sessions with touch: include someone who does not play mobile games, and stay silent. A practitioner reported the default thumbstick zone covering about the left 40 % of the screen width on phones (IN-qa-uiux-sec-2-062); treat it as a reported measurement and check your own captures.
+
 ## Workflow
 
 1. **Study plan.** Goal, decision, tasks, thresholds, method, devices, sample, dates, filled in the [playtest plan and report template](../../templates/playtest-plan-and-report.md). Output: one-page plan approved by the owner.
@@ -118,6 +144,8 @@ Not measured: gamepad, desktop, players under 10. Limitation: 5 players, one aud
 - **Testing with the team or friends who know the game.** Hides onboarding problems. Instead recruit unfamiliar players.
 - **Storing usernames or recordings in the repo.** Privacy risk with minors. Instead participant codes; recordings held by the owner if consented.
 - **Mixing AI review into human findings.** Inflates evidence. Instead separate sections.
+- **Asking "did it feel floaty?"** Leads the player and the word means different things to each. Instead ask them to show the moment.
+- **Sound-cue tests run by the team.** The team already knows every cue. Instead muted fresh testers or deaf and hard-of-hearing players.
 - **One-off test with no retest.** Fixes may not work. Instead retest the same tasks.
 
 ## Handoffs
@@ -155,3 +183,4 @@ Not measured: gamepad, desktop, players under 10. Limitation: 5 players, one aud
 - X-UX-09: practitioner playtest guidance.
 - X-UX-10: small-sample problem discovery.
 - X-UX-11: think-aloud method.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-design-3-055, IN-feel-1-046, IN-qa-uiux-sec-2-014 (upstream K, MIT); IN-qa-uiux-sec-1-048, IN-qa-uiux-sec-1-087 (upstream B, MIT); IN-qa-uiux-sec-2-062 (upstream L, MIT); IN-qa-uiux-sec-2-112 (upstream X, MIT); IN-design-4-012 (upstream K, MIT).

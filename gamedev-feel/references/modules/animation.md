@@ -92,6 +92,30 @@ Each transition names a fade time. The engine default fade for `Play` and `Stop`
 | Any → Reaction | 0–0.05 | Must read immediately |
 | Any → Dead | 0 on the death clip, stop others with 0.1 | Clean pose; no blend with an attack |
 
+### Animation-to-rules contract
+
+- **One owner per animated property** (IN-peripheral-1-094): a state graph, code and tweens fighting over the same property produce snaps. Choose the clip from gameplay state each tick, not from raw input; cancel the previous tween before another on the same property (B5-FE-30); looping clips never report finishing, so use markers.
+- **Collision stays separate** (IN-peripheral-1-087): squash, pivot shifts and visual offsets never move the hitbox. Contact markers are processed once on the simulation timeline; changing clip speed must not duplicate or skip the gameplay event. Review pose, hitbox, particle spawn and sound onset together in motion.
+- **Gameplay decides contact; the clip follows** (IN-feel-1-077). When gameplay speeds an attack by playback rate, the on-screen anticipation is `(contact frame − anticipation start) / fps / rate`; record it after the rate. Author at one reference interval and scale up to about 2×; beyond that, author a short variant.
+
+### Clip craft by use (heuristic)
+
+| Clip use | Build rule | Source |
+|---|---|---|
+| Idle (seen constantly) | Subtle; habits as separate occasional clips; moving holds keep breathing, no fully frozen stretch beyond about 0.5 s | IN-feel-1-080, IN-feel-1-079 |
+| Attack | Each attack has a distinct anticipation shape readable at gameplay camera distance; exaggerated key poses; key beats held long enough to register | IN-feel-1-080, IN-design-4-015 |
+| Hit reaction | Start from a bigger recovery pose; starting mid-reaction without blending sells force at distant cameras (closer cameras may need some blend) | IN-design-4-015, IN-feel-1-047 |
+| Victory | Works solo | IN-feel-1-080 |
+| Death | Messy rather than log-straight; the final pose reads in silhouette | IN-feel-1-080 |
+| Any | Head or eyes lead the body by about 3-6 frames; limbs offset 2-3 frames along the kinetic chain; breakdowns off-centre to show weight; avoid twinned limbs and everything stopping on one frame; write each acting note as goal, obstacle, action | IN-feel-1-079, IN-feel-1-054 |
+| Non-human parts (tentacles, shadow limbs) | A separate rig following the body's spine offset rather than joined to the skeleton; the part leads and drags the body, chest, head and hands lag the hips by a few frames | IN-mixed-1-050 |
+| Objects that appear or vanish | Scale to zero or stepped keys, never a linear key across a teleport (it smears into a streak when resampled) | IN-mixed-1-052 |
+| Locomotion | Match ground speed: `AdjustSpeed(current speed ÷ authored clip speed)` (B5-FE-03) within about 0.8-1.2×; beyond that, author another clip (IN-feel-1-053) | IN-feel-1-053 |
+
+### Review rubric (captured at gameplay camera distance)
+
+Each key pose reads in silhouette from front and side; planted feet do not slide; loop first and last frames match; for each clip ask whether it reads, how it feels, and when control returns (IN-feel-1-054, IN-design-4-015). Measured gates (proposal from upstream W, IN-feel-1-078): loop-seam jump of hips, head, hands and feet at most about 1.5× a normal frame step; planted-foot drift in idles about 10 mm equivalent or less; measure exported positions rather than judging by eye. Expressions and IK are judged from captures, never from numbers alone.
+
 ## Workflow
 
 1. **Inventory clips.** List every clip, rig, owner and use. Output: clip table (name, asset owner, priority, looped, length in frames at 30 fps per B5-FE-07, markers).
@@ -101,7 +125,8 @@ Each transition names a fade time. The engine default fade for `Play` and `Stop`
 5. **Write the state graph.** One owner script per character drives transitions; other systems request actions through it. Output: diagram plus transition fade table.
 6. **Define interrupt cases.** Fill the interrupt table below for every action. Output: interrupt table.
 7. **Publish assets.** Publish with the correct creator (B5-FE-09); check privacy and permission against the destination (B3-05) and allow for moderation delay (B3-06). Output: asset ID list with owner, upload date and destination place.
-8. **Capture.** Record each action at normal speed and at the weakest device, using the capture protocol in [polish](polish.md). Output: before/after clips and notes.
+8. **Import audit.** Audit the shipped file, not the source. Clips moved between tools at different frame rates lose frames: a one-frame snap or overshoot survives only if the target timeline samples that frame, and resampling 24 fps to the editor's 30 fps (B5-FE-07) was reported cutting several degrees from an arm at the impact frame and opening loop seams. Check contact-frame poses, loop seams and planted-foot drift after import (IN-feel-1-081, IN-mixed-1-053). Cross-check every marker name used in code against the clip, since a misspelled name fails silently (IN-peripheral-2-028). Output: import audit list.
+9. **Capture.** Record each action at normal speed and at the weakest device, using the capture protocol in [polish](polish.md). Output: before/after clips and notes.
 
 ## Roblox implementation
 
@@ -113,7 +138,11 @@ Each transition names a fade time. The engine default fade for `Play` and `Stop`
 - Author at the editor's 30 fps (B5-FE-07). Frame-data sheets in [game-feel](game-feel.md) use 60 fps; divide by two and round the contact frame down so the hit never lands later than the sheet.
 - Looping clips: enable looping in the editor and match the first and last keyframes, because the loop seam may not blend (B5-FE-08, qualified).
 - Motor6D transform changes from scripts (procedural aim, lean) belong in PreSimulation (B5-FE-27).
-- Replication of client-played animations to other clients is **not documented** on the pages checked (B5-FE-10). Verify with Server & Clients mode (B3-17) before relying on it, and hand the decision to `gamedev-networking`.
+- **Replication (B7-10).** Animations a client starts on its own character replicate to the server and other clients. For rigs that are not a player character, load and start the animation on the server. Create the `Animator` on the server: one created locally never replicates. An upstream asset-ownership condition is still undocumented (B6-UX-06); check it in Server & Clients mode (B3-17), and hand replication design to `gamedev-networking`.
+- **Server authority (open question).** Upstream sources disagree: one reports an 8-track limit and stale cached tracks after rollback, another reports that tracks now survive reconciliation. Neither is documented (B6-UX-05; the guide was not reachable, B6-UX-17). Keep load-once-and-cache as the default. If the project enables server authority, look tracks up with `Animator:GetTrackByAnimationId`, which exists and may return nil (B6-UX-04), test rollback in Server & Clients, and record the result.
+- Time hits with markers, never `task.wait` from `Play()`, which drifts with speed and lag; a practitioner measured markers firing within about one frame (IN-feel-1-056). Prefer one marker name with a parameter (for example `Contact` with value `heavy`) over many names, after confirming in Studio how the parameter reaches the handler. Keep handlers tiny and defer gameplay side effects so marker work never stalls evaluation; markers are timing hints, never proof of a hit (IN-feel-1-072).
+- Procedural joint work in PreSimulation (B5-FE-27) can be skipped while `Animator.EvaluationThrottled` is true, as the reference sample does (B6-UX-07, qualified).
+- Overlay weights are not reset for you: when an aim, look-at or hand-placement overlay disengages, fade its track weight back to zero with `AdjustWeight` (B5-FE-03) or the pose stays stuck (IN-peripheral-2-031). IK objects are not in an F2 row.
 
 ## Worked example
 
@@ -159,6 +188,9 @@ Illustrative design. Status to record: static review per project; runtime captur
 | `AdjustSpeed` as the shipped fix | Hides authored spacing problems and changes marker timing | Re-author the clip to the sheet |
 | Loading the clip on every action | Leaks tracks and allocations | Load once per Animator and cache |
 | Uploading to a personal account for a group game | Players may not be able to load it | Publish with the group as creator (B5-FE-09) |
+| Timing a hit with `task.wait` after `Play()` | Drifts with speed changes and lag | A `Contact` marker |
+| Judging a clip in the editor viewport only | Reads differently at gameplay camera distance | Capture from the default camera |
+| Trusting the source file after export | Resampling drops snaps and opens seams | Audit the imported clip |
 
 ## Handoffs
 
@@ -178,6 +210,8 @@ Illustrative design. Status to record: static review per project; runtime captur
 - Interrupt table covers respawn, higher-priority interrupt, server rejection and death for every action.
 - No marker listener survives character removal (checked by counting connections before and after respawn).
 - All asset IDs load in a published test place for a non-owner account.
+- Every marker name used in code exists in its clip (static cross-check).
+- Imported clips pass the loop-seam and foot-drift gates or carry a recorded exception.
 
 ## Evidence required
 
@@ -191,7 +225,9 @@ Illustrative design. Status to record: static review per project; runtime captur
 - B5-FE-02, B5-FE-03, B5-FE-04: Play/Stop defaults, AdjustSpeed/AdjustWeight, Stopped vs Ended (qualified). [AnimationTrack](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack)
 - B5-FE-05: priority enum values. [AnimationPriority](https://create.roblox.com/docs/reference/engine/enums/AnimationPriority)
 - B5-FE-06, B5-FE-07, B5-FE-08, B5-FE-09: editor priority order, 30 fps, looping (qualified), group creator. [Animation Editor](https://create.roblox.com/docs/animation/editor)
-- B5-FE-10: client animation replication not documented (NOT FOUND).
+- B7-10: client-started animations on the player's own character replicate; other rigs load and start on the server; the Animator is created on the server.
 - B5-FE-27: Motor6D transform timing. [Task scheduler](https://create.roblox.com/docs/studio/microprofiler/task-scheduler)
 - B3-10: marker listener. B3-11: priority and weight per joint. B3-05, B3-06: asset privacy and moderation. B3-17: testing modes.
 - X-FE-02: 12 principles. X-FE-05: responsiveness versus fidelity, cancel windows.
+- B6-UX-04, B6-UX-05, B6-UX-06, B6-UX-07, B6-UX-17: GetTrackByAnimationId, server-authority track claims not documented, replication not documented, EvaluationThrottled (qualified), guide unreachable.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-053, IN-feel-1-054, IN-feel-1-056 (upstream L, MIT); IN-feel-1-072 (upstream N, MIT); IN-feel-1-077, IN-feel-1-078, IN-feel-1-079, IN-feel-1-080, IN-feel-1-081, IN-mixed-1-050, IN-mixed-1-052, IN-mixed-1-053 (upstream W, MIT); IN-design-4-015, IN-feel-1-047 (upstream K, MIT); IN-peripheral-1-087, IN-peripheral-1-094, IN-peripheral-2-028, IN-peripheral-2-031 (upstream A, Apache-2.0).

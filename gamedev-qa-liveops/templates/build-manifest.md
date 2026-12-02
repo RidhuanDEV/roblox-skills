@@ -61,6 +61,18 @@ Any pending asset on a critical path is veto V7.
 
 A file whose digest no longer matches reopens its gate. Evidence produced on another build is reused only for rows the change cannot affect, and the reason is written here.
 
+## Pipeline integrity
+
+| Check | Result | Evidence |
+|---|---|---|
+| Gate self-test: one planted fault per check turned exactly that step red | Yes / No | |
+| Zero-tests-ran and missing-completion-marker both fail the run | Yes / No | |
+| Verdict is the AND of parsed step results; no skip flag exists | Yes / No | |
+| Must-not-contain list (debug commands, admin tools, test purchase stubs, fault hooks, dev quality overrides) checked against the published test artifact | Hits: | |
+| Every prompted pass and product ID belongs to this experience | Yes / No | |
+| No pipeline step can publish to the live place | Yes / No | |
+| Gate evidence names the full commit hash; HEAD unchanged since the gate | Yes / No | |
+
 ## Approvals
 
 Record each in `.gamedev.json` `approvals` as well. An approval on another build does not count.
@@ -79,3 +91,9 @@ Record each in `.gamedev.json` `approvals` as well. An approval on another build
 | Steps | Restore (creates a new version, does not publish) → publish → restart outdated servers |
 | Triggers and observation window | |
 | Rehearsal record (file, build, date) or BLOCKED with owner decision | |
+
+## Read-back after publish
+
+| Place ID | Version expected | Version seen live | Config version seen | Read by, time |
+|---|---|---|---|---|
+| | | | | |

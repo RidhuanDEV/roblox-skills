@@ -16,11 +16,20 @@ Make important actions readable and responsive at gameplay speed. Start from a c
 
 Take a single change through observation before stacking additional effects. Record what was timed, what players said, and which observations still need a playtest.
 
+## Delivery gate
+
+Before delivering anything from this skill, run [the rules](references/RULES.md) and report one line per applicable Hard Gate rule, plus each Purpose-Gate rule used: the rule ID, PASS, FAIL or NOT_RUN, and the concrete evidence (file and line, test output, capture). Write NOT_RUN where proof needs an approved runtime test or a human. A FAIL means do not deliver: fix it and run the gate again. Another workflow's summary never replaces this report.
+
+## Audit mode
+
+When asked to review existing work, change nothing. Write numbered findings to `gamedev-audit/audit-NNN-YYYY-MM-DD.md` in the game project, with numbers rising across audits. Each finding has a rule ID, a location, a one-line reason and a priority from the rule's tier (Hard Gate HIGH, Purpose-Gate MEDIUM, Quality Lock LOW). Fix only the numbers the owner approves, then write a follow-up report.
+
 ## Reference guide
 
 | Task | Load |
 |---|---|
 | Animation markers, particle lifecycle, and spatial audio | [Animation, VFX, and audio](references/01-animation-vfx-and-audio.md) |
 | Input feedback, camera comfort, and polish evidence | [Feedback and polish](references/02-feedback-and-polish.md) |
+| Tiered rules for the delivery gate and audits | [references/RULES.md](references/RULES.md) |
 | Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [Evaluations](evaluations.md) |

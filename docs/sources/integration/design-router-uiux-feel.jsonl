@@ -1,0 +1,492 @@
+{"insight": "IN-art-1-005", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-art-1-026", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-047", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-art-1-064", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-066", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-067", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-068", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-069", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-070", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-071", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-072", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-073", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-art-1-086", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-1-001", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-018", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-019", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-020", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-021", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-025", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-029", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-033", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-035", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-036", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-037", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-038", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-039", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-041", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-042", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-043", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-044", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-046", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-047", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-050", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-051", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-052", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-053", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-055", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-057", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-060", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-1-061", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-1-062", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-065", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-066", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-070", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-071", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-072", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-073", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-075", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-076", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-077", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-1-078", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-001", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-002", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-003", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-004", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-005", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-007", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-008", "decision": "integrated", "module": "gamedev-design/references/modules/boss.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-009", "decision": "integrated", "module": "gamedev-design/references/modules/quest.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-010", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-013", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-014", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-015", "decision": "integrated", "module": "gamedev-router/references/modules/creative-director.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-016", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-018", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-019", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-021", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-022", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-025", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-026", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-027", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-029", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-041", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-042", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-2-043", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-044", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-045", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-046", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-047", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-048", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-049", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-050", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-051", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-053", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-054", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-055", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-057", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-059", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-060", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-2-061", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-001", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-002", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-004", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-005", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-006", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-007", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-009", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-010", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-011", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-017", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-019", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-020", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-021", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-023", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-024", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-025", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-026", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-027", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-028", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-033", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-034", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-035", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-036", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-043", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-3-046", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-051", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-052", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-053", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-054", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-055", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-056", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-057", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-058", "decision": "integrated", "module": "gamedev-router/references/modules/creative-director.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-059", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-060", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-061", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-062", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-063", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-064", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-065", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-066", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-069", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-071", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-072", "decision": "integrated", "module": "gamedev-router/references/modules/creative-director.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-073", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-074", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-075", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-076", "decision": "integrated", "module": "gamedev-design/references/modules/boss.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-3-077", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-001", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-002", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-003", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-004", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-005", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-006", "decision": "integrated", "module": "gamedev-design/references/modules/quest.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-007", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-008", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-012", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-014", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-015", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-016", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-017", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-020", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-021", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-036", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-039", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-057", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-061", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-4-062", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-001", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-002", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-003", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-004", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-005", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-016", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-017", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-024", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-025", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-028", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-031", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-037", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-039", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-048", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-049", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-050", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-051", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-081", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-096", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-097", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-100", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-5-101", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-001", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-006", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-007", "decision": "integrated", "module": "gamedev-design/references/modules/onboarding.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-008", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-010", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-012", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-013", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-014", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-015", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-016", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-017", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-018", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-019", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-020", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-021", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-022", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-024", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-025", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-026", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-027", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-028", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-029", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-030", "decision": "integrated", "module": "gamedev-router/references/modules/creative-director.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-031", "decision": "integrated", "module": "gamedev-router/references/modules/creative-director.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-032", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-033", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-036", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-037", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-038", "decision": "integrated", "module": "gamedev-design/references/modules/boss.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-039", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-045", "decision": "integrated", "module": "gamedev-feel/references/modules/polish.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-046", "decision": "integrated", "module": "gamedev-feel/references/modules/polish.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-047", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-048", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-049", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-050", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-051", "decision": "integrated", "module": "gamedev-design/references/modules/quest.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-052", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-053", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-056", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-design-6-057", "decision": "integrated", "module": "gamedev-design/references/modules/designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-001", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-002", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-003", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-004", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-005", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-006", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-007", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-008", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-010", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-011", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-012", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-014", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-018", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-043", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-044", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-051", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-052", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-053", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-054", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-055", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-058", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-059", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-060", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-063", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-070", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-071", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-072", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-073", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-079", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-1-090", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-096", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-1-106", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-1-110", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-124", "decision": "integrated", "module": "gamedev-design/references/modules/encounter-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-125", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-127", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-128", "decision": "integrated", "module": "gamedev-design/references/modules/narrative.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-1-131", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-2-006", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-2-065", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-2-066", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-2-067", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-2-075", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-2-076", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-eng-2-077", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-eng-2-078", "decision": "rejected", "module": null, "note": "The upstream device check contradicts PreferredInput (B5-UX-01, B5-UX-03, B5-UX-29)."}
+{"insight": "IN-feel-1-001", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-002", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-003", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-004", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-005", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-006", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-007", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-008", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-009", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-010", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-011", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-012", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-017", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-018", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-019", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-022", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-023", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-024", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-025", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-026", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-027", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-028", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-029", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-030", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-031", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-032", "decision": "integrated", "module": "gamedev-feel/references/modules/polish.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-034", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-035", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-036", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-037", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-039", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-040", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-041", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-042", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-043", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-044", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/camera.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-045", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-046", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-047", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-048", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-049", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-050", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-051", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-053", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-054", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-056", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-057", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-058", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-060", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-061", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-062", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-063", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-064", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-066", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-067", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-068", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-069", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-070", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-071", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-072", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-073", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-074", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-075", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-076", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-077", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-078", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-079", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-080", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-081", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-084", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-085", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-086", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-087", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-088", "decision": "integrated", "module": "gamedev-feel/references/modules/polish.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-089", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-feel-1-090", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-049", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-050", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-052", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-053", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-056", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-057", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-058", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-059", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-071", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-mixed-1-072", "decision": "integrated", "module": "gamedev-feel/references/modules/polish.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-001", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-002", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-004", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-006", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-007", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-027", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-028", "decision": "integrated", "module": "gamedev-design/references/modules/player-psychology.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-029", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-030", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-031", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-032", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-033", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-034", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-035", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-039", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-peripheral-1-045", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-046", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-048", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-049", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-051", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-064", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-076", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-077", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-078", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-080", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-082", "decision": "integrated", "module": "gamedev-feel/references/modules/game-feel.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-083", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-084", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-085", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-087", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-088", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-094", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-1-095", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-014", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-015", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-016", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-021", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-peripheral-2-026", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-028", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-029", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-031", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-040", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-041", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-046", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-peripheral-2-053", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-055", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-056", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-060", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-peripheral-2-067", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-073", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-074", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-peripheral-2-076", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-077", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-078", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-086", "decision": "integrated", "module": "gamedev-design/references/modules/balancing.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-peripheral-2-095", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-001", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-002", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-003", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-004", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-005", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-009", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-010", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-011", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-012", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-1-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-014", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-015", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-1-016", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-017", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-019", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-020", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-021", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-023", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-024", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-035", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-036", "decision": "integrated", "module": "gamedev-router/references/modules/producer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-038", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-044", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-045", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-046", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-047", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-048", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-051", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-052", "decision": "integrated", "module": "gamedev-design/references/modules/economy.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-053", "decision": "integrated", "module": "gamedev-design/references/modules/progression.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-078", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-079", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-080", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-081", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-082", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-083", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-084", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-085", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-086", "decision": "integrated", "module": "gamedev-design/references/modules/onboarding.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-087", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-088", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-095", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-1-096", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-003", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-004", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-005", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-006", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-007", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-008", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-009", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-010", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-011", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-012", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-014", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-015", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-016", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-030", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-053", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-054", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-055", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-056", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-057", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-058", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-060", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-061", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-062", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-063", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-064", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-066", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-067", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-069", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-094", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-105", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-106", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-109", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-110", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-111", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
+{"insight": "IN-qa-uiux-sec-2-112", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ux-researcher.md", "note": "Cited in this module (recorded from the citation)."}

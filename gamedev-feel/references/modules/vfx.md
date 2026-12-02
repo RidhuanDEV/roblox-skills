@@ -62,6 +62,22 @@ Roblox documents that one emitter can create up to 400 particles per second and 
 
 Estimate live particles as `rate × lifetime` for continuous emitters plus burst counts still alive. Fewer particles is not automatically cheaper: a few particles that grow large on screen cost more fill-rate and overdraw than many small ones (B5-FE-16). Budget both the count and the large-particle column.
 
+Animation, particles and transparent UI each pass alone and can still blow the frame together on a low-end phone at low graphics quality; budget them as one screen and cap simultaneous effects per screen (IN-design-5-083). Budget by strength tier too (IN-mixed-1-059): cap live instances per tier with a pool that recycles the oldest, cap particles per play and the peak share of the screen, matching the feedback tiers in [game-feel](game-feel.md).
+
+### Impact recipe (craft heuristic)
+
+1. **Block in greyscale** at the game camera first: centre, middle and edge separate in value before any colour is added (IN-feel-1-086).
+2. **Three beats:** anticipation, contact, dissipation. Brightness peaks at contact and only falls afterwards; a rebound mid-fade reads as a second hit (IN-mixed-1-057).
+3. **Layers, each emitted once:** hot core, dark underlayer, sparks, smoke, shockwave, rather than one big sprite (IN-feel-1-060).
+4. **Stagger:** flash on frame 0, burst a couple of frames later, debris and smoke after. Pop the shape from about 0.6× size with ease-out and erode it from inside rather than fading uniformly (IN-mixed-1-057).
+5. **Durations:** impact flash about 0.05 s (if its shape is clearly readable it lasts too long); slash layers 0.2-0.3 s (IN-feel-1-060).
+6. **Ownership by brightness:** bright additive light belongs to the player's side; enemy effects render darker with only an edge light; give effects a 1-2 pixel dark rim so they read on any background (IN-mixed-1-059).
+7. **One texture, many palettes:** author one-shot textures in greyscale and tint per team or element through the emitter colour, so one sheet serves every palette; confirm the tinting result in Studio (colour properties are not in an F2 row). Primary gameplay elements get a high value range, opacity and strong motion; secondary debris stays darker, smaller and calmer because noise compounds in crowds (IN-mixed-1-056).
+
+Practitioner starting values for debris (IN-feel-1-068): wide spread, high initial speed with strong drag and a little negative acceleration, lifetime 0.5-1 s. Rotation tweens to slightly under 180 degrees (for example 175) avoid turning the wrong way; keep rotation tweens shorter than size tweens. A curved `Beam` forming a semicircle uses a curve size of about two thirds of the chord with both ends pointing toward the bulge; add segments only when the beam curves; verify visually (IN-feel-1-062; curve properties not in an F2 row).
+
+**Freeze-frame review** (IN-feel-1-067): capture from the player camera at four moments (heuristic: 0.05, 0.15, 0.35, 0.7 s) and once after the longest particle ends. Pass when the first frame reads, the flash is gone by about 0.15 s, at least three layers show at the peak, no layer pops out at full opacity, nothing remains at the end, and the effect reads on the brightest and darkest backdrop. Effect peak contrast at least 3:1 against the pre-effect background is a useful floor (IN-feel-1-088, borrowing the WCAG non-text ratio, X-UX-03).
+
 ### Effect type choice
 
 | Need | Use | Why |
@@ -98,7 +114,11 @@ Estimate live particles as `rate × lifetime` for continuous emitters plus burst
 - Quality of beams, trails and particles varies with the player's graphics setting (B5-FE-13). A telegraph must stay readable at the lowest setting; if the engine thins particles there, the telegraph must not be particle-only.
 - Trigger presentation from animation markers (B3-10) on the client. The server decides outcomes.
 - **Pooling.** Keep one emitter per effect per owner and call `Emit` rather than cloning an emitter per event. For effects that must be cloned, parent to a container, schedule removal after the longest particle lifetime with the `task` library (B2-2 verifies the library page; `task.delay` itself is not in an F2 row, so check its signature), and destroy on owner removal.
-- **Cleanup.** On character removal or prop destruction, disable emitters, clear or let them finish by design, and drop references.
+- **Cleanup.** On character removal or prop destruction, disable emitters, clear or let them finish by design, and drop references. Reset a pooled emitter's properties to known defaults before reuse (IN-feel-1-076). Count live effect instances after a minute of play to catch leaks (IN-peripheral-2-056).
+- **Who emits.** Fire one-shot bursts on each client from a server signal rather than from server-side emitters, so each client applies its own quality setting (IN-art-1-073; B5-FE-13). Never base gameplay on particle state (IN-peripheral-2-056).
+- **Distance.** Reduce or disable emitters by camera distance from one tagged, throttled check, not per-frame distance polling on every emitter (IN-art-1-073). Distances are a project heuristic confirmed with `gamedev-performance`.
+- **Tunables.** Expose a small set of named tunables per gameplay-driven effect so tuning needs no rewrite (IN-peripheral-2-056).
+- **Flipbooks** (IN-feel-1-076): build the sheet on a fixed grid with transparent gutters between frames to stop bleeding; a random start frame with no playback gives static but varied debris; reuse one atlas across emitters. Flipbook properties are not in an F2 row; confirm them on the ParticleEmitter reference.
 - Reduced effects: follow the shared substitution rule in [game-feel](game-feel.md) driven by `GuiService.ReducedMotionEnabled` (B3-16).
 
 ## Worked example
@@ -134,6 +154,10 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 | Particle-only danger areas | Shape is fuzzy and thins on low quality | Exact decal or part matching the hitbox |
 | Effect decides the outcome (client hit on particle touch) | Clients are untrusted | Server decides; effect follows |
 | Testing only on the author's PC at max quality | Hides low-tier failures | Lowest and highest Editor Quality Level, then devices |
+| One big impact sprite | Reads as a flat flash, no weight | Layered impact recipe |
+| Brightness that rises again mid-fade | Reads as a second hit | Peak at contact, fall afterwards |
+| Enemy effects as bright as the player's | Screen ownership unclear; telegraphs drown | Enemy effects darker, edge-lit, rimmed |
+| Stock glitch, VHS or light-leak overlays | Reads as a template | Effects caused by something on screen (see [polish](polish.md)) |
 
 ## Handoffs
 
@@ -153,6 +177,8 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 - Crowded-scene test passes for each critical telegraph on the low tier and with reduced effects.
 - No emitter, trail or beam remains after its owner is removed (instance count stable over 20 respawns).
 - No effect produces more than three flashes in any one-second period (X-FE-10, web standard used by analogy); a failure blocks release.
+- Each impact passes the freeze-frame review at the listed times.
+- Live effect instance count is flat between minute one and minute ten of a scripted session.
 
 ## Evidence required
 
@@ -167,4 +193,5 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 - B5-FE-14, B5-FE-15, B5-FE-16, B5-FE-17: emission limits, lifetime cap, fill-rate and overdraw, attachment spawning. [Particle emitters](https://create.roblox.com/docs/effects/particle-emitters)
 - B3-12, B3-13: Emit, Rate, Clear. [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter)
 - B3-10: marker listener. B3-16: reduced motion. B3-19: MicroProfiler. B2-2: `task` library. F2 claim 10: streaming.
-- X-FE-03: layered feedback. X-FE-10: flash limits. X-FE-11: visual accessibility guidance.
+- X-FE-03: layered feedback. X-FE-10: flash limits. X-FE-11: visual accessibility guidance. X-UX-03: non-text contrast ratio borrowed as an effect floor.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-060, IN-feel-1-062, IN-feel-1-067, IN-feel-1-068 (upstream L, MIT); IN-feel-1-076, IN-art-1-073, IN-design-5-083 (upstream N, MIT); IN-feel-1-086, IN-feel-1-088, IN-mixed-1-056, IN-mixed-1-057, IN-mixed-1-059 (upstream W, MIT); IN-peripheral-2-056 (upstream A, Apache-2.0).

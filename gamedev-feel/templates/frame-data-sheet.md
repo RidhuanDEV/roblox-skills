@@ -22,6 +22,10 @@ Fill which frame (at the sheet's fps) each layer starts and what carries the sam
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+Feedback tier per action (1 tap, 2 medium, 3 strong, 4 max; tier table in the `gamedev-game-feel` module): fill a "Tier" note per row above. Sync gate (contact, sound front, hit-stop start, shake start on one frame; sound within one frame): <PASS / FAIL / NOT_RUN per action, capture path>.
+
+Time owner: <script or system that owns hit-stop, slow motion and pause>. Clock each system reads: <game / real / physics>.
+
 ## 3. Authority boundary
 
 | Action | Shown locally before the server replies (presentation only) | Waits for server confirmation (outcome) | Reject cue | Timeout (s) and cue | Rollback within (f) |

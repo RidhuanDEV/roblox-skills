@@ -51,6 +51,37 @@ Does not own: what to build or why (`gamedev-creative-director`), milestone date
 7. **Dispatch Shadow deliverables.** Output: one Shadow handoff per web/git/CI/doc deliverable carrying the game contract (below); mark `return_to_caller`.
 8. **Collect evidence and update the ledger.** Output: per task, acceptance marked met / not met / not measured; gate ledger updated; failed tasks rolled back or escalated.
 
+### Ledger, briefs and acceptance
+
+- **Numbered ledger.** Turn each requested item into one numbered line in the requester's order, keep exact wording when it matters, state merges openly ("5 covers 5 and 12") and give every line a final status. Prose summaries are how items get skipped silently (IN-design-2-001).
+- **Acceptance as a scenario.** Starting state, player action, visible result, resulting state, plus an evidence type matched to the risk: a capture at a named size for a copy change, a test for a damage formula. "Smooth" and "correct" are not acceptance (IN-design-2-002).
+- **Cut pass on briefs.** Remove what the agent would do anyway, restated repository rules (link them), repeated phrasing and uncheckable advice. Keep requirements, hidden constraints, acceptance, evidence, gates and decisions. Heuristic from upstream: 400–900 words, and decompose first at 16 or more items or 3 or more subsystems (IN-design-2-004).
+- **Owner-gated steps stay in check form.** A brief for paid generation, upload, publish or spend holds only the dry-run command. Write the real form after approval, quoting the owner, or the first verifier that replays the brief spends the money (IN-design-2-003).
+
+### Decompose by journey, then by layer
+
+List the player journey (discover, enter, play, resolve, reward, return) against the layers (rules, content, UI, client, server, data, LiveOps, analytics, QA, release). Each non-empty cell is a candidate package. The grid surfaces the work people forget: the event-ended state, reward delivery, and what happens to a player who was away (IN-design-2-014).
+
+### Parallel work
+
+- One accountable owner per package. A row with more than three consulted parties is a meeting. Cap parallelism by review and host capacity, not agent count (upstream heuristic: 3–5 packages per merge pass, one full test run at a time), and re-run tests after every merge (IN-design-2-016).
+- Give each parallel worker its own worktree, local place copy, sync port and Studio. Identify Studio by the unique local place file name, never by list order or the focused window, and re-check the binding after every reconnect and before any edit (IN-design-5-100, IN-design-6-001).
+- **Handoff packet:** place path and session, channel, numeric brief, ordered calls, evidence paths, separate *verified* and *assumed* lists, open issues and a scope fence. Whoever receives it re-checks at least one item first. Feel and fun are always listed for a human (IN-design-4-039).
+- **Parallel reviewers** get the same pinned subject, and each dimension has one owner. The coordinator re-checks every blocker at its cited location and lists what it cannot confirm as unverified (IN-qa-uiux-sec-1-038).
+- **Lanes.** A session owns one area, hands other work to its owner, and stops for the human on choices, credit spending and publishing. The coordinator never authors owner-only creative content to "unblock" a lane (IN-peripheral-1-076, IN-peripheral-1-031).
+
+### Live tools
+
+- When an official live-editor tool is connected, use it for editor work and run the skill's end-of-task checks through it. Name a missing vendor tool and let the owner decide; never install it for them (IN-design-1-001, IN-peripheral-1-034).
+- Treat a connected Studio session as able to change the open place with no dry run and no dependable undo: a versioned checkpoint comes before any edit batch (IN-design-5-001). Run code only in a place this session opened, never signal or kill a Studio process, and stop every playtest you start (IN-design-4-036).
+- Some calls write outside the place, where a place revert cannot undo them: saved skills, saved versions, uploads, generators, and possibly live data stores. These are upstream reports, so assume the risk and ask for approval per call class (IN-design-4-061, IN-design-5-028, IN-eng-2-066).
+- A refused permission is an answer. Never route around it with a playtest, another endpoint or a copied file. Check the spelling of the scope once before asking again (IN-eng-2-067).
+- A setup health check reports ok, warn, fail or skip, each with a concrete fix and who acts on it. It changes nothing without approval and never prints secrets (IN-design-5-101).
+
+### Evaluating routing
+
+Build held-out sets with prompts that should fire (direct, casual, symptom-only), near-misses that share keywords, combinations and none-of-the-above, including game-adjacent negatives such as trivia, hardware shopping and studio landing pages. A blind judge sees only names and descriptions. Report precision and recall per bucket, re-run after description edits, and treat differences of a few points as noise (IN-peripheral-1-006, IN-peripheral-1-007, IN-peripheral-1-032). Keep "Not for" clauses: upstream measured fewer near-miss loads with them, and more correct triggers once a description stopped pointing at skills that were not shipped (IN-peripheral-1-048, IN-peripheral-1-064). End each workflow in a check the agent can run (IN-peripheral-1-033).
+
 ## Roblox implementation
 
 - The Studio MCP server is built in and exposes write tools such as `execute_luau`, `multi_edit` and `start_stop_play` (B2-18). The orchestrator treats them as writes that need the approved sandbox scope.
@@ -136,3 +167,4 @@ Shadow returns the result; it does not route back into gamedev, and gamedev does
 - B5-RS-09, B5-RS-10: `ServerStorage` does not replicate; `ReplicatedStorage` replicates fully (contract placement).
 - X-RS-03: Keith, small cross-discipline tasks and iterative delivery (task granularity rationale).
 - X-RS-04: Scrum Guide 2020, undone work returns to the backlog (repair budget and escalation).
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-design-1-001, IN-design-2-001, IN-design-2-002, IN-design-2-003, IN-design-2-004, IN-design-2-014, IN-design-2-016, IN-design-4-036, IN-design-4-039, IN-design-4-061, IN-design-5-001, IN-design-5-028, IN-design-5-100, IN-design-5-101, IN-design-6-001, IN-eng-2-066, IN-eng-2-067, IN-peripheral-1-006, IN-peripheral-1-007, IN-peripheral-1-031, IN-peripheral-1-032, IN-peripheral-1-033, IN-peripheral-1-034, IN-peripheral-1-048, IN-peripheral-1-064, IN-peripheral-1-076, IN-qa-uiux-sec-1-038.

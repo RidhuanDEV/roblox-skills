@@ -63,6 +63,45 @@ Tier by measured capability, not by brand: **Low** = oldest supported phone or t
 | Frame time | Not acceptable: runs on the dev machine's CPU/GPU | Required |
 | Memory | Not acceptable (B3-18) | Required |
 | Thermal and sustained play | Not possible | Required for sessions over 10 minutes |
+| Studio playtest numbers | Server and client share one process, so server work inflates client frame time; label every Studio figure "Studio only" (IN-qa-uiux-sec-2-035, B3-18) | — |
+
+### Gate on the distribution, not the mean
+
+- A bare p95 equal to the frame budget fails healthy places, because normal frames jitter slightly above 16.67 ms. A common practitioner gate is p95 at most 1.2× the budget and worst frame at most 2× (20 ms and 33.3 ms at 60 FPS). Record it as a project budget, never as a platform rule (*heuristic*, IN-design-4-037, IN-qa-uiux-sec-2-037).
+- On a 60 Hz screen, presented frame times can only read about 16.7 or 33.3 ms, so judge presented frames rather than script callback times (IN-design-2-006).
+- Track slow frames and load spikes separately from steady state, and exercise dense content, transitions and first-use asset loads (IN-peripheral-1-089). Spikes are separate bugs (IN-peripheral-2-093).
+- Judge each scripted input on its own: a touch with no responding frame within about 250 ms fails even when pooled p95 passes, because pooled percentiles hide dead gestures (*heuristic*, IN-qa-uiux-sec-1-068).
+
+### Keep or revert: write the rule before measuring
+
+1. **Name the question and the limiting number** (CPU or GPU, which memory category, join bytes) and record a baseline (IN-peripheral-2-034, IN-peripheral-2-093).
+2. **Write the keep/revert rule first**, for example "keep if median p95 drops by more than the noise floor on the low tier" (IN-design-2-006, IN-qa-uiux-sec-1-067).
+3. **Hold everything else constant**: seed, quality, resolution, server time offset (leaks make later windows heavier), one change per run. Never measure while recording video (IN-qa-uiux-sec-2-036, IN-peripheral-2-093).
+4. **Compare in milliseconds per frame**, not per second: once a fix raises the frame rate, per-frame systems run more often and a per-second total looks worse. Ignore deltas inside about a 5% noise floor (*heuristic*, IN-qa-uiux-sec-2-036).
+5. **Repeat a win before believing it:** run new before/after pairs, and measure the currently live build on that device that day too; upstream reports preloads and warm-ups that won once and failed confirmation (IN-qa-uiux-sec-1-067).
+6. **Revert if the number did not move.** The wrong side or system was fixed; unmeasured tweaks only add complexity (IN-qa-uiux-sec-1-006).
+7. **Asset cost** is measured as the same fixed scene and seed with the asset hidden versus shown, interleaved over at least two passes. Record machine load: other work shifts GPU timings by milliseconds, while triangle, draw and memory counts are load-independent and better for budgets (IN-mixed-1-047).
+8. **Wall-clock benchmarks** run one per fresh process with host load recorded; headless runs cannot measure rendering, so render budgets need real devices (IN-peripheral-2-075).
+
+### Leaks and soak runs
+
+- A peak-only memory budget passes a leak. Record growth between soak minutes 10 and 30 as its own budget row, per memory category, and soak at the fastest progression speed the design allows, because leaks scale with simulated time (IN-design-3-012, IN-qa-uiux-sec-1-066). Budget early and late game separately for games whose state grows (tycoons, simulators).
+- Separate garbage from real state: soak to a late save, note memory, then load that save in a fresh server and compare (IN-design-3-013).
+- A leak is a rising floor. Take three or four snapshots in the same game state after an identical cycle; trust only categories that keep rising across several diffs. A sawtooth is not a leak (IN-eng-2-029, IN-qa-uiux-sec-2-039).
+- Usual causes: per-player connections never disconnected, tables keyed by `Player` or `Instance` not cleared on leave, and instances parented to nil instead of destroyed. `Destroy` disconnects the instance's own connections (B5-EN-30); a closure connected to another signal, such as a per-frame one, still needs an explicit disconnect (IN-qa-uiux-sec-1-105, IN-peripheral-2-061, IN-qa-uiux-sec-2-039).
+- Pools: prewarm behind the loading screen, size the cap from the measured p99 concurrent count, set an explicit overflow policy, and reset every field, track and connection on release. Test by firing continuously while the live count stays flat; members hidden but never released silently exhaust the pool (IN-qa-uiux-sec-1-008, IN-peripheral-2-085, IN-peripheral-2-030, IN-peripheral-2-057).
+
+### Draft budget card for a low-end phone (*heuristic*, owner approval required)
+
+| Metric | Draft value | Source and status |
+|---|---|---|
+| Scene draw calls including UI | about 500 | RDC 2024 talk via upstream (IN-qa-uiux-sec-2-040); Roblox's own page uses 1,000 draw calls and 1,000,000 triangles only as an example for one baseline device, not a limit (B6-QA-09) |
+| Triangles | about 500k | Same talk; same caveat |
+| Client memory | under about 1.3 GB on a 2 GB phone | Practitioner figure (IN-design-4-037); no per-device budget is documented (B5-QA-13) |
+| Instances | under about 150k | Same talk |
+| Downstream network | under about 50 KB/s | Same talk; large events need custom replication inside about 40–50 KB/s (IN-qa-uiux-sec-2-049) |
+
+Use the card only as draft project budgets. Whichever value the owner approves is recorded with its source; neither figure is ever presented as a platform limit (IN-qa-uiux-sec-2-052).
 
 ## Workflow
 
@@ -83,6 +122,16 @@ Tier by measured capability, not by brand: **Low** = oldest supported phone or t
 - **Labels.** Pair `debug.profilebegin()` with `debug.profileend()` around only the code under study (B3-19). Remove or keep labels deliberately; record which.
 - **Hardware.** The emulator cannot measure target memory (B3-18, [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)).
 - **Server versus client.** Client issues can be watched directly; server issues need tools (B5-QA-11). Server heartbeat below the 60 cap might indicate a performance issue (B5-QA-11); finding the cause needs a server capture.
+- **Classify the lag first**: client-only, server-wide (heartbeat) or session-length growth. Periodic spikes every N seconds usually come from synchronised work, such as every player autosaving on the same beat; give per-player timers a random phase offset and spread work across frames (IN-qa-uiux-sec-1-104). Noncritical AI or path queries can be spread over ticks with a stable per-entity phase, but never collision-critical movement (IN-peripheral-1-089).
+- **Server work players never see** is the first thing to cut: no server tweens, no per-frame server CFrame writes on cosmetics, no server resizing of welded parts; keep server-only data in Luau tables rather than attributes on every part (IN-qa-uiux-sec-2-038, practitioner and talk claims). Cosmetic followers and crowds are animated per client from replicated owner positions or a server-sent seed, and nothing gameplay-relevant depends on them (IN-eng-1-089, IN-eng-1-105).
+- **NPC cost** is measured as a stepped bench (0, 25, 50, 100 patrolling, then 100 chasing) recording server frame p95 and worst, heartbeat, physics step, AI ms and send rate. Studio desktop numbers are a floor (IN-design-4-059).
+- **Crowding.** Test the maximum player count packed at the spawn hub, then spread across the map; streaming saves nothing when everyone stands in one place (IN-qa-uiux-sec-2-049).
+- **Combined effects.** Animation, particles and transparent UI each pass alone but can blow the frame together on a low-tier phone at low quality; cap simultaneous effects per screen and measure them together (IN-design-5-083).
+- **HUD cost.** Write HUD text only when the value changes, group elements by update frequency, disable long-hidden screens rather than leaving them transparent (the exact Roblox cost model is unverified), keep cell counts small, and replace every-frame all-pairs proximity scans with a spatial grid and a slower check loop; label each per-frame system with profile labels (IN-qa-uiux-sec-2-051, IN-peripheral-2-079, B3-19). A static minimap image with a slowly updated icon layer is usually cheaper than a live second render; measure before choosing (IN-qa-uiux-sec-1-049).
+- **Scene hygiene review** (*craft heuristics*): decor anchored with simple collision and query/touch disabled; static NPCs without a Humanoid; textures at 512 or below unless they fill the screen; the replicated-first container holds only the loading screen; repeated props share mesh, material and images (IN-qa-uiux-sec-2-042). Join time is checked with a stopwatch before and after each change; a load far slower than the place size suggests can mean a free model generating thousands of instances (IN-qa-uiux-sec-2-083).
+- **Adaptive quality** inside the game (particle density, effect count): step down quickly, up slowly, one step at a time with hysteresis, never above the player's own setting, and log time per level; a device that lives at the lowest level belongs in a lower tier (*heuristic*, IN-qa-uiux-sec-1-069, IN-peripheral-2-065).
+- **Native code and Parallel Luau** are kept only after an interleaved A/B on the target shows a gain (upstream threshold about 1.2×); which platforms native code helps is not in a verified row (IN-eng-2-025). A parallel speedup is not accepted until the result is also correct: read-modify-write on shared tables uses the atomic helpers, since upstream lost most updates with plain increments from several Actors (IN-eng-2-024, IN-eng-2-031). Hand both to `gamedev-luau`.
+- **Field telemetry** closes the loop where the owner approves it: frame-time p50/p90/p99, memory and load time per device class from live sessions, so each optimisation reports a measured delta and gets a regression guard (IN-peripheral-2-082).
 
 ## Worked example
 
@@ -111,6 +160,10 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 | Server capture requires edit permission | The capturing person must have edit rights (B5-QA-09); plan it |
 | Regression appears after an asset swap | Rerun the scenario per asset batch; hand to `gamedev-asset-review` |
 | Crash rate rises on one tier | Investigate memory on that tier (B5-QA-12); treat as a live incident under `gamedev-liveops` |
+| Soak interrupted (call, low battery, app switch) | Rerun the whole soak; never trim to the clean part (IN-qa-uiux-sec-1-071) |
+| Charging state or thermal reading missing | Demote the row; it cannot support a sustained-play claim |
+| Host machine busy during a desktop capture | Record load; rely on load-independent counts (draw calls, triangles, memory) for the budget (IN-mixed-1-047) |
+| Long-lived server | Soak the server too; upstream reports server memory does not fall when players leave, which is unverified, so measure it rather than assume (IN-qa-uiux-sec-2-045) |
 
 ## Anti-patterns
 
@@ -122,6 +175,10 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 | Profiling labels everywhere | Overhead and noise | Label only the code under study |
 | Comparing different routes or settings | Not a like-for-like comparison | Same scenario, devices, settings, run count |
 | Optimising before measuring | Effort on the wrong cost | Capture first, then hand off with evidence |
+| Deciding keep or revert after seeing the numbers | The rule bends to the result | Write the rule first; confirm with fresh paired runs (IN-qa-uiux-sec-1-067) |
+| Peak-only memory budget | A slow leak passes | Growth-slope row between soak minutes 10 and 30 (IN-design-3-012) |
+| Citing 1,000 draw calls or 500k triangles as a Roblox limit | Both are examples or talk figures (B6-QA-09) | Owner-approved project budget with its source |
+| Comparing per-second script totals across a frame-rate change | Faster frames make per-frame work look worse | Milliseconds per frame (IN-qa-uiux-sec-2-036) |
 
 ## Handoffs
 
@@ -143,6 +200,10 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 - Every device row in the sheet records physical or emulated, the measurement method (MicroProfiler capture or console reading) and before/after builds.
 - No client memory figure is presented as a Roblox limit (B5-QA-13 NOT FOUND).
 - Unavailable tiers are BLOCKED and listed at the gate.
+- Every comparison states its keep/revert rule, written before the first measurement, and the noise floor used.
+- Every frame budget is a distribution (p95 and worst frame), never mean FPS, and is labelled project-set.
+- Every soak result reports memory growth between minutes 10 and 30 per category as well as the peak, with charging and thermal state sampled during the run.
+- Every Studio figure is labelled "Studio only" and none is used as a device result.
 
 ## Evidence required
 
@@ -159,4 +220,12 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
 - B5-QA-10: MicroProfiler shortcuts, dumps, mobile and server capture.
 - B3-18: emulator cannot measure device memory.
 - B3-19: MicroProfiler labels with `debug.profilebegin`/`debug.profileend`.
+- B5-EN-30: `Destroy` parents to nil and disconnects the instance's connections.
+- B6-QA-09 (qualified): 1,000 draw calls and 1,000,000 triangles appear as an example for one baseline device, not a limit.
 - Project files (not claims): [manifest v2 approvals](../../../gamedev-router/references/project-context.md).
+- Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`):
+  - Distribution gates: IN-design-4-037, IN-qa-uiux-sec-2-037 (upstream L); IN-design-2-006, IN-qa-uiux-sec-1-068 (upstream B); IN-peripheral-1-089 (upstream A, Apache-2.0).
+  - Keep/revert method: IN-qa-uiux-sec-1-067, IN-qa-uiux-sec-1-006 (upstream B, A); IN-peripheral-2-034 (upstream A); IN-peripheral-2-093 (upstream W); IN-qa-uiux-sec-2-036 (upstream L); IN-mixed-1-047 (upstream W); IN-peripheral-2-075, IN-peripheral-2-082, IN-peripheral-2-079 (upstream B).
+  - Leaks, soak and pools: IN-design-3-012, IN-design-3-013, IN-qa-uiux-sec-1-066 (upstream B); IN-eng-2-029, IN-qa-uiux-sec-2-039 (upstream L); IN-qa-uiux-sec-1-105 (upstream E); IN-peripheral-2-061, IN-peripheral-2-030, IN-peripheral-2-057, IN-qa-uiux-sec-1-008 (upstream A); IN-peripheral-2-085 (upstream B).
+  - Budget card: IN-qa-uiux-sec-2-040, IN-qa-uiux-sec-2-052, IN-qa-uiux-sec-2-049 (upstream L).
+  - Roblox practice: IN-qa-uiux-sec-2-035, IN-qa-uiux-sec-2-038, IN-qa-uiux-sec-2-042, IN-qa-uiux-sec-2-051, IN-qa-uiux-sec-2-045, IN-design-4-059, IN-eng-2-024, IN-eng-2-025, IN-eng-2-031 (upstream L); IN-qa-uiux-sec-1-104 (upstream E); IN-eng-1-089, IN-eng-1-105 (upstream E); IN-design-5-083 (upstream N); IN-qa-uiux-sec-1-049, IN-qa-uiux-sec-1-069, IN-qa-uiux-sec-1-071 (upstream B); IN-peripheral-2-065 (upstream A); IN-qa-uiux-sec-2-083 (upstream M).

@@ -46,6 +46,28 @@ In multiplayer the world does not stop. A modal over an active threat is a desig
 | Screen button | Global actions: open inventory | Always reachable; costs screen space |
 | Touch volume (auto) | Checkpoints, pickups | Zero effort; cannot be declined, so never for spending |
 
+**Screen stack, not booleans** (IN-qa-uiux-sec-1-001, IN-peripheral-2-026): model menus as a stack. Overlays (pause, dialog, confirm) are pushed; Back pops; every layer stays drawn bottom to top but only the top layer takes input; the screen below regains its remembered selection on pop. Separate booleans (paused, inSettings, confirmOpen) break once a third overlay appears. Enter hooks never block; long loads go through a loading screen that yields across frames. Focusing a modal's button does not trap focus: disable selection on the screen underneath while the modal is open, remember the prior selection and restore it (or a stable fallback) on close, and never let mouse movement leave a gamepad player with nothing selected (IN-qa-uiux-sec-1-004).
+
+**Interrupt policy (heuristic, IN-qa-uiux-sec-1-084):** at most one blocking modal before the first playable moment and one per round-end screen. Order when several queue: legal or consent, then data-loss compensation, earned rewards, feature unlocks, event starts, news, offers last. No offers at session start in the first three sessions; three or more queued rewards coalesce into one summary.
+
+**Menu depth (heuristic, IN-qa-uiux-sec-1-085):** map menus as a tree with depth × visit frequency. The core action one tap from home, daily features within two, every feature within three; about five primary options per decision screen at most; no more than two lit navigation badges at once; badge only actionable items and clear them on view.
+
+**Feedback thresholds for review** (IN-qa-uiux-sec-2-109, IN-qa-uiux-sec-1-088; heuristics borrowed from general usability practice):
+
+| Check | Threshold | How to verify |
+|---|---|---|
+| Visible or audible response to any press, hover, pick-up or drop | Within 0.1 s (about 6 frames at 60 fps) | Record and count frames from input to first change |
+| Blocking transition | Ends within 1 s unless it is a listed big moment | Capture |
+| Wait over 10 s | Shows progress and an exit | Throttled-network run |
+| Animation and input | Animations never swallow input | Press during every transition |
+| Misclick recovery | Undo available for 3-5 s where the design allows | Flow review |
+| Leaving mid-flow | Never loses earned rewards | Close during each step |
+| Primary-action position | Stable across modals; Buy never sits where Continue usually sits | Overlay captures of consecutive modals |
+
+**Decision-point checks** (IN-qa-uiux-sec-2-111): before acting, the screen shows cost, target and outcome; invalid actions look unavailable before the click and invalid drop targets look invalid before release; irreversible actions are guarded without confirm fatigue; nothing a decision needs lives only on another screen. Drag interactions add states to the screen's state machine: picked up, over valid, over invalid, dropped, cancelled.
+
+**Cues versus actions** (IN-design-6-028, IN-peripheral-1-029): review each screen or scene by listing visible cues and actually available actions in two columns. A cue that looks interactive but is not (a highlighted prop, a locked exit with an open-door look) is a false promise. First tone the false cue down or clarify the real action; do not make every prop interactive or explain it with tutorial text.
+
 **Hold duration (B5-UX-30):** use `HoldDuration` greater than 0 for actions with cost or loss (heuristic 0.5-1 s), 0 for frequent safe actions. Long holds burden motor-impaired players (`gamedev-accessibility`).
 
 ## Workflow
@@ -110,6 +132,9 @@ Rules: the client never shows Granted before the server confirms; a double tap i
 - **Hiding unavailable actions silently.** Players think the feature does not exist. Instead show disabled with the reason.
 - **Close button that discards work.** Instead keep the draft or confirm discard.
 - **Mimicking the platform purchase dialog.** Misleading and confusing. Instead let Roblox's prompt be the confirm for Robux.
+- **Offers stacked on session start.** The first playable moment arrives after three dismissals. Instead the interrupt policy.
+- **Overlay state as separate booleans.** Two overlays close each other or leave input dead. Instead a screen stack.
+- **Buy button where Continue usually sits.** Drives accidental purchases. Instead a stable primary-action position.
 
 ## Handoffs
 
@@ -128,6 +153,9 @@ Rules: the client never shows Granted before the server confirms; a double tap i
 - Each screen has a state machine where Back/Cancel is defined in every state.
 - No state shows a server-owned result before the server confirms.
 - Each flow passes with every targeted input.
+- Every press shows a response within 0.1 s in a frame-counted capture; no transition swallows input.
+- Only the top screen of the stack takes input, and closing a modal restores a valid selection for gamepad players.
+- No spending action shares a screen position with a frequent non-spending action across consecutive modals.
 
 ## Evidence required
 
@@ -143,3 +171,4 @@ Rules: the client never shows Granted before the server confirms; a double tap i
 - F2 batch 1 claim 10: streaming tolerance.
 - X-UX-05: error prevention and recovery heuristics.
 - X-UX-07: attention and affordance rationale.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-1-001, IN-qa-uiux-sec-1-004, IN-peripheral-2-026 (upstream A, Apache-2.0); IN-qa-uiux-sec-1-084, IN-qa-uiux-sec-1-085, IN-qa-uiux-sec-1-088 (upstream B, MIT); IN-qa-uiux-sec-2-109, IN-qa-uiux-sec-2-111, IN-design-6-028, IN-peripheral-1-029 (upstream W, MIT).

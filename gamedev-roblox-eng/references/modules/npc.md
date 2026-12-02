@@ -26,6 +26,17 @@ Does not own: what the NPC should do for the player experience (`gamedev-encount
 | Behaviour tree or planner | Many conditional behaviours | FSMs become rigid for complex AI (X-EN-06); adds tooling cost, so only when an FSM is proven insufficient |
 | Boolean flags (`isChasing`, `isAttacking`) | Never | Invalid combinations are representable |
 
+**Rules for any behaviour model** (craft, wave 4):
+
+- Hysteresis: separate enter and exit thresholds (for example chase at 10 studs, give up at 14) and a minimum time in state (heuristic 0.3–0.5 s). More than about two transitions per second for one agent in a logged run means hysteresis is missing (IN-design-1-012, IN-design-4-052).
+- State changes go through one change-state function, including the first state, so entry actions always run; transitions requested inside enter, exit or update are queued and applied after the call returns (IN-design-1-014). A transition to the current state is a no-op unless a reset is requested.
+- Higher-priority branches re-check their conditions every tick and interrupt a running lower-priority action, which must cancel its own timers and threads and reset its movement or animation (IN-design-1-005, IN-design-1-009, IN-peripheral-2-049, IN-peripheral-2-051). A reset clears only execution-local state, never a cooldown deadline, or flickering between branches lets the NPC attack on every re-entry (IN-design-1-006).
+- Behaviour modules shared by many NPCs hold no per-NPC state at module level; timers, targets and counters live in a per-NPC table (IN-peripheral-2-050).
+- Utility scoring, when used, sits inside one branch (which target, which attack), not at the top, except for needs-driven agents (IN-design-1-004). Map each input to 0..1 through a curve before combining, let an exact 0 veto, add a small inertia bonus to the running action, and handle "no eligible action" explicitly; with softmax, subtract the best score before exponentiating (IN-design-1-010, IN-design-1-011, IN-design-3-029). Reserve a chosen target so others score it lower (IN-design-3-029).
+- Behaviour-tree parallels store each child's result; trees are built once at spawn (IN-design-1-007).
+- Perception is fair and cheap: decisions read believed state (last-seen position, then search), a reaction delay (heuristic 0.2–0.5 s) or an awareness meter precedes the first visible response, and sight checks run cheapest first: squared distance, view-cone dot product, then a server raycast to two or three body points, each sensor on its own random tick phase (IN-design-1-013, IN-design-3-047, IN-eng-1-103, IN-feel-1-016, IN-design-1-016).
+- Debugging: log state changes, not every tick; draw thresholds and the running branch in development builds; give each NPC its own seeded random stream so one agent can be replayed (IN-design-1-008, IN-design-3-050).
+
 **Movement.**
 
 | Need | Use | Note |
@@ -43,7 +54,11 @@ Does not own: what the NPC should do for the player experience (`gamedev-encount
 | Automatic | Purely decorative NPCs | Nearby client may move them |
 | Anchored + scripted CFrame | Non-physical movers (rails, fixed animations) | Server always owns anchored parts (B5-EN-14); no physics interaction |
 
-**Scheduling** (X-EN-07): one scheduler loop updates NPCs in slices instead of one `while` loop per NPC. Think rate depends on state (idle NPCs think rarely, chasing NPCs often) and on distance to the nearest player. NPCs with no player nearby go dormant (kept in a separate set, X-EN-07).
+**Route shaping** (B6-EN-32). The `Costs` table passed to `CreatePath` is keyed by material names or `PathfindingModifier` labels; `math.huge` makes them non-traversable. A `PathfindingModifier` with `PassThrough` on an anchored, non-colliding part lets paths cross doors the NPC opens itself; a `PathfindingLink` with a label marks a waypoint where the follower runs a custom action (ladder, boat). `AgentCanClimb` allows climbing TrussParts; `WaypointSpacing` can be raised to cut intermediate waypoints (IN-eng-1-102, IN-mixed-1-005, IN-eng-2-094, IN-design-4-053). A link's cost must be lower than its alternative or it is never chosen.
+
+**Chasing and groups** (craft): replan only when both a minimum interval has passed and the target has moved more than a set distance since the last plan; skip pathfinding while a server raycast shows a clear line to a close target; add a leash distance from home that switches to a Return state (IN-mixed-1-001, IN-eng-1-101, IN-eng-2-095, IN-peripheral-2-043). Squads share one target position with fixed formation offsets and staggered replan times (IN-mixed-1-002). Many agents heading for one goal share one plan from a gathering point, or one flow field over a waypoint graph, instead of one path request each (IN-mixed-1-008, IN-eng-1-009). Each NPC has exactly one movement authority: a pathing mover and physics forces never both write position (IN-peripheral-2-043).
+
+**Scheduling** (X-EN-07): one scheduler loop updates NPCs in slices instead of one `while` loop per NPC. Think rate depends on state (idle NPCs think rarely, chasing NPCs often) and on distance to the nearest player. NPCs with no player nearby go dormant (kept in a separate set, X-EN-07). A time-budgeted slice only measures correctly if `think` never yields: launch `ComputeAsync` in its own task under a per-server path budget and let the NPC wait in a Planning state (IN-mixed-1-007, IN-design-4-050). Measure at the target NPC count before optimising brains: one upstream measurement found Humanoid physics far above AI cost (IN-design-4-050; single-source). Static NPCs can switch off `Humanoid.EvaluateStateMachine`, which stops the humanoid's internal physics and automatic state changes while animation still plays (B6-EN-38); pooled NPCs reset every piece of state on reuse (IN-eng-1-104, IN-design-4-051).
 
 ## Workflow
 
@@ -56,7 +71,7 @@ Does not own: what the NPC should do for the player experience (`gamedev-encount
 
 ## Roblox implementation
 
-- `PathStatus.Success` and `NoPath` are current; four other values are deprecated (B5-EN-06). Treat any non-Success as failure. `FindPathAsync` is deprecated (B5-EN-09).
+- `PathStatus.Success` and `NoPath` are current; four other values are deprecated (B5-EN-06). Treat any non-Success as failure. `FindPathAsync` is current; `ComputeRawPathAsync` and `ComputeSmoothPathAsync` are deprecated (B7-09).
 - `ComputeAsync` yields (B5-EN-07); the official sample wraps it in `pcall` (B5-EN-08). Never call it from inside a tight per-frame loop.
 - On `Path.Blocked(blockedWaypointIdx)` (signature only, B5-EN-10), recompute only if the blocked waypoint is ahead of the current one (B5-EN-03). With streaming, Roblox recommends this technique (B5-EN-05).
 - `Humanoid.Died` ends the NPC (B5-EN-12). `Instance:Destroy` on the model disconnects that model's connections (B5-EN-30); disconnect path and scheduler references held elsewhere explicitly.
@@ -145,6 +160,9 @@ Trace: courier C7 plans to house 12 (Success, 31 waypoints). At waypoint 9 a pla
 | Server overload | Dormancy for NPCs far from players; lower think rates before lowering NPC count |
 | Streaming | Clients may not have the NPC; client presentation must tolerate nil (B1-10, B5-EN-18) |
 | NPC destroyed mid-path | Scheduler checks `Parent ~= nil` before each think and drops the entry |
+| Stuck without a Blocked event | Stuck detector: progress toward the next waypoint under ~0.5 studs in ~2 s triggers a replan; two failed replans change state; advance to the next waypoint within max(radius, speed × dt) and carry leftover movement past it so fast agents neither orbit nor lose time (heuristic, IN-design-1-015, IN-design-1-054) |
+| Target despawned from a stored list | Explicit error path: log and drop, never index nil (IN-peripheral-2-020) |
+| Generated dialogue (LLM NPCs) | Server game state decides every outcome; the model only narrates or proposes an intent from a closed list; text is filtered before display; output length capped; in-character refusal lines and a server kill switch with scripted fallback (IN-art-1-007; contract owned by `gamedev-security`). The runtime text-generation API itself is unverified |
 
 ## Anti-patterns
 
@@ -152,7 +170,9 @@ Trace: courier C7 plans to house 12 (Success, 31 waypoints). At waypoint 9 a pla
 - **Replanning every frame.** `ComputeAsync` yields and is costly. Instead replan on Blocked, failure, or goal change.
 - **Infinite retries on NoPath.** NPCs jitter at walls forever. Instead bounded retries and a give-up state.
 - **Trusting client-owned NPC physics** for damage or loot. Instead server ownership for gameplay NPCs (B5-EN-15).
-- **Using deprecated `PathStatus` values or `FindPathAsync`.** Instead `Success` / `NoPath` and `CreatePath` (B5-EN-06, B5-EN-09).
+- **Using deprecated `PathStatus` values or the old compute methods** (`ComputeRawPathAsync`, `ComputeSmoothPathAsync`). Instead `Success` / `NoPath` with `CreatePath` (B5-EN-06, B7-09). Third-party snippets often still use them: treat only `Success` as usable (IN-mixed-1-003).
+- **Weighted sums of steering forces.** Opposing forces cancel and the agent freezes at walls. Instead combine by priority within a force budget: avoidance, separation, then path following (IN-design-1-017).
+- **`math.huge` forces or per-frame CFrame writes on unanchored rigs.** Flinging and jitter. Instead size forces from mass and intended acceleration and drive bodies with constraints (IN-eng-1-108, IN-peripheral-1-021).
 
 ## Handoffs
 
@@ -174,12 +194,15 @@ Trace: courier C7 plans to house 12 (Success, 31 waypoints). At waypoint 9 a pla
 
 ## Evidence required
 
-- **Static:** state tables; search for per-NPC `while` loops, `FindPathAsync`, deprecated `PathStatus` values.
+- **Static:** state tables; search for per-NPC `while` loops, `ComputeRawPathAsync`, `ComputeSmoothPathAsync`, deprecated `PathStatus` values.
 - **Runtime:** playtest with a blocked lane, a closed door, an unreachable goal, target leave/respawn, and 2× the cap with MicroProfiler capture. NOT_RUN until done.
 - **Human:** whether NPC movement looks natural in crowds: not measured until a playtest.
 
 ## Sources
 
 - B1-10: streaming tolerance. B3-19: MicroProfiler.
-- B5-EN-01 to B5-EN-09: pathfinding parameters, compute, waypoints, Blocked handling, limits, status values, pcall sample (QUALIFIED), deprecation. B5-EN-10: `Blocked`/`Unblocked` signatures (QUALIFIED). B5-EN-11, B5-EN-12: `MoveTo` timeout, `Died`. B5-EN-13 to B5-EN-17: network ownership and its API. B5-EN-18: stream-out. B5-EN-30: Destroy. B5-EN-34, B5-EN-35: CollectionService and the unverified streaming behaviour.
+- B5-EN-01 to B5-EN-08, B7-09: pathfinding parameters, compute, waypoints, Blocked handling, limits, status values, pcall sample (QUALIFIED), deprecation. B5-EN-10: `Blocked`/`Unblocked` signatures (QUALIFIED). B5-EN-11, B5-EN-12: `MoveTo` timeout, `Died`. B5-EN-13 to B5-EN-17: network ownership and its API. B5-EN-18: stream-out. B5-EN-30: Destroy. B5-EN-34, B5-EN-35: CollectionService and the unverified streaming behaviour.
 - X-EN-06: state machines. X-EN-07: update method and dormant objects.
+- B6-EN-32 (pathfinding costs, modifiers, links), B6-EN-33 (`CalculationSecondsTimeout` not found), B6-EN-38 (`EvaluateStateMachine`, qualified).
+- Wave 4 upstream insights (paraphrased): IN-design-1-012, IN-design-4-052, IN-design-1-014, IN-design-1-005, IN-design-1-009, IN-peripheral-2-049, IN-peripheral-2-051, IN-design-1-006, IN-peripheral-2-050, IN-design-1-004, IN-design-1-010, IN-design-1-011, IN-design-3-029, IN-design-1-007, IN-design-1-013, IN-design-3-047, IN-eng-1-103, IN-feel-1-016, IN-design-1-016, IN-design-1-008, IN-design-3-050 (behaviour); IN-eng-1-102, IN-mixed-1-005, IN-eng-2-094, IN-design-4-053 (route shaping); IN-mixed-1-001, IN-eng-1-101, IN-eng-2-095, IN-peripheral-2-043, IN-mixed-1-002, IN-mixed-1-008, IN-eng-1-009 (chasing and groups); IN-mixed-1-007, IN-design-4-050, IN-eng-1-104, IN-design-4-051 (scheduling); IN-design-1-015, IN-design-1-054, IN-peripheral-2-020, IN-art-1-007, IN-mixed-1-003, IN-design-1-017, IN-eng-1-108, IN-peripheral-1-021.
+- Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.

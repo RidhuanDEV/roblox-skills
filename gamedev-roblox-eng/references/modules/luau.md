@@ -38,6 +38,14 @@ Does not own: where modules live and who owns them (`gamedev-roblox-architect`),
 
 **Dependency injection.** Pass what a module reads from the outside world (clock, random source, data access, remote sender) as parameters to `new`. Production wiring passes the real services; tests pass fakes. Rejected: a module that calls `os.clock()` or `game:GetService` deep inside logic, which cannot be tested without Studio.
 
+**Randomness.** Inject one seeded random generator per system (loot, procedural layout, AI, cosmetic) the same way as the clock, never the shared global seed. An extra particle then cannot change a drop, and a test or bug report replays one stream by its seed. Store seed, generator version and content-data version together, or store the output instead (IN-eng-1-061, IN-eng-2-080, IN-design-5-080, IN-peripheral-2-091, IN-design-4-018; craft).
+
+**Shared data.** `require` returns the same table to every caller on a side (B5-EN-31), so a config or template table is shared: freeze shared config so an accidental write errors, and deep-copy a template before mutating it per player or per NPC; a shallow clone still shares nested tables (IN-eng-1-030, IN-peripheral-2-008). Debounces and busy flags are keyed by the entity (player, humanoid), never one shared boolean (IN-eng-1-030).
+
+**Typing in strict code** (craft, IN-eng-2-023, IN-eng-1-097, IN-eng-2-017): define methods with an explicit typed `self` parameter; model mutually exclusive shapes as tagged unions with a literal `kind` field and refine on it; prefer composition to typed metatable inheritance; migrate to strict leaf modules first. If CI runs luau-lsp, align its solver setting with the place's, because the two solvers report different errors.
+
+**Events between modules.** Owners call down into components they own directly; reusable children announce upward through signals; a shared event bus is only for cross-system events (IN-peripheral-2-011). Simulation-critical custom movement or projectiles step on a fixed-step accumulator with a clamped frame delta, so a hitch cannot push objects through walls (IN-peripheral-2-023).
+
 **Error handling.**
 
 | Failure kind | Handling |
@@ -60,7 +68,16 @@ Does not own: where modules live and who owns them (`gamedev-roblox-architect`),
 - Modules: `require` runs once per side and returns one shared reference; circular requires error (B5-EN-31). A module returns exactly one value (B5-EN-32). Avoid yielding at module top level, so requiring it never blocks a caller.
 - `task`: use `task.spawn`, `task.defer`, `task.delay`, `task.wait`; the globals `wait`, `spawn`, `delay` are deprecated (B2-1, B2-2). `task.delay` returns a thread that `task.cancel` can stop before it runs; cancelling the running thread raises an error (B5-EN-33).
 - `Instance:Destroy` disconnects all connections on that instance and destroys children (B5-EN-30). Connections to other objects (a `Players` event, a `RunService` signal) are not covered and must be disconnected explicitly.
-- Character lifecycle: `CharacterAdded` for a loaded character, `CharacterRemoving` before despawn (B5-EN-23). Base pattern: [01-architecture-and-luau.md](../01-architecture-and-luau.md#lifecycle).
+- Character lifecycle: `CharacterAdded` for a loaded character, `CharacterRemoving` before despawn (B5-EN-23). Base pattern: [01-architecture-and-luau.md](../01-architecture-and-luau.md#lifecycle). Bind each character under a generation counter: bump it on every `CharacterAdded`, and after every yield check that the character is still the current one before touching it, so a stale call never tears down the new binding (IN-design-1-056, IN-feel-1-020, IN-peripheral-1-097). `Humanoid.Died` is gameplay death, not a cleanup hook; clean up on removal.
+- `Workspace.PlayerCharacterDestroyBehavior`, when enabled, makes the engine destroy a player's old character when it is replaced and the Player when they leave (B6-EN-19). What happens at its other settings is not documented (B6-EN-20), so disconnect per-character connections on `CharacterRemoving` yourself and clear Player-keyed tables on `PlayerRemoving` whatever the setting; read anything you need from the character or Player before yielding in those handlers (IN-feel-1-038, IN-design-1-059, IN-eng-2-005).
+- Deferred events. `Workspace.SignalBehavior` chooses whether handlers resume immediately or are queued; `Default` currently equals Immediate, Roblox plans to switch it to Deferred, and template places already use Deferred (B6-EN-15). Write handlers that work in both: by the time a `Destroying` handler runs the instance can already be destroyed, so capture what you need before calling `Destroy` (B6-EN-18); `Disconnect` drops pending invocations while `Destroy` still runs them (B6-EN-17); use `Once` for one-shot listeners. The re-entrancy limit (10, B6-EN-16) is an engine limit, not a guard for your own logic (IN-eng-1-028, IN-eng-1-130, IN-eng-2-004, IN-eng-2-028).
+- Threads do not stop when their owner is destroyed: track `task.spawn`/`task.delay` threads and `task.cancel` them in cleanup, or re-check `Parent` after every yield (B5-EN-33; IN-peripheral-2-037). `task.spawn` runs the body at once until its first yield (B2-2), so it is not "later"; use `task.defer` for after the current step (IN-eng-2-021).
+- Never yield inside per-frame handlers: each frame stacks another thread. Use a busy flag or one worker loop (IN-eng-2-022). Waiting on an event has no timeout: race a `Once` connection against `task.delay` and cancel the loser (IN-peripheral-2-013).
+- Create instances by setting properties and children first and `Parent` last, so listeners see the final state once (IN-peripheral-2-005; craft, the replication-cost claim in IN-eng-1-027 is unverified).
+- Deprecated → current, verified only: `TeleportService:ReserveServer`/`ReserveServerAsync`/`TeleportToPrivateServer` → `TeleportAsync` with `TeleportOptions.ReservedServerId` (B6-EN-01); `PhysicsService:CreateCollisionGroup`, `SetPartCollisionGroup` and other part-group methods → `RegisterCollisionGroup` and the part's `CollisionGroup` property; `RegisterCollisionGroup` itself is current (B6-EN-34). Other entries in upstream deprecation maps are unverified (IN-design-3-037, IN-eng-1-093, IN-design-4-045). Replacing a synchronous call with its `Async` successor is not a text swap: the new call yields, so review callers for ordering (IN-design-5-066).
+- Code run through `execute_luau` or the command bar gets its own module cache, so requiring a module from a probe shows fresh state. Have modules publish test facts as attributes guarded by `RunService:IsStudio()` instead of adding callable test doors (IN-eng-2-011; craft).
+- Code in skills and examples is honest: every sketch is labelled, starts with `--!strict`, names the replacement whenever it mentions a deprecated API, and marks beta features as beta (IN-peripheral-1-043).
+- Do not ship code that depends on a Studio beta feature or syntax announced only in release notes; it may not compile for players or teammates (IN-eng-2-059, IN-design-5-018, IN-eng-1-092; precaution).
 
 Reference sketch — not run:
 
@@ -130,6 +147,9 @@ Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 
 | Yield inside a callback that expects no yield | Move the yielding work into `task.spawn` and guard re-entry |
 | Error inside a connection | Engine behaviour after the error is not in an F2 row: do not depend on it. The failed call's partial state is not rolled back, so validate first and mutate state last |
 | Stale reference after streaming or Destroy | Re-check `Parent ~= nil` before use (B5-EN-18, B5-EN-30) |
+| Controller reused across rounds | Reset run state in an explicit per-round start hook and clear collections at round end (IN-peripheral-2-059) |
+| Transition to the state you are already in | The machine treats it as a no-op unless a reset is explicitly requested (IN-peripheral-2-019) |
+| Event bus listener unsubscribes during dispatch | Dispatch over a snapshot; defer heavy handler work (IN-peripheral-2-048) |
 
 ## Anti-patterns
 
@@ -138,6 +158,10 @@ Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 
 - **Connections without an owner.** Leak per player and fire on stale state. Instead keep each in a list tied to the player or character and disconnect it.
 - **`pcall` that swallows and continues as success.** Hides data loss. Instead return an explicit failure and let the caller choose.
 - **Testing logic only by playtest.** Slow and unrepeatable. Instead pure functions with injected clock and randomness.
+- **Connecting a fresh anonymous handler on every call.** Handlers stack and fire N times. Instead store the connection and test it is connected once (IN-peripheral-2-012).
+- **`table.sort` with `<=` or without a tie-break.** The sort is not stable; a non-strict comparator misbehaves. Instead a strict comparator ending in a unique-id tie-break for rankings (IN-eng-1-095).
+- **Allocating tables or closures every frame in hot loops.** Instead reuse buffers and cached callbacks, update text only on change (IN-peripheral-2-083).
+- **Leak "fixed" by reading the code.** Instead a retention test: create N objects, release them, apply memory pressure, count survivors through a weak table (IN-eng-2-033).
 
 ## Handoffs
 
@@ -168,3 +192,6 @@ Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 
 - B2-1, B2-2: deprecated globals and `task` ordering. B3-17: Studio testing modes. B3-19: MicroProfiler labels.
 - B5-EN-18: streamed-out instances parented to nil. B5-EN-23: character events. B5-EN-30: Destroy disconnects connections. B5-EN-31, B5-EN-32: module semantics. B5-EN-33: `task.delay`, `task.cancel`, `task.wait`.
 - X-EN-08: Luau type-checking modes and cast checking. X-EN-09: type refinements.
+- B6-EN-01, B6-EN-34 (deprecated teleport and collision-group methods), B6-EN-15 to B6-EN-18 (deferred events), B6-EN-19, B6-EN-20 (`PlayerCharacterDestroyBehavior`).
+- Wave 4 upstream insights (paraphrased): IN-eng-1-061, IN-eng-2-080, IN-design-5-080, IN-peripheral-2-091, IN-design-4-018 (seeded streams); IN-eng-1-030, IN-peripheral-2-008 (shared tables); IN-eng-2-023, IN-eng-1-097, IN-eng-2-017 (strict typing); IN-design-1-056, IN-feel-1-020, IN-peripheral-1-097 (character generations); IN-eng-1-028, IN-eng-1-130, IN-eng-2-004, IN-eng-2-028 (deferred events); IN-peripheral-2-037, IN-eng-2-021, IN-eng-2-022, IN-peripheral-2-013 (threads and yields); IN-peripheral-2-005; IN-design-3-037, IN-eng-1-093, IN-design-4-045, IN-design-5-066 (deprecations); IN-eng-2-011; IN-eng-2-059, IN-design-5-018, IN-eng-1-092 (betas); IN-peripheral-2-059, IN-peripheral-2-019, IN-peripheral-2-048, IN-peripheral-2-012, IN-eng-1-095, IN-peripheral-2-083, IN-eng-2-033; IN-feel-1-038, IN-design-1-059, IN-eng-2-005 (character destroy behaviour, enabled case verified as B6-EN-19); IN-peripheral-2-011, IN-peripheral-2-023, IN-peripheral-1-043.
+- Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.

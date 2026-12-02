@@ -311,3 +311,14 @@ Adversarial review dispositions (all accepted):
 | WP12 (seed) | IMPLEMENTED | `evals/cases/`: 98 cases, 53 hard vetoes, tests enforce no result without a run record and evidence | Every case NOT_RUN pending owner-approved targets |
 
 The simulator falsified one Wave 1 correction: the high persona buys T5 on day 12, not "about 4 more days" later. The module now states the simulated result.
+
+## 13. Wave 4 execution record (branch `feat/gamedev-v2`, uncommitted)
+
+| Work | Readiness | Evidence | Not measured |
+|---|---|---|---|
+| Source read and integration (WP15, added at the owner's request) | VERIFIED-LOCAL | 933/933 files with one disposition; 1,352 insights with one decision (1,054 integrated, 20 present, 256 pending, 22 rejected); scan reproduced F1 exactly; tests enforce the chain | 256 pending platform claims. 426 of the decisions (design, UI/UX, feel, part of router) were recorded from module citations after the integrating agents were interrupted, not logged one by one as they worked. |
+| Rule layer | VERIFIED-LOCAL (format) | 142 rules; gate and audit mode in all eight skills | No independent review of the rules or of text integrated after the Wave 3 module review |
+| Claim verification | VERIFIED-LOCAL | 257 of 272 quoted or tabled VERIFIED rows (batches 4–7) match the raw official page word for word; the rest were read by hand and are table or metadata paraphrases, with four rows corrected | NOT FOUND and QUALIFIED rows other than those in batch 7 were not rechecked against raw pages. They are conservative, so modules may be less specific than the docs allow. |
+| P0 receipt and save fix | IMPLEMENTED, self-reviewed | B7-01 to B7-08; matrices P1–P15 and R1–R13; 28 cases | All 28 NOT_RUN. No independent review of this change (the owner asked for no more subagents). Blocked for real purchases. |
+| WP11 tool bridge | IMPLEMENTED | Reference linked from the router | Live checks, native Script Sync, Rojo live sync |
+| WP12, WP13 | Partly done | 111 cases (61 hard vetoes); full SHAs; notices | Held-out router set, benchmark runs, pilots, version and tag |

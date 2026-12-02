@@ -62,6 +62,44 @@ Old code that loads a newer version must refuse to save it (P2 in the [persisten
 
 Declare early: if a second person is needed, players can see it, or it is unsolved after about an hour of focused work, treat it as an incident (X-QA-04).
 
+### Economy-incident remedy policy (*heuristic*, written before launch)
+
+| Who | Remedy |
+|---|---|
+| Players with small incidental gains from a bug | Let them keep it |
+| Players with large incidental gains | Remove with a clear notice; never leave balances silently negative |
+| Deliberate exploiters | Remove gains and sanction through `gamedev-security` |
+| Victims | Restore from the ledger plus a modest apology grant |
+| Everyone (mass rollback) | Last resort: it erases legitimate purchases and progress |
+
+Source: IN-design-2-030. Compensation after outages: extending affected event timers is often worth more than currency; never grant premium currency heavy enough to distort the price ladder (IN-design-2-032). Prepare factual, blame-free message templates (investigating, fixing, resolved, correction) with a next-update time before launch.
+
+### Rollout and kill switches (*heuristic*)
+
+- A kill switch is enforced on the server, not only in client UI, and tested against the oldest version still serving players; on Roblox that includes outdated servers during bleed-off (IN-design-2-033, B5-QA-21).
+- Risky config rolls out in stages (internal, 1%, 10%, 50%, 100%) with deterministic bucketing, such as a hash of user ID plus feature key modulo 100, so a player stays in or out across sessions. Check guardrails between steps, and hold a full daily cycle per step when retention or revenue is touched (IN-design-2-034).
+- Live config is versioned, has a coded default for every key, never blocks startup (fall back and block only the feature that needs it), and is reverted by switching a version pointer, not by editing values in place (IN-peripheral-2-081, IN-qa-uiux-sec-1-091, B5-QA-24). A new snapshot is applied at a safe moment such as between rounds.
+- Release plans name halt criteria (error spike, purchase-success drop, currency anomaly) and a named watcher for the first hours. Keep a blackout of about 48 hours before a major live event with no non-emergency publish (IN-qa-uiux-sec-1-042). Watch the first 48 hours after an update for misuse and unfair advantage, and test updates with fresh accounts because veterans miss onboarding breakage (IN-qa-uiux-sec-2-033, talk claim).
+
+### Events and seasons (*heuristic*)
+
+- Each event has one job, one metric and a numeric target, built from a small template library where a template's second run is config-only (B5-QA-24); classify whether it needs code at concept time so code-heavy events start weeks earlier (IN-qa-uiux-sec-1-054).
+- Judge events against a holdout over a 14-day window, not event-window revenue, to catch pull-forward; rest a template whose participation falls by more than about 15% two runs in a row (IN-qa-uiux-sec-1-055).
+- QA every event in a test environment with a shifted clock from start to end plus the grace window. Event IDs are immutable and never reused; any config change after QA sign-off needs re-sign-off; specs state times in UTC and players see local time (IN-qa-uiux-sec-1-056). Event windows are compared with server time on the server; clients only display countdowns from the synchronised clock, which is not secure (B5-EN-29, IN-qa-uiux-sec-1-093). Daily rewards store the last claimed UTC day and streak in player data and grant only on the server.
+- Check the calendar day by day against overlap rules: at most one competitive event, one collection event and one pass at once; at most three event progress bars plus the pass on screen; never two events competing for the same energy; new players see at most one event besides a beginner track (IN-qa-uiux-sec-1-050).
+- Template guards: team events reward only members above a minimum contribution; seasonal login calendars count logins, not streaks; collection events convert duplicates and guarantee a missing item after a fixed number of duplicates (IN-qa-uiux-sec-1-058).
+- A 4–8 week season arc: announce, launch week, escalation, a second-wind beat at about 40–60%, finale, then a tease. Each season resolves its own question so a slipped next season leaves nothing orphaned (IN-design-2-012).
+- Balance live content around time: players must not earn content faster than the team produces it, every event is finishable within its window, and an upgrade never pays less than what it replaces (IN-design-3-070).
+- Plan cadence from capacity: most events reuse a config-only template, two built events are banked ahead, 20–30% of capacity is reserved for bugs and incidents, and content locks 2–3 weeks before its date for QA and localisation. Pace drops from a backlog rather than shipping everything ready (IN-design-2-052, IN-qa-uiux-sec-2-033). Localised event strings follow a calendar: context and screenshots about 15 days out, text freeze about 10 days out, in-context review on device before ship (IN-eng-1-064).
+- Power-creep gate per paid release: place each new pass or product beside the best existing item in the same slot; a higher number needs a written reason, otherwise sell variety, looks or convenience. Keep a dated release table with the config key that enables each item (IN-qa-uiux-sec-2-032).
+
+### Leaderboards and broadcast rewards (*heuristic*)
+
+- Season and event payouts are computed from a frozen snapshot taken at close after a short grace window, never from the live board; top ranks are held for a review window, and each payout is idempotent per season, board and player (IN-design-1-082, IN-eng-1-066).
+- Competitive boards are bracketed into small groups (upstream: 30–100 players) by power and recent activity, rewarded by percentile and kept short. Cross-server brackets need shared temporary storage within its quotas (IN-design-2-024, IN-qa-uiux-sec-1-057).
+- Compensation and broadcast rewards are one campaign record with a segment rule and an expiry; each player claims it once, idempotently per campaign ID, with the claim marker stored in their data. Never a script that writes every player's balance (IN-design-1-084, IN-eng-1-069).
+- A timed event start synchronises logins: size join-time loads (data load, config read, queue) for the spike, and consider staggering the start or reward unlock over several minutes (IN-eng-1-067).
+
 ## Workflow
 
 1. **Cadence plan.** Calendar of content drops, events and config changes with owner, freeze days and rehearsal date for each. Output: `liveops-calendar.md` (*heuristic*: small teams avoid more than one code publish per week and never publish just before they are unavailable; X-QA-03 for live content planning).
@@ -90,6 +128,10 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 - **Server updates:** after publish, old servers keep running; "restart servers for updates" can restart only outdated servers, stops matchmaking to them and teleports players; bleed-off delay 1–60 minutes; a full shutdown requires revoking public access (B5-QA-21).
 - **Shutdown saves:** `BindToClose` saves and releases sessions within a deadline (rule 7 in [data and persistence](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#rules)); the update page does not state a time limit (B5-QA-22 NOT FOUND), so take any limit from the engine reference named in rule 7, not from this module.
 - **Open Cloud** for scripted config or ops changes only with least-privilege keys restricted to the game (B3-23).
+- **Cloud call retries.** Retry reads freely; retry a mutation only where the endpoint guarantees idempotency, because a timeout or 5xx can follow a mutation that already applied. On 429, honour the server's retry hints before exponential backoff; keep the last error; never sleep after the final attempt (IN-design-5-087). Bulk data jobs are rate-limited on the client side and run off-peak; upstream reports they share the game's request budget, which is unverified, so assume they do.
+- **Destructive live actions.** A MemoryStore flush, a data store deletion or any bulk overwrite is an approval-gated incident action (`delete` or `destructive-overwrite` for the exact target), never routine cleanup. Upstream reports a flush clears every structure in the scope, including live matchmaking and trading state; the scope is unverified, so prefer targeted deletes or expiry (IN-design-5-044, IN-eng-2-087).
+- **Save shapes.** Keep the data store name across a shape change (a new name is an empty store and resets everyone), never edit a migration step that has shipped, and treat a deliberate progress wipe such as a season reset as a product decision with owner approval, not a migration (IN-design-5-063).
+- **Round loops** during events re-check the minimum player count after intermission, drop leavers from the participant set, grant results only to participants still present, and publish the phase end as an absolute server time for client countdowns (IN-eng-1-091).
 
 ## Worked example
 
@@ -111,6 +153,10 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 | Dashboard latency hides a regression | Use errors, join checks and reports for the first hours; read retention only for matured cohorts |
 | A server still reports the old version after restart (not documented by Roblox; check anyway) | Verify server versions after restart; repeat or escalate to full shutdown with approval |
 | Owner unreachable during S1 | Only pre-approved levers in the update plan may be used; everything else waits and is recorded |
+| Kill switch flipped but an outdated server ignores it | Server-side enforcement must exist in the oldest serving version; otherwise restart outdated servers under approval (IN-design-2-033) |
+| Event ends while a player is mid-flow | Results still delivered; no soft-lock (IN-qa-uiux-sec-1-076) |
+| Late leaderboard writes after close | Ignored: payout uses the frozen snapshot (IN-eng-1-066) |
+| Compensation claimed twice from two servers | Claim marker per campaign ID in the player's data makes the second a no-op (IN-eng-1-069) |
 
 ## Anti-patterns
 
@@ -122,6 +168,11 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 | Rolling back code without checking data | Old code may overwrite newer saves | Compatibility matrix first |
 | Blaming a teammate in the postmortem | People hide the next incident (X-QA-05) | Blameless, system-focused actions |
 | Judging an update by D1 on day one | Cohort not matured | Early signals, then matured cohorts |
+| Paying a season from the live board | Late writes and reordering change who is paid | Frozen snapshot (IN-design-1-082) |
+| Fan-out balance write to every player as compensation | Partial failure, double grants, budget spikes | Campaign record plus lazy idempotent claim (IN-design-1-084) |
+| Mass rollback for an economy bug | Erases legitimate purchases and progress | Remedy policy by group (IN-design-2-030) |
+| Kill switch only in client UI | Stale or modified clients still enter | Server enforcement (IN-design-2-033) |
+| Shipping a retention lever to 100% and judging before/after | Seasonality and traffic mix swamp it | Persistent holdout (IN-design-2-020, `gamedev-analytics`) |
 
 ## Handoffs
 
@@ -142,6 +193,10 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 - Every live lever used in an incident is either pre-approved in the update plan or has its own owner approval with time recorded.
 - Post-release checklist completed with statuses within the window.
 - Every S1, rollback or data loss has a blameless postmortem with owned actions.
+- Every timed event passed a shifted-clock test from start to end plus grace window, including UTC boundaries and an event ending mid-flow, on the build that ships.
+- Every kill switch is enforced on the server and was tested against the oldest version still serving players.
+- An economy-incident remedy policy and message templates exist before launch.
+- Every season or event payout reads a frozen snapshot and is idempotent per season, board and player.
 
 ## Evidence required
 
@@ -163,3 +218,5 @@ Declare early: if a second person is needed, players can see it, or it is unsolv
 - X-QA-07: flag categories, kill switches, flag removal.
 - X-QA-03: live content cadence planning.
 - Project files (not claims): [manifest v2 approvals](../../../gamedev-router/references/project-context.md), [incident-runbook template](../../templates/incident-runbook.md).
+- B5-EN-29: synchronised server time is not secure for timers.
+- Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-design-1-082, IN-design-1-084, IN-design-2-012, IN-design-2-020, IN-design-2-024, IN-design-2-030, IN-design-2-032, IN-design-2-033, IN-design-2-034, IN-design-2-052, IN-eng-1-064, IN-eng-1-066, IN-eng-1-067, IN-eng-1-069, IN-peripheral-2-081, IN-qa-uiux-sec-1-042, IN-qa-uiux-sec-1-050, IN-qa-uiux-sec-1-054, IN-qa-uiux-sec-1-055, IN-qa-uiux-sec-1-056, IN-qa-uiux-sec-1-057, IN-qa-uiux-sec-1-058 (upstream B, MIT); IN-design-3-070 (upstream K, MIT); IN-qa-uiux-sec-1-091, IN-qa-uiux-sec-1-093, IN-eng-1-091 (upstream E, MIT); IN-qa-uiux-sec-2-032, IN-qa-uiux-sec-2-033 (upstream L, MIT); IN-design-5-044, IN-design-5-063, IN-eng-2-087 (upstream M, N, MIT); IN-design-5-087 (upstream N, MIT).

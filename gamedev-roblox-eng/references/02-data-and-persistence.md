@@ -9,6 +9,7 @@ Checked 2026-11-28 (F2 batches 1–2) and 2026-12-01 (F2 batch 4) against create
 - MemoryStore data expires and is not persistent: "For data that needs to persist across sessions, use data stores." Its quotas also scale with players: memory 64 KB + 1.2 KB per user, requests `1000 + 120 × users` units per minute ([memory stores](https://create.roblox.com/docs/cloud-services/memory-stores)).
 - Roblox's purchase guidance requires that "no more than one server is able to load a player's data into memory" and writes the session lock atomically inside the same `UpdateAsync` call. Returning `nil` from the transform abandons the write ([player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing)).
 - Save "periodically, when the player leaves, when the server shuts down, and at critical checkpoints such as purchase processing", with a periodic interval "shorter than any session-lock expiration". The official sample uses 180 seconds ([data store best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)).
+- `UpdateAsync` calls the transform again when another server changed the key in between, so the transform must be a pure function of its input: no grants, no external side effects, no yields. The transform's extra return values are the key's UserIds and metadata; leaving them out clears the existing ones ([GlobalDataStore](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore), B7-01, B7-02).
 - "Keep data that must change atomically in the same key." Atomicity is per key: two players' keys never commit together (same page).
 
 ## Rules
@@ -19,7 +20,7 @@ Checked 2026-11-28 (F2 batches 1–2) and 2026-12-01 (F2 batch 4) against create
 4. **Retry with backoff, inside the budget.** Wrap calls in `pcall`, retry a few times with increasing delays, and check the request budget for frequent writes. Save on a timer, on leave, on shutdown and at purchase checkpoints, not on every coin change.
 5. **One server owns a session.** Acquire a session lock in the same `UpdateAsync` that reads the profile. Each save checks that this server still holds the lock (the fencing token) and abandons the write if not. Renew the lock on every periodic save, and release it on leave. `UpdateAsync` alone prevents lost updates between concurrent writes, but it does not stop a stale session from saving.
 6. **Serialize saves per player.** One save per player is in flight at a time. A purchase waits for a save that started after its grant.
-7. **Bound shutdown.** `game:BindToClose` saves and releases every session concurrently and stops waiting at a deadline below the engine's documented shutdown limit. Check the [engine reference](https://create.roblox.com/docs/reference/engine) for the current limit.
+7. **Bound shutdown.** `game:BindToClose` saves and releases every session concurrently and stops waiting at a deadline below the engine's documented shutdown limit. The engine waits 30 seconds for all bound functions, which run in parallel, then shuts down (B6-EN-10); recheck the [engine reference](https://create.roblox.com/docs/reference/engine) before each release.
 8. **A lost lock ends the session.** If a save finds another server's lock, stop saving for that player and remove them. Never "fix" it by overwriting the lock.
 
 ## Reference design: session-locked player data
@@ -58,6 +59,7 @@ local ACQUIRE_WAIT_SECONDS = 20 -- a fast server hop: wait for the old server to
 local SHUTDOWN_BUDGET_SECONDS = 20 -- keep below the documented BindToClose limit
 
 local sessions: { [number]: Session } = {}
+local loading: { [number]: Player } = {} -- players whose load has not finished yet
 local shuttingDown = false
 
 local function withRetry(label: string, call: () -> ()): boolean
@@ -116,14 +118,19 @@ local function migrate(stored: unknown): Stored?
 	}
 end
 
+-- UpdateAsync clears the key's UserIds and metadata unless the transform returns them again.
+local function metadataOf(keyInfo: DataStoreKeyInfo?): { [string]: unknown }?
+	return if keyInfo then keyInfo:GetMetadata() else nil
+end
+
 type AcquireResult = "acquired" | "locked" | "invalid" | "error"
 
 local function tryAcquire(userId: number, token: string): (AcquireResult, Data?)
 	local result: AcquireResult = "error"
 	local loaded: Data? = nil
 	local ok = withRetry("acquire", function()
-		STORE:UpdateAsync(key(userId), function(stored: unknown): Stored?
-			-- Pure function of its input: safe if the engine calls it more than once.
+		STORE:UpdateAsync(key(userId), function(stored: unknown, keyInfo: DataStoreKeyInfo?): (Stored?, { number }?, { [string]: unknown }?)
+			-- The engine calls this again if another server wrote in between: every call sets the result afresh.
 			local profile = migrate(stored)
 			if profile == nil then
 				result, loaded = "invalid", nil
@@ -136,7 +143,7 @@ local function tryAcquire(userId: number, token: string): (AcquireResult, Data?)
 			end
 			profile.lock = { jobId = game.JobId, token = token, expiresAt = os.time() + LOCK_SECONDS }
 			result, loaded = "acquired", profile.data
-			return profile
+			return profile, { userId }, metadataOf(keyInfo)
 		end)
 	end)
 	if not ok then
@@ -149,13 +156,13 @@ end
 -- committed although the call reported failure, so the player is not locked out until expiry.
 local function releaseIfOwned(userId: number, token: string)
 	withRetry("release", function()
-		STORE:UpdateAsync(key(userId), function(stored: unknown): Stored?
+		STORE:UpdateAsync(key(userId), function(stored: unknown, keyInfo: DataStoreKeyInfo?): (Stored?, { number }?, { [string]: unknown }?)
 			local profile = migrate(stored)
 			if profile == nil or profile.lock == nil or profile.lock.token ~= token then
 				return nil
 			end
 			profile.lock = nil
-			return profile
+			return profile, { userId }, metadataOf(keyInfo)
 		end)
 	end)
 end
@@ -179,7 +186,7 @@ local function save(session: Session, release: boolean): boolean
 	local revision = session.revision
 	local fenced = false
 	local ok = withRetry("save", function()
-		STORE:UpdateAsync(key(session.userId), function(stored: unknown): Stored?
+		STORE:UpdateAsync(key(session.userId), function(stored: unknown, keyInfo: DataStoreKeyInfo?): (Stored?, { number }?, { [string]: unknown }?)
 			local profile = migrate(stored)
 			local lock = if profile then profile.lock else nil
 			if release and profile ~= nil and lock == nil then
@@ -195,7 +202,7 @@ local function save(session: Session, release: boolean): boolean
 			profile.lock = if release
 				then nil
 				else { jobId = game.JobId, token = session.token, expiresAt = os.time() + LOCK_SECONDS }
-			return profile
+			return profile, { session.userId }, metadataOf(keyInfo)
 		end)
 	end)
 	session.saving = false
@@ -213,10 +220,7 @@ local function save(session: Session, release: boolean): boolean
 	return false
 end
 
-local function onPlayerAdded(player: Player)
-	if shuttingDown then
-		return
-	end
+local function loadSession(player: Player)
 	local userId = player.UserId
 	local token = HttpService:GenerateGUID(false)
 	local deadline = os.clock() + ACQUIRE_WAIT_SECONDS
@@ -248,6 +252,22 @@ local function onPlayerAdded(player: Player)
 		return
 	end
 	sessions[userId] = session
+end
+
+local function onPlayerAdded(player: Player)
+	local userId = player.UserId
+	if shuttingDown or loading[userId] == player then
+		return
+	end
+	loading[userId] = player
+	local ok, err = pcall(loadSession, player)
+	if loading[userId] == player then -- a newer join for the same user keeps its own entry
+		loading[userId] = nil
+	end
+	if not ok then
+		warn(`load failed: {err}`)
+		player:Kick("Your data could not be loaded. Please rejoin in a moment.")
+	end
 end
 
 local function onPlayerRemoving(player: Player)
@@ -305,6 +325,25 @@ function PlayerData.get(userId: number): Session?
 	return if session and session.state == "active" then session else nil
 end
 
+-- Yields while the player is in this server and their session is still loading. Receipts are delivered on join,
+-- before the load finishes, and are not retried on a timer, so a receipt handler must wait instead of refusing.
+function PlayerData.waitFor(userId: number): Session?
+	while not shuttingDown do
+		local session = PlayerData.get(userId)
+		if session then
+			return session
+		end
+		local player = Players:GetPlayerByUserId(userId)
+		local existing = sessions[userId]
+		if player == nil or (existing ~= nil and existing.player == player) then
+			return nil -- left, or this player's session is already releasing or closed
+		end
+		-- An entry for an earlier Player is still releasing after a same-server rejoin: keep waiting.
+		task.wait(0.25)
+	end
+	return nil
+end
+
 function PlayerData.markChanged(session: Session)
 	session.revision += 1
 end
@@ -345,6 +384,8 @@ Expected outcomes for the reference design. Status is per row: **NOT_RUN** until
 | P9 | Shutdown with many players | All sessions save concurrently; wait stops at the deadline; unsaved sessions keep the lock until expiry (P5) | NOT_RUN |
 | P10 | Player leaves while loading | Lock acquired then released; no session left behind | NOT_RUN |
 | P12 | Same-server rejoin while the old release is still retrying | The new session is never kicked or removed by the old one (identity checks on the `Player` and the session) | NOT_RUN |
+| P14 | Another server writes the key between read and write, so the engine re-runs the transform | Each run sets its result afresh from the new stored value; no grant or other side effect happens inside the transform | NOT_RUN |
+| P15 | Key has UserIds and metadata from an earlier write | Every save returns them, so they survive | NOT_RUN |
 | P13 | Player finishes loading after `BindToClose` started | `shuttingDown` makes the load release its lock immediately; no unreleased session | NOT_RUN |
 | P11 | Request budget exhausted | Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires | NOT_RUN |
 

@@ -26,6 +26,14 @@ Assume every client is modified. Exploiters can fire any remote with any argumen
 
 A security review is read-only. Fixes are a separate, approved change, followed by a test where a client fires the remote with bad arguments and at a high rate.
 
+## Delivery gate
+
+Before delivering anything from this skill, run [the rules](references/RULES.md) and report one line per applicable Hard Gate rule, plus each Purpose-Gate rule used: the rule ID, PASS, FAIL or NOT_RUN, and the concrete evidence (file and line, test output, capture). Write NOT_RUN where proof needs an approved runtime test or a human. A FAIL means do not deliver: fix it and run the gate again. Another workflow's summary never replaces this report.
+
+## Audit mode
+
+When asked to review existing work, change nothing. Write numbered findings to `gamedev-audit/audit-NNN-YYYY-MM-DD.md` in the game project, with numbers rising across audits. Each finding has a rule ID, a location, a one-line reason and a priority from the rule's tier (Hard Gate HIGH, Purpose-Gate MEDIUM, Quality Lock LOW). Fix only the numbers the owner approves, then write a follow-up report.
+
 ## Reference guide
 
 | Task | Load |
@@ -33,5 +41,6 @@ A security review is read-only. Fixes are a separate, approved change, followed 
 | Remote validation, rate limits, server authority | [references/01-remotes-and-authority.md](references/01-remotes-and-authority.md) |
 | Developer products, game passes, economy integrity | [references/02-purchases-and-economy.md](references/02-purchases-and-economy.md) |
 | Text filtering, free models and plugins, policy-restricted features | [references/03-content-and-asset-safety.md](references/03-content-and-asset-safety.md) |
+| Tiered rules for the delivery gate and audits | [references/RULES.md](references/RULES.md) |
 | Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

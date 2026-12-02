@@ -60,6 +60,14 @@ Allowed transitions: `locked→available→active→complete→claimed`; `active
 
 The rule engineering must honour: **one grant per (player, quest ID, period ID)**. Use the persisted `claimed` record with that key as the dedupe check, written in the same key as the granted items so both change atomically (B4-06), with one server owning the player's data (B4-01). This mirrors the receipt pattern: check handled, award, record, save, then acknowledge (B4-03). Designers specify; `gamedev-data` implements.
 
+### Variety and structure (*heuristic*)
+
+- **Variety rules** across missions and quests: at most 2 in a row with the same objective type, at most 3 in the same space or biome, and no more than 3 units at flat tension. Novelty (a new mechanic, space, enemy or reveal) lifts interest; difficulty alone does not. Production pressure pushes toward repetition, so check these in review (IN-design-2-009).
+- **No waiting quest-giver.** Build location-based encounters that accept any order and any entry point, backed by the state table, so any NPC can start the plot. Keep roughly three open leads at once, deliver key information when camera and attention are controlled, and mark optional content explicitly, or testers treat it as mandatory (IN-design-4-006).
+- **Goal track plus enemy clock.** A chapter can run a goal track against an enemy clock that advances with time or failure, ending in branching resolutions (win, time-out, defeat) whose outcome is logged and changes later chapter setups (IN-design-6-051). Every resolution, including defeat, leads somewhere playable: the clock never strands the player.
+
+Check against the worked example's daily pool: a rotation of "deliver 5", "deliver 8", "deliver 3 to the cliff" is three delivery objectives in a row, which breaks the first rule; swap the middle one for "upgrade the van" or "find the lighthouse note".
+
 ## Workflow
 
 1. **Quest graph** — nodes are quests, edges are prerequisites. Output: graph (Mermaid or table).
@@ -131,6 +139,7 @@ graph LR
 | Group objective | Credit only participants who meet the server-defined contribution rule |
 | Retired quest in saved data | Unknown quest IDs are ignored and kept, not deleted, until a migration is approved |
 | Clock manipulation on client | Period always from server time |
+| Enemy clock runs out while the player is offline | The clock advances only with in-game time or failure the player saw; the time-out resolution plays on return |
 
 ## Anti-patterns
 
@@ -162,6 +171,8 @@ graph LR
 - Reward contract names the dedupe key (player, quest, period) and same-key persistence.
 - Failure matrix covers abandon, rejoin, disconnect after objective before grant, reset while active, duplicate claim.
 - Quests can be completed; retry, leave and rejoin are safe; rewards are idempotent (registry acceptance).
+- Quest sequences pass the variety rules (objective type, space, flat tension), checked in review.
+- Every enemy-clock resolution, including defeat and time-out, leads to a playable next state.
 
 ## Evidence required
 
@@ -178,3 +189,6 @@ graph LR
 - B3-02 — server-side badge award.
 - X-DA-09 — tracking load basis for the active cap heuristic.
 - X-DA-11 — reward pressure concerns for repeatables.
+- IN-design-2-009 (upstream B, MIT): variety rules.
+- IN-design-4-006 (upstream K, MIT): location-based, any-order encounters; three open leads.
+- IN-design-6-051 (upstream W, MIT): goal track and enemy clock.

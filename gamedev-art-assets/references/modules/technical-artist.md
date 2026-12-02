@@ -41,6 +41,12 @@ Values are *heuristic* starting points to be replaced after `gamedev-performance
 
 The asset is built once to the lowest supported tier's caps unless the project has an approved per-tier variant plan.
 
+**Budget by role and crowd size, not by how one model looks (*craft*, IN-mixed-1-060).** An enemy drawn by the dozen is budgeted for the whole crowd: 12 on screen at 3,000 triangles is 36,000 against the busiest-view line. Ask for the role and the expected crowd count before modelling, and build crowd units to that budget from the start. Reducing a finished hero-grade mesh later costs more and looks worse. The 20,000-triangle per-mesh rule (B5-AB-01) is a ceiling, not a target.
+
+### Draw calls and instancing
+
+Meshes with the same MeshContent share one draw call when their SurfaceAppearance is identical (or, without one, their texture content) (B6-AR-10, B5-AA-19). Copies that differ only in colour, size or rotation are reported upstream to still batch; measure it rather than assume it (IN-qa-uiux-sec-2-043). The Importer does not de-duplicate meshes, so re-importing or re-uploading the same mesh creates separate IDs that do not instance: upload each mesh once and duplicate it in Studio (B6-AR-11). Partial transparency is documented as overdraw (B5-AA-20). The upstream claim that making a group transparent multiplies its draw calls was not found in the docs (B6-AR-13). Measure a construct by cloning it many times with render stats open, and count UI draws in the same scene budget.
+
 ### Collision strategy
 
 | Situation | Choice | Reason |
@@ -77,6 +83,7 @@ Rejected: Default fidelity on any mesh players walk through or under without a m
 - `CollisionFidelity` items and behaviour: B3-09, B5-AB-29. A placed mesh cannot be swapped by scripts because collision is not recomputed at runtime (B5-AB-27), so collision is decided at import.
 - `RenderFidelity` Automatic distance bands: B5-AB-26. `ModelLevelOfDetail` and `ModelStreamingMode`: B5-AB-30, B5-AB-31. Client scripts must tolerate streaming (claim 10, batch 1).
 - Profiling: MicroProfiler (B3-19); memory on real hardware, not the emulator (B3-18).
+- *Pending verification, do not rely on these:* that collision fidelity, render fidelity and model level of detail cannot be written by game scripts and must be set at authoring time (IN-qa-uiux-sec-2-080, IN-design-5-015). The documented fact that mesh content is not script-swappable (B5-AB-27) already puts these decisions at import. Also pending: that SLIM shows only in a published place after cloud processing, suits static models under about 64 studs, and that StreamingMesh needs a large target radius (IN-art-1-056; base behaviour B5-AB-30). Never plan runtime toggles for these until verified.
 
 ### Asset manifest and validator
 
@@ -135,6 +142,8 @@ Known limits, handled by people, not the script: in development mode a `rejected
 - **Precise collision everywhere.** Cost without gameplay gain. Instead start with Box/Hull and escalate only for proven traversal needs.
 - **Budgets from memory of other games.** Not measured here. Instead start from the template and replace with measured values.
 - **Manifest kept by hand in a spreadsheet only.** Drifts silently. Instead validate it automatically on each change.
+- **Budgeting a crowd enemy like a hero.** The crowd multiplies it. Instead budget per role times crowd count (IN-mixed-1-060).
+- **Re-importing the same mesh for each placement.** Separate IDs, no instancing (B6-AR-11). Instead upload once and duplicate.
 - **Using StreamingMesh for textured landmarks.** The imposter has no textures (B5-AB-30). Instead test SLIM or keep the landmark inside the streaming radius.
 
 ## Handoffs
@@ -173,4 +182,6 @@ Known limits, handled by people, not the script: in development mode a `rejected
 - B5-AB-32: pending assets invisible. [Assets](https://create.roblox.com/docs/projects/assets)
 - B3-18, B3-19: hardware memory and MicroProfiler. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
 - B5-AB-08, B5-AB-09, B5-AB-13: normal-map space and texture file formats checked by the validator. [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications)
+- B5-AA-19, B5-AA-20: instancing and overdraw. B6-AR-10, B6-AR-11, B6-AR-13: instancing conditions, no mesh de-duplication, transparency-draw-call claim not found.
+- Upstream insights, paraphrased: IN-mixed-1-060 (upstream X, MIT); IN-qa-uiux-sec-2-043 (upstream L, MIT; practitioner talk claims). Pending verification: IN-art-1-056 (upstream L, MIT), IN-qa-uiux-sec-2-080 and IN-design-5-015 (upstream M, MIT).
 - X-AB-02: `bpy` names in the export check sketch (not fetched; unverified, check for your Blender version).

@@ -198,6 +198,42 @@
     "status": "NOT_RUN"
   },
   {
+    "id": "persistence-p14",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P14",
+    "fault": "Another server writes the key between read and write, so the engine re-runs the transform",
+    "expected": "Each run sets its result afresh from the new stored value; no grant or other side effect happens inside the transform",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p15",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P15",
+    "fault": "Key has UserIds and metadata from an earlier write",
+    "expected": "Every save returns them, so they survive",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
     "id": "persistence-p13",
     "competency": "gamedev-data",
     "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",

@@ -52,9 +52,11 @@ Every state needs a visual and a capture. "Not applicable" needs a reason.
 
 ## 5. Input map and focus order
 
-| Control | Touch | Keyboard / mouse | Gamepad | Hover state (mouse) | Pressed | Focused | Disabled |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| Control | Touch | Keyboard / mouse | Gamepad | Hover state (mouse) | Pressed | Focused | Disabled (with reason) | Locked / loading / badge (if used) |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
+Stack position: <base / overlay / modal>. Only the top screen takes input; the screen below restores its selection on close. Primary-action position matches the previous modal in the flow: <yes / no>.
 
 Gamepad focus order (selection members exist but behaviour must be verified in the Controller Emulator, B5-UX-16, B5-UX-17, B5-UX-37):
 

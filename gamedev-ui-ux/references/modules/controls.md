@@ -42,6 +42,28 @@ Rule: pick one binding system per project for gameplay actions; use `UserInputSe
 
 Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B cancels, left stick moves, right stick camera, triggers primary, shoulders/X/Y secondary.
 
+**Input ownership:**
+
+| Concern | Rule | Source |
+|---|---|---|
+| Menus versus gameplay | Switch whole contexts instead of guarding every handler with "is a menu open" checks. Gameplay context at a lower priority; the menu context above it sinks its keys and is enabled only while the menu is open, so menu keys never reach jump or attack. Priority and sinking live on the context (B5-UX-11). Contexts of equal priority have no documented order, so never share a key between them | IN-qa-uiux-sec-2-057 |
+| Pause and input locks | Keep a set of named lock requests (menu, cutscene, tutorial) and lock while any is held, instead of one boolean the first closer clears. On load or rejoin rebuild locks from persisted facts; never restore a stuck lock | IN-eng-1-125 |
+| Movement states | One owner per movement state. A dash or knockback takes control for its duration through one mechanism, then hands back; layering state changes from two systems makes them fight over the character | IN-design-1-057 |
+| Press edges | Derive an action's press from all its bindings together: holding a second bound key does not retrigger it | IN-peripheral-1-083 |
+
+**Rebinding spec (when in scope; no engine rebinding API is documented, B5-UX-12):**
+
+- Persist only the player's overrides on top of shipped defaults; offer reset per binding and reset all (IN-peripheral-2-041).
+- Capture: Escape (or ButtonB) cancels; mouse movement and other noisy inputs are ignored while capturing; the press that opened the prompt is ignored; each key of a composite (each WASD key) is rebound separately.
+- Re-enable input contexts on the captured key's release, not its press, or the same press fires the new binding (IN-qa-uiux-sec-2-061).
+- Detect conflicts and offer swap or cancel; refuse platform-reserved keys; keep one unbindable way back to pause (IN-eng-1-011). Avoid chords and function keys as defaults (laptops remap them); support WASD and arrows.
+- Binding audit before release: list every action missing a binding on a targeted device, and keys shared by two actions in one context (allow-list pairs never active together).
+
+**Virtual stick and aim on touch (craft heuristic):**
+
+- A custom stick uses a floating origin where the thumb lands and a radial dead zone on the vector length, rescaled from the dead-zone edge; per-axis dead zones carve a square hole and snap diagonals (IN-eng-1-014). A starting stick dead zone near 0.15 (IN-qa-uiux-sec-1-095), tuned in playtest.
+- Touch combat aim assist: a soft-lock cone of about 30-45 degrees with modest reach magnetism; a written auto-target priority (nearest in cone, then lowest health fraction, then last attacked; bosses tap-selectable); aimed skills drag to aim and drag back onto the button to cancel (IN-eng-1-058). Starting values only; tune with players.
+
 **Thumb zones (craft heuristic; Roblox gives no sizes, B5-UX-27):** in landscape, bottom-left belongs to movement, bottom-right to jump and the primary action; place up to three frequent actions in an arc around the jump button (B5-UX-22); rare actions go top corners; destructive actions never in the thumb arc.
 
 ## Workflow
@@ -55,6 +77,11 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 7. **Stuck-input test.** Run the scenarios below. Output: test log.
 8. **Rebinding (if in scope).** Output: settings screen spec with conflict handling and reset to defaults.
 
+### Buffered intents and contexts
+
+- Give every buffered intent (jump, attack, interact) an expiry window and clear it when the moment passes; an unconsumed one-shot request can fire later at a surprising moment. Use held state for sustained actions (IN-peripheral-2-029).
+- Switch whole input contexts (gameplay, menu) instead of guarding each handler with an is-menu-open check. Opening a menu disables the gameplay context and closing it restores it. Which API carries the context is the decision record's choice (IN-peripheral-2-040).
+
 ## Roblox implementation
 
 - `ContextActionService:BindAction(name, fn, createTouchButton, ...inputs)`: the third argument creates an on-screen touch button; `GetButton` yields and returns nothing on non-touch devices; `SetTitle`, `SetImage`, `SetPosition` customise it (B5-UX-06, B5-UX-08).
@@ -62,6 +89,11 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - Input Action System: give each `InputAction` a gamepad, keyboard/mouse and touch binding; touch binds through a `GuiButton` in the binding's `UIButton`; switch contexts with `Enabled`; a context sinks its keys at its priority (B5-UX-10, B5-UX-11).
 - `GamepadConnected` / `GamepadDisconnected` signal controller changes; haptics use `HapticEffect` (B5-UX-15).
 - `UserInputService.ModalEnabled` is deprecated (B5-UX-05): do not use it to hide touch controls.
+- The Input Action System draws no touch buttons of its own: build a `GuiButton` (heuristic size from `hit.min`, near and clear of jump, B5-UX-22) and point the touch binding's `UIButton` at it (B5-UX-11), showing it only while `PreferredInput` is Touch and re-checking on change (B5-UX-01, B5-UX-29; IN-design-4-057). A button that is also bound as an input-action touch binding was reported firing its own click one press late; handle the action, not the click (IN-qa-uiux-sec-2-058).
+- Gamepad selection: set an initial `GuiService.SelectedObject` only after the target has rendered and only while `PreferredInput` is Gamepad; re-check when it changes and never force a selection on a touch-first screen (B5-UX-01, B5-UX-16 qualified; IN-qa-uiux-sec-1-014). A menu that opens with nothing selected is a FAIL for gamepad players.
+- Honour the "already processed by the game" flag on input events so actions do not fire while the player types in chat or clicks UI (IN-qa-uiux-sec-1-095). The parameter is not in an F2 row: confirm it on the `UserInputService` reference. The reserved-key list is also unverified; test candidate keys in a published place.
+- Bind per-character input on the spawn event, not once at startup, or it can die after respawn (IN-peripheral-2-055); the Player character events are not in an F2 row, so confirm them before citing.
+- Haptics go through `HapticEffect` (B5-UX-15); `HapticService` is deprecated (B6-UX-16). Timing rules live in `gamedev-game-feel`.
 - Test with the Device Simulator and Controller Emulator (B5-UX-37).
 
 ## Worked example
@@ -86,6 +118,11 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - **Small phone:** too many buttons around jump. Cap at three; move the rest to a radial or menu.
 - **Keyboard conflicts:** custom keys colliding with platform shortcuts; test in a published place on desktop.
 - **Input buffering:** whether a press just before a window counts is a game-feel decision; hand to `gamedev-game-feel` with the action list.
+- **Menu closes while touch controls were hidden:** restore them on every close path, including death and disconnect (IN-qa-uiux-sec-2-058).
+- **Rotation or input switch:** ability buttons placed once at startup drift off the jump button; re-place them when the viewport size or `PreferredInput` changes (IN-qa-uiux-sec-2-058).
+- **Closing press leaks into gameplay:** clear held and armed state at focus change, disconnect and scene boundaries (IN-peripheral-1-083).
+- **Device switch removes the only hint:** input hints follow `PreferredInput`, but never remove the only explanation of an action mid-switch. The Controller Emulator proves mapping and navigation, not TV legibility; check readability separately at console distance (IN-qa-uiux-sec-1-016).
+- **Non-QWERTY keyboards:** whether keyboard bindings follow physical key position or the layout's letter is not covered by any F2 row (IN-eng-1-012). Test WASD on an AZERTY layout before shipping keyboard defaults; until then, offer arrows as well.
 
 ## Anti-patterns
 
@@ -95,6 +132,9 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - **Custom buttons over the thumbstick or jump.** Blocks movement. Instead arc around jump.
 - **Hold state in a boolean that only an end event clears.** Stuck sprint. Instead clear on menu, death, focus loss and device switch.
 - **Two binding systems for the same action.** Double fire. Instead one system per action.
+- **One "paused" boolean shared by several systems.** The first closer unpauses everything. Instead named lock requests.
+- **Is-menu-open checks in every handler.** One missed check and the menu key jumps. Instead context switching with sinking.
+- **Hard-coded key images in prompts.** Wrong after a rebind or device switch. Instead look up the current binding through the glyph table.
 
 ## Handoffs
 
@@ -113,6 +153,9 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - No held action stays active after menu open, death, focus loss, device switch or unbind.
 - No custom touch control overlaps the default thumbstick or jump on the smallest target phone.
 - Back closes every menu on gamepad.
+- Binding audit shows no action without a binding on a targeted device and no unintended shared key within a context.
+- Every gamepad-reachable menu opens with a valid selection when `PreferredInput` is Gamepad.
+- With rebinding in scope: conflicts offer swap or cancel, a reset exists, and pause stays reachable.
 
 ## Evidence required
 
@@ -131,3 +174,6 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - B5-UX-37: Device Simulator and Controller Emulator.
 - X-UX-01: remappable controls and large, spaced virtual controls (Basic).
 - X-UX-02: input guidance.
+- B6-UX-16: HapticService deprecated.
+- Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-2-057, IN-qa-uiux-sec-2-058, IN-qa-uiux-sec-2-061, IN-design-4-057 (upstream L, MIT); IN-eng-1-125 (upstream K, MIT); IN-design-1-057, IN-eng-1-011, IN-eng-1-012, IN-eng-1-014, IN-peripheral-1-083, IN-peripheral-2-041, IN-peripheral-2-055, IN-qa-uiux-sec-1-014, IN-qa-uiux-sec-1-016 (upstream A, Apache-2.0); IN-eng-1-058 (upstream B, MIT); IN-qa-uiux-sec-1-095 (upstream E, MIT).
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-peripheral-2-029, IN-peripheral-2-040.

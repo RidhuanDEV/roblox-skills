@@ -28,6 +28,14 @@ Server-authoritative Luau that survives real players: late joiners, respawns, di
 
 The built-in Studio MCP server offers tools such as `script_read`, `search_game_tree`, `inspect_instance`, `multi_edit`, `execute_luau` and `start_stop_play` ([Studio MCP](https://create.roblox.com/docs/studio/mcp)). Reading tools are safe in an approved place. `multi_edit`, `execute_luau` and playtests change state: use them only inside the approved sandbox scope, record what was run, and read the actual state again after any error instead of retrying blindly.
 
+## Delivery gate
+
+Before delivering anything from this skill, run [the rules](references/RULES.md) and report one line per applicable Hard Gate rule, plus each Purpose-Gate rule used: the rule ID, PASS, FAIL or NOT_RUN, and the concrete evidence (file and line, test output, capture). Write NOT_RUN where proof needs an approved runtime test or a human. A FAIL means do not deliver: fix it and run the gate again. Another workflow's summary never replaces this report.
+
+## Audit mode
+
+When asked to review existing work, change nothing. Write numbered findings to `gamedev-audit/audit-NNN-YYYY-MM-DD.md` in the game project, with numbers rising across audits. Each finding has a rule ID, a location, a one-line reason and a priority from the rule's tier (Hard Gate HIGH, Purpose-Gate MEDIUM, Quality Lock LOW). Fix only the numbers the owner approves, then write a follow-up report.
+
 ## Reference guide
 
 | Task | Load |
@@ -35,5 +43,6 @@ The built-in Studio MCP server offers tools such as `script_read`, `search_game_
 | Folder placement, client/server split, Luau typing, lifecycle and cleanup, streaming, Parallel Luau | [references/01-architecture-and-luau.md](references/01-architecture-and-luau.md) |
 | DataStore loading and saving, retries, request budgets, MemoryStore | [references/02-data-and-persistence.md](references/02-data-and-persistence.md) |
 | RemoteEvents and RemoteFunctions, unreliable remotes, teleports | [references/03-networking-and-runtime.md](references/03-networking-and-runtime.md) |
+| Tiered rules for the delivery gate and audits | [references/RULES.md](references/RULES.md) |
 | Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

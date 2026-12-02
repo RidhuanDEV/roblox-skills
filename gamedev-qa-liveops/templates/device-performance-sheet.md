@@ -11,6 +11,8 @@ Fill-in template for [`gamedev-performance`](../references/modules/performance.m
 | Players per server | |
 | Peak moment scripted | |
 | Runs per device per build | |
+| Keep/revert rule, written before the first capture | |
+| Noise floor used (for example 5%) | |
 | Baseline build (place version · commit) | |
 | Candidate build (place version · commit) | |
 | Approval held for captures in a published server (`playtest`, build, expiry) | |
@@ -32,10 +34,12 @@ Tier by measured capability, not brand. An emulated row may support layout claim
 | Client memory, steady state | | | project-set | |
 | Server heartbeat at max players | server | | project-set (cap 60 FPS is a platform fact) | |
 | Server memory at max players | server | < 50% of 6.25 GiB + 100 MiB × max players | official guidance | |
+| Client memory growth, soak minute 10 to 30 | | | project-set | |
+| Worst frame | | | project-set | |
 
 ## Results
 
-Method: **MicroProfiler capture** (frame time) or **Developer Console reading** (memory, network). Report median and worst run, not one average.
+Method: **MicroProfiler capture** (frame time) or **Developer Console reading** (memory, network). Report median and worst run, not one average. Label any Studio figure "Studio only"; it is never a device result. Record charging and thermal state during the run; a row without them cannot support a sustained-play claim, and an interrupted soak is rerun whole.
 
 | Device ID | Metric | Method | Baseline median / worst | Candidate median / worst | Budget | Status (PASS / FAIL / NOT_RUN / BLOCKED) | Evidence (dump or screenshot path) | Measured by, date |
 |---|---|---|---|---|---|---|---|---|

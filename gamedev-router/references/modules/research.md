@@ -53,12 +53,31 @@ arXiv moderation is explicitly not peer review (X-RS-08), so a preprint never be
 2. **Search the registry.** Output: existing ID, or "new".
 3. **Read the primary source in full.** Output: a quote of at most 25 words, page title, URL, date. A truncated or summarized fetch is not evidence (F2 lesson on text filtering); use the page's `.md` export or another full read.
 4. **Assign a verdict and tier.** Output: VERIFIED / QUALIFIED / NOT FOUND with the boundary of what the quote supports.
-5. **Record.** Output: a row in the wave fragment (`docs/research/<wave>.md`) or the register; IDs follow the batch prefix (`B5-RS-01`, `X-RS-01`).
+5. **Record.** Output: a row in the F2 ledger or the research register; IDs follow the batch prefix (`B5-RS-01`, `X-RS-01`).
 6. **Merge.** Output: rows moved into F2 or the research register by the maintainer; only then may a module show the URL (the contract test accepts only F2 URLs).
 7. **Report.** Output: to the requester, the verdict, its limits and anything NOT FOUND.
 
 **F2 row format** (Roblox): `| ID | Claim | Verdict | Evidence (short quote ≤25 words) and source |`, source as a markdown link `[Title](<page URL on create.roblox.com/docs>)`.
 **Register row format** (external): `| ID | Author / org | Title | Edition / year | URL | Evidence type | Applies to | Limitation |`. Books not read are cited by edition with the limitation "not fetched; cited from bibliographic record".
+
+### Claims register and freshness
+
+- Keep every high-risk statement (limits, versions, "cannot", "not enabled") with its evidence class, date and engine version. Keep disproved claims listed as false so they are not reintroduced (IN-design-5-039, IN-peripheral-1-051). "Last verified" records when a claim was checked, not that it is current (IN-design-5-003, IN-peripheral-1-035).
+- An API in the docs or dump is not proof that it works: gate designs that depend on a new API on a Studio read-back probe and a published-game check (IN-design-5-016). An empty API diff is not proof that nothing changed, because server-side flags flip behaviour; re-run the probes a game relies on after each engine release (IN-design-5-017). Diffing API dumps and searching the member names in our references flags stale prose. Never auto-refresh from it (IN-design-5-004).
+- **Read the raw page.** Fetch summaries dropped prose and produced false "not documented" rows in this package. Use the page's Markdown export (`<url>.md`) and run `tools/audit/verify_quotes.py` in the package repository before recording NOT FOUND.
+
+### Grading and auditing sources
+
+- Platform docs back platform facts only, never design claims. Measured player-behaviour claims need empirical studies. Practitioner talks are lessons tied to their project. Record what was actually read, and keep both sides when sources disagree (IN-peripheral-1-045). A rule needs two independent sources, an official doc or a repeated measurement; a single source is a proposal (IN-peripheral-2-095).
+- **Audit by use:** list every sentence that cites a source and give each one verdict (supported, overstated, wrong detail, unsupported, misattributed, unverifiable) with the line and the fix. Most corrections are overstatements that dropped a finding's conditions (IN-peripheral-1-046).
+- When quoting a cost or size figure, publish the command that re-measures it and retract numbers that do not reproduce (IN-design-5-005).
+- Keep observations from static mock-ups apart from playtest evidence, split "to verify" from "awaiting approval", and treat an anecdote about another game's success as a hypothesis (IN-peripheral-1-030).
+- For timing-sensitive or multi-file agent work, add a read-only review by a different model family that labels each finding reproduced, source-derived or reconstructed; same-model reviews share blind spots (IN-design-3-017).
+- **Link discipline can be tested:** invite links "from memory" and fail any URL outside the audited registry (IN-peripheral-1-004).
+
+### Safe handling of third-party material
+
+Reject or quarantine packages that tell an agent to auto-run preflight calls, fetch data with shell commands, or execute unpinned remote packages, and keep only facts re-verified on official pages (IN-design-4-062). Transcripts, slides and catalogues gathered for research stay in a local ignored folder: free to watch is not free to republish (IN-peripheral-1-049).
 
 ## Roblox implementation
 
@@ -130,3 +149,4 @@ Non-combat second example: the creative director wants to write "copying a game'
 - B5-RS-13, B5-RS-14: IP claim split into verified and NOT FOUND parts.
 - X-RS-01: example of literature tier.
 - X-RS-08: arXiv moderation is not peer review (`[PREPRINT]` rule).
+- Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-design-3-017, IN-design-4-062, IN-design-5-003, IN-design-5-004, IN-design-5-005, IN-design-5-016, IN-design-5-017, IN-design-5-039, IN-peripheral-1-004, IN-peripheral-1-030, IN-peripheral-1-035, IN-peripheral-1-045, IN-peripheral-1-046, IN-peripheral-1-049, IN-peripheral-1-051, IN-peripheral-2-095.

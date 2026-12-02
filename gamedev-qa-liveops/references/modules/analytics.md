@@ -44,6 +44,19 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 - Bounded values only: no player names, chat text, user IDs or free text in event names or custom fields. Roblox warns that event names have a tighter cardinality limit than custom fields (B5-QA-02); never put an item ID or level number into the name.
 - Log from the server at the authoritative moment (after the server accepts the action), never on the client's request. This also matches the platform rule that events are server-only (B5-QA-01).
 - Version the taxonomy in `analytics-taxonomy.md`; record event semantics changes with the build that introduced them.
+- Stage or mission start and end events carry the content ID, content version, attempt number and fail cause; the last two are the fields most often missing. Bump the content version on every retune so before and after funnels never mix (IN-design-2-011).
+- Purpose-made telemetry for design questions: log a failed intent with a coarse in-world position (a jump that reached no ledge) and deaths per section; clusters show false affordances. Positions are game-world coordinates, never a player's real location (IN-design-3-067). Every event carries the build ID.
+- Client-reported progress is attacker input: the client sends only a step number, the server accepts forward steps only and counts rejected ones. Economy events are logged only after the grant is saved, so analytics never shows currency a failed save rolled back (IN-qa-uiux-sec-2-019).
+- Purchase-flow outcomes separate player cancellation from failure; client prompt signals serve the funnel only, and revenue truth comes from server receipt grants (IN-qa-uiux-sec-1-027).
+- A "real player" filter is defined before launch: team, tester and pre-release accounts are tagged on the server and excluded, and activity counts play signals, not joins (IN-qa-uiux-sec-1-026). Bots and alt accounts are segmented out before reading any experiment (IN-qa-uiux-sec-2-029).
+- Discovery of a feature (for example the shop) is one server-logged custom event per player per server, with the entry source in a field validated against an allow-list; unique users over daily users is the discovery rate (IN-qa-uiux-sec-2-068, B5-QA-01).
+
+### Reading the numbers (*heuristic*)
+
+- Locate the leaking retention horizon before choosing a lever: compare D1, D7/D1 and D30/D7 with a named genre band and fix the earliest out-of-band horizon first. Split churn by last progression node: a spike at one node is a content or difficulty wall, not a return-mechanic problem (IN-design-2-017). Flag units whose quit rate is above about twice the chapter median and fix teaching before tuning numbers (IN-design-2-011).
+- Metric shifts often reflect who is playing. Play time and revenue follow power laws: report medians and use rank tests; show the sample size on every sliced chart; short tests over-represent engaged players; most A/B tests show no difference (IN-design-3-068).
+- A drop-off readout lists at least two competing causes and the data or observation that would separate them. Analytics never claims to explain why players quit (IN-peripheral-1-003).
+- Off-platform promotion is judged by downstream visits and plays per post, read at 24 hours and again at 7 days, one variable at a time; rates from under about 300 visits are noise (IN-design-6-043).
 
 ### Experiment validity checklist (from X-QA-02 and B5-QA-26/27; rows without a citation are *heuristic*)
 
@@ -56,6 +69,12 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 | Significance | Roblox's CI for percent change excludes 0% | Report "no detectable difference", not "no effect" |
 | Guardrails | Retention, crash rate, revenue per user not harmed | Treat a harmed guardrail as a failed experiment |
 | Fair treatment (*heuristic*) | No variant removes paid entitlements or changes odds of paid random items | Redesign |
+| Exposure at the feature (*heuristic*) | The per-player config is read where the player actually meets the feature, not at join, so enrolment counts only players who saw a variant (IN-qa-uiux-sec-2-020, B5-QA-26) | Re-plan; a join-time read dilutes the effect |
+| Duration from the effect size (*heuristic*) | Fixed before launch from the minimum detectable effect, within 14–60 days (B5-QA-26); no stopping on an early peek | Do not read early wins |
+| Interference (*heuristic*) | The treatment does not touch shared systems (trading, server-wide events, visible prices); Roblox assigns per player (B5-QA-26), so shared-economy changes contaminate both arms | Keep them out of experiments, or label the result interference-biased (IN-qa-uiux-sec-1-025) |
+| Guardrails outrank wins (*heuristic*) | A variant that improves the primary metric but harms a guardrail is rejected; upstream rejected +14% playtime for +40% disconnects. Monetization metrics are far noisier than playtime, so size accordingly (IN-qa-uiux-sec-2-029, talk claim) | Reject the variant |
+| Holdout for retention levers (*heuristic*) | A persistent 5–10% holdout for the horizon the lever targets, kept 4 or more weeks because novelty fades; read D7 levers only at D7 or later (IN-design-2-020) | Before/after on 100% rollout is unreadable |
+| Audience (*Purpose-Gate*) | Any experiment that a minor can enter states its purpose, never varies paid odds, price pressure or entitlements, and never targets by age, spend history or inferred vulnerability (X-QA-06) | Do not launch |
 
 ## Workflow
 
@@ -110,6 +129,9 @@ Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux
 | Release changes event meaning | New taxonomy version; annotate the dashboard date; do not compare across the change |
 | Partial rollout (some servers on old build) | Old servers keep running after publish (B5-QA-21); tag analysis windows by build, expect mixed data until servers turn over |
 | Small game | Below 1,000 DAU, prefer qualitative tests to experiments (B5-QA-27) |
+| Launch-day spike from team and testers | Excluded by the real-player filter defined before launch (IN-qa-uiux-sec-1-026) |
+| Dashboard jump with no game change | Check for a platform measurement change before reading it as real; upstream reports one for discovery impressions, unverified (IN-qa-uiux-sec-1-090) |
+| Forged progress from a client | Server accepts forward steps only and counts rejections (IN-qa-uiux-sec-2-019) |
 
 ## Anti-patterns
 
@@ -121,6 +143,9 @@ Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux
 | Peeking and shipping on day 2 | Inflated false positives (X-QA-02); Roblox advises full duration | Run the full duration |
 | Treating correlation in funnels as cause | Misleads design | Pair with observed playtests |
 | Logging user IDs or chat "for debugging" | Child privacy risk, no question answered | Remove; debug in test universe logs |
+| Mean play time or revenue per user | Power-law data makes means swing on a few players | Medians, rank tests, sample size shown (IN-design-3-068) |
+| Reading config at join for an experiment | Enrols players who never see the feature | Read where the feature is met (IN-qa-uiux-sec-2-020) |
+| Logging economy events before the save commits | Shows currency a rollback removed | Log after the durable write (IN-qa-uiux-sec-2-019) |
 
 ## Handoffs
 
@@ -141,6 +166,9 @@ Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux
 - Every reported retention figure names its cohort dates and marks immature cells unavailable.
 - Every experiment record shows SRM check, duration, significance per Roblox's definition, and guardrails.
 - Every ingestion row names the published test environment, the build and the approval it ran under; a row without them is NOT_RUN.
+- A real-player filter exists before launch and every readout states it was applied.
+- Every drop-off readout names at least two competing causes and the evidence that would separate them.
+- Every experiment record states where the config is read, the planned duration from the minimum detectable effect, the guardrails, and whether minors can enter.
 
 ## Evidence required
 
@@ -159,3 +187,4 @@ Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux
 - B5-QA-26, B5-QA-27, B5-QA-28: experiments mechanics, sample guidance, SRM, split.
 - X-QA-02: SRM, peeking, guardrail metrics, sample honesty.
 - X-QA-06: data minimisation and no profiling of children by default.
+- Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-design-2-011, IN-design-2-017, IN-design-2-020, IN-qa-uiux-sec-1-025, IN-qa-uiux-sec-1-026, IN-qa-uiux-sec-1-027 (upstream B, MIT); IN-design-3-067, IN-design-3-068, IN-peripheral-1-003 (upstream K, MIT); IN-design-6-043 (upstream W, MIT); IN-qa-uiux-sec-2-019, IN-qa-uiux-sec-2-020, IN-qa-uiux-sec-2-029, IN-qa-uiux-sec-2-068 (upstream L, MIT); IN-qa-uiux-sec-1-090 (upstream E, MIT, unverified platform change noted as a caution only).

@@ -52,16 +52,63 @@ Neither guideline set is a compliance certificate (X-UX-01, X-UX-02). Never writ
 | A17 | Platform text preferences respected where used | Project rule | `GuiService.PreferredTextSize` / `PreferredTransparency` exist (B5-UX-18, behaviour unverified) | `gamedev-ui` |
 | A18 | Gamepad focus visible and never trapped | Project rule | Navigate every menu by gamepad; focus ring ≥ 3:1 (B5-UX-16, B5-UX-17) | `gamedev-ui`, `gamedev-controls` |
 | A19 | Localized text fits | Project rule | Elongate run (B5-UX-38) | `gamedev-ui` |
+| A20 | Camera shake as an intensity level (0-100 %) plus separate reduce-flashing and reduce-camera-motion toggles; shake defaults to 0 when reduced motion is on | Project rule | Settings review; capture at 0 % and with reduced motion (IN-feel-1-012, IN-qa-uiux-sec-2-066) | `gamedev-camera`, `gamedev-game-feel` |
+| A21 | No essential action needs simultaneous inputs or rapid mashing; a sequential, hold or toggle alternative exists | Project rule | Action map review (IN-eng-1-013, IN-peripheral-1-085) | `gamedev-controls` |
+| A22 | Subtitles meet the spec below; gameplay sound captions on their own toggle | Project rule | Capture of the longest line on the smallest phone (IN-qa-uiux-sec-1-019, IN-qa-uiux-sec-2-013) | `gamedev-ui`, `gamedev-audio` |
+| A23 | Settings controls are stepped (two buttons or left/right under gamepad selection), not drag-only sliders | Project rule | Navigate settings with gamepad and with one finger (IN-qa-uiux-sec-2-066) | `gamedev-ui` |
+| A24 | Key accessibility settings reachable on first launch and from pause, and the switch for an assist is usable without that assist | Project rule | First-launch and pause flow review (IN-qa-uiux-sec-2-015) | `gamedev-interaction-designer` |
 
 Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guideline titles checked on X-UX-01 on 2026-12-01. Items marked "project rule" or "reference" are this package's defaults; check X-UX-01 and X-UX-02 for a matching guideline before citing a level.
+
+### Access options versus challenge options
+
+| Kind | Changes | Examples | Rule |
+|---|---|---|---|
+| Access option | How the player gets into the loop; the challenge stays | Remap, text size, subtitles, flash and shake toggles, hold-instead-of-mash | Never locked behind a difficulty, never shaming, never locks rewards |
+| Challenge option | The game itself | Slower enemies, longer timers, extra checkpoints, skips | Needs an explicit design decision with the owner; lives in the accessibility menu with a visible reminder while active, so a player who chose a hard mode is not confused by an assist left on (IN-design-3-073, IN-qa-uiux-sec-2-011) |
+
+Fix defaults before adding options: most players never open settings. Presets (vision, hearing, motor, cognitive) may set several options at once but leave every option individually editable (IN-qa-uiux-sec-1-021).
+
+### Colour vision (order of work)
+
+1. Accessible defaults: shape, icon or text with every colour; semantic colour roles in the token sheet; avoid red versus green as a default pair (IN-qa-uiux-sec-1-020, IN-qa-uiux-sec-2-016).
+2. Colour-blind modes as a remap of semantic tokens (ally, enemy, danger, rarity), checked on the worst gameplay frames: no two semantic states may merge.
+3. A full-screen filter only as a fallback for player-customised content too large to re-author; it changes all art and cannot split states sharing a hue. Tune it with colour-blind testers asked neutral questions.
+
+### Contrast check in code
+
+`Color3:GetContrastRatio` and `Color3:GetContrastingColor` exist (B6-UX-13, qualified: signatures only, the WCAG basis is reported upstream, not stated by Roblox). Use them in a token unit test and to pick label colour over player-chosen colours: keep the brand text colour when the ratio is at least 4.5 against its background, otherwise fall back to the contrasting colour. Compare against thresholds, never exact values, because results are floats (IN-eng-2-076, IN-design-5-024, IN-qa-uiux-sec-2-005). A contrast pass in code does not replace a capture over bright and dark scenes (A2).
+
+### Subtitle spec (heuristic defaults, A22)
+
+At most two lines of about 38 Latin characters on phone portrait, broken at sense boundaries; reading speed at most about 17 characters per second; each event on screen 1-7 s; background box near 60 % opacity and adjustable; speaker named in text (never colour alone) when off-screen; a consistent position clear of the HUD; important sounds as bracketed descriptions on a separate toggle; every line covered including the intro; a prompt to enable subtitles before the first spoken line (IN-qa-uiux-sec-1-019, IN-qa-uiux-sec-2-013).
+
+### Text on TV
+
+When console or TV is a target, use the Xbox guideline text floor as an external reference: upstream reports about 26 px at 1080p for TV against 18 px for PC, and scaling to 200 % without clipping (IN-qa-uiux-sec-1-003; check X-UX-02 before citing the numbers). Roblox publishes no floor (B5-UX-27).
+
+### Preference resolution
+
+Resolve each preference in this order: the in-game setting, then the platform preference (`GuiService.ReducedMotionEnabled`, B3-16), treating unknown as off. Re-read on change. Tests pin values in a way that stops the refresh (IN-peripheral-2-073). How the player's text-size preference interacts with `TextScaled` and size constraints is reported upstream but not verified (IN-qa-uiux-sec-2-064); A17 stays "behaviour unverified".
+
+### Code-review red flags that block later assists (IN-qa-uiux-sec-2-012)
+
+- Timing windows, damage and enemy speeds as scattered literals, so no global scale is possible.
+- Speed tied to frame rate.
+- Camera shake not multiplied by one global intensity.
+- Prompts as fixed images instead of looked up from the current binding.
+- Assist state stored where neither the UI nor the save can read it.
+- Slow motion implemented by freezing UI and input rather than as a simulation time scale (IN-peripheral-1-085).
+
+Flash safety depends on brightness, contrast and the area flashing, not frequency alone (IN-peripheral-1-085); the three-flash threshold (X-FE-10) is the floor, not the whole check.
 
 ## Workflow
 
 1. **Scope.** Agree target level and supported devices with the owner at R1. Output: scope statement.
 2. **Checklist.** Copy the table into the [accessibility checklist template](../../templates/accessibility-checklist.md), mark N/A with a reason. Output: project checklist.
 3. **Static review at R3.** Tokens, sound-cue list, action map, effect list. Output: checklist with static statuses.
-4. **Runtime review at R5.** Device Simulator captures, greyscale captures, reduced-motion run, gamepad navigation run. Output: evidence paths per item.
-5. **Human check at R6.** Include tasks touching A1, A4, A7, A8 in playtests (`gamedev-ux-researcher`); recruit players with relevant needs only with consent and the owner's process. Output: findings.
+4. **Runtime review at R5.** Device Simulator captures, greyscale captures, reduced-motion run, gamepad navigation run. Then four barrier passes: play muted end to end, in greyscale, one-handed, and with a doubled timing window; log the exact moment each barrier blocks progress (IN-qa-uiux-sec-1-023). Complete one full playthrough on each advertised input device (IN-peripheral-1-085). Cognitive check: after a simulated long absence, a returning player identifies the next step within about 10 seconds, tutorials replay after completion, and every voice feature has a non-voice path such as quick chat or a ping (IN-qa-uiux-sec-1-024). Output: evidence paths per item and a barrier log.
+5. **Human check at R6.** Include tasks touching A1, A4, A7, A8 in playtests (`gamedev-ux-researcher`); recruit players with relevant needs only with consent and the owner's process. Simulation finds visual and timing barriers, not fatigue or assistive-technology conflicts, so plan at least one session with disabled players per milestone where the owner's process allows it (IN-qa-uiux-sec-1-023). Record per session which options each player used and which barrier remained, not only whether a feature exists (IN-qa-uiux-sec-2-015). Output: findings.
 6. **Statement.** Write the supported and unsupported list for the game page or settings. Output: accessibility statement.
 7. **Regression at each update (R8).** Re-run failed or changed items. Output: updated checklist.
 
@@ -104,6 +151,9 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 - **Settings hidden behind a long menu path.** Players who need them cannot reach them. Instead show key settings on first launch or in pause.
 - **Relying only on the Roblox Reduce Motion flag.** Some players will not know it. Instead also offer an in-game toggle.
 - **AI review as accessibility evidence.** It is a static check only. Instead record human results separately.
+- **A full-screen colour filter as the colour-blind solution.** Recolours all art and cannot split states sharing a hue. Instead remap semantic tokens.
+- **Assists that lock rewards or carry shaming labels.** Players avoid what they need. Instead neutral names, full rewards.
+- **Drag-only sliders in settings.** Need a mouse or a precise finger. Instead stepped controls.
 
 ## Handoffs
 
@@ -143,3 +193,5 @@ Levels for A1, A3, A4 (subtitles), A6, A7, A9, A11, A12, A14 and A15 follow guid
 - X-UX-02: XAG as best practice, not compliance.
 - X-UX-03: contrast ratios as reference.
 - X-FE-10: WCAG three-flashes threshold, applied to games by analogy.
+- B6-UX-13: `Color3` contrast methods exist (qualified).
+- Upstream insights (paraphrased, adapt-with-attribution): IN-design-3-073, IN-qa-uiux-sec-2-011, IN-qa-uiux-sec-2-012, IN-qa-uiux-sec-2-013, IN-qa-uiux-sec-2-015, IN-qa-uiux-sec-2-016 (upstream K, MIT); IN-qa-uiux-sec-1-019, IN-qa-uiux-sec-1-020, IN-qa-uiux-sec-1-021, IN-qa-uiux-sec-1-023, IN-qa-uiux-sec-1-024, IN-peripheral-2-073 (upstream B, MIT); IN-feel-1-012, IN-eng-1-013, IN-peripheral-1-085, IN-qa-uiux-sec-1-003 (upstream A, Apache-2.0); IN-qa-uiux-sec-2-066, IN-qa-uiux-sec-2-064 (upstream L, MIT); IN-eng-2-076, IN-design-5-024 (upstream M, MIT); IN-qa-uiux-sec-2-005 (upstream E, MIT).

@@ -74,6 +74,26 @@ Record the chosen loop, the rejected options, and why.
 
 Every loop is a hypothesis: "Players in <audience> on <device> will <observable behaviour> because <mechanic>." State, before testing, what result would disprove it. Motivation claims are hypotheses, not facts (`gamedev-player-psychology`).
 
+### 5. Briefs, prototypes and kill criteria
+
+- **Edit what exists.** If a GDD already exists in another format, make the smallest edit in place, in the owner's style, without restructuring. When drafting a new one, propose concrete rules and starting numbers marked `[ASSUMPTION]` instead of an empty template, and ask at most one round of numbered questions with a recommended option first (IN-design-1-072).
+- **Prototype one question.** A prototype answers one question in a fixed timebox, with keep and kill signals written before it starts. Source keep signal: a fresh player uses the core verb on purpose within about 30 s, unprompted, and replays without being asked. Kill signals: the verb only feels good once explained, or art is being added to hide a flat verb. "Keep" means a rewrite, not a copy of prototype code (IN-design-1-077). Gate decisions on the prototype are the producer's ([`gamedev-producer`](../../../gamedev-router/references/modules/producer.md)).
+
+### 6. Decisions worth making
+
+- **Interesting choices** (Meier's test, relayed): a real trade-off, dependence on the situation, room for personal style, and information proportional to how long the choice persists. Failure modes: a dominant option (fix the price or situation mix first), an uninformed gamble (show the trade-off before commit), an irrelevant choice (tie it to theme or cut it). Three to five options felt comfortable in Civilization (IN-design-3-064).
+- **Systemic interactions** come from shared properties or tags (element changes material, element changes element), not pairwise if-checks; when two objects look alike but only one reacts, players conclude that experiments do not pay. Every effect that changes an outcome gets an audiovisual acknowledgement (IN-design-3-065).
+- **Ideation moves** (relayed from Koster): move a pattern to a new context, reuse a component in a new role, add a dimension, add a constraint, add a verb, change the topology, fuse genres, or start from an emotion. Generate variants, then prototype the riskiest (IN-design-3-060).
+- **Feedback loops.** A loop that feeds its own rate with a lag swings back and forth, so damp it (hysteresis, smoothing or a rate cap) before anyone plays it. Audit each loop as signal, delay and gain; a response faster than half the delay overshoots (IN-design-3-028).
+- **Team and set bonuses.** Start from a mechanic family (flat stat, shield, resource, crit, stacking ramp, enemy shred, placement, economy, death or comeback, extra hits, control, summon, capstone), borrow the tier shape not the numbers, and reject a new synergy that buffs the same stat as an existing one (IN-design-6-021). Exact-count bonuses (active only at exactly 1 or exactly 4 members) force an either/or commitment instead of incremental stacking; a unit bought with health instead of currency offers a risk-for-power price (IN-design-6-022). A few synergy-free units with above-average base stats, and units that benefit from active sets without counting toward them, relieve players stuck one piece short (IN-design-6-026).
+- **Cooperation between strangers.** The relayed Journey account removed hostile verbs, paired strangers in small numbers, kept cooperation optional and made abilities improve near the other player. In public servers, check whether the available verbs let players grief before adding co-op rewards (IN-design-3-056; an essay relaying a talk, primary source not verified).
+- **Appointments, not bribes.** Design the daily loop around two or three reasons that exist only today, staggered at different intervals (source example 4, 8 and 24 h), each completable in one session. A login calendar resets its cycle, never progress. Ending the first session on something unfinished (a running timer, a half-built item) gives a reason to return; it must never cost the player anything if they do not come back (IN-design-2-019; the source's claim that this is the cheapest D1 lever is not measured).
+
+### 7. Authority and chat in designs
+
+- **"Let the client handle it."** Separate client prediction with server reconciliation (legitimate, for feel) from client authority (exploitable). Name the concrete exploit in one or two sentences and offer prediction as the fix. For non-reward presentation the owner may accept a trusted client surface, recorded in the spec; for rewards, currency, progress and purchases it is never accepted (IN-design-5-065).
+- **Chat.** Do not design perks or mechanics around reading players' chat (VIP chat tags, chat-typed commands parsed from messages). When platform-integrated chat is enabled, custom chat must use Roblox's native systems and message content is not accessible in code (B7-12); use explicit commands or UI instead, routed to `gamedev-ui` (IN-design-5-012). Player text shown to others is filtered (B2-13, B2-14).
+
 ## Workflow
 
 1. **Pillars** — write 3 experience pillars, each a sentence the team can say "no" with. Output: pillars block in the one-page GDD.
@@ -115,6 +135,10 @@ Fill in [one-page-gdd.md](../../templates/one-page-gdd.md): fantasy, pillars, au
 | Acceptance | Testable statements |
 | Rejected alternatives | What and why |
 | Open decisions | Owner and date |
+
+### Spec completeness and handoff (step 7 extension)
+
+Every feature spec covers first-time, empty, loading, error, offline, expired or ended, ineligible and old-client states, plus ties, disconnects, leaving mid-activity, time zones, daylight saving and server-maintenance overlap; any currency-touching feature names a config kill switch (IN-design-3-019). For multiplayer features, specify join and leave, revival, shared information, reward ownership and behaviour as player count changes; hunt for options that look different but resolve identically, compulsory chores, and individually fair elements that combine into unavoidable outcomes (IN-design-6-057). When handing a rule to engineering, give the resolution order for events that can fire in the same tick, list spec items outside the current build as out of scope, and include the reproducible measurement command with its baseline output (IN-design-6-018). Write review findings as observation, effect on the player, then the evidence or approval still needed, keeping verified items (screenshot, reproduced input, log) apart from inferences; an image review is never reported as a playtest, and unbuilt behaviour stays marked unchecked (IN-design-6-029).
 
 ## Roblox implementation
 
@@ -167,6 +191,9 @@ Every value below is a *heuristic* starting frame from general practice, not a R
 | Copying a popular game's loop and look | IP risk; no reason it fits this audience | Name the aesthetic you want and design a mechanic for it |
 | Tuning numbers before the loop works | Hides structural problems | Fix the loop with placeholder values, then hand curves to `gamedev-balancing` |
 | Progression as the only motivation | Loop feels empty once rewards slow | Make the repeated action worth doing with no reward attached |
+| Prototype without keep and kill signals written first | Any result can be read as success | One question, a timebox, signals written before building |
+| Client authority accepted for rewards to fix latency | Exploitable grants | Client prediction with server reconciliation |
+| Mechanics that read chat text | Breaks when platform-integrated chat is enabled | Commands or UI |
 
 ## Handoffs
 
@@ -189,6 +216,8 @@ Every value below is a *heuristic* starting frame from general practice, not a R
 - A prototype of one loop cycle runs with placeholder assets (R2, G1).
 - Observed testers state the loop goal without help, per the owner's pass bar (registry acceptance).
 - Each feature spec lists authority and once-only effects.
+- Each prototype states one question, a timebox, keep signals and kill signals before work starts.
+- Each feature spec covers the listed edge states and names a kill switch if it touches currency.
 
 ## Evidence required
 
@@ -206,3 +235,12 @@ Every value below is a *heuristic* starting frame from general practice, not a R
 - B5-DA-09 — mobile-majority, easy-to-leave, social hangout, short tutorials.
 - B2-17 — content rating questionnaire and age eligibility.
 - B4-03, B1-3 — once-only grants keyed by `PurchaseId` (routed, not designed here).
+- B7-12: with platform-integrated chat enabled, custom chat uses native systems and message content is not accessible in code.
+- B2-13, B2-14: filtering displayed player text.
+- IN-design-1-072, IN-design-1-077 (upstream A, Apache-2.0): in-place GDD edits; prototype keep and kill signals.
+- IN-design-2-019 (upstream B, MIT): appointment loops.
+- IN-design-3-019, IN-design-3-028 (upstream B, MIT): spec state coverage and kill switch; feedback loop oscillation.
+- IN-design-3-056, IN-design-3-060, IN-design-3-064, IN-design-3-065 (upstream K, MIT): stranger co-op, ideation moves, interesting choices, systemic tags.
+- IN-design-5-012, IN-design-5-065 (upstream M, MIT): chat-dependent design; prediction versus authority.
+- IN-design-6-018, IN-design-6-021, IN-design-6-022, IN-design-6-026, IN-design-6-029 (upstream W, MIT): handoff order, synergy families, exact-count bonuses, flexible fillers, review findings.
+- IN-design-6-057 (upstream X, MIT): mechanic review and multiplayer spec fields.

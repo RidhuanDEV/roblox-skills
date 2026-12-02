@@ -54,6 +54,18 @@ IDs match the checklist in the `gamedev-accessibility` module.
 | A9 | No flicker or repetitive patterns; shake and flashes optional; never more than three flashes in any one-second period (X-FE-10, by analogy) | Basic | Effect list review; frame-stepped capture of every flash | | | `gamedev-game-feel`, `gamedev-vfx` |
 | A10 | Respects Roblox Reduce Motion and an in-game setting | Project rule | Toggle `GuiService.ReducedMotionEnabled` (B3-16) and the in-game toggle, mid-session too | | | `gamedev-camera`, `gamedev-game-feel` |
 | A11 | Camera / controller movement mismatch avoidable | Intermediate | Camera comfort table | | | `gamedev-camera` |
+| A20 | Shake as a 0-100 % level plus separate reduce-flashing and reduce-camera-motion toggles; shake 0 when reduced motion is on | Project rule | Capture at 0 % and with reduced motion | | | `gamedev-camera`, `gamedev-game-feel` |
+
+### Settings and options
+
+| ID | Check | Level | Method | Status | Evidence | Fix owner |
+|---|---|---|---|---|---|---|
+| A21 | No essential action needs simultaneous inputs or mashing; sequential, hold or toggle alternative exists | Project rule | Action map review | | | `gamedev-controls` |
+| A22 | Subtitle spec met (two lines, ~38 chars, ≤ ~17 chars/s, speaker named, box opacity adjustable, sound captions on own toggle) | Project rule | Longest line captured on smallest phone | | | `gamedev-ui`, `gamedev-audio` |
+| A23 | Settings controls are stepped, not drag-only | Project rule | Gamepad and one-finger run | | | `gamedev-ui` |
+| A24 | Key settings reachable on first launch and from pause; an assist's switch works without that assist | Project rule | Flow review | | | `gamedev-interaction-designer` |
+
+Barrier passes (log the moment each barrier blocks progress): muted <PASS/FAIL/NOT_RUN>, greyscale <…>, one-handed <…>, doubled timing window <…>. Challenge options (slower enemies, skips) are listed separately from access options and show a reminder while active.
 
 ### Cognitive and timing
 

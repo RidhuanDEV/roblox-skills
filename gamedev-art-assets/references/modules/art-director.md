@@ -102,6 +102,22 @@ Values are measured as grayscale lightness of a capture (0 black, 100 white). Th
 
 Distances are *heuristic*; set them from the game camera and the route's decision points.
 
+**Layer ranges (*craft*, IN-design-4-011).** The environment gets the narrowest value and colour range (no pure black or white, saturation only in small areas). Characters get a wider range and distinct silhouettes. Gameplay effects get the highest saturation and emission, and one colour is reserved for critical damage feedback. Cap the brightness of additive VFX so it never washes out a hazard read (coordinate with `gamedev-vfx`).
+
+**Style rules on one screen.** Next to the full bible, keep a one-screen rule list: proportion and silhouette language, value hierarchy per layer, detail density, animation rhythm, UI type and colour codes, and the sound loudness order. Put the strongest style moves where players look and interact (IN-design-4-010).
+
+### Coherence review rubric
+
+Review each new asset **in game beside three shipped ones at gameplay camera distance**, never as an enlarged preview (IN-design-4-010). Check the family for drift: head ratio or limb thickness changing between states; outline width or colour changing; highlights that imply different light directions; the palette gaining muddy near-duplicates; texture noise rising on later items; the ground-contact shadow footprint moving. Change one variable per edit pass (IN-art-1-004).
+
+When a family drifts, go back to the approved seed or style target and make a constrained edit from it. Never keep editing the latest drifted derivative, because it quietly becomes the new reference (IN-art-1-003).
+
+**Measured readability (numbers filter, a person decides).** Averages hide lost outlines: a light outfit against a light background can score well overall while its outline disappears. Measure perceptual lightness just inside and just outside each silhouette, report the median edge step and the share of weak edge, and judge the weakest unit, not the average (IN-mixed-1-044). Comparisons drift with the setup, not the art. Identical runs with a random animation start differed by about 1.5 lightness units upstream, and a lamp that reaches the baseline and the candidate differently measures the lamp. Fix the camera, seed and lights, repeat the capture three times and state the variation first; only then treat a difference as real. Without an approved pass mark, write "versus baseline", never "passes" (IN-mixed-1-045).
+
+### Bible upkeep
+
+Mark undecided bible entries as **open**. Fill one only with the owner's explicit pick and log the reason. Before each generation, re-read the bible and put its style anchor word for word at the front of the prompt, with its reference images. One approval never extends to the next paid or upload step (IN-art-1-090).
+
 ## Roblox implementation
 
 - `LightingStyle` is the art-intent switch: Soft is stylized, Realistic is naturalistic. `Lighting.Technology` is deprecated (B5-AA-01, B5-AA-03). Record the chosen style in the bible and let `gamedev-lighting` own the values. [Lighting](https://create.roblox.com/docs/reference/engine/classes/Lighting)
@@ -137,6 +153,8 @@ Delivery-town game ("Parcel Pals"), audience 9-15, mobile-first, Minimal content
 | Beauty shot as approval | Desktop hero angle hides gameplay reads | Approve from the game camera at decision distance on the smallest screen |
 | Every prop gets a saturated accent | Accents stop meaning "interactable" | One accent per read rank; decoration stays low-mid saturation |
 | Bible as a static PDF | Drifts from production | Versioned doc with change log and approver |
+| Iterating from the latest variant | Drift compounds silently | Edit from the approved seed or style target (IN-art-1-003) |
+| Calling a lightness difference a pass without a pass mark | The setup can produce the difference | Report the spread over three fixed runs "versus baseline" (IN-mixed-1-045) |
 
 ## Handoffs
 
@@ -177,3 +195,4 @@ Delivery-town game ("Parcel Pals"), audience 9-15, mobile-first, Minimal content
 - X-AA-03: shape language (Solarski; not read this wave).
 - X-AA-07: colour alone; prevalence of red-green difficulty.
 - X-AA-08: shape signals affordance; suppress decoration edges.
+- Upstream insights, paraphrased: IN-art-1-003, IN-art-1-004 (upstream A, Apache-2.0); IN-art-1-090, IN-mixed-1-044, IN-mixed-1-045 (upstream W, MIT); IN-design-4-010, IN-design-4-011 (upstream K, MIT).

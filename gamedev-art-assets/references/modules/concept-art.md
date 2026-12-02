@@ -58,6 +58,8 @@ Valve validated character designs by reading them as solid silhouettes during co
 | Generated images are ideation only by default; production assets are redrawn or modelled by a person. Shipping any AI-generated asset is a separate owner decision under the `gamedev-assets` source rule (manifest `license.type` `ai-generated` with `generator` and `owner_approved`) | Avoids shipping unreviewed artefacts and hidden borrowings |
 | Never feed another artist's work or game captures in as image prompts without permission | Same as copying |
 | Mark AI-assisted items on the board and in the decision record | Reviewers must know what they are judging |
+| Never take back or side views from an image generator. Derive them from a 3D model or draw them, and review them by eye (IN-art-1-009) | Image models cannot invent an object's other side: they repeat or mirror the front, and pixel checks still pass |
+| For a generated sprite or character set, approve one front-facing still first and derive every direction and clip from that single reference. Reuse a byte-identical appearance description per call, regenerate whole clips rather than patching frames, quantise all frames to one shared palette, and log request, seed and job ID with the asset (IN-design-4-009) | Chaining from earlier outputs accumulates drift |
 
 ## Workflow
 
@@ -152,3 +154,4 @@ Subject: the delivery-town "Parcel Depot" landmark (non-combat), seen from most 
 - X-AA-03: shape language and thumbnailing (Solarski; not read this wave).
 - X-AA-07: colour must not carry information alone.
 - X-AA-10: AI copyrightability is an open question (index only).
+- Upstream insights, paraphrased: IN-art-1-009 (upstream B, MIT); IN-design-4-009 (upstream K, MIT).

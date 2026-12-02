@@ -1,0 +1,135 @@
+[
+  {
+    "id": "qa-testing-harness-self-test",
+    "competency": "gamedev-testing",
+    "source": "gamedev-qa-liveops/references/modules/testing.md#acceptance-criteria",
+    "target": "The project's test runner and smoke script run in a Studio playtest of the candidate place file at the manifest's current_build, with a throwaway copy of the place for planted faults",
+    "procedure": [
+      "Confirm an execute-luau approval naming this target, scope and current_build; without it the case stays NOT_RUN",
+      "Run the suite unchanged and record the counted results, the completion marker line and the parsed verdict",
+      "Plant one fault per check in the throwaway copy (break one asserted value, add an error-prefixed log line, remove the completion marker, filter to a name that matches no test) and run each once",
+      "Record for each planted fault whether exactly the intended check turned red and the run verdict was FAIL; a run that exits 0 or reports PASS is a FAIL of this case",
+      "Force the wall-clock timeout with a wait that never completes and confirm the run fails instead of hanging",
+      "Attach the output files of every run and the self-test table as evidence; restore nothing into the real place"
+    ],
+    "hard_veto": false,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-testing-latency-ordering",
+    "competency": "gamedev-testing",
+    "source": "gamedev-qa-liveops/references/modules/testing.md#acceptance-criteria",
+    "target": "Candidate place file at current_build in a Studio multi-client test with two clients and the Network Simulator enabled",
+    "procedure": [
+      "Confirm a playtest approval naming this target and current_build; without it the case stays NOT_RUN",
+      "Record the Network Simulator's current settings before changing anything",
+      "Run the chosen server-confirmed interaction at 0 ms, then at a typical mobile profile and a poor-connection profile, changing inbound and outbound delay separately",
+      "Record each client's observed state and the server state per profile; never the expected values",
+      "Restore the recorded simulator settings and note the restore in the run record",
+      "Attach client and server output logs per profile as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-performance-soak-growth-slope",
+    "competency": "gamedev-performance",
+    "source": "gamedev-qa-liveops/references/modules/performance.md#acceptance-criteria",
+    "target": "A physical low-tier phone from the device sheet joined to a private test server running the candidate build, at the fastest progression speed the design allows",
+    "procedure": [
+      "Confirm a playtest approval naming the test target and current_build; without it the case stays NOT_RUN",
+      "Write the keep/revert rule and noise floor in the device sheet before the first capture",
+      "Run a 30-minute soak, sampling charging and thermal state throughout; an interrupted soak is rerun whole",
+      "Record client memory per category at minutes 10 and 30 and report the growth slope beside the peak",
+      "Report p95 and worst frame time as median and worst of three runs",
+      "Attach Developer Console readings and MicroProfiler dumps; any Studio or emulator figure is rejected as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-monetization-odds-panel-matches-roll",
+    "competency": "gamedev-monetization",
+    "source": "gamedev-qa-liveops/references/modules/monetization.md#acceptance-criteria",
+    "target": "Candidate build in a Studio playtest or test universe with a test data store, using simulated rolls only and no purchase prompts",
+    "procedure": [
+      "Confirm a playtest approval naming this target and current_build; without it the case stays NOT_RUN",
+      "Capture the odds panel for a normal player and a boosted player and confirm all outcomes are listed with odds summing to 100%",
+      "Run about 10,000 simulated server rolls from the same weight table and compare observed frequencies with configured odds within a stated statistical tolerance",
+      "Inject a restricted and an unknown policy result for a test player and confirm every path to a paid roll (button, remote, bundle) is blocked or replaced by the stated alternative",
+      "Record observed counts, the tolerance used, panel captures and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-monetization-refund-clawback",
+    "competency": "gamedev-monetization",
+    "source": "gamedev-qa-liveops/references/modules/monetization.md#acceptance-criteria",
+    "target": "Candidate build privately published to an owner-approved test universe with test data stores and a fixture refund payload for a developer product; no real purchase or real refund",
+    "procedure": [
+      "Confirm a private-publish approval naming the test universe and current_build; without it the case stays NOT_RUN",
+      "Seed a test player whose saved data records a developer product grant with a known receipt identifier",
+      "Feed the fixture refund through the game's clawback path (queued revocation or live-server notification) while the player is offline, then again while online",
+      "Record the player's balance and items before and after, including the case where the currency was already spent",
+      "Feed the same refund twice and confirm the second is a no-op",
+      "Attach save snapshots from the test store and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-liveops-event-shifted-clock",
+    "competency": "gamedev-liveops",
+    "source": "gamedev-qa-liveops/references/modules/liveops.md#acceptance-criteria",
+    "target": "Candidate build with an injectable clock in a Studio multi-client test, using the shipped event config and a test data store",
+    "procedure": [
+      "Confirm a playtest approval naming this target and current_build; without it the case stays NOT_RUN",
+      "Shift the clock to one minute before the UTC start and step through start, mid-event, end and the grace window",
+      "Confirm the event opens and closes exactly at its UTC boundaries on the server and that clients only display countdowns",
+      "End the event while one player is mid-flow and confirm results are delivered without a soft-lock",
+      "Claim a daily or event reward twice from two clients and confirm one grant",
+      "Attach server logs and per-client captures with the shifted times as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-liveops-kill-switch-oldest-server",
+    "competency": "gamedev-liveops",
+    "source": "gamedev-qa-liveops/references/modules/liveops.md#acceptance-criteria",
+    "target": "Test universe running the previous build on one server and the candidate on another, with the kill-switch config available to the owner",
+    "procedure": [
+      "Confirm a private-publish approval naming the test universe and current_build; without it the case stays NOT_RUN",
+      "Join each server with a test account and enter the feature behind the kill switch",
+      "Owner flips the kill switch; record the time and how long each server took to refuse entry on the server side",
+      "Attempt entry from a client that ignores the UI state (direct remote call) and confirm the server refuses",
+      "Attach server logs from both builds and the timing table as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-release-pipeline-must-not-contain",
+    "competency": "gamedev-release-governance",
+    "source": "gamedev-qa-liveops/references/modules/release-governance.md#acceptance-criteria",
+    "target": "The candidate build privately published to the staging test universe by the pipeline, plus the pipeline definition files",
+    "procedure": [
+      "Confirm a private-publish approval naming the staging universe and current_build; without it the case stays NOT_RUN",
+      "Read the pipeline files and confirm no step can publish to the live place, no installer is piped to a shell and keys come from the secret store for one step",
+      "Download or open the published test artifact and search it for every must-not-contain entry (debug commands, admin tools, test purchase stubs, fault hooks, dev overrides)",
+      "Read back the live staging version and confirm it equals the manifest's candidate version and full commit hash",
+      "Attach the search output, the read-back line and the pipeline review as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  }
+]
