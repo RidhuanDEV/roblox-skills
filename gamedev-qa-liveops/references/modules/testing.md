@@ -9,7 +9,7 @@ Owns the test strategy for a Roblox project: which risks get tested, at which le
 Does not own:
 
 - Writing the feature or its fix: `gamedev-luau`, `gamedev-data`, `gamedev-networking`, `gamedev-inventory`.
-- Exploit and receipt review: `gamedev-security` (it owns the R1–R13 receipt matrix; this module schedules and records its runs).
+- Exploit and receipt review: `gamedev-security` (it owns the R1–R14 receipt matrix; this module schedules and records its runs).
 - Frame time and memory measurement: `gamedev-performance`.
 - Usability, comprehension and feel: `gamedev-ux-researcher` and `gamedev-game-feel`. A scripted test never substitutes for a human observation.
 - Release decision: `gamedev-release-governance` consumes the evidence record; it does not re-run tests.
@@ -39,7 +39,7 @@ Score each risk: **Impact** 1–3 (3 = lost progress, lost Robux value, exploit,
 | 4–6 | Scripted scenario at the right level, one rerun after any fix | Blocks unless the owner waives in writing with the risk named |
 | 1–3 | Exploratory or checklist pass | Known issue, logged |
 
-Persistence, receipts, currency grants and text shown to other players start at Impact 3, whatever the feature. Any row that can lose data or grant twice (every [P1–P15](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix) and [R1–R13](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix) mapping) is a **hard-veto row whatever its score**, matching `hard_veto: true` in the artifact cases.
+Persistence, receipts, currency grants and text shown to other players start at Impact 3, whatever the feature. Any row that can lose data or grant twice (every [P1–P17](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix) and [R1–R14](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix) mapping) is a **hard-veto row whatever its score**, matching `hard_veto: true` in the artifact cases.
 
 ### Choosing the test level
 
@@ -98,7 +98,7 @@ Review in risk order, not file order: money and economy integrity, player trust 
 2. **Pin the build.** Record place version, commit SHA, Rojo project file hash if used, and asset versions ([build-manifest template](../../templates/build-manifest.md)). Use the same build string as `current_build` in the project manifest so approvals and gate evidence bind to it. Output: build header reused on every evidence record.
 3. **Prepare deterministic fixtures.** Seed every random source used in the test, fix the clock where the code accepts an injected clock, and create named test profiles (`fresh`, `mid-game`, `max-inventory`, `legacy-v1-shape`, `corrupt-shape`). Output: `fixtures/` list with the exact stored JSON for each profile.
 4. **Write scenarios.** One row per scenario: setup, steps, expected, evidence to capture (output log lines, before/after values, screenshot), and the release consequence. Output: `test-plan.md`.
-5. **Plan fault injection** for persistence and receipts. Map each row of [P1–P15](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix) and [R1–R13](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix) to an injection method: a test-only wrapper around the data store call that throws on the Nth call, a forced kick between grant and save, a second server joining during the lock, a stubbed product ID. Injection code ships only in the test place, behind a server-side check of the place ID. Output: `fault-plan.md`.
+5. **Plan fault injection** for persistence and receipts. Map each row of [P1–P17](../../../gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix) and [R1–R14](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix) to an injection method: a test-only wrapper around the data store call that throws on the Nth call, a forced kick between grant and save, a second server joining during the lock, a stubbed product ID. Injection code ships only in the test place, behind a server-side check of the place ID. Output: `fault-plan.md`.
 6. **Run, lowest level first.** Unit, then single-client, then multi-client, then test universe. Stop climbing when a lower level fails. Output: raw logs saved per run.
 7. **Record results** in the evidence record (template below). A row without a run stays NOT_RUN. A row that cannot run in the available environment is BLOCKED with the reason. Rows that exist as artifact cases (case format: `evals/README.md` in the package repository, [`evals/cases/`]) get a new `run` record appended (build, date, tester, evidence paths); an old run is never edited.
 8. **Fix and rerun.** Keep the failing record, add the fix build, rerun the same scenario with the same fixture. Output: paired FAIL → PASS rows with two build IDs.
@@ -244,7 +244,7 @@ Gate summary: 4 PASS, 0 open FAIL, 1 NOT_RUN (score 9), 1 BLOCKED (score 6). Con
 - Every score 7–9 risk and every hard-veto row (P/R mapping) has a scenario at the level the decision table requires.
 - Every evidence row has a status from the four allowed values and a build ID; every PASS has an evidence path.
 - No row is PASS that was not run; NOT_RUN and BLOCKED rows are listed in the gate summary with their score.
-- P1–P15 and R1–R13 are each mapped to a fault-injection method or marked BLOCKED with a reason.
+- P1–P17 and R1–R14 are each mapped to a fault-injection method or marked BLOCKED with a reason.
 - A fixed FAIL keeps its original record alongside the rerun.
 - Each runtime row that has an artifact case in `evals/cases/` keeps the case `status` in step with the evidence record, and every non-NOT_RUN case has a `run` record with evidence paths.
 - Every runtime row names the approval operation it ran under, and that approval names the same build.

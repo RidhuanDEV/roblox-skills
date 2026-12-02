@@ -94,6 +94,12 @@ Clear `lastSeq[player]` on `PlayerRemoving`. A rejoining player starts a new cli
 
 Full sketch with typed payload schemas, a per-player token bucket and violation counting: [remote_guard.luau](../../examples/remote_guard.luau) (reference sketch — not run).
 
+### Server authority and payload limits
+
+- Server authority is documented. Setting `AuthorityMode` to `Server` also turns on next-generation replication, the Input Action System, deferred signals, fixed simulation and streaming, so switching it on mid-project touches input, events and loading at once (B8-04; IN-eng-2-038). Clients predict, then roll back and resimulate; mispredictions caused by other players are normal (B8-05; IN-qa-uiux-sec-1-111).
+- Unreliable events over 1,000 bytes, or over the throttle, are dropped, so measure real payloads (B8-09; IN-peripheral-1-061).
+- From a game server, Open Cloud calls have their own limit of 2,500 per minute beside 500 other HTTP requests, and accept only `x-api-key`, held as a Secret, and `content-type`. A custom idempotency header is therefore not available (B8-08; IN-design-3-039, IN-peripheral-1-015).
+
 ## Worked example
 
 Non-combat: a farming game where players plant seeds on their own plot.
@@ -166,3 +172,4 @@ At 250 ms round trip: the client predicts a sprout at cell 17 immediately (seq 4
 - Wave 4 upstream insights (paraphrased): IN-eng-1-032, IN-design-1-080 (yield races, idempotency keys); IN-eng-1-036, IN-peripheral-2-002, IN-peripheral-1-090 (recipients); IN-eng-1-099, IN-feel-1-055, IN-eng-2-045 (bandwidth); IN-mixed-1-025, IN-mixed-1-027, IN-design-4-031, IN-mixed-1-029, IN-peripheral-1-013, IN-eng-1-115, IN-eng-1-116, IN-mixed-1-026, IN-design-5-075, IN-mixed-1-030, IN-peripheral-1-037, IN-eng-2-069 (teleports); IN-design-3-079, IN-design-3-078, IN-peripheral-1-005.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - X-EN-01: prediction and reconciliation. X-EN-02: entity interpolation. X-EN-03: lag compensation concept. X-EN-04: authoritative server rationale.
+- B8-04, B8-05, B8-08, B8-09: raw-page checks of 3 December 2026. IN-design-3-039, IN-eng-2-038, IN-peripheral-1-015, IN-peripheral-1-061, IN-qa-uiux-sec-1-111 (upstream leads).

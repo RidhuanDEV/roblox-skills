@@ -216,6 +216,24 @@
     "status": "NOT_RUN"
   },
   {
+    "id": "receipt-r14",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R14",
+    "fault": "Two deliveries of one `PurchaseId` run on one server at the same time",
+    "expected": "The second finds the record, waits for the save and does not grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
     "id": "receipt-r10",
     "competency": "gamedev-security",
     "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",

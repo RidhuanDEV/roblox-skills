@@ -81,15 +81,15 @@ Every paid or rewarded flow returns distinct results: purchased, cancelled, fail
 1. **Catalogue.** Product sheet: ID placeholder, type, price, grant, duration, stacking, policy gate, owner approval state. Output: `products.md`.
 2. **Type check** against the decision table. Output: type column with reason; rejected alternatives noted.
 3. **Guardrail review** of each product and its prompt points (where and when the prompt appears). Output: guardrail checklist with PASS/FAIL per product.
-4. **Security link.** Send the product sheet to `gamedev-security`; confirm each developer product maps to the R1–R13 [failure matrix](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix). Output: security review reference.
-5. **No-spend path.** Agree with the owner how purchase flows are exercised without real spend (for example an approved test universe and accounts the owner controls), and what counts as evidence. Record the `spend` approval for the exact build; the matching artifact cases are `receipt-r1`…`receipt-r13` in `evals/cases/receipts.json` in the package repository. Output: `purchase-test-path.md` with owner approval line.
+4. **Security link.** Send the product sheet to `gamedev-security`; confirm each developer product maps to the R1–R14 [failure matrix](../../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix). Output: security review reference.
+5. **No-spend path.** Agree with the owner how purchase flows are exercised without real spend (for example an approved test universe and accounts the owner controls), and what counts as evidence. Record the `spend` approval for the exact build; the matching artifact cases are `receipt-r1`…`receipt-r14` in `evals/cases/receipts.json` in the package repository. Output: `purchase-test-path.md` with owner approval line.
 6. **Flow review** in the player's real path: before purchase, cancel, failure, delayed grant, rejoin after purchase, free trial expiry for passes. Output: flow test rows in the `gamedev-testing` record.
 7. **Release checklist** (below) to `gamedev-release-governance`. Output: signed checklist.
 
 ### Monetization release checklist
 
 - [ ] Every product approved by the owner with exact price and grant.
-- [ ] Receipt handler reviewed by `gamedev-security`; R1–R13 status recorded (NOT_RUN rows listed).
+- [ ] Receipt handler reviewed by `gamedev-security`; R1–R14 status recorded (NOT_RUN rows listed).
 - [ ] Pass ownership rechecked after purchase and at use; trial not cached for the session (B5-QA-17).
 - [ ] Paid random items and tradeable paid items gated per player (B3-24).
 - [ ] Prices read from product info; none hardcoded.
@@ -110,6 +110,12 @@ Every paid or rewarded flow returns distinct results: purchased, cancelled, fail
 - Policy: `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed` per player ([Paid random items policy](https://create.roblox.com/docs/production/monetization/paid-random-items), B3-24). The class page does not state a server-only call (B5-QA-19); make the gating decision on the server for anything that grants.
 - Economy events with transaction type IAP or ContextualPurchase let `gamedev-analytics` separate paid from earned currency (B5-QA-04).
 
+### Plus, transfers and rewarded ads
+
+- Check Roblox Plus with `Player.HasRobloxSubscription`, confirmed on the server. Premium still exists beside it, so do not drop Premium handling on the assumption that it was replaced (B8-14; IN-qa-uiux-sec-2-078).
+- Robux transfers are prompted from a server script, 10 to 500 Robux each; validate sender and amount on the server (B8-12; IN-qa-uiux-sec-2-076).
+- Rewarded ads give a developer product and never Robux, through the same idempotent receipt path (B8-13; IN-qa-uiux-sec-2-021).
+
 ## Worked example
 
 **Tycoon "Juice Factory".** Owner G0 limits: no loot boxes, no PvP advantage, price ceiling 499 Robux.
@@ -117,7 +123,7 @@ Every paid or rewarded flow returns distinct results: purchased, cancelled, fail
 | Product | Proposed type | Review | Decision |
 |---|---|---|---|
 | VIP Lounge (permanent area, +10% cash) | Pass, 199 R$ | Permanent → pass is correct | Approve |
-| 50,000 Cash pack | Developer product, 99 R$ | Consumable → product; maps to R1–R13 | Approve pending security review |
+| 50,000 Cash pack | Developer product, 99 R$ | Consumable → product; maps to R1–R14 | Approve pending security review |
 | "Mystery Crate" (random machine skin) | Developer product | Paid random item; owner forbade loot boxes | Reject. Offer direct skin purchase instead |
 | "Don't lose your factory!" prompt on rebirth | Developer product at rebirth confirm | Pay-to-continue pattern; rebirth loss is designed | Reject the prompt placement |
 | Juice Club (daily 5,000 cash, gold name tag) | Subscription | Benefits must last the term; owner must commit to keep daily cash for its life | Approve only with owner commitment recorded |
@@ -160,7 +166,7 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
 
 | To | Contract passed |
 |---|---|
-| `gamedev-security` | Product sheet, grant functions, R1–R13 mapping request |
+| `gamedev-security` | Product sheet, grant functions, R1–R14 mapping request |
 | `gamedev-data` | Entitlement fields to persist, migration of owned items |
 | `gamedev-economy` | Prices, currency amounts, sink impact |
 | `gamedev-ui`, `gamedev-interaction-designer` | Prompt points, disclosure text, cancel and failure states |
@@ -183,7 +189,7 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
 ## Evidence required
 
 - **Static:** product sheet, guardrail checklist, policy gating review, security review reference.
-- **Runtime:** purchase, cancel, failure, rejoin and trial-expiry flows on the no-spend path; R1–R13 results. NOT_RUN until executed.
+- **Runtime:** purchase, cancel, failure, rejoin and trial-expiry flows on the no-spend path; R1–R14 results. NOT_RUN until executed.
 - **Human:** owner approval of products, prices and test path; player comprehension of the offer (`gamedev-ux-researcher`). NOT_RUN until done.
 
 ## Sources
@@ -207,3 +213,4 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
   - Offers and ethics: IN-qa-uiux-sec-1-059, IN-qa-uiux-sec-1-060, IN-qa-uiux-sec-1-061, IN-qa-uiux-sec-1-063, IN-qa-uiux-sec-1-064, IN-design-2-056, IN-design-1-081 (upstream B); IN-qa-uiux-sec-2-024 (upstream L).
   - Refunds: IN-design-3-040, IN-qa-uiux-sec-1-098 (upstream E); IN-design-5-072 (upstream N).
   - Purchase contract and ownership: IN-peripheral-1-091 (upstream A); IN-peripheral-1-055, IN-design-5-021, IN-design-5-061, IN-design-5-041 (upstream M); IN-design-5-078, IN-design-5-082, IN-qa-uiux-sec-2-097 (upstream N); IN-peripheral-1-056 (upstream M).
+- B8-12, B8-13, B8-14: raw-page checks of 3 December 2026. IN-qa-uiux-sec-2-021, IN-qa-uiux-sec-2-076, IN-qa-uiux-sec-2-078 (upstream leads).

@@ -27,6 +27,7 @@ local PlayerData = require(script.Parent.PlayerData)
 
 local MAX_RECORDED_RECEIPTS = 5000 -- capacity alarm, not a pruning threshold
 
+-- Grants only change `data`. They must not yield or error: a yield lets a second delivery in before the record exists.
 local PRODUCTS: { [number]: (data: PlayerData.Data) -> () } = {
 	[0000000] = function(data) -- replace with the real product ID
 		data.coins += 100
@@ -104,6 +105,7 @@ Status is per row and stays **NOT_RUN** until test purchases in an approved test
 | R11 | Receipt delivered on join while the session is still loading | The handler waits for the load, then grants once; it does not refuse until the next join | NOT_RUN |
 | R12 | Load fails or the player leaves while the handler is waiting | `NotProcessedYet`; nothing granted; redelivered on a later join | NOT_RUN |
 | R13 | `PurchaseGranted` was returned but Roblox failed to record it | Redelivery finds the record and returns `PurchaseGranted` with no second grant | NOT_RUN |
+| R14 | Two deliveries of one `PurchaseId` run on one server at the same time | The second finds the record, waits for the save and does not grant | NOT_RUN |
 | R10 | Receipt ledger at capacity | `NotProcessedYet` plus an escalation; no grant and no ID dropped | NOT_RUN |
 
 ## Game passes

@@ -234,6 +234,42 @@
     "status": "NOT_RUN"
   },
   {
+    "id": "persistence-p16",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P16",
+    "fault": "Server closes while `PlayerRemoving` is already releasing some sessions",
+    "expected": "`BindToClose` waits for those saves too, up to the deadline",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p17",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P17",
+    "fault": "Player leaves between the load's last check and the session being registered",
+    "expected": "The next autosave pass releases the session instead of renewing its lock",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
     "id": "persistence-p13",
     "competency": "gamedev-data",
     "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",

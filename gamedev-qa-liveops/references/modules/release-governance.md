@@ -123,6 +123,10 @@ Each change states its risk tier (networking, data stores, monetization, telepor
 - Pending assets are unavailable to players until approved (B3-06).
 - Open Cloud keys for any scripted step: minimum permissions and game restriction (B3-23).
 
+### Audience requirements to budget for
+
+Publishing to **all ages** needs an ID-verified or parent-linked account, 2FA, the questionnaire, an evaluation, and one of two costs: a refundable 1,000 Robux fee per experience, or Roblox Plus for two consecutive months (B8-06; IN-design-5-042). The fee is a spend that needs its own owner approval. Check these before R7, not on release day. Also confirm that every text surface meets the 60-second rule, because a temporary text limit can land on launch (B8-01, B8-02).
+
 ## Worked example
 
 **Tycoon "Juice Factory" first public release.** Candidate place v215, commit `d40b7e1`; private test publish already on v215.
@@ -221,3 +225,4 @@ Decision package: **No-go for public.** Private remains on v215. Next: run T-03 
 - Project files (not claims): artifact case format (package repository), [manifest v2 approvals and evidence digests](../../../gamedev-router/references/project-context.md), [go/no-go record template](../../templates/go-no-go-record.md).
 - Row 11: cross-experience sales disabled.
 - Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-eng-1-119 (upstream E, MIT, cited as a rejected practice); IN-mixed-1-039 (upstream T, MIT); IN-peripheral-2-039, IN-peripheral-2-033, IN-peripheral-2-035, IN-peripheral-2-032, IN-peripheral-1-092 (upstream A, Apache-2.0); IN-peripheral-2-066, IN-peripheral-2-068, IN-peripheral-2-069, IN-qa-uiux-sec-1-037, IN-qa-uiux-sec-1-040, IN-qa-uiux-sec-1-041, IN-peripheral-1-036 (upstream B, MIT); IN-peripheral-2-089 (upstream W, MIT); IN-eng-2-047, IN-eng-2-048, IN-eng-2-050, IN-eng-2-053, IN-design-4-034 (upstream L, MIT); IN-peripheral-1-018, IN-peripheral-1-068, IN-design-5-067, IN-design-5-068, IN-design-5-069 (upstream N, MIT); IN-peripheral-1-062, IN-qa-uiux-sec-2-071, IN-design-5-053 (upstream M, MIT); IN-peripheral-1-026, IN-mixed-1-070, IN-design-6-044 (upstream T, W, MIT).
+- B8-01, B8-02, B8-06: raw-page checks of 3 December 2026. IN-design-5-042 (upstream leads).

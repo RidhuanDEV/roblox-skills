@@ -70,7 +70,7 @@ MemoryStore values over 32 KB are rejected and the default expiration is 45 days
 3. **Write migrations.** Output: version history table (version → change → migration function name).
 4. **Adopt the reference design** from [02](../02-data-and-persistence.md) or an audited library implementing the same model. Output: ADR naming which, with deviations.
 5. **Budget check.** Output: saves per minute per server at max players vs the documented budget.
-6. **Run the failure matrix** in a test universe. Output: P1–P15 rows with PASS/FAIL, build and date.
+6. **Run the failure matrix** in a test universe. Output: P1–P17 rows with PASS/FAIL, build and date.
 
 ## Roblox implementation
 
@@ -90,7 +90,7 @@ A player last seen at version 1 loads: migrations 1→2→3 run in order; the re
 
 ## Edge cases and failure handling
 
-All load, save, lock, shutdown, fast-hop and crash cases are the failure matrix P1–P15 in [02](../02-data-and-persistence.md#failure-matrix); purchase cases are in the security matrix. Additional decision-level cases:
+All load, save, lock, shutdown, fast-hop and crash cases are the failure matrix P1–P17 in [02](../02-data-and-persistence.md#failure-matrix); purchase cases are in the security matrix. Additional decision-level cases:
 
 | Case | Handling |
 |---|---|
@@ -127,7 +127,7 @@ All load, save, lock, shutdown, fast-hop and crash cases are the failure matrix 
 - A schema table and key table exist with size estimates.
 - Every record has `version`; a newer version is refused without a write.
 - No `SetAsync` on player records; the session-lock design is used or an audited equivalent is named in an ADR.
-- Failure matrix rows P1–P15 have a recorded status.
+- Failure matrix rows P1–P17 have a recorded status.
 
 ## Evidence required
 

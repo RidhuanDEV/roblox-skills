@@ -290,7 +290,12 @@ task.spawn(function()
 	while not shuttingDown do
 		task.wait(AUTOSAVE_SECONDS)
 		for _, session in sessions do
-			if session.state == "active" then
+			if session.state ~= "active" then
+				continue
+			elseif session.player.Parent == nil then
+				-- Left just as the load finished, so PlayerRemoving saw no session. Renewing here would lock them out.
+				task.spawn(onPlayerRemoving, session.player)
+			else
 				task.spawn(save, session, false) -- also renews the lock
 			end
 		end
@@ -299,20 +304,22 @@ end)
 
 game:BindToClose(function()
 	shuttingDown = true
-	local pending = 0
+	local active: { Session } = {}
 	for _, session in sessions do
 		if session.state == "active" then
-			pending += 1
-			session.state = "releasing"
-			task.spawn(function()
-				save(session, true)
-				forget(session)
-				pending -= 1
-			end)
+			table.insert(active, session)
 		end
 	end
+	for _, session in active do
+		session.state = "releasing"
+		task.spawn(function()
+			save(session, true)
+			forget(session)
+		end)
+	end
+	-- Wait for every session, including those PlayerRemoving is already releasing, and for loads that must release.
 	local deadline = os.clock() + SHUTDOWN_BUDGET_SECONDS
-	while pending > 0 and os.clock() < deadline do
+	while (next(sessions) ~= nil or next(loading) ~= nil) and os.clock() < deadline do
 		task.wait()
 	end
 end)
@@ -386,6 +393,8 @@ Expected outcomes for the reference design. Status is per row: **NOT_RUN** until
 | P12 | Same-server rejoin while the old release is still retrying | The new session is never kicked or removed by the old one (identity checks on the `Player` and the session) | NOT_RUN |
 | P14 | Another server writes the key between read and write, so the engine re-runs the transform | Each run sets its result afresh from the new stored value; no grant or other side effect happens inside the transform | NOT_RUN |
 | P15 | Key has UserIds and metadata from an earlier write | Every save returns them, so they survive | NOT_RUN |
+| P16 | Server closes while `PlayerRemoving` is already releasing some sessions | `BindToClose` waits for those saves too, up to the deadline | NOT_RUN |
+| P17 | Player leaves between the load's last check and the session being registered | The next autosave pass releases the session instead of renewing its lock | NOT_RUN |
 | P13 | Player finishes loading after `BindToClose` started | `shuttingDown` makes the load release its lock immediately; no unreleased session | NOT_RUN |
 | P11 | Request budget exhausted | Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires | NOT_RUN |
 

@@ -13,7 +13,7 @@ Does not own: damage numbers, timings and enemy design (`gamedev-balancing`, `ga
 - Move list per weapon or ability: startup, active and recovery durations, cooldown, range, hit shape, damage, whether it can be interrupted. Numbers come from `gamedev-balancing`; if missing, use placeholders labelled as such.
 - Targets: players, NPCs, or both (PvP raises the fairness bar for lag compensation).
 - Target latency range for testing (from `gamedev-networking`).
-- Whether the project uses the Roblox server authority engine feature for movement (named in B5-EN-37, behaviour not verified in B5-EN-38). Ask; it changes how far character positions can be trusted.
+- Whether the project uses the Roblox server authority engine feature for movement (named in B5-EN-37, setup and prediction model in B8-04 and B8-05). Ask; it changes how far character positions can be trusted.
 
 ## Decision framework
 
@@ -202,7 +202,7 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 ## Sources
 
 - B1-9: validate client data. B2-9: payload rules. B2-10: server-side rate limits. B3-10: animation markers as presentation timing. B3-17: multi-client testing.
-- B5-EN-12: `Died`, `TakeDamage` and ForceField. B5-EN-13, B5-EN-15: automatic ownership assignment; client-owned physics unverifiable. B5-RS-02: exploiters can take network ownership of their character. B5-EN-18: streaming. B5-EN-22: `GetNetworkPing`. B5-EN-29: `GetServerTimeNow` not secure. B5-EN-37, B5-EN-38: server authority feature (named, unverified). B5-EN-43: `Raycast`, `GetPartBoundsInRadius`.
+- B5-EN-12: `Died`, `TakeDamage` and ForceField. B5-EN-13, B5-EN-15: automatic ownership assignment; client-owned physics unverifiable. B5-RS-02: exploiters can take network ownership of their character. B5-EN-18: streaming. B5-EN-22: `GetNetworkPing`. B5-EN-29: `GetServerTimeNow` not secure. B5-EN-37, B8-04: server authority feature (named, unverified). B5-EN-43: `Raycast`, `GetPartBoundsInRadius`.
 - B6-EN-34: collision-group methods and the 32-group cap.
 - Wave 4 upstream insights (paraphrased): IN-eng-1-034, IN-eng-1-109, IN-eng-1-015, IN-peripheral-2-045, IN-feel-1-015, IN-feel-1-065, IN-design-1-034 (ranged); IN-design-1-032, IN-eng-1-126, IN-peripheral-2-100, IN-design-1-031, IN-peripheral-2-094 (ability commit and order); IN-eng-1-040, IN-design-4-048, IN-peripheral-2-044, IN-eng-2-020 (queries); IN-eng-1-088, IN-peripheral-1-019, IN-eng-1-056, IN-peripheral-2-058.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.

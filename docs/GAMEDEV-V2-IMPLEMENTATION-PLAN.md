@@ -322,3 +322,11 @@ The simulator falsified one Wave 1 correction: the high persona buys T5 on day 1
 | P0 receipt and save fix | IMPLEMENTED, self-reviewed | B7-01 to B7-08; matrices P1–P15 and R1–R13; 28 cases | All 28 NOT_RUN. No independent review of this change (the owner asked for no more subagents). Blocked for real purchases. |
 | WP11 tool bridge | IMPLEMENTED | Reference linked from the router | Live checks, native Script Sync, Rojo live sync |
 | WP12, WP13 | Partly done | 111 cases (61 hard vetoes); full SHAs; notices | Held-out router set, benchmark runs, pilots, version and tag |
+
+### 13.1 Second self-review of the P0 design (2026-12-03)
+
+A second read found two P0 defects and one weakness that the Wave 0 adversarial review and the first self-review missed: shutdown ignored sessions already releasing (P16), an unreleased session could renew its lock for as long as its server lived (P17), and grants could yield (R14). All are fixed on paper. The matrices are now P1–P17 and R1–R14, so there are 31 cases, all NOT_RUN. Each reading so far has found something, so treat the design as unproven until the cases run.
+
+### 13.2 First tranche of pending claims (2026-12-03)
+
+F2 batch 8 settles 18 pending insights on time-bound rules: text-surface limits, platform-integrated chat (May 2027), publishing to all ages, access control, server authority, device trust, policy flags, HTTP budgets, transfers, Plus and rewarded ads. 238 remain pending.
