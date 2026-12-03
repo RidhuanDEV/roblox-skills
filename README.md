@@ -48,7 +48,7 @@ R4–R6 iterate. Design monetization from R1, and turn it on only through the R7
 
 **What the package does not do on its own:**
 - It does not run code or playtests in Studio, install tools, publish, upload assets, spend Robux or touch live player data. Each of those needs your approval naming the exact target. Studio runs ask one question covering target, operations, risk, cost, time limit, cleanup and rollback, and stop without an answer.
-- Its save and purchase designs are not cleared for real purchases: their 31 runtime cases have not run on Roblox.
+- Its save and purchase designs are not cleared for real purchases: each game must run their 31 runtime cases in its own private test experience first.
 - It does not report fun, usability or performance without human or device evidence.
 - It does not take over web dashboards, Git, CI or documents, which go to Shadow Monarch if you have it installed.
 

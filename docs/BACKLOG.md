@@ -20,7 +20,7 @@ Execution status as of 1 December 2026. See the [master plan](GAMEDEV-MASTER-PLA
 | F9 | Improve the skills from pilot evidence | **VERIFIED-LOCAL.** Added late-client-replication and owner-playtest evidence guidance. Both written skill regressions scored 4/4 with one isolated judge and no hard failures. [Evaluation and limits](F9-PILOT-EVALUATION.md) |
 | F10 | Package and verify a release | **Hosted CI PASS** for candidate `0dd6a94` on Ubuntu, Windows, and macOS ARM64. All eight skills were installed and hash-verified in the five Windows profile roots. Release version and tag are pending. [Integration PR and candidate checks](https://github.com/RidhuanDEV/roblox-skills/pull/1) · [Initial CI run](https://github.com/RidhuanDEV/roblox-skills/actions/runs/46561743780) · [Changelog](../CHANGELOG.md) |
 
-V2 status, 3 December 2026: see [plan section 13.6](GAMEDEV-V2-IMPLEMENTATION-PLAN.md#136-final-execution-2026-12-03). Open: a published private test experience, a no-spend purchase path, an independent review, a held-out router set, players and devices, CI on the pushed branch.
+V2 status, 3 December 2026: see [plan section 13.6](GAMEDEV-V2-IMPLEMENTATION-PLAN.md#136-final-execution-2026-12-03). Publishing and real save or purchase tests are the owner's, per game. Open: an independent review, a held-out router set, players and devices.
 
 Owner decisions still open include which upstream sources may be adapted (F1 verdicts) and the final version and publication of the release.
 

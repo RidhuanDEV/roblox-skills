@@ -348,7 +348,7 @@ F2 batch 9 settles 10 more pending insights and corrects B5-FE-30. 228 remained.
 | Work | Level | Status |
 |---|---|---|
 | Studio approval protocol (router, QA, manifest check, bridge) | VERIFIED-LOCAL | PASS on unit tests and live refusals |
-| WP01 runtime, 31 cases | none | BLOCKED: needs a published private experience and a no-spend product path |
+| WP01 runtime, 31 cases | none | NOT_RUN: outside the package by owner decision (13.7) |
 | WP01 simulation | VERIFIED-LOCAL (model) | 35 scenarios and 20,000 histories pass. P11, R6, R9 and R10 added, with a one-save-in-flight check that catches the mutant which survived in 13.4 |
 | WP01 in Studio on a stub store | Engine scheduling only | Observed as designed; not DataStore evidence |
 | WP11 two sessions | Runtime | PASS |
@@ -362,4 +362,12 @@ F2 batch 9 settles 10 more pending insights and corrects B5-FE-30. 228 remained.
 
 Evidence: [2026-12-03](evidence/2026-12-03/README.md). Manual checks: [checklist](MANUAL-QA-CHECKLIST.md). Overall readiness: **VERIFIED-LOCAL**. Not READY-TO-MERGE and not cleared for real purchases.
 
-NOT_MEASURED: real DataStore and receipts, multi-client play, device performance, usability, fun and feel, Rojo plugin window, Script Sync, cloud session matching in the bridge, installers on macOS and Linux for this branch, routing of unseen phrases, asset import into Studio.
+NOT_MEASURED: real DataStore and receipts, multi-client play, device performance, usability, fun and feel, Rojo plugin window, Script Sync, cloud session matching in the bridge, routing of unseen phrases, asset import into Studio.
+
+### 13.7 Scope decision and local examples (2026-12-03)
+
+Owner decision: the skills are for development, publishing is the owner's, and the package is evaluated locally. The 31 real save and purchase cases move from BLOCKED to NOT_RUN and stay as release checks for each game. The purchase rule does not change: no game may take real purchases with this design until its own cases pass.
+
+The three example modules with pure logic were executed for the first time (`evals/sim/examples.luau`, 15 checks). One real defect was found and fixed: `inventory_equip` accepted grants and removals after the session closed, which could lose or duplicate items. Six sabotaged versions are caught. `npc_path_follow` depends on engine pathfinding and stays not run.
+
+CI passed on Windows, macOS and Linux for `cec005e`, after the Windows installer stopped using `Get-FileHash`. The 17 text overlaps were read: 16 are standard code or documented platform facts and one sentence was reworded.

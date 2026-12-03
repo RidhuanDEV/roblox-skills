@@ -5,7 +5,7 @@
 ### Added
 
 - **Studio approval protocol.** One seven-part question, enforced by the manifest check and by a gated Studio bridge (`gamedev-router/scripts/studio_bridge.py`). Records written earlier for Studio or costly operations report `approval_incomplete`: ask again.
-- **Runtime evidence** (`docs/evidence/2026-12-03/`): two Studio sessions, Rojo live sync, engine probes, Blender 4.5. The 31 save and purchase cases are BLOCKED, not passed.
+- **Runtime evidence** (`docs/evidence/2026-12-03/`): two Studio sessions, Rojo live sync, engine probes, Blender 4.5. The 31 save and purchase cases are NOT_RUN: each game runs them before release.
 - **F2 batch 10** closes the 228 pending claims. Unproven ones are marked unverified or blocked and stated nowhere.
 - **Solo adversarial review** and a **manual QA checklist** in `docs/`.
 - **Release manifest** (`tools/release_manifest.py`) and a test that no skill cites a missing, corrected or superseded claim.
@@ -26,6 +26,7 @@
 
 ### Changed
 
+- **Inventory example** refuses grants and removals after the session closes (item loss and duplication). Found by running the examples offline for the first time.
 - **Windows installer** hashes files with .NET, because `Get-FileHash` was not found in Windows PowerShell 5.1 on the hosted runner.
 - **Approvals.** A narrow approval no longer covers a request without a scope. Costly approvals last at most 24 hours.
 - **Evidence.** A case result needs evidence files that exist, and PASS or FAIL needs their SHA-256.

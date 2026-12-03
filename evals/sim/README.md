@@ -8,6 +8,8 @@ luau out.luau
 python evals/sim/build.py old.luau --ref 98bea66   # an older version must fail
 ```
 
+`python evals/sim/build.py out.luau --examples` builds offline checks of the example modules (remote guard, inventory, combat).
+
 Use an official Luau release (checked by hash). `tests/test_sim.py` runs it when `GAMEDEV_LUAU` names the runner and is skipped otherwise.
 
 **It is a model, not Roblox.** It cannot show wrong assumptions about the platform, real limits, throttling or engine scheduling. Matrix rows stay NOT_RUN until they run in an approved test universe.

@@ -1,5 +1,5 @@
 --!strict
--- Reference sketch — not run. Verify APIs against the engine reference before use.
+-- Reference sketch — logic run offline only (evals/sim/examples.luau in the package repository), not in Roblox. Verify APIs against the engine reference before use.
 --
 -- ServerScriptService/CombatService (ModuleScript): server-side validation of attack intents and
 -- hit claims. Owner: gamedev-combat (references/modules/combat.md); review: gamedev-security.

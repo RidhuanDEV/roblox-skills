@@ -15,17 +15,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p2",
@@ -43,17 +33,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p3",
@@ -71,17 +51,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p4",
@@ -99,17 +69,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p5",
@@ -127,17 +87,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p6",
@@ -155,17 +105,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p7",
@@ -183,17 +123,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p8",
@@ -211,17 +141,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p9",
@@ -239,17 +159,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p10",
@@ -267,17 +177,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p12",
@@ -295,17 +195,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p14",
@@ -323,17 +213,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p15",
@@ -351,17 +231,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p16",
@@ -379,17 +249,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p17",
@@ -407,17 +267,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p13",
@@ -435,17 +285,7 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   },
   {
     "id": "persistence-p11",
@@ -463,16 +303,6 @@
     ],
     "hard_veto": true,
     "approval": "execute-luau",
-    "status": "BLOCKED",
-    "run": {
-      "build": "Studio 0.748.0.7481526, unpublished place",
-      "date": "2026-12-03",
-      "tester": "implementing agent (solo)",
-      "evidence": [
-        "docs/evidence/2026-12-03/README.md",
-        "docs/evidence/2026-12-03/studio-run.jsonl"
-      ],
-      "notes": "Needs a published private experience with API access. Simulation and stub-store runs are recorded separately and do not count."
-    }
+    "status": "NOT_RUN"
   }
 ]

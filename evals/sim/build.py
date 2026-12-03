@@ -23,12 +23,25 @@ def code(path: str, ref: str | None) -> str:
     return match.group(1).replace("export type", "type")
 
 
+def examples() -> str:
+    """The example modules inside their offline checks."""
+    text = (Path(__file__).parent / "examples.luau").read_text(encoding="utf-8")
+    for name in ("remote_guard", "inventory_equip", "combat_hit_validation"):
+        source = (ROOT / "gamedev-roblox-eng" / "examples" / f"{name}.luau").read_text(encoding="utf-8")
+        text = text.replace(f"@@{name}@@", source.replace("export type", "type"))
+    return text
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seeds", type=int, default=300)
     parser.add_argument("--ref", help="build from this commit instead of the working tree")
+    parser.add_argument("--examples", action="store_true", help="build the checks of the example modules instead")
     args = parser.parse_args()
+    if args.examples:
+        args.out.write_bytes(examples().encode("utf-8"))
+        return
     receipt = code(RECEIPT, args.ref)
     receipt = re.sub(r"local PlayerData = require\([^\n]*\n", "", receipt)
     receipt = re.sub(r"local PRODUCTS: \{[^\n]*= \{", "local PRODUCTS = {", receipt)

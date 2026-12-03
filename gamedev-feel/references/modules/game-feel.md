@@ -31,7 +31,7 @@ Existing short references: [Feedback and polish](../02-feedback-and-polish.md) (
 
 ### Swink's three parts
 
-Swink (X-FE-01) describes game feel as real-time control of a virtual object in a simulated space, with interactions emphasised by polish. Use it as a checklist, not as measurement.
+Swink (X-FE-01) breaks game feel into three parts: control that responds in real time, a space that reacts, and polish that stresses each interaction. Use it as a checklist, not as measurement.
 
 | Part | Question | Owner when it fails |
 |---|---|---|

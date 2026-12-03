@@ -138,7 +138,7 @@ class ModuleContractTests(unittest.TestCase):
             with self.subTest(file=path.name):
                 lines = path.read_text(encoding="utf-8").splitlines()
                 self.assertEqual(lines[0], "--!strict")
-                self.assertIn("Reference sketch — not run", " ".join(lines[:3]))
+                self.assertRegex(" ".join(lines[:3]), r"Reference sketch — (not run|logic run offline only)")
 
 
 if __name__ == "__main__":

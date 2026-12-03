@@ -1,5 +1,5 @@
 --!strict
--- Reference sketch — not run. Verify APIs against the engine reference before use.
+-- Reference sketch — logic run offline only (evals/sim/examples.luau in the package repository), not in Roblox. Verify APIs against the engine reference before use.
 --
 -- ServerScriptService/RemoteGuard (ModuleScript): typed payload validation and a per-player,
 -- per-remote rate limit for RemoteEvent handlers. Owner: gamedev-networking (module

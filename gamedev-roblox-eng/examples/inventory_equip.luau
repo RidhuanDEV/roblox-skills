@@ -1,5 +1,5 @@
 --!strict
--- Reference sketch — not run. Verify APIs against the engine reference before use.
+-- Reference sketch — logic run offline only (evals/sim/examples.luau in the package repository), not in Roblox. Verify APIs against the engine reference before use.
 --
 -- ServerScriptService/Inventory/Equip (ModuleScript): server-authoritative equip state machine with
 -- capacity and stack invariants. Owner: gamedev-inventory (references/modules/inventory.md).
@@ -58,8 +58,8 @@ export type EquipResult =
 	| "visual_failed"
 	| "session_closed"
 export type UnequipResult = "unequipped" | "not_equipped" | "busy" | "session_closed"
-export type AddResult = "ok" | "unknown_item" | "bad_count" | "full"
-export type RemoveResult = "ok" | "not_owned" | "equipped" | "busy"
+export type AddResult = "ok" | "unknown_item" | "bad_count" | "full" | "session_closed"
+export type RemoveResult = "ok" | "not_owned" | "equipped" | "busy" | "session_closed"
 
 local MAX_ADD = 10_000 -- design value: largest single grant the game makes
 
@@ -110,6 +110,9 @@ end
 
 -- All-or-nothing stack add (inventory.md sketch): plan first, mutate only if everything fits.
 function Equip.addStack(session: Session, defs: { [string]: Def }, id: string, count: number, reason: string): AddResult
+	if not session.active then
+		return "session_closed" -- nothing will be saved: a grant here would be lost
+	end
 	local record = session.record
 	local max = defs[id] and defs[id].stackMax
 	if max == nil then
@@ -154,6 +157,9 @@ end
 
 -- Removing a unique item (sell, drop, move to escrow) must not break invariant 4.
 function Equip.removeItem(session: Session, uid: string, reason: string): RemoveResult
+	if not session.active then
+		return "session_closed" -- the saved copy keeps the item: handing it on would duplicate it
+	end
 	local record = session.record
 	if record.items[uid] == nil then
 		return "not_owned"
