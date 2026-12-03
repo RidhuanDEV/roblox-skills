@@ -1,0 +1,220 @@
+[
+  {
+    "id": "ui-smallest-device-screens",
+    "competency": "gamedev-ui",
+    "source": "gamedev-ui-ux/references/modules/ui.md#acceptance-criteria",
+    "target": "Sandbox place with the HUD, inventory, shop and settings screens built from the project's token sheet, plus the Studio Device Simulator profile of the smallest supported phone",
+    "procedure": [
+      "Build or load the screens in the approved sandbox only",
+      "Capture every in-scope screen and state in portrait and landscape on the smallest supported phone profile, with the cutout on each side",
+      "Capture the same screens with gamepad navigation in the Controller Emulator, showing the focus visual on each control",
+      "Check each capture for overlap with the default thumbstick, jump button, top bar and cutout, text below the token minimum, and truncated numbers",
+      "Run Pseudolocalize and Elongate and recapture labels that grow",
+      "Attach the capture set and the filled screenshot rubric as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "interaction-shop-flow-failures",
+    "competency": "gamedev-interaction-designer",
+    "source": "gamedev-ui-ux/references/modules/interaction-designer.md#acceptance-criteria",
+    "target": "Sandbox place with the shop purchase flow wired to a test server handler that can be forced to reject, delay or drop the reply",
+    "procedure": [
+      "Walk the soft-currency purchase flow with touch, keyboard and mouse, and gamepad",
+      "Force a server rejection, a delayed reply and a disconnect while in Pending",
+      "Double-tap Buy in Pending and press Back or Cancel in every state",
+      "Record whether any state shows Granted before the server confirms and whether any spend happens on a single accidental tap",
+      "Attach the per-input pass/fail table and captures as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "controls-hot-switch-no-stuck-input",
+    "competency": "gamedev-controls",
+    "source": "gamedev-ui-ux/references/modules/controls.md#acceptance-criteria",
+    "target": "Studio play session of the sandbox build with Device Simulator touch, keyboard and mouse, and Controller Emulator gamepad available",
+    "procedure": [
+      "Start a held action on touch, switch to gamepad mid-hold, then to keyboard and mouse; repeat in each order",
+      "Open a menu, die, lose window focus and unequip the tool while an action is held",
+      "Record whether any held action stays active, whether glyphs and on-screen controls update, and whether the HUD layout moves",
+      "Confirm Back closes every menu on gamepad",
+      "Attach the log and captures as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "controls-critical-flow-per-input",
+    "competency": "gamedev-controls",
+    "source": "gamedev-ui-ux/references/modules/controls.md#acceptance-criteria",
+    "target": "Studio play session of the sandbox build covering each critical flow (core loop, shop, settings, respawn)",
+    "procedure": [
+      "Complete each critical flow using only touch, then only keyboard and mouse, then only gamepad, for each input the owner marked as supported",
+      "Record any flow that cannot be completed with a supported input",
+      "Attach the flow by input matrix and captures as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "camera-corridor-respawn-reduced-motion",
+    "competency": "gamedev-camera",
+    "source": "gamedev-ui-ux/references/modules/camera.md#acceptance-criteria",
+    "target": "Sandbox corridor test course built from the level metrics (narrowest corridor, lowest ceiling, 90-degree corner, doorway, staircase, overhang) and one cutscene",
+    "procedure": [
+      "Run the course on desktop and on the smallest phone profile; capture each obstacle",
+      "Die and respawn mid-course and during the cutscene; skip the cutscene twice quickly",
+      "Toggle GuiService.ReducedMotionEnabled and the in-game setting, mid-session too, and confirm shake, FOV pulses and blends are removed",
+      "Record clipping into geometry, loss of the character, and time from skip to control",
+      "Attach captures and the results table as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "accessibility-critical-flow-blockers",
+    "competency": "gamedev-accessibility",
+    "source": "gamedev-ui-ux/references/modules/accessibility.md#acceptance-criteria",
+    "target": "Test build in an approved playtest with the filled project accessibility checklist and the supported scope statement",
+    "procedure": [
+      "For each critical flow in supported scope, run the checklist items that apply: greyscale capture, contrast on bright and dark scenes, smallest-screen text, gamepad focus never trapped, reduced motion, muted play",
+      "Record any supported player who cannot complete a core task as a critical blocker",
+      "Attach evidence paths per checklist item; leave human items NOT_RUN unless a session took place"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "accessibility-photosensitivity-flash",
+    "competency": "gamedev-accessibility",
+    "source": "gamedev-ui-ux/references/modules/accessibility.md#acceptance-criteria",
+    "target": "Studio play capture of every effect, UI transition and cutscene that changes screen brightness",
+    "procedure": [
+      "Capture each flashing effect at a known frame rate and step through it frame by frame",
+      "Count flashes in every one-second window, with reduced motion off and on",
+      "Record any window with more than three flashes",
+      "Attach the captures and the count table as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "ux-uncoached-task-test",
+    "competency": "gamedev-ux-researcher",
+    "source": "gamedev-ui-ux/references/modules/ux-researcher.md#acceptance-criteria",
+    "target": "Owner-approved playtest with the owner's consent process, a private test build and players unfamiliar with the game",
+    "procedure": [
+      "Fill the playtest plan with goal-phrased tasks and thresholds agreed with the owner before sessions",
+      "Run sessions without coaching; record participant codes only, no names, usernames, user IDs or unconsented media",
+      "Record unaided completion as n/N, time, errors and help requests per task",
+      "Label each finding Observed, Reported or Inferred with severity, and keep any AI review in its own section",
+      "Attach the report with its not-measured list and limitations as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "animation-interrupt-loop-respawn",
+    "competency": "gamedev-animation",
+    "source": "gamedev-feel/references/modules/animation.md#acceptance-criteria",
+    "target": "Sandbox place with the project's character, its clip set and the animation state owner script",
+    "procedure": [
+      "Interrupt each action with a higher-priority clip, a server rejection, death and respawn",
+      "Play each looped clip for several cycles and check the seam",
+      "Count marker connections and loaded tracks before and after 20 respawns",
+      "View the actions from a second client in Server & Clients mode",
+      "Attach captures and the connection counts as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "vfx-crowded-scene-reduced-effects",
+    "competency": "gamedev-vfx",
+    "source": "gamedev-feel/references/modules/vfx.md#acceptance-criteria",
+    "target": "Sandbox scene with the maximum planned players or NPCs, each using their flashiest effect, plus one critical telegraph",
+    "procedure": [
+      "Capture from the default camera at the lowest and highest Editor Quality Level, with reduced effects off and on",
+      "Ask an observer who did not author the effects to name the telegraph and its area within its warning time",
+      "Count emitters, trails and beams before and after 20 respawns",
+      "Record frame time with MicroProfiler labels",
+      "Attach captures, observer result and counts as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "vfx-photosensitivity-flash",
+    "competency": "gamedev-vfx",
+    "source": "gamedev-feel/references/modules/vfx.md#acceptance-criteria",
+    "target": "Studio play capture of every effect that flashes or strobes, at a stated frame rate",
+    "procedure": [
+      "Step through each flashing effect frame by frame and count flashes in every one-second window",
+      "Repeat with reduced effects on",
+      "Record any window with more than three flashes",
+      "Attach the captures and the count table as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "audio-muted-play-visual-parity",
+    "competency": "gamedev-audio",
+    "source": "gamedev-feel/references/modules/audio.md#acceptance-criteria",
+    "target": "Owner-approved playtest of the core loop with audio muted, using the project's cue sheet",
+    "procedure": [
+      "Play the core loop with all audio muted",
+      "For each telegraph and feedback cue in the cue sheet, record whether a visual equivalent appeared and was noticed",
+      "Repeat in the busiest scene with audio on and check telegraphs stay audible without clipping",
+      "Check each volume slider changes only its bus",
+      "Attach captures and the cue-by-cue table as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "gamefeel-ab-human-comparison",
+    "competency": "gamedev-game-feel",
+    "source": "gamedev-feel/references/modules/game-feel.md#acceptance-criteria",
+    "target": "Owner-approved playtest with a build that toggles between baseline and one-variable variant, and players who did not tune it",
+    "procedure": [
+      "Write the decision rule before capture",
+      "Capture A and B with identical device, input, camera, scene, network and settings, including a 30 fps capture",
+      "Run players in counterbalanced order without telling them which variant is new",
+      "Record success, errors, time, forced choice with reason, and any discomfort",
+      "Attach the filled A/B capture protocol as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "polish-before-after-captures",
+    "competency": "gamedev-polish",
+    "source": "gamedev-feel/references/modules/polish.md#acceptance-criteria",
+    "target": "Sandbox builds for the baseline and after each closed polish item",
+    "procedure": [
+      "Capture baseline and after for each closed item with every field of the capture protocol filled",
+      "Run the regression checks: respawn, reduced motion, muted play, low tier, Server & Clients view, crowded-scene frame time",
+      "Record the stop criteria met and list unmeasured items",
+      "Attach captures, regression results and the pass summary as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  }
+]

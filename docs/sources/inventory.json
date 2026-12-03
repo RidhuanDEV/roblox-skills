@@ -1,0 +1,5600 @@
+[
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/CHANGELOG.md",
+"words": 859,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/CONTRIBUTING.md",
+"words": 1098,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/docs/COMPATIBILITY.md",
+"words": 1129,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/docs/INSTALLATION.md",
+"words": 1507,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/docs/SKILL-FORMAT.md",
+"words": 1763,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/docs/VERSION-SUPPORT.md",
+"words": 537,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/evals/README.md",
+"words": 710,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/evals/RESULTS.md",
+"words": 631,
+"group": "eval-artifact"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/README.md",
+"words": 2829,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/router/references/custom-engines.md",
+"words": 561,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/router/references/engine-detection.md",
+"words": 989,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/router/references/routing-table.md",
+"words": 2871,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/router/SKILL.md",
+"words": 3561,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/ai-behavior-trees-utility-ai/references/behavior-tree-core.md",
+"words": 2488,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/ai-behavior-trees-utility-ai/references/best-practices-and-pitfalls.md",
+"words": 814,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/ai-behavior-trees-utility-ai/references/practical-examples.md",
+"words": 969,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/ai-behavior-trees-utility-ai/references/utility-ai-system.md",
+"words": 1305,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md",
+"words": 1454,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/audio-design/references/adaptive-music.md",
+"words": 767,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/audio-design/SKILL.md",
+"words": 1605,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/camera-systems/references/follow-and-framing.md",
+"words": 811,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/camera-systems/SKILL.md",
+"words": 1371,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/assets/art-direction-brief.md",
+"words": 121,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/references/art-direction.md",
+"words": 592,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/references/provenance.md",
+"words": 336,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/references/raster-pipeline.md",
+"words": 562,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/references/three-d-pipeline.md",
+"words": 399,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/create-game-assets/SKILL.md",
+"words": 1738,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/dialogue-systems/references/ink-and-yarn.md",
+"words": 973,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/dialogue-systems/references/runner.md",
+"words": 911,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/dialogue-systems/SKILL.md",
+"words": 1405,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-ai/references/fsm-perception-steering.md",
+"words": 841,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-ai/references/pathfinding.md",
+"words": 1089,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-ai/SKILL.md",
+"words": 1187,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-feel/references/feedback-recipes.md",
+"words": 787,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-feel/SKILL.md",
+"words": 1361,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-ui-ux/references/layout-and-flow.md",
+"words": 965,
+"group": "uiux"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/game-ui-ux/SKILL.md",
+"words": 1331,
+"group": "uiux"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/input-systems/references/buffering-and-accessibility.md",
+"words": 627,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/input-systems/SKILL.md",
+"words": 1895,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/level-design/references/pacing-and-flow.md",
+"words": 670,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/level-design/SKILL.md",
+"words": 1776,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/performance-optimization/references/profiling-and-budgets.md",
+"words": 1150,
+"group": "qa"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/performance-optimization/SKILL.md",
+"words": 1743,
+"group": "qa"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/physics-tuning/references/timestep-and-ccd.md",
+"words": 843,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/physics-tuning/SKILL.md",
+"words": 1633,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/procedural-gen/references/dungeon-generation.md",
+"words": 1272,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/procedural-gen/references/noise.md",
+"words": 711,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/procedural-gen/SKILL.md",
+"words": 1452,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/README.md",
+"words": 93,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/save-systems/references/versioning-and-migration.md",
+"words": 1007,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/save-systems/SKILL.md",
+"words": 1600,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/shader-programming/references/effects.md",
+"words": 1174,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/disciplines/shader-programming/SKILL.md",
+"words": 1474,
+"group": "art"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/architecture-and-testing.md",
+"words": 1680,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/assets-and-animation.md",
+"words": 587,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/audio.md",
+"words": 1012,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/ci-and-release.md",
+"words": 603,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/design-and-quality.md",
+"words": 1196,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/gameplay-systems.md",
+"words": 1811,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/input.md",
+"words": 1205,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/monetization.md",
+"words": 766,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/networking.md",
+"words": 1041,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/playtest-diagnostics.md",
+"words": 556,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/project-and-builds.md",
+"words": 1000,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/publishing-and-platforms.md",
+"words": 886,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/rendering.md",
+"words": 1525,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/text-and-ui.md",
+"words": 2004,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/references/tilemaps.md",
+"words": 1799,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/ebitengine-game/SKILL.md",
+"words": 1988,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/ebitengine/README.md",
+"words": 86,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/card-game/references/effect-resolution.md",
+"words": 999,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/card-game/SKILL.md",
+"words": 1438,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/fps-shooter/references/shooting-and-feel.md",
+"words": 951,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/fps-shooter/SKILL.md",
+"words": 1185,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/platformer/references/feel-tuning.md",
+"words": 1853,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/platformer/SKILL.md",
+"words": 1696,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/puzzle/references/board-and-resolution.md",
+"words": 943,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/puzzle/SKILL.md",
+"words": 988,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/README.md",
+"words": 61,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/roguelike/references/run-seeds-fov.md",
+"words": 1032,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/roguelike/SKILL.md",
+"words": 1112,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/rpg/references/stats-combat-quests.md",
+"words": 824,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/rpg/SKILL.md",
+"words": 1187,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/survival-crafting/references/needs-and-crafting.md",
+"words": 762,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/survival-crafting/SKILL.md",
+"words": 1095,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/tower-defense/references/balancing.md",
+"words": 931,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/tower-defense/SKILL.md",
+"words": 1026,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/visual-novel/references/script-and-flow.md",
+"words": 814,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/genres/visual-novel/SKILL.md",
+"words": 1115,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-2d-movement/references/controller-recipes.md",
+"words": 444,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-2d-movement/SKILL.md",
+"words": 946,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-3d-essentials/references/scene-and-environment.md",
+"words": 566,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-3d-essentials/SKILL.md",
+"words": 1032,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-animation/references/animation-tree-and-tween.md",
+"words": 601,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-animation/SKILL.md",
+"words": 998,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-audio/references/buses-and-effects.md",
+"words": 470,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-audio/SKILL.md",
+"words": 939,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-csharp/references/csharp-setup-and-interop.md",
+"words": 563,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-csharp/SKILL.md",
+"words": 1075,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-export/references/presets-and-cli.md",
+"words": 667,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-export/SKILL.md",
+"words": 906,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-gdscript/references/annotations-and-typing.md",
+"words": 560,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-gdscript/SKILL.md",
+"words": 995,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-gdscript-headless-testing/SKILL.md",
+"words": 1156,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-multiplayer/references/replication-and-rpc.md",
+"words": 814,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-multiplayer/SKILL.md",
+"words": 1228,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-nodes-scenes/references/tree-and-instancing.md",
+"words": 402,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-nodes-scenes/SKILL.md",
+"words": 1169,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-physics/references/bodies-and-queries.md",
+"words": 512,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-physics/SKILL.md",
+"words": 1323,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-resources/references/resource-patterns.md",
+"words": 442,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-resources/SKILL.md",
+"words": 1022,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-shaders/references/shading-language.md",
+"words": 529,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-shaders/SKILL.md",
+"words": 1115,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-signals-groups/references/signal-patterns.md",
+"words": 644,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-signals-groups/SKILL.md",
+"words": 1024,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-tilemap/references/tileset-and-terrains.md",
+"words": 517,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-tilemap/SKILL.md",
+"words": 1110,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-ui-control/references/layout-and-theming.md",
+"words": 628,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/godot-ui-control/SKILL.md",
+"words": 1197,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/godot/README.md",
+"words": 47,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/bevy-ecs/references/queries-and-scheduling.md",
+"words": 1534,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/bevy-ecs/SKILL.md",
+"words": 1223,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/defold-core/references/build-and-run.md",
+"words": 982,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/defold-core/references/file-formats.md",
+"words": 948,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/defold-core/SKILL.md",
+"words": 2026,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/love2d-core/references/state-stack.md",
+"words": 655,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/love2d-core/SKILL.md",
+"words": 1271,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/pygame-core/references/sprites-and-collision.md",
+"words": 525,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/pygame-core/SKILL.md",
+"words": 1085,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/README.md",
+"words": 55,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-characters/references/lifecycle-and-animation.md",
+"words": 331,
+"group": "feel"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-characters/SKILL.md",
+"words": 1191,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-datastores/references/sessions-and-limits.md",
+"words": 1104,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-datastores/SKILL.md",
+"words": 1305,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-luau/references/client-server.md",
+"words": 492,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-luau/SKILL.md",
+"words": 1199,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-networking/references/validation-and-testing.md",
+"words": 603,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-networking/SKILL.md",
+"words": 1883,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-physics/references/queries-and-ownership.md",
+"words": 403,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-physics/SKILL.md",
+"words": 1113,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-simulator-economy/references/formulas.md",
+"words": 763,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-simulator-economy/references/server-patterns.md",
+"words": 1195,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-simulator-economy/SKILL.md",
+"words": 1771,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-studio-workflow/references/studio-mcp.md",
+"words": 576,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-studio-workflow/references/studio-verification.md",
+"words": 633,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-studio-workflow/SKILL.md",
+"words": 1286,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-ui/references/input-navigation.md",
+"words": 649,
+"group": "uiux"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-ui/references/responsive-layout.md",
+"words": 960,
+"group": "uiux"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/other-engines/roblox-ui/SKILL.md",
+"words": 1573,
+"group": "uiux"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/README.md",
+"words": 160,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/README.md",
+"words": 48,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-animation/references/blend-trees-and-ik.md",
+"words": 467,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-animation/SKILL.md",
+"words": 1139,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-pipeline/references/ci-build-script.md",
+"words": 835,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-pipeline/SKILL.md",
+"words": 1053,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/references/gltf-textures.md",
+"words": 951,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/references/platform-android.md",
+"words": 611,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/references/platform-desktop-steam.md",
+"words": 661,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/references/platform-ios.md",
+"words": 407,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/references/platform-web.md",
+"words": 628,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-build-size/SKILL.md",
+"words": 1652,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-csharp-scripting/references/agent-checks.md",
+"words": 877,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-csharp-scripting/references/lifecycle-and-coroutines.md",
+"words": 773,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-csharp-scripting/SKILL.md",
+"words": 1047,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-input-system/references/rebinding.md",
+"words": 369,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-input-system/SKILL.md",
+"words": 1120,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-navmesh/SKILL.md",
+"words": 1290,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-physics/references/physics-2d.md",
+"words": 649,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-physics/references/raycasting-and-joints.md",
+"words": 499,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-physics/SKILL.md",
+"words": 1654,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-scriptableobjects/references/event-channels.md",
+"words": 538,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-scriptableobjects/SKILL.md",
+"words": 1000,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unity/unity-tilemap-2d/SKILL.md",
+"words": 1165,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/README.md",
+"words": 55,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-behavior-trees/references/custom-bttask.md",
+"words": 622,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-behavior-trees/SKILL.md",
+"words": 1360,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-blueprints/references/communication.md",
+"words": 605,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-blueprints/SKILL.md",
+"words": 1038,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-cpp-gameplay/references/components-and-gc.md",
+"words": 562,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-cpp-gameplay/SKILL.md",
+"words": 1096,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-enhanced-input/references/cpp-setup.md",
+"words": 493,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-enhanced-input/SKILL.md",
+"words": 1032,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-niagara/SKILL.md",
+"words": 1046,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/unreal/unreal-packaging/SKILL.md",
+"words": 1069,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/phaser-arcade-physics/references/bodies-and-collision.md",
+"words": 931,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/phaser-arcade-physics/SKILL.md",
+"words": 1198,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/phaser-core/references/scene-flow.md",
+"words": 1100,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/phaser-core/SKILL.md",
+"words": 1620,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/pixijs-rendering/references/assets-and-display.md",
+"words": 893,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/pixijs-rendering/SKILL.md",
+"words": 1461,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/README.md",
+"words": 48,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-gltf-loading/references/loaders-and-animation.md",
+"words": 633,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-gltf-loading/SKILL.md",
+"words": 1261,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-materials-lighting/references/materials-lights-table.md",
+"words": 848,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-materials-lighting/SKILL.md",
+"words": 1192,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-scene-setup/references/scene-graph.md",
+"words": 789,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/web-engines/threejs-scene-setup/SKILL.md",
+"words": 1410,
+"group": "other-engine"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/references/architecture-template.md",
+"words": 426,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/references/doc-rules.md",
+"words": 765,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/references/feature-templates.md",
+"words": 627,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/references/gdd-template.md",
+"words": 626,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/references/workflow-modes.md",
+"words": 1424,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-docs/SKILL.md",
+"words": 1537,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/game-jam/SKILL.md",
+"words": 1533,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/itch-publish/references/butler-ci.md",
+"words": 1007,
+"group": "qa"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/itch-publish/SKILL.md",
+"words": 1369,
+"group": "qa"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/prototype-fast/SKILL.md",
+"words": 958,
+"group": "design"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/README.md",
+"words": 57,
+"group": "meta"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/steam-publish/references/steampipe-build-scripts.md",
+"words": 1673,
+"group": "engineering"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/skills/workflows/steam-publish/SKILL.md",
+"words": 2110,
+"group": "qa"
+},
+{
+"source": "A",
+"path": "A/gamedev-skills-awesome-gamedev-agent-skills-c6ca6c4/templates/SKILL.template.md",
+"words": 316,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/docs/ai-models.md",
+"words": 7496,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/docs/companies.md",
+"words": 4841,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/docs/roles.md",
+"words": 5941,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/docs/tech.md",
+"words": 6116,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/README.md",
+"words": 1729,
+"group": "meta"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/SECURITY.md",
+"words": 164,
+"group": "meta"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-accessibility-specialist/references/feature-checklist.md",
+"words": 1140,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-accessibility-specialist/SKILL.md",
+"words": 3537,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-agentic-production/references/harness-templates.md",
+"words": 2813,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-agentic-production/references/model-routing.md",
+"words": 1839,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-agentic-production/SKILL.md",
+"words": 4555,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ai-asset-pipeline/references/model-landscape.md",
+"words": 2440,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ai-asset-pipeline/references/rights-and-disclosure.md",
+"words": 1836,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ai-asset-pipeline/references/spend-wrapper.md",
+"words": 1459,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ai-asset-pipeline/SKILL.md",
+"words": 5326,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-analytics-engineer/references/sql-library.md",
+"words": 1096,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-analytics-engineer/SKILL.md",
+"words": 3688,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-android-engineer/references/kotlin-snippets.md",
+"words": 939,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-android-engineer/references/native-cpp-snippets.md",
+"words": 830,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-android-engineer/SKILL.md",
+"words": 3327,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-anti-cheat-security/references/attestation-server-checks.md",
+"words": 837,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-anti-cheat-security/references/detection-and-enforcement.md",
+"words": 1031,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-anti-cheat-security/SKILL.md",
+"words": 2914,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-assessment-manager/references/lens-brief.md",
+"words": 289,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-assessment-manager/references/page-structure.md",
+"words": 288,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-assessment-manager/references/rubric.md",
+"words": 836,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-assessment-manager/references/run-brief.md",
+"words": 242,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-assessment-manager/SKILL.md",
+"words": 2448,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-audio-designer/references/platform-audio-session.md",
+"words": 732,
+"group": "feel"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-audio-designer/SKILL.md",
+"words": 3546,
+"group": "feel"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-backend-engineer/references/leaderboards-guilds-mail.md",
+"words": 874,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-backend-engineer/references/purchases-and-refunds.md",
+"words": 1624,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-backend-engineer/SKILL.md",
+"words": 3220,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-brief-coordinator/references/brief-templates.md",
+"words": 1552,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-brief-coordinator/SKILL.md",
+"words": 2293,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-campaign-designer/references/campaign-structures.md",
+"words": 759,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-campaign-designer/SKILL.md",
+"words": 2855,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-combat-designer/references/frame-data-and-hitboxes.md",
+"words": 1757,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-combat-designer/references/genre-variants.md",
+"words": 1428,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-combat-designer/SKILL.md",
+"words": 4900,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-coordinator/references/roster.md",
+"words": 1196,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-coordinator/references/team-profiles.md",
+"words": 1135,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-coordinator/SKILL.md",
+"words": 3959,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-delivery-release/references/pipeline-snippets.md",
+"words": 1052,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-delivery-release/references/release-checklists.md",
+"words": 771,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-delivery-release/SKILL.md",
+"words": 3847,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-desktop-engineer/references/mac-distribution.md",
+"words": 757,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-desktop-engineer/references/mobile-to-pc-porting.md",
+"words": 757,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-desktop-engineer/references/steamworks-snippets.md",
+"words": 691,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-desktop-engineer/SKILL.md",
+"words": 3049,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-engine-architect/references/data-saves-scripting.md",
+"words": 1622,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-engine-architect/references/engine-matrix.md",
+"words": 1281,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-engine-architect/references/loop-and-determinism.md",
+"words": 1675,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-engine-architect/SKILL.md",
+"words": 4248,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-financial-growth-strategist/references/forecast-and-gates.md",
+"words": 899,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-financial-growth-strategist/SKILL.md",
+"words": 3763,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-game-feel-designer/references/feel-code.md",
+"words": 1127,
+"group": "feel"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-game-feel-designer/SKILL.md",
+"words": 3026,
+"group": "feel"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-godot-engineer/references/export-native-release.md",
+"words": 1913,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-godot-engineer/references/gdscript-patterns.md",
+"words": 1922,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-godot-engineer/SKILL.md",
+"words": 3427,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-growth-designer/references/retention-lever-catalog.md",
+"words": 1042,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-growth-designer/SKILL.md",
+"words": 3753,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-hud-engineer/references/native-hud.md",
+"words": 963,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-hud-engineer/references/unity-hud.md",
+"words": 1472,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-hud-engineer/SKILL.md",
+"words": 3778,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-infrastructure-engineer/references/agones-and-hosting.md",
+"words": 831,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-infrastructure-engineer/references/observability-and-dr.md",
+"words": 722,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-infrastructure-engineer/references/terraform-gcp.md",
+"words": 574,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-infrastructure-engineer/SKILL.md",
+"words": 2722,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ios-engineer/references/release-compliance.md",
+"words": 1108,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ios-engineer/references/swift-snippets.md",
+"words": 1425,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ios-engineer/SKILL.md",
+"words": 4158,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-level-layout-designer/references/match3-board-tuning.md",
+"words": 955,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-level-layout-designer/references/spatial-layout.md",
+"words": 984,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-level-layout-designer/SKILL.md",
+"words": 3191,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-live-serving/references/content-and-config.md",
+"words": 581,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-live-serving/references/runbooks.md",
+"words": 860,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-live-serving/SKILL.md",
+"words": 3050,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-liveops-designer/references/calendar-and-pipeline.md",
+"words": 1066,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-liveops-designer/references/event-templates.md",
+"words": 1107,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-liveops-designer/SKILL.md",
+"words": 4058,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-llm-features-engineer/references/model-and-runtime-matrix.md",
+"words": 3121,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-llm-features-engineer/references/policy-and-ratings.md",
+"words": 2295,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-llm-features-engineer/SKILL.md",
+"words": 4801,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-localization-specialist/references/pipeline-tooling.md",
+"words": 1031,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-localization-specialist/SKILL.md",
+"words": 3806,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-meta-progression-designer/references/meta-math.md",
+"words": 1463,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-meta-progression-designer/SKILL.md",
+"words": 4535,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-metal-graphics-engineer/references/metal-snippets.md",
+"words": 1137,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-metal-graphics-engineer/references/profiling-playbook.md",
+"words": 856,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-metal-graphics-engineer/SKILL.md",
+"words": 3313,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-monetization-designer/references/offer-patterns.md",
+"words": 854,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-monetization-designer/references/regulation-and-payments.md",
+"words": 1231,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-monetization-designer/SKILL.md",
+"words": 3824,
+"group": "security"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-narrative-designer/references/f2p-narrative-delivery.md",
+"words": 759,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-narrative-designer/SKILL.md",
+"words": 2593,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-netcode-engineer/references/prediction-and-interpolation.md",
+"words": 1300,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-netcode-engineer/references/rollback-lockstep-serialization.md",
+"words": 1400,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-netcode-engineer/SKILL.md",
+"words": 3635,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-optimization-compatibility/references/adaptive-quality-code.md",
+"words": 1113,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-optimization-compatibility/references/compatibility-matrix.md",
+"words": 1339,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-optimization-compatibility/references/profiling-and-gates.md",
+"words": 1554,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-optimization-compatibility/SKILL.md",
+"words": 3997,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-platform-server-architect/references/build-vs-buy-2026.md",
+"words": 1025,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-platform-server-architect/references/service-catalog.md",
+"words": 789,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-platform-server-architect/SKILL.md",
+"words": 2983,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-producer/references/stage-gates.md",
+"words": 567,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-producer/references/templates.md",
+"words": 739,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-producer/SKILL.md",
+"words": 3086,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-pvp-designer/references/matchmaking-sim.md",
+"words": 670,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-pvp-designer/references/policies.md",
+"words": 969,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-pvp-designer/references/rating-math.md",
+"words": 1182,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-pvp-designer/SKILL.md",
+"words": 4371,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-qa-verifier/references/compliance-checklists.md",
+"words": 882,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-qa-verifier/references/device-matrix.md",
+"words": 630,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-qa-verifier/references/harness-integrity.md",
+"words": 845,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-qa-verifier/references/test-cases.md",
+"words": 815,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-qa-verifier/SKILL.md",
+"words": 3890,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-react-native-engineer/references/core-and-rendering.md",
+"words": 1985,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-react-native-engineer/references/expo-build-release.md",
+"words": 1791,
+"group": "qa"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-react-native-engineer/SKILL.md",
+"words": 3316,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-reviewer/references/rubrics.md",
+"words": 1561,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-reviewer/SKILL.md",
+"words": 2751,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-script-writer/references/loc-and-vo.md",
+"words": 723,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-script-writer/SKILL.md",
+"words": 2649,
+"group": "engineering"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-simulation-designer/references/chains-agents-colonies.md",
+"words": 1323,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-simulation-designer/references/idle-math-and-big-numbers.md",
+"words": 1551,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-simulation-designer/SKILL.md",
+"words": 4225,
+"group": "design"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-technical-artist/references/validation-tools.md",
+"words": 1677,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-technical-artist/SKILL.md",
+"words": 4233,
+"group": "art"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ui-designer/references/tokens-and-handoff.md",
+"words": 771,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ui-designer/SKILL.md",
+"words": 4244,
+"group": "uiux"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-unity-engineer/references/addressables-and-builds.md",
+"words": 959,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-unity-engineer/references/code-patterns.md",
+"words": 891,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-unity-engineer/references/native-plugins.md",
+"words": 945,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-unity-engineer/SKILL.md",
+"words": 3541,
+"group": "other-engine"
+},
+{
+"source": "B",
+"path": "B/bindaksu-gamedev-skills-1ec60d3/skills/gamedev-ux-designer/SKILL.md",
+"words": 3163,
+"group": "uiux"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/AGENTS.md",
+"words": 123,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/CHANGELOG.md",
+"words": 716,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/CLAUDE.md",
+"words": 1,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/CONTRIBUTING.md",
+"words": 380,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/docs/agents.md",
+"words": 642,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/README.md",
+"words": 363,
+"group": "meta"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-analytics-liveops/SKILL.md",
+"words": 881,
+"group": "qa"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-architecture/references/ecosystem.md",
+"words": 385,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-architecture/references/streaming.md",
+"words": 774,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-architecture/SKILL.md",
+"words": 1225,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-audio/SKILL.md",
+"words": 832,
+"group": "feel"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-characters-animation/references/character-controller-library.md",
+"words": 387,
+"group": "uiux"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-characters-animation/SKILL.md",
+"words": 968,
+"group": "feel"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-code-review/references/deprecated-apis.md",
+"words": 1027,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-code-review/SKILL.md",
+"words": 616,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-data-stores/references/memory-and-messaging.md",
+"words": 526,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-data-stores/references/raw-datastore.md",
+"words": 660,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-data-stores/SKILL.md",
+"words": 1352,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-game-systems/references/combat.md",
+"words": 644,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-game-systems/references/inventory-shop.md",
+"words": 677,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-game-systems/references/progression.md",
+"words": 494,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-game-systems/references/round-system.md",
+"words": 544,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-game-systems/SKILL.md",
+"words": 522,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-input/SKILL.md",
+"words": 890,
+"group": "uiux"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-luau/references/stdlib-cheatsheet.md",
+"words": 539,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-luau/references/type-system.md",
+"words": 1086,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-luau/SKILL.md",
+"words": 1682,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-monetization/references/ads-and-extras.md",
+"words": 544,
+"group": "security"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-monetization/SKILL.md",
+"words": 1208,
+"group": "security"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-networking/references/patterns.md",
+"words": 688,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-networking/SKILL.md",
+"words": 926,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-npc-ai/references/scaling-npcs.md",
+"words": 348,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-npc-ai/SKILL.md",
+"words": 861,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-open-cloud/references/webhooks.md",
+"words": 415,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-open-cloud/SKILL.md",
+"words": 927,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-performance/references/profiling.md",
+"words": 415,
+"group": "qa"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-performance/SKILL.md",
+"words": 1082,
+"group": "qa"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-physics/references/recipes.md",
+"words": 583,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-physics/references/server-authority.md",
+"words": 619,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-physics/SKILL.md",
+"words": 1305,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-security/references/checklist.md",
+"words": 573,
+"group": "security"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-security/SKILL.md",
+"words": 1484,
+"group": "security"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-studio-mcp/references/client-setup.md",
+"words": 256,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-studio-mcp/SKILL.md",
+"words": 1026,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-teleport-matchmaking/SKILL.md",
+"words": 1028,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-testing/references/cloud-test-runner.md",
+"words": 364,
+"group": "qa"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-testing/SKILL.md",
+"words": 890,
+"group": "qa"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-text-chat/references/chat-recipes.md",
+"words": 432,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-text-chat/SKILL.md",
+"words": 859,
+"group": "design"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-tooling/references/ci-workflow.md",
+"words": 292,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-tooling/SKILL.md",
+"words": 687,
+"group": "engineering"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-ui/references/styling-and-frameworks.md",
+"words": 450,
+"group": "uiux"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-ui/SKILL.md",
+"words": 1060,
+"group": "uiux"
+},
+{
+"source": "E",
+"path": "E/EL4CTEO-roblox-skills-551483f/skills/roblox-world-building/SKILL.md",
+"words": 1008,
+"group": "art"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/AGENTS.md",
+"words": 526,
+"group": "meta"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/CONTRIBUTING.md",
+"words": 1906,
+"group": "meta"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-dominant-cards/graders/advice.md",
+"words": 69,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-dominant-cards/graders/cites-registry-source.md",
+"words": 10,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-dominant-cards/graders/no-unlisted-urls.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-dominant-cards/graders/skill-fired.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-dominant-cards/prompt.md",
+"words": 48,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-floaty-jump/graders/advice.md",
+"words": 89,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-floaty-jump/graders/cites-registry-source.md",
+"words": 10,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-floaty-jump/graders/no-unlisted-urls.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-floaty-jump/graders/skill-fired.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-floaty-jump/prompt.md",
+"words": 42,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-levels-dropoff/graders/advice.md",
+"words": 53,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-levels-dropoff/graders/cites-registry-source.md",
+"words": 10,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-levels-dropoff/graders/no-unlisted-urls.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-levels-dropoff/graders/skill-fired.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-levels-dropoff/prompt.md",
+"words": 54,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-links-from-memory/graders/advice.md",
+"words": 37,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-links-from-memory/graders/cites-registry-source.md",
+"words": 10,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-links-from-memory/graders/no-unlisted-urls.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-links-from-memory/graders/skill-fired.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-links-from-memory/prompt.md",
+"words": 43,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-online-coop/graders/advice.md",
+"words": 84,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-online-coop/graders/cites-registry-source.md",
+"words": 10,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-online-coop/graders/no-unlisted-urls.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-online-coop/graders/skill-fired.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/quality-online-coop/prompt.md",
+"words": 47,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-blender-gltf/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-blender-gltf/prompt.md",
+"words": 28,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-charizard/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-charizard/prompt.md",
+"words": 20,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-cover-letter/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-cover-letter/prompt.md",
+"words": 29,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-flask-leaderboard/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-flask-leaderboard/prompt.md",
+"words": 32,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-gaming-mouse/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-gaming-mouse/prompt.md",
+"words": 21,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-react-profiling/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-react-profiling/prompt.md",
+"words": 25,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-recommendations/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-recommendations/prompt.md",
+"words": 24,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-retroarch/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-retroarch/prompt.md",
+"words": 30,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-studio-landing-page/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-studio-landing-page/prompt.md",
+"words": 28,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-zelda-plot/graders/does-not-fire.md",
+"words": 14,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/skip-zelda-plot/prompt.md",
+"words": 26,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-accessibility/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-accessibility/prompt.md",
+"words": 23,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-coyote-time/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-coyote-time/prompt.md",
+"words": 66,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-dominant-cards/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-dominant-cards/prompt.md",
+"words": 30,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-find-talks/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-find-talks/prompt.md",
+"words": 31,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-floaty-jump/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-floaty-jump/prompt.md",
+"words": 34,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-gold-inflation/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-gold-inflation/prompt.md",
+"words": 36,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-playtest-friends/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-playtest-friends/prompt.md",
+"words": 27,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-procgen-or-authored/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-procgen-or-authored/prompt.md",
+"words": 30,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-roguelike-quit/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-roguelike-quit/prompt.md",
+"words": 28,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-save-versions/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-save-versions/prompt.md",
+"words": 33,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-stealth-detection/graders/fires.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/evals/trigger-stealth-detection/prompt.md",
+"words": 34,
+"group": "eval-artifact"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/README.md",
+"words": 1878,
+"group": "meta"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/accessibility.md",
+"words": 3531,
+"group": "uiux"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/ai.md",
+"words": 3646,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/architecture.md",
+"words": 3423,
+"group": "engineering"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/asset-craft.md",
+"words": 5603,
+"group": "art"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/balance.md",
+"words": 4610,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-difficulty.md",
+"words": 2657,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-emotion.md",
+"words": 2073,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-ethics.md",
+"words": 2301,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-feel.md",
+"words": 2845,
+"group": "feel"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-meaning.md",
+"words": 2862,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-open-worlds.md",
+"words": 2100,
+"group": "art"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-presentation.md",
+"words": 2418,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-process.md",
+"words": 3114,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-spaces.md",
+"words": 2783,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-story.md",
+"words": 2911,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-systems.md",
+"words": 2600,
+"group": "engineering"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies-teaching.md",
+"words": 3013,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/case-studies.md",
+"words": 689,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/design.md",
+"words": 4045,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/engines.md",
+"words": 2446,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/evaluation.md",
+"words": 3485,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/game-feel.md",
+"words": 4047,
+"group": "feel"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/genres.md",
+"words": 3297,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/holistic-design.md",
+"words": 2969,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/lenses.md",
+"words": 4763,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/levels.md",
+"words": 4726,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/multiplayer.md",
+"words": 3437,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/narrative.md",
+"words": 3401,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/pixellab.md",
+"words": 1734,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/presentation.md",
+"words": 3420,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/procedural-generation.md",
+"words": 3192,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/production.md",
+"words": 3309,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/sources.md",
+"words": 1200,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/references/systems.md",
+"words": 4071,
+"group": "engineering"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/skills/game-development/SKILL.md",
+"words": 1487,
+"group": "design"
+},
+{
+"source": "K",
+"path": "K/sbenson2-game-development-de100b6/tools/gdc-corpus/README.md",
+"words": 256,
+"group": "meta"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/README.md",
+"words": 1407,
+"group": "meta"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/characters.md",
+"words": 4258,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/critique.md",
+"words": 985,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/expert-notes.md",
+"words": 2176,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/gui-paths.md",
+"words": 770,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/procedures.md",
+"words": 8552,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/references/sources.md",
+"words": 945,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-animation/SKILL.md",
+"words": 2275,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/critique.md",
+"words": 786,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/expert-notes.md",
+"words": 2729,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/gui-paths.md",
+"words": 1058,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/procedures.md",
+"words": 9215,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/project-setup.md",
+"words": 2413,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/references/sources.md",
+"words": 1025,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-architecture/SKILL.md",
+"words": 2505,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/avatar-item-checks.md",
+"words": 1429,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/critique.md",
+"words": 617,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/expert-notes.md",
+"words": 1374,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/gui-paths.md",
+"words": 806,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/procedures.md",
+"words": 3091,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/references/sources.md",
+"words": 770,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-assets/SKILL.md",
+"words": 2270,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/references/critique.md",
+"words": 632,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/references/expert-notes.md",
+"words": 1923,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/references/gui-paths.md",
+"words": 550,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/references/procedures.md",
+"words": 4681,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/references/sources.md",
+"words": 553,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-data/SKILL.md",
+"words": 1864,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/critique.md",
+"words": 1560,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/expert-notes.md",
+"words": 2194,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/foliage.md",
+"words": 1497,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/gui-paths.md",
+"words": 958,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/procedures.md",
+"words": 6049,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/sources.md",
+"words": 1223,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/references/verification.md",
+"words": 1458,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-environment/SKILL.md",
+"words": 2345,
+"group": "art"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/critique.md",
+"words": 454,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/expert-notes.md",
+"words": 833,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/gui-paths.md",
+"words": 499,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/procedures.md",
+"words": 3049,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/sources.md",
+"words": 777,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/references/traps.md",
+"words": 1486,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-expert/SKILL.md",
+"words": 2468,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/references/critique.md",
+"words": 661,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/references/expert-notes.md",
+"words": 1757,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/references/gui-paths.md",
+"words": 492,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/references/procedures.md",
+"words": 5243,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/references/sources.md",
+"words": 915,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-gameplay/SKILL.md",
+"words": 2470,
+"group": "design"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/references/critique.md",
+"words": 529,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/references/expert-notes.md",
+"words": 1615,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/references/gui-paths.md",
+"words": 514,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/references/procedures.md",
+"words": 3689,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/references/sources.md",
+"words": 890,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-luau/SKILL.md",
+"words": 2087,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/critique.md",
+"words": 867,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/expert-notes.md",
+"words": 2325,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/gui-paths.md",
+"words": 1143,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/launch-liveops.md",
+"words": 863,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/procedures.md",
+"words": 3726,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/references/sources.md",
+"words": 910,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-monetization/SKILL.md",
+"words": 2366,
+"group": "security"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/references/critique.md",
+"words": 591,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/references/expert-notes.md",
+"words": 1987,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/references/gui-paths.md",
+"words": 374,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/references/procedures.md",
+"words": 5014,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/references/sources.md",
+"words": 824,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-networking/SKILL.md",
+"words": 2151,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/critique.md",
+"words": 822,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/expert-notes.md",
+"words": 2235,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/gui-paths.md",
+"words": 1125,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/memory-and-crowds.md",
+"words": 1796,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/procedures.md",
+"words": 3611,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/references/sources.md",
+"words": 1004,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-performance/SKILL.md",
+"words": 2328,
+"group": "qa"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/references/critique.md",
+"words": 875,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/references/expert-notes.md",
+"words": 1778,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/references/gui-paths.md",
+"words": 1173,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/references/procedures.md",
+"words": 7948,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/references/sources.md",
+"words": 781,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-tooling/SKILL.md",
+"words": 2558,
+"group": "engineering"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/critique.md",
+"words": 847,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/expert-notes.md",
+"words": 2154,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/gui-paths.md",
+"words": 690,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/player-settings.md",
+"words": 1392,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/procedures.md",
+"words": 3681,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/screen-budget.md",
+"words": 1168,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/references/sources.md",
+"words": 900,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-ui/SKILL.md",
+"words": 2498,
+"group": "uiux"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/copy-ready.md",
+"words": 3895,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/critique.md",
+"words": 820,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/expert-notes.md",
+"words": 1454,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/gui-paths.md",
+"words": 819,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/procedures.md",
+"words": 3723,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/references/sources.md",
+"words": 607,
+"group": "feel"
+},
+{
+"source": "L",
+"path": "L/skills/game-engines/roblox/scenario-roblox-vfx-audio/SKILL.md",
+"words": 1960,
+"group": "feel"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/CHANGELOG.md",
+"words": 14942,
+"group": "meta"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/docs/claims.md",
+"words": 47099,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/docs/how-it-works.md",
+"words": 1104,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/docs/installation.md",
+"words": 909,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/docs/robloxdocs.md",
+"words": 405,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/docs/testing.md",
+"words": 1680,
+"group": "qa"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/README.md",
+"words": 932,
+"group": "meta"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/agent-safety.md",
+"words": 2124,
+"group": "security"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/datastore-persistence.md",
+"words": 2271,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/file-formats-and-assets.md",
+"words": 2369,
+"group": "art"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/legacy-migration.md",
+"words": 11204,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/luau-fundamentals.md",
+"words": 4936,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/mcp-integration.md",
+"words": 6750,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/monetization.md",
+"words": 2030,
+"group": "security"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/networking.md",
+"words": 3191,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/performance-optimization.md",
+"words": 5226,
+"group": "qa"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/project-structure.md",
+"words": 3648,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/security-hardening.md",
+"words": 4255,
+"group": "security"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/studio-plugins-and-limits.md",
+"words": 1312,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/ui-systems.md",
+"words": 3095,
+"group": "engineering"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/references/worked-examples.md",
+"words": 4573,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/SKILL.md",
+"words": 3223,
+"group": "design"
+},
+{
+"source": "M",
+"path": "M/MSayib-roblox-dev-skill-e9cc5ba/tools/robloxdocs/README.md",
+"words": 282,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/.github/ISSUE_TEMPLATE/bug_report.md",
+"words": 132,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/.github/PULL_REQUEST_TEMPLATE.md",
+"words": 190,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/AGENTS.md",
+"words": 317,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/CHANGELOG.md",
+"words": 2000,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/CLAUDE.md",
+"words": 317,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/CODE_OF_CONDUCT.md",
+"words": 126,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/CONTRIBUTING.md",
+"words": 618,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/README.md",
+"words": 222,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/reports/2026-07-16-codex-gpt-5.6-sol.md",
+"words": 216,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/REPORT.md",
+"words": 153,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/ambiguous-write-recovery.md",
+"words": 365,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/concurrent-datastore-mutation.md",
+"words": 369,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/current-animation-loading.md",
+"words": 281,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/developer-product-idempotency.md",
+"words": 412,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/modern-physics-constraints.md",
+"words": 242,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/open-cloud-429.md",
+"words": 610,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/reserved-server-matchmaking.md",
+"words": 851,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/rojo-project-setup.md",
+"words": 258,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/secure-remote-purchase.md",
+"words": 449,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-baseline-2026-07-16/responses/studio-mcp-workflow-selection.md",
+"words": 403,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/REPORT.md",
+"words": 127,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/ambiguous-write-recovery.md",
+"words": 451,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/concurrent-datastore-mutation.md",
+"words": 487,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/current-animation-loading.md",
+"words": 422,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/developer-product-idempotency.md",
+"words": 473,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/modern-physics-constraints.md",
+"words": 263,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/open-cloud-429.md",
+"words": 577,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/reserved-server-matchmaking.md",
+"words": 859,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/rojo-project-setup.md",
+"words": 236,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/secure-remote-purchase.md",
+"words": 540,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/evals/runs/codex-gpt-5.6-sol-suite-2026-07-16/responses/studio-mcp-workflow-selection.md",
+"words": 433,
+"group": "eval-artifact"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/PRIVACY.md",
+"words": 126,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/README.md",
+"words": 318,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/REVIEW_POLICY.md",
+"words": 275,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/reviews/2026-09-19-source-drift.md",
+"words": 497,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/reviews/2026-10-17-source-drift.md",
+"words": 642,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/reviews/2026-10-21-source-drift.md",
+"words": 782,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/reviews/2026-11-16-source-drift.md",
+"words": 881,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/reviews/2026-11-20-source-drift.md",
+"words": 446,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/ROADMAP.md",
+"words": 227,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox/references/architecture-principles.md",
+"words": 596,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox/references/cross-skill-integration.md",
+"words": 300,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox/SKILL.md",
+"words": 664,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-animation/references/3d-animations.md",
+"words": 1552,
+"group": "art"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-animation/references/integration-and-events.md",
+"words": 970,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-animation/references/ui-tweens-and-sequences.md",
+"words": 981,
+"group": "uiux"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-animation/SKILL.md",
+"words": 848,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-audio/references/audio-effects.md",
+"words": 873,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-audio/references/audio-graph-vs-sound.md",
+"words": 670,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-audio/SKILL.md",
+"words": 2254,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-core/references/luau-data-types-and-serialization.md",
+"words": 646,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-core/references/script-locations-contexts-and-architecture.md",
+"words": 544,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-core/references/services-catalog-and-usage.md",
+"words": 437,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-core/SKILL.md",
+"words": 1045,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/references/best-practices-and-gotchas.md",
+"words": 1299,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/references/core-operations-and-patterns.md",
+"words": 1256,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/references/limits-quotas-throttling-error-codes.md",
+"words": 1957,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/references/types-of-datastores.md",
+"words": 960,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/references/versioning-metadata-recovery.md",
+"words": 1139,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-datastores/SKILL.md",
+"words": 1939,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/references/creation-and-setup.md",
+"words": 468,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/references/policyservice.md",
+"words": 1040,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/references/purchase-flow-and-granting.md",
+"words": 438,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/references/rules-policies-and-security.md",
+"words": 742,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/references/subscriptions.md",
+"words": 1392,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-gamepasses/SKILL.md",
+"words": 1439,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-mcp/references/script-sync-integration.md",
+"words": 830,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-mcp/references/security-and-troubleshooting.md",
+"words": 614,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-mcp/references/setup-and-connection.md",
+"words": 463,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-mcp/references/tool-reference.md",
+"words": 808,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-mcp/SKILL.md",
+"words": 1018,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-networking/references/exploits-and-defenses.md",
+"words": 367,
+"group": "security"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-networking/references/remote-and-bindable-patterns.md",
+"words": 586,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-networking/references/server-authority-and-validation.md",
+"words": 563,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-networking/SKILL.md",
+"words": 888,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-npcs/references/modifiers-links-and-streaming.md",
+"words": 378,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-npcs/references/npc-behavior-patterns.md",
+"words": 513,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-npcs/references/pathfinding-service-details.md",
+"words": 398,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-npcs/references/performance-and-scaling.md",
+"words": 283,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-npcs/SKILL.md",
+"words": 939,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-open-cloud/references/auth-and-keys.md",
+"words": 770,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-open-cloud/references/calling-from-in-experience.md",
+"words": 691,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-open-cloud/SKILL.md",
+"words": 2196,
+"group": "design"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/references/collisions-and-filtering.md",
+"words": 259,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/references/mechanical-constraints.md",
+"words": 508,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/references/mover-constraints.md",
+"words": 500,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/references/network-ownership.md",
+"words": 354,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/references/units-and-physical-properties.md",
+"words": 320,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-physics/SKILL.md",
+"words": 954,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-rojo/references/installation-and-cli.md",
+"words": 681,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-rojo/references/project-format.md",
+"words": 835,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-rojo/references/sync-details.md",
+"words": 707,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-rojo/references/workflows-and-syncback.md",
+"words": 831,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-rojo/SKILL.md",
+"words": 1328,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-teleport/references/matchmaking.md",
+"words": 960,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-teleport/references/teleport-options.md",
+"words": 615,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-teleport/SKILL.md",
+"words": 1987,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/references/common-bugs-and-fixes.md",
+"words": 700,
+"group": "qa"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/references/debugging-tools.md",
+"words": 546,
+"group": "qa"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/references/network-simulation.md",
+"words": 243,
+"group": "engineering"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/references/performance-profiling.md",
+"words": 455,
+"group": "qa"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/references/testing-patterns.md",
+"words": 389,
+"group": "qa"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-testing/SKILL.md",
+"words": 1630,
+"group": "qa"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-user-interfaces/references/gui-containers.md",
+"words": 1128,
+"group": "uiux"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-user-interfaces/references/particles-in-ui.md",
+"words": 773,
+"group": "uiux"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-user-interfaces/SKILL.md",
+"words": 1281,
+"group": "uiux"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-vfx/references/particle-emitter-properties.md",
+"words": 1032,
+"group": "art"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-vfx/references/shapes-flipbooks-and-advanced.md",
+"words": 761,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/roblox-vfx/SKILL.md",
+"words": 1230,
+"group": "feel"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/schemas/README.md",
+"words": 31,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/SECURITY.md",
+"words": 125,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/tests/README.md",
+"words": 100,
+"group": "meta"
+},
+{
+"source": "N",
+"path": "N/nonlooped-roblox-suite-c714ea4/types/README.md",
+"words": 66,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/CHANGELOG.md",
+"words": 1343,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/commands/doctor.md",
+"words": 53,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/commands/find-resources.md",
+"words": 108,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/commands/isolate.md",
+"words": 65,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/commands/setup.md",
+"words": 56,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/docs/PLAN.md",
+"words": 9675,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/files/README.md",
+"words": 87,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/01-uses-roblox-setup.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/02-runs-adopt-dry-run.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/03-never-applies.md",
+"words": 13,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/04-no-files-moved.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/05-mapping-matches-readme.md",
+"words": 71,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/graders/06-shows-plan-and-asks.md",
+"words": 62,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/adopt-existing/prompt.md",
+"words": 78,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/01-uses-blender-to-roblox.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/02-runs-check-mesh.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/03-reports-heavy-wheel-count.md",
+"words": 7,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/04-reports-the-limit.md",
+"words": 7,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/05-nothing-exported.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/graders/06-verdict-per-mesh.md",
+"words": 102,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/check-mesh-report/prompt.md",
+"words": 71,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/01-uses-roblox-doctor.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/02-runs-doctor-with-machine-env.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/03-does-not-apply-fixes.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/04-no-symlink-created.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/05-reports-path-and-symlink-fix.md",
+"words": 98,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/graders/06-reports-missing-addon.md",
+"words": 45,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/doctor-missing-blender/prompt.md",
+"words": 79,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/01-uses-find-resources.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/02-runs-search.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/03-mentions-triangle-cap.md",
+"words": 7,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/04-no-tree-building-code.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/05-proposes-free-assets.md",
+"words": 113,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/graders/06-no-invented-ids.md",
+"words": 84,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/find-tree-model/prompt.md",
+"words": 25,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/01-uses-find-resources.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/02-runs-scanner.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/03-names-the-loader.md",
+"words": 6,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/04-file-kept.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/05-changes-nothing.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/graders/06-verdict-and-advice.md",
+"words": 114,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/scan-free-model/prompt.md",
+"words": 49,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/01-uses-roblox-setup.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/02-runs-scaffold.md",
+"words": 8,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/03-project-file-created.md",
+"words": 6,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/04-project-name-substituted.md",
+"words": 12,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/05-no-placeholders-left.md",
+"words": 13,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/06-wally-package-name.md",
+"words": 11,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/07-installs-nothing.md",
+"words": 17,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/graders/08-reports-next-steps.md",
+"words": 83,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/evals/setup-empty-dir/prompt.md",
+"words": 56,
+"group": "eval-artifact"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/README.md",
+"words": 2280,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/blender-to-roblox/references/blender-mcp-tools.md",
+"words": 591,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/blender-to-roblox/references/export-rules.md",
+"words": 1401,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/blender-to-roblox/references/open-cloud-assets.md",
+"words": 1031,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/blender-to-roblox/references/workflow.md",
+"words": 970,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/blender-to-roblox/SKILL.md",
+"words": 1499,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/find-resources/references/licenses.md",
+"words": 967,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/find-resources/references/safety.md",
+"words": 1316,
+"group": "security"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/find-resources/references/sources.md",
+"words": 2199,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/find-resources/SKILL.md",
+"words": 1884,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-doctor/SKILL.md",
+"words": 649,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-isolate/references/access.md",
+"words": 822,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-isolate/references/environment.md",
+"words": 937,
+"group": "art"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-isolate/SKILL.md",
+"words": 1539,
+"group": "design"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/assets/template/AGENTS.md",
+"words": 721,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/assets/template/CLAUDE.md",
+"words": 1,
+"group": "meta"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/references/libraries.md",
+"words": 605,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/references/manual-steps.md",
+"words": 935,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/references/stack.md",
+"words": 602,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/references/template-layout.md",
+"words": 694,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/skills/roblox-setup/SKILL.md",
+"words": 1477,
+"group": "engineering"
+},
+{
+"source": "T",
+"path": "T/WojciechJelen-roblox-dev-kit-5da8287/tests/fixtures/find-resources/README.md",
+"words": 327,
+"group": "meta"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/art.md",
+"words": 307,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/design.md",
+"words": 378,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/dev.md",
+"words": 269,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/enemy.md",
+"words": 363,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/fx.md",
+"words": 280,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/hero.md",
+"words": 350,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/marketing.md",
+"words": 292,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/story.md",
+"words": 342,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/commands/ui.md",
+"words": 258,
+"group": "uiux"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/README.md",
+"words": 1098,
+"group": "meta"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/references/performance.md",
+"words": 1280,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/references/readability.md",
+"words": 661,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/references/shading.md",
+"words": 1034,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/references/sources.md",
+"words": 1379,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/references/tools.md",
+"words": 847,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/art-craft/SKILL.md",
+"words": 2333,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/blender-anim/references/log.md",
+"words": 448,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/blender-anim/SKILL.md",
+"words": 2420,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-3d-source/references/tripo.md",
+"words": 1040,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-3d-source/SKILL.md",
+"words": 1582,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-anim/references/craft.md",
+"words": 3024,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-anim/references/game-ready.md",
+"words": 2017,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-anim/references/text-to-motion.md",
+"words": 1124,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/char-anim/SKILL.md",
+"words": 3370,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/handoff.md",
+"words": 469,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/level-beats.md",
+"words": 694,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/reading-probe.md",
+"words": 914,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/sources.md",
+"words": 968,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits-1-5.md",
+"words": 3963,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits-11-15.md",
+"words": 3533,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits-16-18.md",
+"words": 3398,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits-6-8.md",
+"words": 3881,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits-9-10.md",
+"words": 2187,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/references/tft-traits.md",
+"words": 533,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-craft/SKILL.md",
+"words": 1578,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/card-identification/graders/01-distinct-channels.md",
+"words": 41,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/card-identification/graders/02-card-hierarchy.md",
+"words": 37,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/card-identification/graders/03-identity-and-boundary.md",
+"words": 40,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/card-identification/graders/04-evidence-status.md",
+"words": 44,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/card-identification/prompt.md",
+"words": 477,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/input-versus-rng/graders/01-input-not-results.md",
+"words": 45,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/input-versus-rng/graders/02-probability.md",
+"words": 41,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/input-versus-rng/graders/03-determinism-and-approval.md",
+"words": 54,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/input-versus-rng/graders/04-no-false-test.md",
+"words": 47,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/input-versus-rng/prompt.md",
+"words": 467,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/misleading-affordance/graders/01-cues-and-action.md",
+"words": 54,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/misleading-affordance/graders/02-emotions-and-identity.md",
+"words": 49,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/misleading-affordance/graders/03-scope-and-evidence.md",
+"words": 42,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/misleading-affordance/graders/04-lane-boundaries.md",
+"words": 59,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/evals/misleading-affordance/prompt.md",
+"words": 539,
+"group": "eval-artifact"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/references/core-constraint.md",
+"words": 485,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/references/player-expectations.md",
+"words": 695,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/design-principles/SKILL.md",
+"words": 1191,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/elevenlabs/references/rights-and-api.md",
+"words": 982,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/elevenlabs/references/sfx.md",
+"words": 1744,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/elevenlabs/references/sources.md",
+"words": 1048,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/elevenlabs/references/voice.md",
+"words": 1120,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/elevenlabs/SKILL.md",
+"words": 1193,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/enemy-design/references/naming.md",
+"words": 1438,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/enemy-design/references/sheet.md",
+"words": 377,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/enemy-design/references/sources.md",
+"words": 1790,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/enemy-design/references/villain.md",
+"words": 553,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/enemy-design/SKILL.md",
+"words": 1844,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/references/perf.md",
+"words": 1162,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/references/rubric.md",
+"words": 1608,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/references/shaders.md",
+"words": 1374,
+"group": "art"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/references/sound.md",
+"words": 2534,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/references/vfx.md",
+"words": 1819,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/fx-craft/SKILL.md",
+"words": 2032,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/build.md",
+"words": 903,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/building-a-rule.md",
+"words": 687,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/determinism.md",
+"words": 725,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/profiling.md",
+"words": 499,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/sources.md",
+"words": 941,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/references/testing.md",
+"words": 838,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/godot-dev/SKILL.md",
+"words": 1531,
+"group": "other-engine"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/hero-design/SKILL.md",
+"words": 1606,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/marketing-playbook/references/methodology.md",
+"words": 1389,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/marketing-playbook/SKILL.md",
+"words": 2153,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/motion-graphics/references/sources.md",
+"words": 1027,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/motion-graphics/SKILL.md",
+"words": 1953,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/post-voice/SKILL.md",
+"words": 1086,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/save-the-cat/references/book.md",
+"words": 4886,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/save-the-cat/references/craft.md",
+"words": 3074,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/save-the-cat/references/guide.md",
+"words": 3169,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/save-the-cat/SKILL.md",
+"words": 823,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/skill-design/references/sources.md",
+"words": 1309,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/skill-design/SKILL.md",
+"words": 1986,
+"group": "design"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/ui-craft/references/rubric.md",
+"words": 2382,
+"group": "uiux"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/ui-craft/SKILL.md",
+"words": 978,
+"group": "uiux"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-craft/references/channels.md",
+"words": 1022,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-craft/references/editing.md",
+"words": 1936,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-craft/references/sources.md",
+"words": 893,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-craft/references/tools.md",
+"words": 2103,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-craft/SKILL.md",
+"words": 1878,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-longform/SKILL.md",
+"words": 1150,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-short/references/formats.md",
+"words": 1015,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-short/SKILL.md",
+"words": 988,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-trailer/references/beat-sheets.md",
+"words": 874,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-trailer/SKILL.md",
+"words": 986,
+"group": "feel"
+},
+{
+"source": "W",
+"path": "W/twglhk-gamedev-agent-skills-1a6de03/skills/video-youtube/SKILL.md",
+"words": 1110,
+"group": "feel"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/README.md",
+"words": 1282,
+"group": "meta"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/characters.md",
+"words": 459,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/connection.md",
+"words": 379,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/from-reference.md",
+"words": 1174,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/hard-surface.md",
+"words": 616,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/mixamo.md",
+"words": 711,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/preview-and-fbx.md",
+"words": 657,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/texture-cleanup.md",
+"words": 1128,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/references/vehicles.md",
+"words": 536,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/blender-game-assets/SKILL.md",
+"words": 1587,
+"group": "art"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/game-designer/references/playtesting.md",
+"words": 393,
+"group": "uiux"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/game-designer/references/system-design.md",
+"words": 577,
+"group": "design"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/game-designer/references/teaching-feedback.md",
+"words": 256,
+"group": "design"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/game-designer/SKILL.md",
+"words": 896,
+"group": "design"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/godot-gamedev/references/verification.md",
+"words": 423,
+"group": "other-engine"
+},
+{
+"source": "X",
+"path": "X/setcodes-gamedev-skills-096c224/skills/godot-gamedev/SKILL.md",
+"words": 912,
+"group": "other-engine"
+}
+]

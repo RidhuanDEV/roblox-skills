@@ -1,0 +1,20 @@
+{
+  "description": "Rebirth design 2 from references/modules/progression.md (worked example part B): rebirth cost x1.5 each, multiplier x2 each. Each ladder tier is one rebirth. Approximation: the simulator does not zero the leftover balance at a rebirth, and buys only at the end of each step. One simulated 'day' is one 10-minute play step. All values are design assumptions.",
+  "currency": "coins",
+  "start_balance": 0,
+  "days": 120,
+  "sources": [
+    {"id": "base_income", "type": "rate", "amount": 100}
+  ],
+  "sinks": [],
+  "ladder": [
+    {"id": "R1", "cost": 10000, "rate_multiplier": 2},
+    {"id": "R2", "cost": 15000, "rate_multiplier": 2},
+    {"id": "R3", "cost": 22500, "rate_multiplier": 2},
+    {"id": "R4", "cost": 33750, "rate_multiplier": 2},
+    {"id": "R5", "cost": 50625, "rate_multiplier": 2}
+  ],
+  "personas": [
+    {"id": "step_10min", "minutes_per_day": 10, "actions_per_day": {}}
+  ]
+}

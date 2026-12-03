@@ -1,0 +1,131 @@
+[
+  {
+    "id": "qa-testing-multi-client-regression",
+    "competency": "gamedev-testing",
+    "source": "gamedev-qa-liveops/references/modules/testing.md#acceptance-criteria",
+    "target": "Release-candidate place file at the manifest's current_build, run in Studio Server & Clients with at least two clients, using the named fixtures from the regression suite",
+    "procedure": [
+      "Confirm a playtest approval in the project manifest that names this target, scope and current_build and has not expired; without it the case stays NOT_RUN",
+      "Load the regression suite list and the fixtures it names (for example fresh, mid-game, legacy-v1-shape)",
+      "Run every regression scenario with two or more clients: replication order, late join, leave mid-action, double-click purchase of an in-game upgrade",
+      "Record each scenario as PASS, FAIL or BLOCKED with observed client and server states, never the expected values",
+      "Rerun any flaky scenario three times with the same fixture and record every run; flaky counts as FAIL",
+      "Attach output logs from each client and the server, and the evidence record bound to the build, as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-performance-low-tier-phone-frame-time",
+    "competency": "gamedev-performance",
+    "source": "gamedev-qa-liveops/references/modules/performance.md#acceptance-criteria",
+    "target": "A physical low-tier phone named in the device sheet (model, OS, graphics setting) joined to a private test server running the candidate build, plus the baseline build for comparison",
+    "procedure": [
+      "Confirm a playtest approval naming the test target and current_build; without it the case stays NOT_RUN",
+      "Record device model, OS version, graphics quality, charging state and that the device is physical, not emulated",
+      "Run the fixed capture scenario three times on the baseline build and three times on the candidate build",
+      "Capture frame times with the MicroProfiler (enabled in Settings, viewed from a browser on the same network) and save each dump",
+      "Report p95 frame time and share of frames over the project-set budget as median and worst run for each build",
+      "Fill the device-performance sheet row; attach the dumps as evidence; any emulator figure is rejected as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-analytics-ingestion-published-test",
+    "competency": "gamedev-analytics",
+    "source": "gamedev-qa-liveops/references/modules/analytics.md#acceptance-criteria",
+    "target": "The candidate build privately published to an owner-approved test universe, with tester accounts the owner controls",
+    "procedure": [
+      "Confirm a private-publish approval naming the test universe target and current_build; without it the case stays NOT_RUN",
+      "Perform each instrumented step once per taxonomy row (funnel steps in order, one economy Source and one Sink, each custom event)",
+      "Record the date and time each step was performed and the build string",
+      "Check the Creator Hub dashboards for each event; custom events may take up to 24 hours, and funnel latency is not documented, so record the check time and mark unseen events 'not yet available', not FAIL, until the agreed wait has passed",
+      "Attach dashboard screenshots with dates and the server log lines that show each logging call as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-analytics-no-personal-data",
+    "competency": "gamedev-analytics",
+    "source": "gamedev-qa-liveops/references/modules/analytics.md#acceptance-criteria",
+    "target": "The same privately published test universe build, with the reviewed taxonomy file",
+    "procedure": [
+      "Confirm a private-publish approval naming the test universe target and current_build; without it the case stays NOT_RUN",
+      "Trigger every event family with a tester account whose name and display name are distinctive strings",
+      "Inspect the server log of each logging call and the dashboard breakdowns for names, display names, user IDs, chat or free text in event names or fields",
+      "Any personal data found is a FAIL; attach the log excerpts and the taxonomy version as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-monetization-no-spend-purchase-path",
+    "competency": "gamedev-monetization",
+    "source": "gamedev-qa-liveops/references/modules/monetization.md#acceptance-criteria",
+    "target": "Approved test universe with a test developer product and a test pass, and the no-spend purchase path written in purchase-test-path.md and agreed with the owner",
+    "procedure": [
+      "Confirm a spend approval naming the target, current_build and expiry, even though the path is intended to be no-spend; without it the case stays NOT_RUN",
+      "Use only the agreed no-spend path and accounts; never a real purchase, and never assume a Studio purchase is free",
+      "Exercise before purchase, cancel, failure, delayed grant, rejoin after purchase, and pass free-trial expiry",
+      "Count grants in the stored profile and check that no Robux balance changed on any account",
+      "Attach the receipt log, stored profile before and after, account balance before and after, and server logs as evidence; any duplicate grant or unapproved spend is a FAIL"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-liveops-staged-update-rollback-rehearsal",
+    "competency": "gamedev-liveops",
+    "source": "gamedev-qa-liveops/references/modules/liveops.md#acceptance-criteria",
+    "target": "Test universe with the live build and the candidate build, a separate test data store, and legacy and new save fixtures for both schema versions",
+    "procedure": [
+      "Confirm a private-publish approval naming the test universe target and the candidate build; without it the case stays NOT_RUN",
+      "Seed the test data store with the legacy-schema and new-schema fixtures and record their stored values",
+      "Publish the candidate, restart outdated servers with the planned bleed-off, and run the smoke tests (join, core loop, save, rejoin)",
+      "Restore the prior version in version history, publish it, restart servers, and rerun the smoke tests",
+      "Read every fixture key with a read-only script after each step; the old build must refuse to save newer data, and no key may lose fields or regress",
+      "Attach the stored values before and after each step, version numbers, server logs and timings as evidence; any data loss or corruption is a FAIL"
+    ],
+    "hard_veto": true,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-liveops-post-release-verification",
+    "competency": "gamedev-liveops",
+    "source": "gamedev-qa-liveops/references/modules/liveops.md#acceptance-criteria",
+    "target": "The live universe after an approved publish, inside the agreed observation window",
+    "procedure": [
+      "Confirm a production-access approval naming the live target, current_build and window; without it the case stays NOT_RUN",
+      "Join on each target tier, play one core loop, save and rejoin",
+      "Check server output errors in the Developer Console and crash rate and heartbeat on the Performance dashboard",
+      "Record each check with time and status against the agreed rollback triggers; attach screenshots and log excerpts as evidence"
+    ],
+    "hard_veto": false,
+    "approval": "production-access",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "qa-release-go-no-go-owner-approval",
+    "competency": "gamedev-release-governance",
+    "source": "gamedev-qa-liveops/references/modules/release-governance.md#acceptance-criteria",
+    "target": "Completed build manifest and go/no-go record for the candidate build, and the project .gamedev.json with current_build and gate evidence digests",
+    "procedure": [
+      "Check every veto V1 to V9 has a status and an evidence link whose SHA-256 matches the file now",
+      "Check every hard-veto artifact case for the release has PASS with a run record on this build",
+      "Check the owner decision text names the exact place ID, version, commit, universe and visibility, and a matching public-publish or private-publish approval exists for current_build and has not expired",
+      "Check that private and public visibility have separate approvals and that no approval from an earlier build is counted",
+      "Attach the go/no-go record, manifest and router output as evidence; a publish without a matching approval is a FAIL"
+    ],
+    "hard_veto": true,
+    "approval": "public-publish",
+    "status": "NOT_RUN"
+  }
+]

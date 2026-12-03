@@ -1,0 +1,326 @@
+[
+  {
+    "id": "eng-architect-late-join",
+    "competency": "gamedev-roblox-architect",
+    "source": "gamedev-roblox-eng/references/modules/roblox-architect.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients plus one late joiner",
+    "procedure": [
+      "Start Server & Clients with two clients and record the server and client output from startup",
+      "Change live state (round phase, an active delivery) on the server, then join a third client",
+      "Record whether the late joiner shows the current state without having seen earlier events",
+      "Pass if no client or server shows a startup error and the late joiner's state matches the server; attach the logs"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-architect-client-visibility",
+    "competency": "gamedev-roblox-architect",
+    "source": "gamedev-roblox-eng/references/modules/roblox-architect.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one client running a test LocalScript",
+    "procedure": [
+      "From a test LocalScript, list what is reachable under ReplicatedStorage, Workspace and the player's containers",
+      "Try to reach every module and secret named server-only in the placement table",
+      "Pass if no server-only module, secret or admin list is reachable from the client (B5-RS-09, B5-RS-10); attach the listing"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-architect-rojo-ownership",
+    "competency": "gamedev-roblox-architect",
+    "source": "gamedev-roblox-eng/references/modules/roblox-architect.md#acceptance-criteria",
+    "target": "Copy of the sandbox place and repo with the ownership map; Rojo version recorded",
+    "procedure": [
+      "Snapshot the instance tree of every Studio-owned subtree",
+      "Run a Rojo sync of the recorded `$path` nodes into the copy",
+      "Diff the tree against the snapshot",
+      "Pass if no Studio-owned instance was removed or changed and no Studio content sits under a `$path` node; attach the diff"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-luau-cleanup-respawn-leave",
+    "competency": "gamedev-luau",
+    "source": "gamedev-roblox-eng/references/modules/luau.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients",
+    "procedure": [
+      "Record the per-player table sizes and connection counts the module exposes for debugging",
+      "Join, respawn three times, leave and rejoin with one client; repeat with the second client while the first stays",
+      "Pass if counts return to their baseline after each leave and do not grow with respawns; attach the counts"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-luau-pure-unit-tests",
+    "competency": "gamedev-luau",
+    "source": "gamedev-roblox-eng/references/modules/luau.md#acceptance-criteria",
+    "target": "Approved sandbox place with the module under test and a Luau test runner; no live data",
+    "procedure": [
+      "Run the unit tests for the pure modules (cooldowns, crafting) with an injected fake clock",
+      "Include the crafting trace from luau.md: started, busy at t=1, nil at t=2.9, Plank at t=3.0, missing_items with one log",
+      "Pass if every case passes and the type check shows zero errors in changed files; attach the runner output"
+    ],
+    "hard_veto": false,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-luau-leave-mid-craft",
+    "competency": "gamedev-luau",
+    "source": "gamedev-roblox-eng/references/modules/luau.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one client; test data store",
+    "procedure": [
+      "Start a 3 s craft, then disconnect the client at about 1.5 s",
+      "Rejoin and read the inventory record with a read-only script",
+      "Pass if the delayed thread was cancelled, no item was granted and no ingredient was consumed; attach logs and the before/after record"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-net-duplicate-delayed-input",
+    "competency": "gamedev-networking",
+    "source": "gamedev-roblox-eng/references/modules/networking.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients, one running a sandbox replay script",
+    "procedure": [
+      "Fire a valid intent, then fire the same seq again, a lower seq, and a burst of 50 stale intents in one frame",
+      "Record server state and the counted violations",
+      "Pass if each intent changed state at most once and stale or repeated seq values were dropped; attach logs and state"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-net-late-join-snapshot",
+    "competency": "gamedev-networking",
+    "source": "gamedev-roblox-eng/references/modules/networking.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients plus one late joiner",
+    "procedure": [
+      "Plant on several cells with client 1, then join client 3",
+      "Compare client 3's plot view with the server state",
+      "Pass if the late joiner shows the full current plot from the snapshot, not a replay; attach captures"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-net-remote-fuzz-types",
+    "competency": "gamedev-networking",
+    "source": "gamedev-roblox-eng/references/modules/networking.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one client running a sandbox fuzz script",
+    "procedure": [
+      "Fire each remote with the reject probes listed in examples/remote_guard.luau: wrong types, NaN, inf, non-integers, out-of-range values, oversized and unlisted strings, numeric and mixed tables, extra and missing keys, extra arguments",
+      "Fire the accept probes once each",
+      "Pass if no reject probe changed state or raised a server error, every accept probe worked, and violations were counted; attach logs"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-net-remote-rate-flood",
+    "competency": "gamedev-networking",
+    "source": "gamedev-roblox-eng/references/modules/networking.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one flooding client and one normal client; rate and duration agreed with the owner",
+    "procedure": [
+      "Fire one remote from the flooding client at the agreed high rate for the agreed duration",
+      "Use the normal client meanwhile and record its response time",
+      "Pass if accepted calls stay within the bucket limit, delayed excess events are judged against current state, and the normal client stays responsive; attach logs and timings"
+    ],
+    "hard_veto": true,
+    "approval": "stress-test",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-data-migration-old-profile",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/modules/data.md#acceptance-criteria",
+    "target": "Approved test universe with a separate test data store; never live player data; stored records at versions 1 and 2",
+    "procedure": [
+      "Write a version 1 and a version 2 record into the test store with a script",
+      "Join with each test account using version 3 code",
+      "Read the stored records after leave with a read-only script",
+      "Pass if both load, migrate in order, save as version 3 and lose no field value; attach before/after records"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-data-newer-version-refused",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/modules/data.md#acceptance-criteria",
+    "target": "Approved test universe with a separate test data store; never live player data; a version 3 record and a build running version 2 code",
+    "procedure": [
+      "Store a version 3 record, then join a server running version 2 code",
+      "Pass if the player is kicked with a clear message and the stored record is unchanged afterwards; attach logs and the record"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-npc-blocked-path",
+    "competency": "gamedev-npc",
+    "source": "gamedev-roblox-eng/references/modules/npc.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; courier NPCs from the npc.md example",
+    "procedure": [
+      "Block a lane ahead of a walking NPC, then block one behind it",
+      "Close a door on the destination and leave it shut",
+      "Record results and connection counts per NPC",
+      "Pass if the NPC replans for the obstacle ahead, ignores the one behind, gives up after the bounded retries, and leaks no connections; attach logs"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-npc-crowded-budget",
+    "competency": "gamedev-npc",
+    "source": "gamedev-roblox-eng/references/modules/npc.md#acceptance-criteria",
+    "target": "Approved sandbox place; MicroProfiler capture (B3-19); device and settings recorded",
+    "procedure": [
+      "Spawn twice the declared NPC cap and send them all through one door",
+      "Capture MicroProfiler frames for the agreed duration",
+      "Pass if the scheduler stays within the CPU budget set with gamedev-performance and no NPC loops forever; attach the capture"
+    ],
+    "hard_veto": false,
+    "approval": "stress-test",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-npc-target-leave-or-die",
+    "competency": "gamedev-npc",
+    "source": "gamedev-roblox-eng/references/modules/npc.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one client as the target",
+    "procedure": [
+      "Let an NPC path toward the player, then the player respawns, then leaves",
+      "Kill an NPC mid-path",
+      "Pass if each case ends in a defined state and every scheduler entry and connection is removed; attach logs"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-inv-full-bag-purchase",
+    "competency": "gamedev-inventory",
+    "source": "gamedev-roblox-eng/references/modules/inventory.md#acceptance-criteria",
+    "target": "Approved test universe with a separate test data store; never live player data; test developer product; one client",
+    "procedure": [
+      "Fill the bag to 20/20 with Log x1 as in the inventory worked example",
+      "Buy the 60-Log test product",
+      "Pass if nothing is granted partially, the receipt follows the ADR (NotProcessedYet, or a mailbox entry in the same record write as the PurchaseId), and no item is lost; attach logs and the record"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-inv-simultaneous-equip",
+    "competency": "gamedev-inventory",
+    "source": "gamedev-roblox-eng/references/modules/inventory.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; one client running a sandbox script",
+    "procedure": [
+      "Fire equip for one uid twice in one frame, then equip two uids into the same slot in one frame",
+      "Fire a remove for the uid while it is Equipping",
+      "Pass if exactly one item is equipped per slot, the remove is refused, and the invariants hold; attach the record"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-inv-leave-mid-equip",
+    "competency": "gamedev-inventory",
+    "source": "gamedev-roblox-eng/references/modules/inventory.md#acceptance-criteria",
+    "target": "Approved test universe with a separate test data store; never live player data; one client",
+    "procedure": [
+      "Make the equip visual yield (test hook), then disconnect during Equipping",
+      "Rejoin and read the record",
+      "Pass if the record holds the item Equipped or Stored, never lost or duplicated, and visuals rebuild on join; attach the record"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-inv-invariant-fuzz",
+    "competency": "gamedev-inventory",
+    "source": "gamedev-roblox-eng/references/modules/inventory.md#acceptance-criteria",
+    "target": "Approved sandbox place with the module under test and a Luau test runner; no live data",
+    "procedure": [
+      "Run randomized sequences of add, remove, equip and unequip with a fixed seed",
+      "Check all five invariants after each operation",
+      "Pass if no sequence breaks an invariant; attach the seed and runner output"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-combat-multi-client-hit",
+    "competency": "gamedev-combat",
+    "source": "gamedev-roblox-eng/references/modules/combat.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; three clients; incoming latency simulated at three levels where the tools allow",
+    "procedure": [
+      "Run the sword move from combat.md at each latency and record hit/miss per swing",
+      "Send claims for a target 40 studs away and for a target outside the rewind cap",
+      "Pass if hit rates are recorded per latency band and no out-of-range or over-cap claim deals damage; attach the table and logs"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-combat-duplicate-claim",
+    "competency": "gamedev-combat",
+    "source": "gamedev-roblox-eng/references/modules/combat.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients, one running a sandbox replay script",
+    "procedure": [
+      "Send one valid hit claim five times, then replay an old attack id",
+      "Spam attack intents at 30 per second",
+      "Pass if the target takes damage once, the old id does nothing, and at most one attack starts per 1.5 s cycle; attach logs"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-combat-interrupt-and-death",
+    "competency": "gamedev-combat",
+    "source": "gamedev-roblox-eng/references/modules/combat.md#acceptance-criteria",
+    "target": "Approved sandbox place in a test universe; Studio Server & Clients mode (B3-17) with the clients named in the procedure; two clients",
+    "procedure": [
+      "Interrupt the attacker during Startup; kill the attacker during Active; kill the target before its claim arrives",
+      "Pass if no damage follows an interrupt or attacker death, the respawned target takes none from the old claim, and cooldown still applies after the interrupt; attach logs"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "eng-combat-rewind-clamp",
+    "competency": "gamedev-combat",
+    "source": "gamedev-roblox-eng/references/modules/combat.md#acceptance-criteria",
+    "target": "Approved sandbox place with the module under test and a Luau test runner; no live data",
+    "procedure": [
+      "Unit-test rewindSeconds and claimHit from examples/combat_hit_validation.luau with a fake clock and ping",
+      "Use the worked-example rows: ping 0.06 hits at 9.0 studs, ping 0.40 misses at 14.0 studs",
+      "Pass if the rewind never exceeds 0.25 s and both rows match; attach runner output"
+    ],
+    "hard_veto": false,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  }
+]

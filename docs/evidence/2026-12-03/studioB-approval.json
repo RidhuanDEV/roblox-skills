@@ -1,0 +1,47 @@
+{
+ "project": "GameDev V2 runtime validation",
+ "place": {
+  "local_file": "places/gamedev_probe_b.rbxlx"
+ },
+ "approvals": [
+  {
+   "target": "places/gamedev_probe_b.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "playtest",
+   "actions": "Start and stop play in the probe place (Rojo live-sync and two-session probe)"
+  },
+  {
+   "target": "places/gamedev_probe_b.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "execute-luau",
+   "actions": "Run the recorded probe scripts in the probe place (Rojo live-sync and two-session probe)"
+  },
+  {
+   "target": "places/gamedev_probe_b.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "sandbox-write-scope",
+   "actions": "Create and edit scripts in the probe place (Rojo live-sync and two-session probe)"
+  }
+ ]
+}

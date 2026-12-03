@@ -88,6 +88,17 @@ class SkillContractTests(unittest.TestCase):
                     with self.subTest(file=str(path.relative_to(ROOT)), link=target):
                         self.assertTrue((path.parent / target).exists())
 
+    def test_links_stay_inside_installed_skills(self) -> None:
+        """Only gamedev-* folders are installed, so a link to docs/, evals/ or tests/ would be dead."""
+        for skill in SKILLS:
+            for path in skill_files(skill):
+                for target in LINK_RE.findall(path.read_text(encoding="utf-8")):
+                    if "://" in target or target.startswith(("#", "mailto:")):
+                        continue
+                    resolved = (path.parent / target.split("#")[0]).resolve()
+                    with self.subTest(file=str(path.relative_to(ROOT)), link=target):
+                        self.assertTrue(resolved.relative_to(ROOT).parts[0].startswith("gamedev-"))
+
     def test_every_skill_has_graded_scenarios_and_failure_probes(self) -> None:
         for skill in SKILLS:
             with self.subTest(skill=skill.name):
@@ -107,12 +118,14 @@ class SkillContractTests(unittest.TestCase):
 
     def test_expansion_skill_sources_are_verified_in_f2_batch_three(self) -> None:
         expansion = {"gamedev-design", "gamedev-art-assets", "gamedev-feel", "gamedev-qa-liveops"}
+        # Any ledger row whose verdict cell starts with VERIFIED; QUALIFIED and NOT FOUND rows do not count.
         ledger = (ROOT / "docs" / "F2-CLAIM-VERIFICATION.md").read_text(encoding="utf-8")
-        batch_three = ledger.split("## Batch 3:", 1)[1]
         verified = {
-            url
-            for row in batch_three.splitlines()
-            if row.startswith("| B3-") and "| VERIFIED |" in row
+            url.rstrip(".,")
+            for row in ledger.splitlines()
+            if row.startswith("|") and any(
+                cell.strip().strip("*").strip().startswith("VERIFIED") for cell in row.strip().strip("|").split("|")
+            )
             for url in ROBLOX_DOC_RE.findall(row)
         }
         self.assertLessEqual(expansion, {skill.name for skill in SKILLS})

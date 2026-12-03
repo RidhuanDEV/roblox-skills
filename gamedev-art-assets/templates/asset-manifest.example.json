@@ -1,0 +1,40 @@
+{
+  "project": "delivery-town",
+  "budgets": {
+    "prop": {"triangles": 3000, "texture_max_px": 1024},
+    "weapon": {"triangles": 5000, "texture_max_px": 1024},
+    "environment": {"triangles": 8000, "texture_max_px": 1024}
+  },
+  "assets": [
+    {
+      "id": "town.wall_straight_8",
+      "asset_class": "environment",
+      "source": {"path": "art/town_kit.blend", "revision": "a1b2c3d", "author": "studio artist"},
+      "license": {"type": "original"},
+      "metrics": {
+        "triangles": 412,
+        "textures": [
+          {"file": "town_trim_albedo.png", "map": "albedo", "max_px": 1024},
+          {"file": "town_trim_normal.png", "map": "normal", "max_px": 1024, "normal_space": "opengl-tangent"}
+        ]
+      },
+      "transform": {"size_studs": [8, 12, 1], "pivot": "base-center"},
+      "collision": "Box",
+      "roblox": {"moderation": "approved", "owner": "group", "asset_id": "replace-after-upload"},
+      "review": {"status": "accepted", "reviewer": "independent reviewer", "captures": ["captures/wall_spawn_view.png"]},
+      "fallback": "greybox wall part"
+    },
+    {
+      "id": "weapon.courier_baton",
+      "asset_class": "weapon",
+      "source": {"path": "art/baton.blend", "revision": "a1b2c3d"},
+      "license": {"type": "commissioned", "proof": "contracts/baton-commission.pdf"},
+      "metrics": {"triangles": 1820, "textures": [{"file": "baton_albedo.png", "map": "albedo", "max_px": 512}]},
+      "transform": {"size_studs": [0.4, 3.2, 0.4], "pivot": "grip"},
+      "collision": "Hull",
+      "roblox": {"moderation": "pending", "owner": "group"},
+      "review": {"status": "pending"},
+      "fallback": "previous baton v1"
+    }
+  ]
+}

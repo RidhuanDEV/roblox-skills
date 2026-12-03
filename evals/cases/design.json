@@ -1,0 +1,283 @@
+[
+  {
+    "id": "design-designer-uncoached-first-loop",
+    "competency": "gamedev-designer",
+    "source": "gamedev-design/references/modules/designer.md#acceptance-criteria",
+    "target": "Prototype build of one loop cycle with placeholder assets (build ID recorded); 6 or more testers unfamiliar with the game on the primary target device",
+    "procedure": [
+      "Write the hypothesis card with the owner's pass bar and disconfirming result before the session (templates/design-hypothesis-card.md)",
+      "Read each tester the same one-line task, with no hint about the goal, and start the clock at spawn",
+      "Observe without helping; record every intervention and count that tester as aided",
+      "After the first loop, ask the tester to state the goal in their own words; record it verbatim",
+      "Report k of n who stated the goal unaided and completed one loop, split by device, against the pass bar"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-narrative-retell",
+    "competency": "gamedev-narrative",
+    "source": "gamedev-design/references/modules/narrative.md#acceptance-criteria",
+    "target": "Build containing every main beat; testers unfamiliar with the story",
+    "procedure": [
+      "Let each tester play through the main beats without explanation",
+      "Ask the tester to retell the story; record it verbatim",
+      "Mark each intended beat as retold, partly retold or missing",
+      "Report beats retold per tester and any beat missed by most testers"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-narrative-rejoin-each-beat",
+    "competency": "gamedev-narrative",
+    "source": "gamedev-design/references/modules/narrative.md#acceptance-criteria",
+    "target": "Test build with narrative flags persisted; a separate test data store",
+    "procedure": [
+      "For each beat in the beat table, play to that beat, leave, and rejoin",
+      "Compare the resumed state with the beat's rejoin behaviour (for example, beat 2 with no choice re-offers the choice; beat 3 keeps the saved choice)",
+      "Check that no beat replays a one-time reward and no saved choice is lost or contradicted",
+      "Attach before/after saved flags and a capture of each rejoin"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-quest-disconnect-after-objective-before-grant",
+    "competency": "gamedev-quest",
+    "source": "gamedev-design/references/modules/quest.md#acceptance-criteria",
+    "target": "Test build with quest state persisted to a separate test data store; one daily quest with a known period ID",
+    "procedure": [
+      "Accept the daily quest and progress it to one step before the target",
+      "Complete the final objective and disconnect the client before the grant is shown",
+      "Read the saved record: state must be complete with no claim record for the period, or active with the last saved progress",
+      "Rejoin and confirm the reward is granted exactly once and the claim record is written in the same key as the reward",
+      "Rejoin again and confirm no second grant; attach saved values before and after"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-quest-duplicate-claim",
+    "competency": "gamedev-quest",
+    "source": "gamedev-design/references/modules/quest.md#acceptance-criteria",
+    "target": "Test build with quest state persisted to a separate test data store",
+    "procedure": [
+      "Bring a quest to complete",
+      "Send the claim request twice in quick succession (double tap and a repeated remote call)",
+      "Confirm one grant, one claim record for (player, quest, period), and an 'already claimed' response to the second request",
+      "Attach the saved balance and claim record before and after"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-progression-first-milestone-time",
+    "competency": "gamedev-progression",
+    "source": "gamedev-design/references/modules/progression.md#acceptance-criteria",
+    "target": "Build with milestones from milestones.csv; testers matching the median persona's session length",
+    "procedure": [
+      "Record each tester's time from spawn to the first and third milestone",
+      "Compare with the target times in milestones.csv for the matching persona",
+      "Report the median and range, split by device, and note any tester who stalled with no next action"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-progression-rebirth-interrupted",
+    "competency": "gamedev-progression",
+    "source": "gamedev-design/references/modules/progression.md#acceptance-criteria",
+    "target": "Test build with rebirth enabled and a separate test data store",
+    "procedure": [
+      "Bring a test account to rebirth cost and trigger rebirth",
+      "Disconnect the client during the rebirth transition",
+      "Rejoin and read the saved data: either the full transition (reset plus multiplier) or none of it",
+      "Fail the case if coins are reset without the multiplier, or the multiplier is granted twice"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-economy-simulation-vs-telemetry",
+    "competency": "gamedev-economy",
+    "source": "gamedev-design/references/modules/economy.md#acceptance-criteria",
+    "target": "Published test build sending economy events from the server; the simulator config used for the shipped values",
+    "procedure": [
+      "Run gamedev-design/scripts/economy_sim.py on the config and keep the JSON output",
+      "After at least 7 days of test traffic, export sources, sinks and average wallet balance from the Economy dashboard",
+      "Compare net sources minus sinks and average wallet balance per day with the simulated median persona",
+      "Report the gap per persona-like segment and replace any config assumption the telemetry contradicts"
+    ],
+    "hard_veto": false,
+    "approval": "private-publish",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-economy-rejoin-farming",
+    "competency": "gamedev-economy",
+    "source": "gamedev-design/references/modules/economy.md#acceptance-criteria",
+    "target": "Test build with daily caps persisted; two servers in a test universe",
+    "procedure": [
+      "Claim a capped daily source to its cap",
+      "Leave and rejoin the same server, then join a second server",
+      "Confirm the cap still holds per player and no reward is granted again",
+      "Attach saved cap counters and balances before and after"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-balancing-difficulty-device-split",
+    "competency": "gamedev-balancing",
+    "source": "gamedev-design/references/modules/balancing.md#acceptance-criteria",
+    "target": "Build with one changed parameter recorded on a hypothesis card; testers on touch and on keyboard or gamepad",
+    "procedure": [
+      "Run the same task with at least 6 testers, at least 3 on touch",
+      "Record attempts and clears per tester, split by input device",
+      "Report counts with a Wilson 95% interval and state whether the result lands in the agreed band",
+      "Log the decision (keep, revise one variable, drop) with the evidence ID"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-level-unaided-route-navigation",
+    "competency": "gamedev-level-design",
+    "source": "gamedev-design/references/modules/level-design.md#acceptance-criteria",
+    "target": "Approved blockout place version; testers unfamiliar with the map on the smallest target phone",
+    "procedure": [
+      "Give each tester the representative task (for example 'reach the tower') with no directions",
+      "Record route, time, falls, stuck points and every observer intervention",
+      "Compare k of n who reached the goal unaided within the time bar with the owner's pass bar",
+      "List each issue with one revision and retest with new testers"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-level-metrics-gym",
+    "competency": "gamedev-level-design",
+    "source": "gamedev-design/references/modules/level-design.md#acceptance-criteria",
+    "target": "Developer-only metrics gym place in the approved sandbox scope; the project's real character controller",
+    "procedure": [
+      "Build the gym with gaps, ledges, slopes and corridors on a grid in the approved scope",
+      "Measure each metric on every target device and fill templates/level-metrics-sheet.md with date and build",
+      "Check every critical-path gap in the blockout against the measured touch maximum minus the margin"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-encounter-threat-identification",
+    "competency": "gamedev-encounter-design",
+    "source": "gamedev-design/references/modules/encounter-design.md#acceptance-criteria",
+    "target": "Greybox encounter with telegraphs in place; testers unfamiliar with it on each target device",
+    "procedure": [
+      "Record deaths or failures per segment for each tester",
+      "After each failure, ask what caused it; record the answer verbatim",
+      "Report the share of failures whose cause the tester named correctly, per segment and device"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-encounter-shared-mechanism-no-trap",
+    "competency": "gamedev-encounter-design",
+    "source": "gamedev-design/references/modules/encounter-design.md#acceptance-criteria",
+    "target": "Greybox puzzle room in the approved sandbox scope; Studio Server & Clients with at least two clients",
+    "procedure": [
+      "With two clients, have one player step off a plate and push a crate off the ledge while the other is inside",
+      "Confirm the door timeout, crate respawn and spare crate keep the room solvable",
+      "Repeat solo and confirm the room can be completed with no other player"
+    ],
+    "hard_veto": false,
+    "approval": "sandbox-write-scope",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-boss-telegraph-reduced-motion",
+    "competency": "gamedev-boss",
+    "source": "gamedev-design/references/modules/boss.md#acceptance-criteria",
+    "target": "Boss greybox with every tell implemented, including reduced-motion versions; testers on each device class",
+    "procedure": [
+      "Run each tester through the fight once with Reduce Motion off and once with it on (order alternated between testers)",
+      "After each defeat, ask which attack caused it; record verbatim",
+      "Measure tell lead on the slowest target device and compare with the tell floor",
+      "Report correct attack identification per tell with and without Reduce Motion"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-boss-reward-once",
+    "competency": "gamedev-boss",
+    "source": "gamedev-design/references/modules/boss.md#acceptance-criteria",
+    "target": "Test build with boss rewards persisted to a separate test data store; 2-4 test clients",
+    "procedure": [
+      "Defeat the boss with 2-4 clients; disconnect one client between Defeated and the reward save",
+      "Rejoin that client and retry the reward request",
+      "Confirm each eligible user has exactly one grant keyed by (fight instance ID, user ID) and that a wipe or server shutdown grants nothing",
+      "Attach saved reward records before and after"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-onboarding-unaided-first-action",
+    "competency": "gamedev-onboarding",
+    "source": "gamedev-design/references/modules/onboarding.md#acceptance-criteria",
+    "target": "Build with the first-60-seconds plan implemented; new players on the primary device",
+    "procedure": [
+      "Start each tester at spawn with no briefing",
+      "Record time to first deliberate move, first action and each funnel milestone",
+      "Ask after the session what the goal was; record verbatim",
+      "Report k of n who identified the goal and performed the first action unaided against the owner's criterion, and the largest drop-off milestone"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-psychology-hypothesis-observation",
+    "competency": "gamedev-player-psychology",
+    "source": "gamedev-design/references/modules/player-psychology.md#acceptance-criteria",
+    "target": "Build with the feature under test; testers in the target age band, recruited with guardian consent where testers are minors",
+    "procedure": [
+      "Take each hypothesis card with its observable measure and disproving result",
+      "Observe the behaviour without prompting; record counts and verbatim quotes",
+      "Mark each hypothesis supported, not supported or inconclusive; never upgrade an inconclusive label"
+    ],
+    "hard_veto": false,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "design-psychology-ethics-guard-build",
+    "competency": "gamedev-player-psychology",
+    "source": "gamedev-design/references/modules/player-psychology.md#acceptance-criteria",
+    "target": "Candidate build intended for an audience that includes children",
+    "procedure": [
+      "Play every reward, streak, timer, social and purchase flow in the build",
+      "Check each against the ethics guard table: no reset-and-wipe streaks, no countdowns on paid offers, no paid-only skip past a wall, no guilt messages, no hidden currency ratios",
+      "Record any reject-pattern found; any unresolved reject row fails the case"
+    ],
+    "hard_veto": true,
+    "approval": "playtest",
+    "status": "NOT_RUN"
+  }
+]

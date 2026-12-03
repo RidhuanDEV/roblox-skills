@@ -26,10 +26,20 @@ Players read a HUD in the middle of a fight, on a phone, with thumbs covering pa
 5. Build in `StarterGui` with layout objects that adapt to screen size, and wire input through `ContextActionService` or `UserInputService` so each action has touch, keyboard and gamepad bindings where targeted.
 6. Capture the UI in Studio on several device sizes with realistic game state, then run task-based playtests ([references/02-usability-and-accessibility.md](references/02-usability-and-accessibility.md)).
 
+## Delivery gate
+
+Before delivering anything from this skill, run [the rules](references/RULES.md) and report one line per applicable Hard Gate rule, plus each Purpose-Gate rule used: the rule ID, PASS, FAIL or NOT_RUN, and the concrete evidence (file and line, test output, capture). Write NOT_RUN where proof needs an approved runtime test or a human. A FAIL means do not deliver: fix it and run the gate again. Another workflow's summary never replaces this report.
+
+## Audit mode
+
+When asked to review existing work, change nothing. Write numbered findings to `gamedev-audit/audit-NNN-YYYY-MM-DD.md` in the game project, with numbers rising across audits. Each finding has a rule ID, a location, a one-line reason and a priority from the rule's tier (Hard Gate HIGH, Purpose-Gate MEDIUM, Quality Lock LOW). Fix only the numbers the owner approves, then write a follow-up report.
+
 ## Reference guide
 
 | Task | Load |
 |---|---|
 | HUD hierarchy, screen flows, input mapping, camera comfort | [references/01-hud-and-input.md](references/01-hud-and-input.md) |
 | Playtest protocol, metrics, accessibility checks | [references/02-usability-and-accessibility.md](references/02-usability-and-accessibility.md) |
+| Tiered rules for the delivery gate and audits | [references/RULES.md](references/RULES.md) |
+| Specialist module for one competency (workflow, decisions, edge cases, acceptance) | [references/module-index.md](references/module-index.md) |
 | Graded scenarios | [evaluations.md](evaluations.md) |

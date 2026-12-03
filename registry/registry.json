@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "status": "pilot",
   "audited": "2026-11-28",
   "audit_scope": "GitHub API metadata, LICENSE text, SKILL.md inventory and file listing; no clone, install or code execution",
@@ -136,7 +136,9 @@
       "phases": "R1-R8",
       "candidate_sources": "E,S,B,J",
       "acceptance": "Multi-intent request memilih owner tepat, tidak melompati gate atau memanggil router upstream bersamaan",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-router/references/modules/orchestrator.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-designer",
@@ -147,7 +149,9 @@
       "phases": "R1-R6",
       "candidate_sources": "K,B,A; D1,R1",
       "acceptance": "Core loop diuji dengan prototype dan pemain memahami tujuan tanpa bantuan berlebihan",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/designer.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-roblox-architect",
@@ -158,7 +162,9 @@
       "phases": "R0-R5",
       "candidate_sources": "E,N,T,L; D2,D3",
       "acceptance": "Rojo/Studio tidak saling overwrite, client/server placement benar dan sandbox startup sukses",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/roblox-architect.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-luau",
@@ -169,7 +175,9 @@
       "phases": "R0-R5",
       "candidate_sources": "E,N,L,T; D3",
       "acceptance": "Type/lint/test sesuai scope, cleanup teruji dan tidak ada error blocking",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/luau.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-assets",
@@ -180,7 +188,9 @@
       "phases": "R3-R5",
       "candidate_sources": "S,L,T; D5",
       "acceptance": "Semua asset punya izin, ID, owner, source, status moderation dan hasil import",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/assets.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-modeling",
@@ -191,7 +201,9 @@
       "phases": "R3-R5",
       "candidate_sources": "S,T,W; T1",
       "acceptance": "Import berhasil, scale/pivot sesuai spec, budget dan collision lulus",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/modeling.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-world",
@@ -202,7 +214,9 @@
       "phases": "R2-R5",
       "candidate_sources": "E,S,L; R3,D6",
       "acceptance": "Layout approved dipertahankan, tidak ada spawn trap, holes atau streaming blocker",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/world.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-combat",
@@ -213,7 +227,9 @@
       "phases": "R2-R6",
       "candidate_sources": "E,N,L,B; D3,D4,R2",
       "acceptance": "Hit/miss, cooldown, latency dan abuse cases lulus; human feel check",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/combat.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-vfx",
@@ -224,7 +240,9 @@
       "phases": "R3-R6",
       "candidate_sources": "N,S,V,L; D5,R2",
       "acceptance": "Efek sinkron dengan event, tidak menyembunyikan telegraph, lolos low tier",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-feel/references/modules/vfx.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-animation",
@@ -235,7 +253,9 @@
       "phases": "R3-R6",
       "candidate_sources": "E,S,V,L,W; D5,R2",
       "acceptance": "Rig benar, no major clipping, marker dan hit timing konsisten",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-feel/references/modules/animation.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-ui",
@@ -246,7 +266,9 @@
       "phases": "R2-R6",
       "candidate_sources": "E,L,S,A; D7,R4,R5",
       "acceptance": "Critical flows keyboard/touch/gamepad bila target; no overlap, readable, task test",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/ui.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-testing",
@@ -257,7 +279,9 @@
       "phases": "R0-R8",
       "candidate_sources": "E,T,J,L; D8,R6",
       "acceptance": "Tidak memalsukan hasil, critical tests pass, coverage risiko dan skipped dicatat",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/testing.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-security",
@@ -268,7 +292,9 @@
       "phases": "R0-R8",
       "candidate_sources": "E,N,L; D4",
       "acceptance": "Unauthorized calls tidak memberi reward/damage; no secrets; no critical findings",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-security/references/modules/security.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-npc",
@@ -279,7 +305,9 @@
       "phases": "R2-R6",
       "candidate_sources": "E,L; D3,R2",
       "acceptance": "NPC recover dari path failure, state transitions valid, budget terukur",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/npc.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-boss",
@@ -290,7 +318,9 @@
       "phases": "R3-R6",
       "candidate_sources": "B,L,K; R2,R3",
       "acceptance": "No unavoidable failure tanpa desain yang disetujui; phase transition/reward safe",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/boss.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-progression",
@@ -301,7 +331,9 @@
       "phases": "R2-R8",
       "candidate_sources": "E,B,K; D1,R1",
       "acceptance": "Tidak ada dead-end, curve diuji, target milestone tercapai dalam playtest",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/progression.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-inventory",
@@ -312,7 +344,9 @@
       "phases": "R3-R6",
       "candidate_sources": "E,N,L; D4,D9",
       "acceptance": "Duplication/race/full inventory/reconnect test pass",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/inventory.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-quest",
@@ -323,7 +357,9 @@
       "phases": "R2-R6",
       "candidate_sources": "E,B,K,W; R1",
       "acceptance": "Quest dapat diselesaikan, retry/leave/rejoin aman, reward idempotent",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/quest.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-networking",
@@ -334,7 +370,9 @@
       "phases": "R0-R8",
       "candidate_sources": "E,N,L; D3,D4",
       "acceptance": "Latency/disconnect and invalid remote cases; no trusted client reward",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/networking.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-data",
@@ -345,7 +383,9 @@
       "phases": "R0-R8",
       "candidate_sources": "E,N,L; D9",
       "acceptance": "Failure tidak diam-diam overwrite save; load/save/rejoin and migration tested",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-roblox-eng/references/modules/data.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-audio",
@@ -356,7 +396,9 @@
       "phases": "R3-R6",
       "candidate_sources": "E,S,L,W; D5,R2",
       "acceptance": "No clipping/overlap blocking cues, volume settings work, license verified",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-feel/references/modules/audio.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-performance",
@@ -367,7 +409,9 @@
       "phases": "R0-R8",
       "candidate_sources": "E,L,T; D6,D8",
       "acceptance": "Target device measurement sesuai project budget; no unmeasured performance claim",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/performance.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-balancing",
@@ -378,7 +422,9 @@
       "phases": "R2-R8",
       "candidate_sources": "K,B; R1,R6,D10",
       "acceptance": "No dominant unintended exploit, target difficulty validated and uncertainty noted",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/balancing.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-polish",
@@ -389,7 +435,9 @@
       "phases": "R3-R6",
       "candidate_sources": "K,B,J,A; R2,R4",
       "acceptance": "Top player pain points resolved, independent comparison with no new regression",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-feel/references/modules/polish.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-monetization",
@@ -400,7 +448,9 @@
       "phases": "R1,R7-R8",
       "candidate_sources": "E,L,B; D11,D12",
       "acceptance": "No deceptive UX, duplicate grants or live spend without approval",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/monetization.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-research",
@@ -411,7 +461,9 @@
       "phases": "R1-R8",
       "candidate_sources": "K,J,B; R1-R6",
       "acceptance": "Each material claim traceable; contradictory/weak evidence and date disclosed",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-router/references/modules/research.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-creative-director",
@@ -422,7 +474,9 @@
       "phases": "R1-R8",
       "candidate_sources": "B,K,J; R1,R4",
       "acceptance": "Features align with pillars; owner approves changes to story/vision",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-router/references/modules/creative-director.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-art-director",
@@ -433,7 +487,9 @@
       "phases": "R1-R6",
       "candidate_sources": "B,W,S; R4,T1",
       "acceptance": "Assets/screens follow approved art bible; no imitation of protected assets",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/art-director.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-player-psychology",
@@ -444,7 +500,9 @@
       "phases": "R1-R8",
       "candidate_sources": "K,B; R4,R7",
       "acceptance": "Hypotheses validated by observation; no dark patterns or unsupported neuroscience claims",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/player-psychology.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-ux-researcher",
@@ -455,7 +513,9 @@
       "phases": "R1-R8",
       "candidate_sources": "K,J,B; R4,R6",
       "acceptance": "Evidence separates observation from inference; no AI-as-human or fabricated sample",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/ux-researcher.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-interaction-designer",
@@ -466,7 +526,9 @@
       "phases": "R2-R6",
       "candidate_sources": "A,L,B; D7,R4,R5",
       "acceptance": "Task flow works from all supported inputs, recovery and empty/error states checked",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/interaction-designer.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-accessibility",
@@ -477,7 +539,9 @@
       "phases": "R1-R8",
       "candidate_sources": "E,A,B; R5,D7",
       "acceptance": "No critical accessibility blocker in supported scope; limitations documented",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/accessibility.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-onboarding",
@@ -488,7 +552,9 @@
       "phases": "R1-R8",
       "candidate_sources": "K,B,L; D1,D10,R4",
       "acceptance": "New player identifies goal and performs first action unaided per project criterion",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/onboarding.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-game-feel",
@@ -499,7 +565,9 @@
       "phases": "R2-R6",
       "candidate_sources": "K,A,B; R2,R4",
       "acceptance": "Human compares variants; input latency/response timing measured where possible",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-feel/references/modules/game-feel.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-camera",
@@ -510,7 +578,9 @@
       "phases": "R2-R6",
       "candidate_sources": "A,E,L; D7,R2",
       "acceptance": "No blocking clipping/disorientation on critical paths, reduce shake option",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/camera.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-controls",
@@ -521,7 +591,9 @@
       "phases": "R2-R6",
       "candidate_sources": "E,A,L; D7,R2",
       "acceptance": "No unreachable action or stuck input in supported devices",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-ui-ux/references/modules/controls.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-level-design",
@@ -532,7 +604,9 @@
       "phases": "R1-R6",
       "candidate_sources": "K,A,J,S; R3",
       "acceptance": "New players navigate representative tasks; no empty scale without purpose",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/level-design.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-encounter-design",
@@ -543,7 +617,9 @@
       "phases": "R2-R6",
       "candidate_sources": "B,K,W; R2,R3",
       "acceptance": "Challenge supports intended skill and counterplay, playtest evidence",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/encounter-design.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-economy",
@@ -554,7 +630,9 @@
       "phases": "R1-R8",
       "candidate_sources": "B,K,E; D10,D11",
       "acceptance": "Supply/sink scenarios and exploit checks, no coercive mechanics",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/economy.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-narrative",
@@ -565,7 +643,9 @@
       "phases": "R1-R6",
       "candidate_sources": "W,K,B; R1",
       "acceptance": "Matches owner-approved canon, localization-ready, no copied IP",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-design/references/modules/narrative.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-concept-art",
@@ -576,7 +656,9 @@
       "phases": "R1-R4",
       "candidate_sources": "W,S,L; T1,R4",
       "acceptance": "Owner approves direction before production; avoid derivative copying",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/concept-art.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-character-design",
@@ -587,7 +669,9 @@
       "phases": "R1-R5",
       "candidate_sources": "W,S,B; T1",
       "acceptance": "Distinct roles readable at gameplay distance, rig feasibility reviewed",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/character-design.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-material-texture",
@@ -598,7 +682,9 @@
       "phases": "R3-R5",
       "candidate_sources": "S,L,W; T1,D5",
       "acceptance": "Correct color space/material appearance, import and budget tested",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/material-texture.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-lighting",
@@ -609,7 +695,9 @@
       "phases": "R2-R6",
       "candidate_sources": "L,S; R3,D6",
       "acceptance": "Readable routes and hazards, no device tier regression",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/lighting.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-technical-artist",
@@ -620,7 +708,9 @@
       "phases": "R2-R6",
       "candidate_sources": "T,L,S,W; T1,D5,D6",
       "acceptance": "Exports/imports reproducible, asset meets target constraints",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/technical-artist.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-asset-review",
@@ -631,7 +721,9 @@
       "phases": "R3-R6",
       "candidate_sources": "J,S,L; D5,R4",
       "acceptance": "All required fields and review evidence; rejected assets excluded",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-art-assets/references/modules/asset-review.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-producer",
@@ -642,7 +734,9 @@
       "phases": "R0-R8",
       "candidate_sources": "B,J; R6",
       "acceptance": "Every task has owner/dependency/acceptance; no scope creep bypass",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-router/references/modules/producer.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-analytics",
@@ -653,7 +747,9 @@
       "phases": "R2-R8",
       "candidate_sources": "E,B,L; D10,R6",
       "acceptance": "Events deduplicated and validated; no fabricated analytics or unnecessary PII",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/analytics.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-liveops",
@@ -664,7 +760,9 @@
       "phases": "R7-R8",
       "candidate_sources": "E,B,L; D10,D12",
       "acceptance": "Rollback tested, updates approved, regressions monitored",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/liveops.md",
+      "maturity": "reviewed"
     },
     {
       "id": "gamedev-release-governance",
@@ -675,12 +773,16 @@
       "phases": "R0,R7-R8",
       "candidate_sources": "T,J,B; D12,D13",
       "acceptance": "No public publish/spend without owner confirmation; staging, backup and blocking QA pass",
-      "status": "planned"
+      "status": "pilot",
+      "module_path": "gamedev-qa-liveops/references/modules/release-governance.md",
+      "maturity": "reviewed"
     }
   ],
   "shadow_scope_phrases": [
     "web dashboard", "dashboard web", "website", "web app", "git", "github actions",
-    "ci workflow", "workflow ci", "api documentation", "dokumentasi api"
+    "ci workflow", "workflow ci", "api documentation", "dokumentasi api",
+    "landing page", "react", "backend", "saas", "mobile app", "login form", "express api", "rest api", "web api",
+    "mobile banking", "nodejs", "node js", "django", "laravel", "nextjs", "next js", "aplikasi web"
   ],
   "routes": [
     {
@@ -822,7 +924,7 @@
     },
     {
       "intent": "release",
-      "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game"],
+      "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game", "publish game", "publish public"],
       "primary_competency": "gamedev-release-governance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -847,6 +949,421 @@
       "review_competencies": [
         "gamedev-ux-researcher"
       ]
+    },
+    {
+      "intent": "core-loop",
+      "match_phrases": ["core loop", "game loop", "game design document", "gdd", "dokumen desain game", "loop inti"],
+      "primary_competency": "gamedev-designer",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-player-psychology",
+        "gamedev-producer"
+      ],
+      "review_competencies": [
+        "gamedev-creative-director"
+      ]
+    },
+    {
+      "intent": "game-vision",
+      "match_phrases": ["game vision", "experience pillars", "design pillars", "target audience", "visi game", "pilar desain"],
+      "primary_competency": "gamedev-creative-director",
+      "primary_skill": "gamedev-router",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-research"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "production-plan",
+      "match_phrases": ["milestone", "milestones", "production schedule", "scope cut", "risk register", "jadwal produksi", "potong scope"],
+      "primary_competency": "gamedev-producer",
+      "primary_skill": "gamedev-router",
+      "support_competencies": [
+        "gamedev-orchestrator",
+        "gamedev-creative-director"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "story",
+      "match_phrases": ["storyline", "lore", "narrative", "narasi", "alur cerita", "dialogue tree", "naskah dialog"],
+      "primary_competency": "gamedev-narrative",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-quest"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "quest",
+      "match_phrases": ["quest", "quests", "daily quest", "mission", "missions", "misi", "quest harian", "misi harian"],
+      "primary_competency": "gamedev-quest",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-data",
+        "gamedev-narrative"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "progression",
+      "match_phrases": ["progression", "progression system", "xp curve", "level curve", "rebirth", "prestige system", "sistem progresi", "kurva level"],
+      "primary_competency": "gamedev-progression",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-economy",
+        "gamedev-balancing"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "economy",
+      "match_phrases": ["economy", "in game economy", "currency balance", "sources and sinks", "ekonomi", "mata uang"],
+      "primary_competency": "gamedev-economy",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-balancing",
+        "gamedev-progression"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "balancing",
+      "match_phrases": ["balancing", "game balance", "difficulty curve", "difficulty tuning", "tingkat kesulitan", "balance game"],
+      "primary_competency": "gamedev-balancing",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-economy",
+        "gamedev-analytics"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "encounter",
+      "match_phrases": ["encounter design", "enemy placement", "enemy waves", "penempatan musuh", "gelombang musuh"],
+      "primary_competency": "gamedev-encounter-design",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-balancing",
+        "gamedev-level-design"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "boss",
+      "match_phrases": ["boss", "boss fight", "boss battle", "boss phase", "fase boss", "desain boss"],
+      "primary_competency": "gamedev-boss",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-encounter-design",
+        "gamedev-combat",
+        "gamedev-vfx"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "onboarding",
+      "match_phrases": ["onboarding", "tutorial", "ftue", "first time user experience", "new player experience", "tutorial awal", "pengalaman pemain baru"],
+      "primary_competency": "gamedev-onboarding",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-ux-researcher",
+        "gamedev-ui"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "player-motivation",
+      "match_phrases": ["player motivation", "dark pattern", "dark patterns", "motivasi pemain", "psikologi pemain"],
+      "primary_competency": "gamedev-player-psychology",
+      "primary_skill": "gamedev-design",
+      "support_competencies": [
+        "gamedev-designer",
+        "gamedev-ux-researcher"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "luau-code",
+      "match_phrases": ["luau", "modulescript", "module script", "strict typing", "luau types"],
+      "primary_competency": "gamedev-luau",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-roblox-architect"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "networking",
+      "match_phrases": ["remoteevent", "remote event", "remotefunction", "replication", "client prediction", "network lag", "replikasi", "lag jaringan"],
+      "primary_competency": "gamedev-networking",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-luau",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "npc",
+      "match_phrases": ["npc", "npcs", "pathfinding", "enemy ai", "musuh ai", "ai musuh"],
+      "primary_competency": "gamedev-npc",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-networking",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "inventory-system",
+      "match_phrases": ["inventory system", "item stacking", "equip item", "equip items", "sistem inventaris", "stack item"],
+      "primary_competency": "gamedev-inventory",
+      "primary_skill": "gamedev-roblox-eng",
+      "support_competencies": [
+        "gamedev-data",
+        "gamedev-ui"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "security-review",
+      "match_phrases": ["exploit", "exploits", "exploiter", "exploiters", "anti cheat", "anticheat", "remote validation", "celah keamanan", "cheater"],
+      "primary_competency": "gamedev-security",
+      "primary_skill": "gamedev-security",
+      "support_competencies": [
+        "gamedev-networking"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "monetization",
+      "match_phrases": ["monetization", "monetisation", "game pass", "gamepass", "developer product", "dev product", "monetisasi"],
+      "primary_competency": "gamedev-monetization",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-economy"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "ux-flow",
+      "match_phrases": ["user flow", "task flow", "proximity prompt", "proximityprompt", "alur interaksi", "alur ui"],
+      "primary_competency": "gamedev-interaction-designer",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-ui",
+        "gamedev-controls"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "camera",
+      "match_phrases": ["camera clipping", "camera collision", "camera mode", "shoulder camera", "lock on camera", "kamera tembus", "kamera menembus", "mode kamera"],
+      "primary_competency": "gamedev-camera",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-controls",
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "accessibility",
+      "match_phrases": ["accessibility", "colorblind", "color blind", "colour blind", "subtitles", "reduced motion", "aksesibilitas", "buta warna"],
+      "primary_competency": "gamedev-accessibility",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-ui",
+        "gamedev-controls"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "playtest",
+      "match_phrases": ["playtest", "playtesting", "usability test", "user test", "uji pemain", "uji coba pemain"],
+      "primary_competency": "gamedev-ux-researcher",
+      "primary_skill": "gamedev-ui-ux",
+      "support_competencies": [
+        "gamedev-onboarding",
+        "gamedev-testing"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "art-direction",
+      "match_phrases": ["art direction", "art style", "style guide", "art bible", "style bible", "concept art", "gaya visual", "konsep art"],
+      "primary_competency": "gamedev-art-director",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-concept-art",
+        "gamedev-creative-director"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "character-design",
+      "match_phrases": ["character design", "character rig", "character model", "desain karakter", "rig karakter"],
+      "primary_competency": "gamedev-character-design",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-modeling",
+        "gamedev-animation"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "material-texture",
+      "match_phrases": ["texture", "textures", "texturing", "surfaceappearance", "pbr", "materialvariant", "tekstur", "material pbr"],
+      "primary_competency": "gamedev-material-texture",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "lighting",
+      "match_phrases": ["lighting", "lightingstyle", "day night cycle", "pencahayaan", "siang malam"],
+      "primary_competency": "gamedev-lighting",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-art-director",
+        "gamedev-performance"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "world-building",
+      "match_phrases": ["environment art", "environment design", "terrain", "modular kit", "set dressing", "dunia game", "lingkungan game"],
+      "primary_competency": "gamedev-world",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-level-design",
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "asset-pipeline",
+      "match_phrases": ["import asset", "asset import", "upload asset", "creator store", "asset license", "impor aset", "lisensi aset"],
+      "primary_competency": "gamedev-assets",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-technical-artist"
+      ],
+      "review_competencies": [
+        "gamedev-asset-review"
+      ]
+    },
+    {
+      "intent": "asset-budget",
+      "match_phrases": ["lod", "level of detail", "collision fidelity", "triangle budget", "asset budget", "budget aset"],
+      "primary_competency": "gamedev-technical-artist",
+      "primary_skill": "gamedev-art-assets",
+      "support_competencies": [
+        "gamedev-modeling",
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-asset-review"
+      ]
+    },
+    {
+      "intent": "animation",
+      "match_phrases": ["animation", "animations", "idle animation", "walk cycle", "animation priority", "animasi", "animasi idle", "animasi jalan"],
+      "primary_competency": "gamedev-animation",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-character-design",
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "audio",
+      "match_phrases": ["audio", "sound effect", "sound effects", "sfx", "music", "musik", "ambience", "soundgroup", "suara", "efek suara"],
+      "primary_competency": "gamedev-audio",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "game-feel",
+      "match_phrases": ["game feel", "feels sluggish", "feels heavy", "feels floaty", "responsiveness", "input lag", "hit stop", "hitstop", "screen shake", "terasa berat", "terasa lambat", "kurang responsif", "tidak responsif"],
+      "primary_competency": "gamedev-game-feel",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-controls",
+        "gamedev-animation",
+        "gamedev-performance"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "polish",
+      "match_phrases": ["polish pass", "polishing", "game juice", "juice", "perapian"],
+      "primary_competency": "gamedev-polish",
+      "primary_skill": "gamedev-feel",
+      "support_competencies": [
+        "gamedev-game-feel"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "qa-testing",
+      "match_phrases": ["test plan", "unit test", "unit tests", "multi client test", "regression test", "rencana pengujian", "pengujian"],
+      "primary_competency": "gamedev-testing",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-performance"
+      ],
+      "review_competencies": [
+        "gamedev-security"
+      ]
+    },
+    {
+      "intent": "analytics-events",
+      "match_phrases": ["analytics events", "funnel", "funnel events", "custom events", "event tracking", "analitik"],
+      "primary_competency": "gamedev-analytics",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-liveops"
+      ],
+      "review_competencies": []
+    },
+    {
+      "intent": "liveops",
+      "match_phrases": ["liveops", "live ops", "live event", "seasonal event", "game update", "event musiman", "update game"],
+      "primary_competency": "gamedev-liveops",
+      "primary_skill": "gamedev-qa-liveops",
+      "support_competencies": [
+        "gamedev-analytics",
+        "gamedev-data"
+      ],
+      "review_competencies": [
+        "gamedev-release-governance"
+      ]
     }
   ],
   "sources": [
@@ -854,7 +1371,7 @@
       "id": "E",
       "repo": "EL4CTEO/roblox-skills",
       "license": "MIT",
-      "commit": "551483fcdf17",
+      "commit": "551483fcdf17", "commit_sha": "551483fcdf17ce35ca7c2f0c1947e20f8429fdfc",
       "decision": "adapt-with-attribution",
       "note": "23 SKILL.md, names match the plan; ships install.ps1/install.sh/setup-tools.sh and CI: read, never run",
       "f1": {
@@ -873,7 +1390,7 @@
       "id": "N",
       "repo": "nonlooped/roblox-suite",
       "license": "MIT",
-      "commit": "c714ea480985",
+      "commit": "c714ea480985", "commit_sha": "c714ea4809857161350995c70b30a878024010b9",
       "decision": "adapt-with-attribution",
       "note": "16 SKILL.md incl. an upstream 'roblox' router: never activate it",
       "f1": {
@@ -902,7 +1419,7 @@
       "id": "L",
       "repo": "scenario-labs/skills",
       "license": "MIT",
-      "commit": "3c4d18cd0be2",
+      "commit": "3c4d18cd0be2", "commit_sha": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
       "decision": "adapt-with-attribution",
       "note": "Engine knowledge only; generative services may charge",
       "f1": {
@@ -921,7 +1438,7 @@
       "id": "B",
       "repo": "bindaksu/gamedev-skills",
       "license": "MIT",
-      "commit": "1ec60d3ba658",
+      "commit": "1ec60d3ba658", "commit_sha": "1ec60d3ba6585021c8d16a5c6db77c8c14425d9e",
       "decision": "adapt-with-attribution",
       "note": "",
       "f1": {
@@ -939,7 +1456,7 @@
       "id": "K",
       "repo": "sbenson2/game-development",
       "license": "MIT",
-      "commit": "de100b6f8c16",
+      "commit": "de100b6f8c16", "commit_sha": "de100b6f8c16edd4164a0e899e8650ec2c53fec3",
       "decision": "adapt-with-attribution",
       "note": "Validate each research claim",
       "f1": {
@@ -956,7 +1473,7 @@
       "id": "A",
       "repo": "gamedev-skills/awesome-gamedev-agent-skills",
       "license": "Apache-2.0",
-      "commit": "c6ca6c41c839",
+      "commit": "c6ca6c41c839", "commit_sha": "c6ca6c41c839b68319ffc08430b99ab768debc32",
       "decision": "adapt-with-attribution",
       "note": "Apache-2.0: keep NOTICE, state changes",
       "f1": {
@@ -987,7 +1504,7 @@
       "id": "W",
       "repo": "twglhk/gamedev-agent-skills",
       "license": "MIT",
-      "commit": "1a6de03b29c2",
+      "commit": "1a6de03b29c2", "commit_sha": "1a6de03b29c204bb4244d023800b48285cc8394d",
       "decision": "adapt-with-attribution",
       "note": "Godot-specific parts do not transfer",
       "f1": {
@@ -1005,7 +1522,7 @@
       "id": "T",
       "repo": "WojciechJelen/roblox-dev-kit",
       "license": "MIT",
-      "commit": "5da828771029",
+      "commit": "5da828771029", "commit_sha": "5da8287710294664aa203455e323d2e500cad8f3",
       "decision": "adapt-with-attribution",
       "note": "No auto upload",
       "f1": {
@@ -1040,7 +1557,7 @@
       "id": "M",
       "repo": "MSayib/roblox-dev-skill",
       "license": "MIT",
-      "commit": "e9cc5ba84d33",
+      "commit": "e9cc5ba84d33", "commit_sha": "e9cc5ba84d33dad46d8d25717c44e495363b6ab9",
       "decision": "adapt-with-attribution",
       "note": "Single SKILL.md plus installers (install.cmd/ps1/sh): read, never run",
       "f1": {
@@ -1061,7 +1578,7 @@
       "id": "X",
       "repo": "setcodes/gamedev-skills",
       "license": "MIT",
-      "commit": "096c224aa498",
+      "commit": "096c224aa498", "commit_sha": "096c224aa498a789fa99d476583029fcb9f538e1",
       "decision": "adapt-with-attribution",
       "note": "",
       "f1": {

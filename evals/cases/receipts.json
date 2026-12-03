@@ -1,0 +1,254 @@
+[
+  {
+    "id": "receipt-r1",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R1",
+    "fault": "Same `PurchaseId` delivered twice in one session",
+    "expected": "One grant; both deliveries return `PurchaseGranted` once the save succeeds",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r2",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R2",
+    "fault": "Same `PurchaseId` redelivered in a later session",
+    "expected": "The loaded record prevents a second grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r3",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R3",
+    "fault": "Receipt delivered to a server that does not hold the player's session",
+    "expected": "`NotProcessedYet`; granted once on the lock holder",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r4",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R4",
+    "fault": "Save fails after the in-memory grant, then the server crashes",
+    "expected": "Nothing durable; redelivery grants once",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r5",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R5",
+    "fault": "Save fails, the server survives, and autosave succeeds later",
+    "expected": "The record is durable; redelivery returns `PurchaseGranted` without a grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r6",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R6",
+    "fault": "Ambiguous commit (write succeeded, call reported failure)",
+    "expected": "The retry inside `save` finds its own token and succeeds, so the call returns `PurchaseGranted`. If every retry fails, it returns `NotProcessedYet`, and redelivery finds the record with no second grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r7",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R7",
+    "fault": "Lock taken over while a receipt is processing on the stale server",
+    "expected": "Stale save is fenced; `NotProcessedYet`; new owner grants once",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r8",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R8",
+    "fault": "Two receipts for the same player at the same time",
+    "expected": "Both granted once; saves serialized",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r9",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R9",
+    "fault": "Unknown `ProductId`",
+    "expected": "`NotProcessedYet` plus an alert; no grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r11",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R11",
+    "fault": "Receipt delivered on join while the session is still loading",
+    "expected": "The handler waits for the load, then grants once; it does not refuse until the next join",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r12",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R12",
+    "fault": "Load fails or the player leaves while the handler is waiting",
+    "expected": "`NotProcessedYet`; nothing granted; redelivered on a later join",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r13",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R13",
+    "fault": "`PurchaseGranted` was returned but Roblox failed to record it",
+    "expected": "Redelivery finds the record and returns `PurchaseGranted` with no second grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r14",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R14",
+    "fault": "Two deliveries of one `PurchaseId` run on one server at the same time",
+    "expected": "The second finds the record, waits for the save and does not grant",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "receipt-r10",
+    "competency": "gamedev-security",
+    "source": "gamedev-security/references/02-purchases-and-economy.md#failure-matrix",
+    "row": "R10",
+    "fault": "Receipt ledger at capacity",
+    "expected": "`NotProcessedYet` plus an escalation; no grant and no ID dropped",
+    "target": "Approved test universe with a test developer product and a no-spend purchase path agreed with the owner",
+    "procedure": [
+      "Use only the no-spend test purchase path the owner approved; never a real purchase",
+      "Reproduce the delivery pattern in 'fault' (repeat, cross-server, save failure, ambiguous commit, lock takeover)",
+      "Count grants in the stored profile and compare the returned decisions with 'expected'",
+      "Attach the receipt log, stored profile before and after, and server logs as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "spend",
+    "status": "NOT_RUN"
+  }
+]
