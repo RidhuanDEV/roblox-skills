@@ -1,10 +1,11 @@
 # GameDev evaluations
 
-Two kinds of evaluation live here. Neither replaces a human playtest or a real device.
+Three kinds of evaluation live here. None replaces a human playtest or a real device.
 
 | Folder | What it checks | Runs where |
 |---|---|---|
 | `router/cases.jsonl` | Routing accuracy and safety per class (`tests/test_router_eval.py`) | CI, every change |
+| `sim/` | Save and receipt reference code against a simulated data store and receipt delivery | Local, with a Luau runner |
 | `cases/*.json` | Artifact-level cases: a real build, place, asset or capture is checked against expected outcomes | Only after the owner approves the target (test universe, device, playtest) |
 
 The router set is an **authoring set**: one author wrote both the phrases and the cases, so it is not held out. A held-out set written by someone independent is still owed (WP12).

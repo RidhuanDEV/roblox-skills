@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Offline simulation** of the save and receipt designs (`evals/sim/`), with control runs against older versions.
 - **Every upstream source read, decided and attributed (Wave 4).** All 933 files of the 10 licensed sources were read as data at pinned commits. 1,352 insights have a recorded decision, enforced by `tests/test_source_coverage.py` and `tests/test_source_integration.py`. Unsafe installers, approval bypasses and unsafe receipt designs were rejected. See [source coverage](docs/sources/SOURCE-COVERAGE.md) and [notices](THIRD_PARTY_NOTICES.md).
 - **Rules, delivery gate and audit mode.** 142 tiered rules across the eight skills (`references/RULES.md`), a mandatory PASS/FAIL delivery gate and a numbered audit mode in every SKILL.md.
 - **Claim checks against raw pages.** F2 batches 6 to 8, plus `tools/audit/verify_quotes.py` and `tools/audit/overlap_check.py`.
