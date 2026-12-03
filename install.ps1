@@ -107,11 +107,23 @@ if ($DryRun) {
     exit 0
 }
 
+# Not Get-FileHash: when PowerShell 7 starts Windows PowerShell 5.1, the inherited PSModulePath can hide that cmdlet.
+function Get-Sha256([string]$Path) {
+    $Algorithm = [System.Security.Cryptography.SHA256]::Create()
+    $Stream = [System.IO.File]::OpenRead($Path)
+    try {
+        return [System.BitConverter]::ToString($Algorithm.ComputeHash($Stream)).Replace('-', '')
+    } finally {
+        $Stream.Dispose()
+        $Algorithm.Dispose()
+    }
+}
+
 function Get-TreeDigest([string]$Directory) {
     $Base = (Resolve-Path -LiteralPath $Directory).ProviderPath.TrimEnd('\') + '\'
     $Lines = Get-ChildItem -LiteralPath $Directory -Recurse -File -Force |
         Where-Object { $_.FullName -notmatch '\\__pycache__\\' } |
-        ForEach-Object { $_.FullName.Substring($Base.Length) + ' ' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash } |
+        ForEach-Object { $_.FullName.Substring($Base.Length) + ' ' + (Get-Sha256 $_.FullName) } |
         Sort-Object
     return ($Lines -join "`n")
 }
@@ -163,7 +175,7 @@ try {
             if ($Folder -eq 'gamedev-router') {
                 $StagedRegistry = Join-Path $Staged 'registry.json'
                 Copy-Item -LiteralPath $Registry -Destination $StagedRegistry
-                if ((Get-FileHash -LiteralPath $Registry).Hash -ne (Get-FileHash -LiteralPath $StagedRegistry).Hash) {
+                if ((Get-Sha256 $Registry) -ne (Get-Sha256 $StagedRegistry)) {
                     throw 'Staged registry differs from the source.'
                 }
             }

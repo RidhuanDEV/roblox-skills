@@ -26,6 +26,7 @@
 
 ### Changed
 
+- **Windows installer** hashes files with .NET, because `Get-FileHash` was not found in Windows PowerShell 5.1 on the hosted runner.
 - **Approvals.** A narrow approval no longer covers a request without a scope. Costly approvals last at most 24 hours.
 - **Evidence.** A case result needs evidence files that exist, and PASS or FAIL needs their SHA-256.
 - **Blender export check** now sees quaternion rotation.

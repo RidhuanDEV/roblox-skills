@@ -181,6 +181,13 @@ class InstallLifecycleTests(unittest.TestCase):
             for target in TARGETS:
                 self.assertFalse((profile / target / "gamedev-router" / "linked").exists())
 
+    def test_powershell_installer_avoids_module_script_functions(self) -> None:
+        """Hosted CI: PowerShell 7 passes its module path to 5.1, which then cannot find these script functions."""
+        code = " ".join(line for line in (ROOT / "install.ps1").read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("#"))
+        for name in ("Get-FileHash", "New-TemporaryFile", "New-Guid", "Format-Hex", "Import-PowerShellDataFile"):
+            with self.subTest(name=name):
+                self.assertNotIn(name, code)
+
     def powershell(self) -> list[str]:
         powershell = shutil.which("powershell.exe")
         self.assertIsNotNone(powershell, "Windows PowerShell is required")
