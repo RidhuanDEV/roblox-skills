@@ -330,3 +330,7 @@ A second read found two P0 defects and one weakness that the Wave 0 adversarial 
 ### 13.2 First tranche of pending claims (2026-12-03)
 
 F2 batch 8 settles 18 pending insights on time-bound rules: text-surface limits, platform-integrated chat (May 2027), publishing to all ages, access control, server authority, device trust, policy flags, HTTP budgets, transfers, Plus and rewarded ads. 238 remain pending.
+
+### 13.3 Luau type check (2026-12-03)
+
+`luau-analyze` 0.748 (official release; SHA-256 matched GitHub's digest; kept outside the repository) ran in strict mode on the save design, the receipt handler and the four example sketches. Roblox globals and types were hand-written stubs, so misuse of a Roblox API can still pass. It found 8 real errors, now fixed: five `return nil` statements in `UpdateAsync` transforms that omitted the other two values, and three unchecked fields in `inventory_equip.luau`. All six files now report no type errors, and a planted error in the save design was detected. This is a type check only: nothing was executed, and all 31 persistence and receipt cases stay NOT_RUN.

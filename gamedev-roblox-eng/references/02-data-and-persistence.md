@@ -134,12 +134,12 @@ local function tryAcquire(userId: number, token: string): (AcquireResult, Data?)
 			local profile = migrate(stored)
 			if profile == nil then
 				result, loaded = "invalid", nil
-				return nil
+				return nil, nil, nil
 			end
 			local lock = profile.lock
 			if lock ~= nil and lock.token ~= token and lock.expiresAt > os.time() then
 				result, loaded = "locked", nil
-				return nil -- another live server owns the session: abandon the write
+				return nil, nil, nil -- another live server owns the session: abandon the write
 			end
 			profile.lock = { jobId = game.JobId, token = token, expiresAt = os.time() + LOCK_SECONDS }
 			result, loaded = "acquired", profile.data
@@ -159,7 +159,7 @@ local function releaseIfOwned(userId: number, token: string)
 		STORE:UpdateAsync(key(userId), function(stored: unknown, keyInfo: DataStoreKeyInfo?): (Stored?, { number }?, { [string]: unknown }?)
 			local profile = migrate(stored)
 			if profile == nil or profile.lock == nil or profile.lock.token ~= token then
-				return nil
+				return nil, nil, nil
 			end
 			profile.lock = nil
 			return profile, { userId }, metadataOf(keyInfo)
@@ -191,11 +191,11 @@ local function save(session: Session, release: boolean): boolean
 			local lock = if profile then profile.lock else nil
 			if release and profile ~= nil and lock == nil then
 				fenced = false
-				return nil -- an earlier attempt already released (ambiguous commit): done
+				return nil, nil, nil -- an earlier attempt already released (ambiguous commit): done
 			end
 			if profile == nil or lock == nil or lock.token ~= session.token then
 				fenced = true
-				return nil -- lost the lock (or the data is unreadable): never overwrite
+				return nil, nil, nil -- lost the lock (or the data is unreadable): never overwrite
 			end
 			fenced = false
 			profile.data = session.data

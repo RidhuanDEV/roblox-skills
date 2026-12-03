@@ -252,7 +252,8 @@ function Equip.parseEquip(raw: unknown): EquipIntent?
 	if typeof(raw) ~= "table" then
 		return nil
 	end
-	local v, seq, uid = raw.v, raw.seq, raw.uid
+	local payload = raw :: { [string]: unknown } -- fields stay unknown until each is checked below
+	local v, seq, uid = payload.v, payload.seq, payload.uid
 	if typeof(v) ~= "number" or v ~= 1 then
 		return nil
 	end
