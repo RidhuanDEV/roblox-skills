@@ -17,7 +17,7 @@
 {"insight": "IN-art-1-020", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Pack atlases by co-visibility added to the decision framework."}
 {"insight": "IN-art-1-021", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "glTF quaternion rotation pitfall added as an edge case labelled reported Blender behaviour."}
 {"insight": "IN-art-1-022", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Client-computed ClockTime noted as pending verification; depends on qualified B5-AA-38."}
-{"insight": "IN-art-1-023", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Pixelated resample coverage listed as pending verification; not stated as fact."}
+{"insight": "IN-art-1-023", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-art-1-024", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Expanded Terrain opt-in and LOD gaps listed as pending verification."}
 {"insight": "IN-art-1-025", "decision": "pending-verification", "module": null, "note": "Same-ID asset versioning from 2027 and Content-typed properties not verified; manifest asset_id unchanged."}
 {"insight": "IN-art-1-027", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Treat generated 3D as a sculpt and judge in engine added."}
@@ -44,7 +44,7 @@
 {"insight": "IN-art-1-049", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Edit-mode captures miss bloom; judge from playtest frames added."}
 {"insight": "IN-art-1-050", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Near-black share per view for night scenes added to the value pass."}
 {"insight": "IN-art-1-051", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Terrain MaterialVariant override mechanics listed as pending verification."}
-{"insight": "IN-art-1-052", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Grass through parts listed as pending verification."}
+{"insight": "IN-art-1-052", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-art-1-053", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Collision query detail pending; the doorway walk test (B5-AB-29) already covers the risk."}
 {"insight": "IN-art-1-054", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Far-from-origin drift listed as pending verification."}
 {"insight": "IN-art-1-055", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Layered scatter with repeat gaps and 64-stud LOD cells added."}

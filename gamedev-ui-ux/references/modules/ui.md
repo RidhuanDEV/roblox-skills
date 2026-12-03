@@ -114,7 +114,7 @@ From IN-feel-1-030 and IN-qa-uiux-sec-1-010; record the project's values in the 
 | Reward fly-to-wallet | 400-800 ms, 30-60 ms stagger, then a counter punch | Out | Counter updates in place |
 | Counter roll-up | Skippable by tap | Linear or Out | Final value at once |
 
-Rules: cancel the previous tween before starting another on the same panel (B5-FE-30), hide a panel only when its close tween completes normally, fade one `CanvasGroup` rather than every descendant, and switch instantly when `ReducedMotionEnabled` is true (B3-16). Server-critical state never waits for a tween. Spring and Bezier easing styles were reported failing in tweens upstream (IN-design-5-037); until checked, use established styles such as Back or Elastic.
+Rules: cancel the previous tween before starting another on the same panel (B9-01), hide a panel only when its close tween completes normally, fade one `CanvasGroup` rather than every descendant, and switch instantly when `ReducedMotionEnabled` is true (B3-16). Server-critical state never waits for a tween. Spring and Bezier easing styles were reported failing in tweens upstream (IN-design-5-037); until checked, use established styles such as Back or Elastic.
 
 ### Shop and item cards (IN-qa-uiux-sec-1-082, IN-peripheral-1-027)
 
@@ -176,6 +176,11 @@ Resizable panels use 9-slice images. Slice borders cover corner radius plus stro
 - **Invisible blockers.** A transparent full-screen frame can swallow taps meant for the world or the buttons below. Audit decorative overlays and HUD roots so they do not capture input; check each property's effect in Studio, since the input-capture properties are not in an F2 row (IN-peripheral-2-015). A panel left invisible but active after a fast open-close is the same bug (IN-qa-uiux-sec-1-010).
 - **Performance.** Pop effects animate a `UIScale` rather than `Size` so layout does not reflow; closed menus are hidden (`Visible` false or the ScreenGui disabled), not destroyed and rebuilt; `CanvasGroup` is reserved for panels that fade, and heavy gradient or stroke use on dynamic UI is profiled (IN-qa-uiux-sec-2-006; CanvasGroup cost not verified).
 - **Item previews.** A `ViewportFrame` has its own `Ambient`, `LightDirection` and `LightColor` (B6-UX-15). Upstream reports that it does not render particles, beams or trails; that is not documented, so check in Studio and never promise the in-world effect look in a shop preview without a capture (IN-design-5-081).
+
+### World-space and modal details
+
+- Put an interactive SurfaceGui in the player's PlayerGui and point it at the part with `Adornee`; the part needs `CanQuery` (B9-05; IN-qa-uiux-sec-2-105).
+- Contain gamepad focus in a modal with `SelectionGroup` and the four `SelectionBehavior` properties. Test that Stop behaves as intended, because the page describes them only as customisation (B9-06; IN-qa-uiux-sec-1-015).
 
 ## Worked example
 
@@ -271,6 +276,7 @@ Resizable panels use 9-slice images. Slice borders cover corner radius plus stro
 - X-UX-03: contrast and target-size reference ratios (web standard used as heuristic).
 - X-UX-07: attention and readability rationale for hierarchy.
 - X-UX-08: diegetic / non-diegetic categories.
-- B3-16, B5-FE-30, B5-QA-16: reduced motion, explicit tween cancel, runtime product info.
+- B3-16, B9-01, B5-QA-16: reduced motion, explicit tween cancel, runtime product info.
 - B6-UX-09, B6-UX-10, B6-UX-11, B6-UX-12, B6-UX-14, B6-UX-15: wave-4 checks (UIScale scope, ResetOnSpawn undocumented, Activated qualified, styling, ViewportFrame lighting).
 - Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-1-044, IN-design-4-012, IN-qa-uiux-sec-1-005, IN-peripheral-1-084 (HUD inventory and stability; upstreams B, K, A: MIT, MIT, Apache-2.0); IN-qa-uiux-sec-1-047, IN-peripheral-2-076, IN-feel-1-013, IN-peripheral-2-077, IN-qa-uiux-sec-1-046, IN-mixed-1-071, IN-qa-uiux-sec-1-045, IN-peripheral-2-078 (HUD recipes; upstreams B, A, W: MIT, Apache-2.0, MIT); IN-design-1-066, IN-design-3-034, IN-qa-uiux-sec-1-079 (numbers; upstreams A, B: Apache-2.0, MIT); IN-qa-uiux-sec-1-080, IN-feel-1-030, IN-qa-uiux-sec-1-010, IN-design-5-037 (states and motion; upstreams B, A, M); IN-qa-uiux-sec-1-082, IN-peripheral-1-027, IN-design-4-013 (cards and copy; upstreams B, W, K); IN-qa-uiux-sec-1-083, IN-qa-uiux-sec-2-009, IN-qa-uiux-sec-2-056, IN-qa-uiux-sec-1-081, IN-art-1-005 (tokens and nine-slice; upstreams B, E, L, A); IN-qa-uiux-sec-1-078, IN-peripheral-2-014, IN-qa-uiux-sec-2-069, IN-mixed-1-049 (stress, layout and composite checks; upstreams B, A, L, W); IN-qa-uiux-sec-1-017, IN-qa-uiux-sec-2-003, IN-qa-uiux-sec-2-054, IN-qa-uiux-sec-1-011, IN-qa-uiux-sec-2-004, IN-peripheral-2-016, IN-qa-uiux-sec-2-006, IN-qa-uiux-sec-1-009, IN-qa-uiux-sec-1-002, IN-peripheral-2-053, IN-peripheral-2-015, IN-design-5-081, IN-qa-uiux-sec-2-053, IN-qa-uiux-sec-1-013, IN-qa-uiux-sec-2-060, IN-qa-uiux-sec-2-110 (implementation and review; upstreams A, E, L, N, W: Apache-2.0 for A, MIT otherwise).
+- B9-05, B9-06: raw-page checks of 3 December 2026. IN-qa-uiux-sec-1-015, IN-qa-uiux-sec-2-105 (upstream leads).

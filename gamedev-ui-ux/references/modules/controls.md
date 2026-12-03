@@ -96,6 +96,10 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - Haptics go through `HapticEffect` (B5-UX-15); `HapticService` is deprecated (B6-UX-16). Timing rules live in `gamedev-game-feel`.
 - Test with the Device Simulator and Controller Emulator (B5-UX-37).
 
+### Prompt hints
+
+Under the Input Action System, drive the hint from `InputAction.PreferredBinding` so it refreshes when the player changes device, and show a binding's display name when no image exists (B9-07; IN-design-5-050).
+
 ## Worked example
 
 **Simulator: auto-collect tool plus sell, phone landscape, keyboard, gamepad.** Illustrative design; not built or run.
@@ -177,3 +181,4 @@ Conventions from Roblox (official guidance, B5-UX-14): A accepts and jumps, B ca
 - B6-UX-16: HapticService deprecated.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-2-057, IN-qa-uiux-sec-2-058, IN-qa-uiux-sec-2-061, IN-design-4-057 (upstream L, MIT); IN-eng-1-125 (upstream K, MIT); IN-design-1-057, IN-eng-1-011, IN-eng-1-012, IN-eng-1-014, IN-peripheral-1-083, IN-peripheral-2-041, IN-peripheral-2-055, IN-qa-uiux-sec-1-014, IN-qa-uiux-sec-1-016 (upstream A, Apache-2.0); IN-eng-1-058 (upstream B, MIT); IN-qa-uiux-sec-1-095 (upstream E, MIT).
 - Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-peripheral-2-029, IN-peripheral-2-040.
+- B9-07: raw-page checks of 3 December 2026. IN-design-5-050 (upstream leads).

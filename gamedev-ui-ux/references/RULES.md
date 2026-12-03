@@ -179,4 +179,4 @@ Evidence kinds in **Check**: *static* (spec, table, code review), *runtime* (Stu
 - **Rule:** Time UI motion and camera or HUD smoothing in seconds with exponential blends scaled by dt, and cancel the previous tween before starting another on the same property.
 - **Why:** Fixed per-frame lerps behave differently at 30 and 144 fps; competing tweens leave panels invisible but still blocking input.
 - **Check:** Static: code review for fixed lerp fractions and uncancelled tweens. Runtime: dt-stepping test and fast open-close test.
-- **Source:** [camera](modules/camera.md), [ui](modules/ui.md) · B5-FE-30 · IN-eng-1-001, IN-qa-uiux-sec-1-047, IN-qa-uiux-sec-1-010
+- **Source:** [camera](modules/camera.md), [ui](modules/ui.md) · B9-01 · IN-eng-1-001, IN-qa-uiux-sec-1-047, IN-qa-uiux-sec-1-010

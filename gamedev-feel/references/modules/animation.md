@@ -94,7 +94,7 @@ Each transition names a fade time. The engine default fade for `Play` and `Stop`
 
 ### Animation-to-rules contract
 
-- **One owner per animated property** (IN-peripheral-1-094): a state graph, code and tweens fighting over the same property produce snaps. Choose the clip from gameplay state each tick, not from raw input; cancel the previous tween before another on the same property (B5-FE-30); looping clips never report finishing, so use markers.
+- **One owner per animated property** (IN-peripheral-1-094): a state graph, code and tweens fighting over the same property produce snaps. Choose the clip from gameplay state each tick, not from raw input; cancel the previous tween before another on the same property (B9-01); looping clips never report finishing, so use markers.
 - **Collision stays separate** (IN-peripheral-1-087): squash, pivot shifts and visual offsets never move the hitbox. Contact markers are processed once on the simulation timeline; changing clip speed must not duplicate or skip the gameplay event. Review pose, hitbox, particle spawn and sound onset together in motion.
 - **Gameplay decides contact; the clip follows** (IN-feel-1-077). When gameplay speeds an attack by playback rate, the on-screen anticipation is `(contact frame − anticipation start) / fps / rate`; record it after the rate. Author at one reference interval and scale up to about 2×; beyond that, author a short variant.
 
@@ -143,6 +143,10 @@ Each key pose reads in silhouette from front and side; planted feet do not slide
 - Time hits with markers, never `task.wait` from `Play()`, which drifts with speed and lag; a practitioner measured markers firing within about one frame (IN-feel-1-056). Prefer one marker name with a parameter (for example `Contact` with value `heavy`) over many names, after confirming in Studio how the parameter reaches the handler. Keep handlers tiny and defer gameplay side effects so marker work never stalls evaluation; markers are timing hints, never proof of a hit (IN-feel-1-072).
 - Procedural joint work in PreSimulation (B5-FE-27) can be skipped while `Animator.EvaluationThrottled` is true, as the reference sample does (B6-UX-07, qualified).
 - Overlay weights are not reset for you: when an aim, look-at or hand-placement overlay disengages, fade its track weight back to zero with `AdjustWeight` (B5-FE-03) or the pose stays stuck (IN-peripheral-2-031). IK objects are not in an F2 row.
+
+### Procedural reach
+
+`IKControl` moves every connected part from `ChainRoot` to `EndEffector`, so choose the root to limit how much of the body bends (B9-10; IN-art-1-067). Tuning, joint limits and marker toggles are upstream advice: test them on the project's rig.
 
 ## Worked example
 
@@ -231,3 +235,4 @@ Illustrative design. Status to record: static review per project; runtime captur
 - X-FE-02: 12 principles. X-FE-05: responsiveness versus fidelity, cancel windows.
 - B6-UX-04, B6-UX-05, B6-UX-06, B6-UX-07, B8-04, B8-05: GetTrackByAnimationId, server-authority track claims not documented, replication not documented, EvaluationThrottled (qualified), guide unreachable.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-053, IN-feel-1-054, IN-feel-1-056 (upstream L, MIT); IN-feel-1-072 (upstream N, MIT); IN-feel-1-077, IN-feel-1-078, IN-feel-1-079, IN-feel-1-080, IN-feel-1-081, IN-mixed-1-050, IN-mixed-1-052, IN-mixed-1-053 (upstream W, MIT); IN-design-4-015, IN-feel-1-047 (upstream K, MIT); IN-peripheral-1-087, IN-peripheral-1-094, IN-peripheral-2-028, IN-peripheral-2-031 (upstream A, Apache-2.0).
+- B9-10: raw-page checks of 3 December 2026. IN-art-1-067 (upstream leads).

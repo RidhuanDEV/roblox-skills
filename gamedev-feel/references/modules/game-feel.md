@@ -159,7 +159,7 @@ Effects triggered from predicted state must be cancellable. Irreversible ones (r
 - Local acknowledgement and camera work run on the client. Render-step binding is documented for work between input and render, such as camera movement, and should not be used otherwise (B5-FE-26). Keep gameplay logic out of it.
 - Physics-affecting values (velocities for a dash) are set in PreSimulation and physics state is read in PostSimulation (B5-FE-27).
 - `RunService.RenderStepped` and `Heartbeat` pass `deltaTime` (B5-FE-28, qualified). Scale curves and decays by `deltaTime`, never by frame count, so low-FPS devices get the same timing in seconds.
-- UI press feedback can use TweenService with an EasingStyle and EasingDirection (default Out) (B5-FE-29). Cancel a running tween before starting another on the same property; override behaviour is not documented (B5-FE-30).
+- UI press feedback can use TweenService with an EasingStyle and EasingDirection (default Out) (B5-FE-29). A second tween on the same property cancels the first (B9-01). Still cancel explicitly when the first tween's completion triggers something.
 - Read `GuiService.ReducedMotionEnabled` and listen for changes (B3-16).
 - The server validates every request regardless of local prediction (F2 claim 9).
 
@@ -235,7 +235,7 @@ Result: static design complete; runtime capture NOT_RUN; human comparison NOT_RU
 - B5-FE-26, B5-FE-27: render-step use and simulation timing. [Task scheduler](https://create.roblox.com/docs/studio/microprofiler/task-scheduler)
 - B5-FE-28: deltaTime on RunService events (qualified).
 - B5-FE-29: UI tweening, easing defaults. [UI animation](https://create.roblox.com/docs/ui/animation)
-- B5-FE-30: tween override not documented (NOT FOUND). B5-FE-31: no built-in shake API found (NOT FOUND).
+- B9-01: a second tween on a property cancels the first. B5-FE-31: no built-in shake API found (NOT FOUND).
 - B5-FE-07: 30 fps editor timeline. [Animation Editor](https://create.roblox.com/docs/animation/editor)
 - B3-16: ReducedMotionEnabled. [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService)
 - F2 claim 9: server validates client data. [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)

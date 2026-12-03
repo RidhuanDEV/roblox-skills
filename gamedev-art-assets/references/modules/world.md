@@ -98,6 +98,10 @@ Rule: a surface whose dimensions are a gameplay metric stays a part or a mesh wi
 - Invisible-collider audit (*craft*): list parts with Transparency 1 that still collide. Tag the intended invisible walls (for example `Barrier`) so the audit skips them, and review the rest as possible accidental blockers (IN-art-1-062).
 - *Pending verification, do not rely on these:* an Expanded Terrain opt-in with many custom materials and a place restart (IN-art-1-024, IN-design-5-045); properties that refuse script writes and must be set in the place file (IN-art-1-046); grass decoration growing through parts placed on Grass terrain (IN-art-1-052); collision queries that test bounding boxes giving false doorway blocks (IN-art-1-053; the doorway walk test already covers the risk, B5-AB-29); drift far from the origin (IN-art-1-054); the walkable height after a terrain fill (IN-art-1-058); `math.noise` returning flat output at whole-number coordinates (IN-design-1-028). Check each in a sandbox before planning around it.
 
+### Grass
+
+Animated grass renders only on the Grass material. Where blades would poke through floors or spawn pads, repaint the terrain with a material that has none, and check interior captures (B9-08; IN-art-1-052).
+
 ## Worked example
 
 Delivery town "Parcel Pals" hub (non-combat), 600 × 600 studs, StreamingEnabled on.
@@ -182,3 +186,4 @@ Obby variant: same workflow for a 30-stage obby; every platform is a part with i
 - X-AA-07: colour alone.
 - X-AA-08: decoration must not read as usable.
 - Upstream insights, paraphrased: IN-art-1-028 (upstream K, MIT); IN-art-1-055, IN-art-1-059, IN-art-1-062 (upstream L, MIT); IN-mixed-1-042 (upstream W, MIT); IN-design-1-022, IN-design-1-023, IN-design-1-026, IN-design-1-027 (upstream A, Apache-2.0). Pending verification: IN-art-1-024 (upstream E, MIT); IN-art-1-046, IN-art-1-052, IN-art-1-053, IN-art-1-054, IN-art-1-058 (upstream L, MIT); IN-design-1-024, IN-design-1-028 (upstream A, Apache-2.0); IN-design-5-045 (upstream M, MIT).
+- B9-08: raw-page checks of 3 December 2026. IN-art-1-052 (upstream leads).

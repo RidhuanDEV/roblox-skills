@@ -121,6 +121,12 @@ Practitioner starting values for debris (IN-feel-1-068): wide spread, high initi
 - **Flipbooks** (IN-feel-1-076): build the sheet on a fixed grid with transparent gutters between frames to stop bleeding; a random start frame with no playback gives static but varied debris; reuse one atlas across emitters. Flipbook properties are not in an F2 row; confirm them on the ParticleEmitter reference.
 - Reduced effects: follow the shared substitution rule in [game-feel](game-feel.md) driven by `GuiService.ReducedMotionEnabled` (B3-16).
 
+### Emitter and highlight details
+
+- Use Sphere and Cylinder shapes only on a part: under an Attachment they do not display correctly. Aim an Attachment emitter by rotating the Attachment (B9-02; IN-art-1-070, IN-feel-1-075).
+- `LightEmission` 1 blends additively, which suits greyscale textures whose dark areas should vanish (B9-03; IN-art-1-072).
+- A client shows at most 255 Highlights at once, so reuse a small pool for hit flashes (B9-04; IN-feel-1-066).
+
 ## Worked example
 
 **Delivery game: package pickup (non-combat).** Event: server confirms the player picked up a package.
@@ -195,3 +201,4 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 - B3-10: marker listener. B3-16: reduced motion. B3-19: MicroProfiler. B2-2: `task` library. F2 claim 10: streaming.
 - X-FE-03: layered feedback. X-FE-10: flash limits. X-FE-11: visual accessibility guidance. X-UX-03: non-text contrast ratio borrowed as an effect floor.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-060, IN-feel-1-062, IN-feel-1-067, IN-feel-1-068 (upstream L, MIT); IN-feel-1-076, IN-art-1-073, IN-design-5-083 (upstream N, MIT); IN-feel-1-086, IN-feel-1-088, IN-mixed-1-056, IN-mixed-1-057, IN-mixed-1-059 (upstream W, MIT); IN-peripheral-2-056 (upstream A, Apache-2.0).
+- B9-02, B9-03, B9-04: raw-page checks of 3 December 2026. IN-art-1-070, IN-art-1-072, IN-feel-1-066, IN-feel-1-075 (upstream leads).

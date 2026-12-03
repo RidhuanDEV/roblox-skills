@@ -338,3 +338,7 @@ F2 batch 8 settles 18 pending insights on time-bound rules: text-surface limits,
 ### 13.4 Offline simulation (2026-12-03)
 
 The owner approved running the reference code locally with Luau 0.748 (`evals/sim/`). Result for the working tree: 27 scenarios and 20,000 random histories pass. Control runs: the code at `10973d5` and `ac88ccd` fails 8 scenarios and 176 of 200 histories (undelivered purchases); `98bea66` fails 3 scenarios and 2 of 200 histories (lockout, lost shutdown saves); 8 of 9 sabotaged versions fail. The survivor removes save serialization: the model finds no harm from it, because the fenced, conflict-checked write already protects the data, so that rule is unproven here. The model rests on documented platform behaviour and cannot test Roblox itself. Artifact cases stay NOT_RUN. Rows without a scenario: P11, R6 separately (covered by P7), R9, R10.
+
+### 13.5 Second tranche (2026-12-03)
+
+F2 batch 9 settles 10 more pending insights and corrects B5-FE-30. 228 remain. Many of those are measurements or Studio observations that no official page states, so only a Studio probe can settle them.

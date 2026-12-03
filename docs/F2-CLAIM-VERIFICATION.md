@@ -338,7 +338,7 @@ Checked 1–3 December 2026 by reading each page on create.roblox.com while writ
 | B5-FE-27 | Set physics-affecting values in PreSimulation; read physics state in PostSimulation; Motor6D transforms in PreSimulation. | VERIFIED | "Motor6D transform changes should be done on the PreSimulation event." Physics-reacting logic "should be handled in" PostSimulation. [Task scheduler](https://create.roblox.com/docs/studio/microprofiler/task-scheduler) |
 | B5-FE-28 | `RunService.RenderStepped` and `Heartbeat` pass deltaTime; `BindToRenderStep` takes a priority. | QUALIFIED | Signatures "RunService.RenderStepped(deltaTime:number)", "RunService.Heartbeat(deltaTime:number)"; sample uses "Enum.RenderPriority.Last.Value". No prose. [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService) |
 | B5-FE-29 | TweenService transitions a GuiObject between states; EasingStyle sets the interpolation rate; EasingDirection defaults to Out. | VERIFIED | "you can use tweening to transition a GuiObject smoothly from one state to another"; EasingDirection applies "with a default of Out." [UI animation](https://create.roblox.com/docs/ui/animation) |
-| B5-FE-30 | A newer tween on the same property overrides an older one. | NOT FOUND | Neither UI animation nor the TweenService class page addresses conflicting tweens. Cancel the old tween explicitly. [TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService) |
+| B5-FE-30 | A newer tween on the same property overrides an older one. | SUPERSEDED by B9-01 | Neither UI animation nor the TweenService class page addresses conflicting tweens. Cancel the old tween explicitly. [TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService) |
 | B5-FE-31 | Roblox provides a built-in camera shake API. | NOT FOUND | No shake API on RunService, Task scheduler or UI animation pages. Shake is a project-level camera offset; route through `gamedev-camera`. [Task scheduler](https://create.roblox.com/docs/studio/microprofiler/task-scheduler) |
 | B5-FE-32 | GuiService class page describes `ReducedMotionEnabled`. | QUALIFIED | On this date the class page listed only flags (Hidden, Read Only, Not Replicated, boolean). Keep citing B3-16 for the behaviour; recheck before release. [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) |
 
@@ -596,6 +596,23 @@ Checked 3 December 2026 against raw pages. B8-04 and B8-05 supersede B5-EN-38, B
 | B8-13 | Rewarded ads reward a developer product, never Robux | VERIFIED | "Rewards must be developer products. You can't reward users with Robux." [Rewarded video ads](https://create.roblox.com/docs/production/promotion/rewarded-video-ads) |
 | B8-14 | Roblox Plus is checked with `Player.HasRobloxSubscription`, confirmed on the server; Premium still exists beside it | VERIFIED | "Confirm the Plus subscription on the server with HasRobloxSubscription"; "Premium subscribers have the same Marketplace access." [Roblox Plus](https://create.roblox.com/docs/production/monetization/roblox-plus) |
 | B8-15 | Script capabilities are experimental and need `SandboxedInstanceMode` set to Experimental | VERIFIED | "Script capabilities are experimental"; "property from Default to Experimental" [Script capabilities](https://create.roblox.com/docs/scripting/capabilities) |
+
+## Batch 9: creative engine claims (pending upstream claims)
+
+Checked 3 December 2026 against raw pages.
+
+| # | Claim | Verdict | Evidence and source |
+|---|---|---|---|
+| B9-01 | Two tweens on one property: the earlier one is cancelled | VERIFIED | "attempt to modify the same property, the initial tween will be cancelled" [TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService). Supersedes B5-FE-30 |
+| B9-02 | Sphere and Cylinder emitter shapes do not display correctly under an Attachment; rotate the Attachment to aim instead of EmissionDirection | VERIFIED | "shapes will not display correctly"; "you can rotate the attachment itself instead of using" [Particle emitters](https://create.roblox.com/docs/effects/particle-emitters).  |
+| B9-03 | `LightEmission` 1 is additive blending | VERIFIED | "while a value of 1 uses additive blending" [Particle emitters](https://create.roblox.com/docs/effects/particle-emitters).  |
+| B9-04 | At most 255 Highlights display at once on a client | VERIFIED | "Studio only displays 255 simultaneous" [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight).  |
+| B9-05 | Buttons in a SurfaceGui receive input only under the player's PlayerGui, and the part must have CanQuery | VERIFIED | "will only receive user input if they are parented to the player's PlayerGui" [In-experience UI containers](https://create.roblox.com/docs/ui/in-experience-containers).  |
+| B9-06 | `GuiObject` has SelectionGroup and SelectionBehaviorUp/Down/Left/Right for gamepad selection | VERIFIED | "Allows customization of gamepad selection movement."; "Customizes gamepad selection behavior in the up direction." [GuiObject](https://create.roblox.com/docs/reference/engine/classes/GuiObject).  |
+| B9-07 | Input hints follow `InputAction.PreferredBinding` and refresh when the player switches device | VERIFIED | "so that the hint refreshes whenever the player switches input devices" [Input Action System](https://create.roblox.com/docs/input/input-action-system).  |
+| B9-08 | Animated grass renders only on the Grass terrain material | VERIFIED | "renders only on the Grass material" [Terrain](https://create.roblox.com/docs/parts/terrain).  |
+| B9-09 | Pixelated resampling uses uncompressed texture assets | VERIFIED | "Pixelated mode uses uncompressed texture assets to avoid compression" [Decal](https://create.roblox.com/docs/reference/engine/classes/Decal).  |
+| B9-10 | IKControl affects the chain between ChainRoot and EndEffector | VERIFIED | "All connected parts between the ChainRoot and the EndEffector are affected by the IKControl" [Inverse kinematics](https://create.roblox.com/docs/animation/inverse-kinematics).  |
 
 ## Pilot follow-up
 

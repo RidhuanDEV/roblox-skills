@@ -99,6 +99,10 @@ Roblox's page gives two sizing guidelines that do not agree: 256 px for small 5Ã
 - The texture specifications also list an emissive mask format (B5-AB-08). This module does not name a `SurfaceAppearance` property for it; verify before use.
 - *Pending verification, do not rely on these:* that pixelated resampling works on SurfaceAppearance, Decal and Texture but not on MeshPart textures, terrain or MaterialVariant (IN-art-1-023); that terrain uses a MaterialVariant only after a per-base-material override call, with the terrain colour multiplying the map (IN-art-1-051); that HDRIs cannot be skies, custom fonts cannot be uploaded and UI images have no SVG support (IN-art-1-087). Test each in a sandbox before planning around it.
 
+### Pixel art
+
+Pixelated resampling keeps textures uncompressed, so keep those images small and count them in the texture budget (B9-09; IN-art-1-023).
+
 ## Worked example
 
 **Delivery-town kit trim sheet (non-combat).** One 1024 Ã— 1024 set (ColorMap, NormalMap, RoughnessMap, MetalnessMap) shared by 14 kit pieces. Strips: 256 px painted plaster, 128 px brick band, 128 px window frame, 128 px shop sign blank, 64 px metal gutter, remaining area for door and awning. At 64 px per stud, a 16-stud wall fills the 1024 width once. Metalness is 0 everywhere except the gutter strip (1). Albedo values kept between 52 and 236 sRGB. Signs use `AlphaMode` Overlay so each shop sets `MeshPart.Color` for its brand colour without new textures. Pavements use a `MaterialVariant` "DelivTown_Paving" with `StudsPerTile` 8 under `MaterialService`, applied per part, not as a global override, so other Slate surfaces are unaffected.
@@ -163,3 +167,4 @@ Roblox's page gives two sizing guidelines that do not agree: 256 px for small 5Ã
 - Upstream insights, paraphrased: IN-art-1-001 (upstream A, Apache-2.0); IN-art-1-018, IN-art-1-019, IN-art-1-020 (upstream B, MIT); IN-art-1-032, IN-art-1-043, IN-art-1-057, IN-art-1-060 (upstream L, MIT); IN-art-1-089, IN-design-5-093 (upstream T, MIT); IN-mixed-1-046 (upstream W, MIT); IN-mixed-1-067, IN-mixed-1-068 (upstream X, MIT). Pending verification: IN-art-1-023 (upstream E, MIT), IN-art-1-051 (upstream L, MIT), IN-art-1-087 (upstream T, MIT).
 - X-AB-05: albedo without lighting, value range, binary metallic (linear greyscale encoding not confirmed). X-AB-06: texel density (concept only). X-AB-07: normal-map conventions (concept only; not fetched).
 - Also integrated here: IN-art-1-079.
+- B9-09: raw-page checks of 3 December 2026. IN-art-1-023 (upstream leads).

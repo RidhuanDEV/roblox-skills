@@ -3,12 +3,12 @@
 {"insight": "IN-art-1-047", "decision": "integrated", "module": "gamedev-design/references/modules/level-design.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-art-1-064", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-art-1-066", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-art-1-067", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-067", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-art-1-068", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-art-1-069", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-art-1-070", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-070", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-art-1-071", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-art-1-072", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-art-1-072", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-art-1-073", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-art-1-086", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-design-1-001", "decision": "integrated", "module": "gamedev-router/references/modules/orchestrator.md", "note": "Cited in this module (recorded from the citation)."}
@@ -173,7 +173,7 @@
 {"insight": "IN-design-5-039", "decision": "integrated", "module": "gamedev-router/references/modules/research.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-design-5-048", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-design-5-049", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-design-5-050", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-design-5-050", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-design-5-051", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-design-5-081", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-design-5-096", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
@@ -322,7 +322,7 @@
 {"insight": "IN-feel-1-062", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-063", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-064", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
-{"insight": "IN-feel-1-066", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-066", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-feel-1-067", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-068", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-069", "decision": "integrated", "module": "gamedev-feel/references/modules/audio.md", "note": "Cited in this module (recorded from the citation)."}
@@ -331,7 +331,7 @@
 {"insight": "IN-feel-1-072", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-073", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-feel-1-074", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-feel-1-075", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-feel-1-075", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-feel-1-076", "decision": "integrated", "module": "gamedev-feel/references/modules/vfx.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-077", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-feel-1-078", "decision": "integrated", "module": "gamedev-feel/references/modules/animation.md", "note": "Cited in this module (recorded from the citation)."}
@@ -422,7 +422,7 @@
 {"insight": "IN-qa-uiux-sec-1-012", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-qa-uiux-sec-1-013", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-qa-uiux-sec-1-014", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
-{"insight": "IN-qa-uiux-sec-1-015", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-1-015", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-qa-uiux-sec-1-016", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/controls.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-qa-uiux-sec-1-017", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-qa-uiux-sec-1-019", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/accessibility.md", "note": "Cited in this module (recorded from the citation)."}
@@ -484,7 +484,7 @@
 {"insight": "IN-qa-uiux-sec-2-067", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-qa-uiux-sec-2-069", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-qa-uiux-sec-2-094", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
-{"insight": "IN-qa-uiux-sec-2-105", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
+{"insight": "IN-qa-uiux-sec-2-105", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Core claim verified in F2 batch 9 and integrated."}
 {"insight": "IN-qa-uiux-sec-2-106", "decision": "pending-verification", "module": null, "note": "Roblox platform claim with no VERIFIED F2 row; not stated in any module."}
 {"insight": "IN-qa-uiux-sec-2-109", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/interaction-designer.md", "note": "Cited in this module (recorded from the citation)."}
 {"insight": "IN-qa-uiux-sec-2-110", "decision": "integrated", "module": "gamedev-ui-ux/references/modules/ui.md", "note": "Cited in this module (recorded from the citation)."}
