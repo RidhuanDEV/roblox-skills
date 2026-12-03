@@ -36,7 +36,7 @@ local Players = game:GetService("Players")
 
 export type Data = { coins: number, receipts: { [string]: number } }
 type Lock = { jobId: string, token: string, expiresAt: number }
-type Stored = { version: number, data: Data, lock: Lock? }
+type Stored = { version: number, data: Data, lock: Lock?, released: string? } -- released: token of the last clean release
 type Record = { [string]: unknown }
 type State = "active" | "releasing" | "closed"
 export type Session = {
@@ -56,6 +56,7 @@ local MAX_ATTEMPTS = 4
 local AUTOSAVE_SECONDS = 180
 local LOCK_SECONDS = 900 -- several autosave intervals; tolerates clock skew between servers
 local ACQUIRE_WAIT_SECONDS = 20 -- a fast server hop: wait for the old server to release
+local RELEASE_RETRY_SECONDS = 5
 local SHUTDOWN_BUDGET_SECONDS = 20 -- keep below the documented BindToClose limit
 
 local sessions: { [number]: Session } = {}
@@ -99,7 +100,7 @@ local function migrate(stored: unknown): Stored?
 	end
 	local version, coins, receipts = record.version, raw.coins, raw.receipts
 	if typeof(version) ~= "number" or version > SCHEMA_VERSION
-		or typeof(coins) ~= "number" or typeof(receipts) ~= "table" then
+		or typeof(coins) ~= "number" or coins ~= coins or typeof(receipts) ~= "table" then
 		return nil
 	end
 	local lock: Lock? = nil
@@ -110,11 +111,12 @@ local function migrate(stored: unknown): Stored?
 			lock = { jobId = jobId, token = token, expiresAt = expiresAt }
 		end
 	end
-	-- Add per-version upgrades here, oldest first, before returning.
+	-- Add per-version upgrades here, oldest first, before returning. Fields not copied below are dropped: list every one.
 	return {
 		version = SCHEMA_VERSION,
 		data = { coins = coins, receipts = receipts :: { [string]: number } },
 		lock = lock,
+		released = if typeof(record.released) == "string" then record.released else nil,
 	}
 end
 
@@ -189,9 +191,9 @@ local function save(session: Session, release: boolean): boolean
 		STORE:UpdateAsync(key(session.userId), function(stored: unknown, keyInfo: DataStoreKeyInfo?): (Stored?, { number }?, { [string]: unknown }?)
 			local profile = migrate(stored)
 			local lock = if profile then profile.lock else nil
-			if release and profile ~= nil and lock == nil then
+			if release and profile ~= nil and profile.released == session.token then
 				fenced = false
-				return nil, nil, nil -- an earlier attempt already released (ambiguous commit): done
+				return nil, nil, nil -- this session's own earlier attempt already released (ambiguous commit): done
 			end
 			if profile == nil or lock == nil or lock.token ~= session.token then
 				fenced = true
@@ -199,6 +201,7 @@ local function save(session: Session, release: boolean): boolean
 			end
 			fenced = false
 			profile.data = session.data
+			profile.released = if release then session.token else profile.released
 			profile.lock = if release
 				then nil
 				else { jobId = game.JobId, token = session.token, expiresAt = os.time() + LOCK_SECONDS }
@@ -211,7 +214,8 @@ local function save(session: Session, release: boolean): boolean
 		return true
 	end
 	if fenced then
-		-- Another server owns this player now: stop writing and remove only this session's player.
+		-- Another server owns or owned this player: stop writing and remove only this session's player.
+		warn(`session of {session.userId} lost its lock; changes since the last save are not stored`)
 		forget(session)
 		if session.player.Parent ~= nil then
 			session.player:Kick("Your session moved to another server. Please rejoin.")
@@ -276,7 +280,11 @@ local function onPlayerRemoving(player: Player)
 		return
 	end
 	session.state = "releasing"
-	save(session, true)
+	-- Keep trying: a release that is given up locks the player out until the lock expires.
+	local deadline = os.clock() + LOCK_SECONDS
+	while not save(session, true) and session.state == "releasing" and os.clock() < deadline do
+		task.wait(RELEASE_RETRY_SECONDS)
+	end
 	forget(session)
 end
 
@@ -396,6 +404,8 @@ Expected outcomes for the reference design. Status is per row: **NOT_RUN** until
 | P16 | Server closes while `PlayerRemoving` is already releasing some sessions | `BindToClose` waits for those saves too, up to the deadline | NOT_RUN |
 | P17 | Player leaves between the load's last check and the session being registered | The next autosave pass releases the session instead of renewing its lock | NOT_RUN |
 | P13 | Player finishes loading after `BindToClose` started | `shuttingDown` makes the load release its lock immediately; no unreleased session | NOT_RUN |
+| P18 | Lock expired, another server took it and released it, then the first server releases | The first server sees that its own token did not release, warns, and writes nothing. Its changes since its last save are lost and reported, not silently counted as saved | NOT_RUN |
+| P19 | Every attempt of the first release fails | The server keeps retrying, so a rejoin waits instead of being locked out until expiry | NOT_RUN |
 | P11 | Request budget exhausted | Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires | NOT_RUN |
 
 Purchase rows live in [gamedev-security purchases](../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix).

@@ -164,7 +164,7 @@ function RemoteGuard.newSequenceGate(): SequenceGate
 	}
 end
 
--- Wires one RemoteEvent. Order: cheap checks first (argument count, rate), then schema,
+-- Wires one RemoteEvent. Order: cheap checks first (rate, argument count), then schema,
 -- then sequence, then the handler. The handler still narrows each Value it reads
 -- (typeof) and checks game state: alive, distance, cooldown, ownership (gamedev-security).
 -- Silent drop for the client; `onViolation` counts for review instead of kicking on the first one.
@@ -177,12 +177,12 @@ function RemoteGuard.connect(
 	handler: (player: Player, payload: Payload) -> ()
 ): RBXScriptConnection
 	return remote.OnServerEvent:Connect(function(player: Player, raw: unknown, ...: unknown)
-		if select("#", ...) > 0 then
-			onViolation(player, "extra_args")
+		if not limiter.allow(player) then
+			onViolation(player, "rate") -- may fire for every excess message: keep it to a counter
 			return
 		end
-		if not limiter.allow(player) then
-			onViolation(player, "rate")
+		if select("#", ...) > 0 then
+			onViolation(player, "extra_args")
 			return
 		end
 		local payload = RemoteGuard.parse(schema, raw)

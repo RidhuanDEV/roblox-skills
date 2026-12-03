@@ -7,7 +7,7 @@ anti-patterns, handoffs, acceptance criteria, evidence and sources.
 | Competency | Module | Maturity | Phases | Load when |
 |---|---|---|---|---|
 | `gamedev-assets` | [assets](modules/assets.md) | reviewed | R3-R5 | provenance, licences, upload and moderation · *aset, lisensi, upload* |
-| `gamedev-modeling` | [modeling](modules/modeling.md) | draft | R3-R5 | meshes, topology, UVs, Blender export, import · *model 3D, mesh, Blender* |
+| `gamedev-modeling` | [modeling](modules/modeling.md) | reviewed | R3-R5 | meshes, topology, UVs, Blender export, import · *model 3D, mesh, Blender* |
 | `gamedev-world` | [world](modules/world.md) | reviewed | R2-R5 | modular kits, terrain, landmarks, dressing a layout · *dunia, environment, terrain* |
 | `gamedev-art-director` | [art-director](modules/art-director.md) | reviewed | R1-R6 | style bible, shape language, palette, coherence · *art style, gaya visual, palet* |
 | `gamedev-concept-art` | [concept-art](modules/concept-art.md) | reviewed | R1-R4 | thumbnails, silhouettes, colour keys, turnarounds · *konsep art, sketsa* |

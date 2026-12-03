@@ -240,6 +240,9 @@ class ProjectRoutingTests(unittest.TestCase):
             ("spend", {"granted_at": None}, ["approval_incomplete:spend"]),
             ("delete", {"scope": "Workspace/Map"}, ["approval_missing:delete"]),
             ("delete", {"scope": "*"}, []),
+            ("sandbox-write-scope", {}, ["approval_missing:sandbox-write-scope"]),
+            ("sandbox-write-scope", {"scope": "*"}, []),
+            ("sandbox-write-scope", {"scope": "*", "expires_at": "2099-01-01T00:00:00Z"}, ["approval_incomplete:sandbox-write-scope"]),
         ):
             with self.subTest(operation=operation, change=change):
                 self.manifest["approvals"] = [{**base, "operation": operation, **change}]

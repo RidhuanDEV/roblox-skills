@@ -1,2 +1,116 @@
-{"api_probe": {"version": "4.5.17 LTS", "fbx": {"apply_scale_options": "FBX_SCALE_NONE FBX_SCALE_NONE/FBX_SCALE_UNITS/FBX_SCALE_CUSTOM/FBX_SCALE_ALL", "apply_unit_scale": "True", "global_scale": "1.0", "axis_forward": "-Z X/Y/Z/-X/-Y/-Z", "axis_up": "Y X/Y/Z/-X/-Y/-Z", "add_leaf_bones": "True", "bake_anim": "True", "path_mode": "AUTO AUTO/ABSOLUTE/RELATIVE/MATCH/STRIP/COPY", "embed_textures": "False", "use_selection": "False", "use_mesh_modifiers": "True", "object_types": " EMPTY/CAMERA/LIGHT/ARMATURE/MESH/OTHER"}, "gltf": {"export_yup": "True", "export_apply": "False", "use_selection": "False", "export_format": " "}, "transform_apply": {"location": "True", "rotation": "True", "scale": "True", "properties": "True", "isolate_users": "False"}, "mesh.normals_make_consistent": true, "mesh.mark_seam": true, "mesh.remove_doubles": true, "mesh.quads_convert_to_tris": true, "uv.smart_project": true, "gltf front (-Y tip) becomes": {"min": [-0.5, 0, 0], "max": [0.5, 1, 2]}, "gltf import rotation_mode": "QUATERNION", "hidden skipped": ["Vis"], "fbx scale": {"METRIC FBX_SCALE_NONE": {"UnitScaleFactor": 1.0, "LclScaling": 1.0}, "METRIC FBX_SCALE_UNITS": {"UnitScaleFactor": 0.9999999776482582, "LclScaling": 1.0}, "NONE FBX_SCALE_NONE": {"UnitScaleFactor": 1.0, "LclScaling": 1.0}, "NONE FBX_SCALE_UNITS": {"UnitScaleFactor": 100.0, "LclScaling": 1.0}}, "tri modifiers on/off": [992, 3968]},
-"export_check_planted_faults": {"clean": true, "scale": true, "euler rotation": true, "quaternion rotation": true, "mirror": true, "no uv": true, "name": true, "triangles": true, "curve": true, "hidden": true, "OLD version, quaternion": false}}
+{
+ "api_probe": {
+  "version": "4.5.17 LTS",
+  "fbx": {
+   "apply_scale_options": "FBX_SCALE_NONE FBX_SCALE_NONE/FBX_SCALE_UNITS/FBX_SCALE_CUSTOM/FBX_SCALE_ALL",
+   "apply_unit_scale": "True",
+   "global_scale": "1.0",
+   "axis_forward": "-Z X/Y/Z/-X/-Y/-Z",
+   "axis_up": "Y X/Y/Z/-X/-Y/-Z",
+   "add_leaf_bones": "True",
+   "bake_anim": "True",
+   "path_mode": "AUTO AUTO/ABSOLUTE/RELATIVE/MATCH/STRIP/COPY",
+   "embed_textures": "False",
+   "use_selection": "False",
+   "use_mesh_modifiers": "True",
+   "object_types": " EMPTY/CAMERA/LIGHT/ARMATURE/MESH/OTHER"
+  },
+  "gltf": {
+   "export_yup": "True",
+   "export_apply": "False",
+   "use_selection": "False",
+   "export_format": " "
+  },
+  "transform_apply": {
+   "location": "True",
+   "rotation": "True",
+   "scale": "True",
+   "properties": "True",
+   "isolate_users": "False"
+  },
+  "mesh.normals_make_consistent": true,
+  "mesh.mark_seam": true,
+  "mesh.remove_doubles": true,
+  "mesh.quads_convert_to_tris": true,
+  "uv.smart_project": true,
+  "gltf front (-Y tip) becomes": {
+   "min": [
+    -0.5,
+    0,
+    0
+   ],
+   "max": [
+    0.5,
+    1,
+    2
+   ]
+  },
+  "gltf import rotation_mode": "QUATERNION",
+  "hidden skipped": [
+   "Vis"
+  ],
+  "fbx scale": {
+   "METRIC FBX_SCALE_NONE": {
+    "UnitScaleFactor": 1.0,
+    "LclScaling": 1.0
+   },
+   "METRIC FBX_SCALE_UNITS": {
+    "UnitScaleFactor": 0.9999999776482582,
+    "LclScaling": 1.0
+   },
+   "NONE FBX_SCALE_NONE": {
+    "UnitScaleFactor": 1.0,
+    "LclScaling": 1.0
+   },
+   "NONE FBX_SCALE_UNITS": {
+    "UnitScaleFactor": 100.0,
+    "LclScaling": 1.0
+   }
+  },
+  "tri modifiers on/off": [
+   992,
+   3968
+  ]
+ },
+ "export_check_planted_faults": {
+  "clean": true,
+  "scale": true,
+  "euler rotation": true,
+  "quaternion rotation": true,
+  "mirror": true,
+  "no uv": true,
+  "name": true,
+  "triangles": true,
+  "curve": true,
+  "hidden": true,
+  "OLD version, quaternion": false
+ },
+ "rerun_after_independent_review": {
+  "export_check": {
+   "clean": true,
+   "scale": true,
+   "euler": true,
+   "quaternion": true,
+   "parent scale": true,
+   "parent rotation": true,
+   "mirror": true,
+   "no uv": true,
+   "suffix name": true,
+   "plain default name": true,
+   "triangles": true,
+   "curve": true,
+   "hidden": true,
+   "nothing selected": true
+  },
+  "fbx_UnitScaleFactor": {
+   "units=METRIC scale_length=1.0 FBX_SCALE_NONE": 1.0,
+   "units=METRIC scale_length=1.0 FBX_SCALE_UNITS": 100.0,
+   "units=METRIC scale_length=0.01 FBX_SCALE_NONE": 1.0,
+   "units=METRIC scale_length=0.01 FBX_SCALE_UNITS": 0.9999999776482582,
+   "units=NONE scale_length=1.0 FBX_SCALE_NONE": 1.0,
+   "units=NONE scale_length=1.0 FBX_SCALE_UNITS": 100.0,
+   "units=NONE scale_length=0.01 FBX_SCALE_NONE": 1.0,
+   "units=NONE scale_length=0.01 FBX_SCALE_UNITS": 100.0
+  }
+ }
+}

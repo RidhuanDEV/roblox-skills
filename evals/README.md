@@ -8,7 +8,7 @@ Three kinds of evaluation live here. None replaces a human playtest or a real de
 | `sim/` | Save and receipt reference code against a simulated data store and receipt delivery | Local, with a Luau runner |
 | `cases/*.json` | Artifact-level cases: a real build, place, asset or capture is checked against expected outcomes | Only after the owner approves the target (test universe, device, playtest) |
 
-The router set is an **authoring set**: one author wrote both the phrases and the cases, so it is not held out. A held-out set written by someone independent is still owed (WP12).
+The router set is an **authoring set**: one author wrote both the phrases and the cases, so it is not held out. `router/heldout-2026-12-03.jsonl` was written by an independent reviewing agent from the skill descriptions alone: **25 of 40** (English 14 of 20, Indonesian 11 of 20). The reviewer had seen the classifier code, so independence is not perfect. Do not tune the router on it and then quote it.
 
 ## Artifact case format
 

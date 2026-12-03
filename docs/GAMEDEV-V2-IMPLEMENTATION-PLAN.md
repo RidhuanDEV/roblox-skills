@@ -371,3 +371,9 @@ Owner decision: the skills are for development, publishing is the owner's, and t
 The three example modules with pure logic were executed for the first time (`evals/sim/examples.luau`, 15 checks). One real defect was found and fixed: `inventory_equip` accepted grants and removals after the session closed, which could lose or duplicate items. Six sabotaged versions are caught. `npc_path_follow` depends on engine pathfinding and stays not run.
 
 CI passed on Windows, macOS and Linux for `cec005e`, after the Windows installer stopped using `Get-FileHash`. The 17 text overlaps were read: 16 are standard code or documented platform facts and one sentence was reworded.
+
+### 13.8 Independent review (2026-12-03)
+
+A fresh reviewing agent reviewed `0c54fec`; findings and outcomes are in the [review record](ADVERSARIAL-REVIEW-WAVE4.md#independent-review-3-december-2026). High findings are fixed or improved. One medium finding (local session matched by file name) is documented, not fixed. `modeling` becomes `reviewed`, so all 50 modules are. Wave 4 rules were sampled (40 of 142), not read in full.
+
+Still NOT_RUN: human playtests, devices, real saves and purchases per game, the Rojo plugin window, Script Sync, `npc_path_follow`, and the bridge's live run after these changes.

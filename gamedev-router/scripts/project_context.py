@@ -27,7 +27,9 @@ STUDIO_OPERATIONS = ("playtest", "execute-luau", "stress-test", "private-publish
 STUDIO_QUESTION = ("actions", "risk", "cost", "cleanup", "rollback")
 STUDIO_LIMIT = timedelta(hours=24)
 # Not Studio tests, but too costly to leave open: the same time limit applies.
-TIME_LIMITED = STUDIO_OPERATIONS + ("spend", "paid-provider", "production-access", "delete", "destructive-overwrite", "external-upload")
+TIME_LIMITED = STUDIO_OPERATIONS + ("sandbox-write-scope", "spend", "paid-provider", "production-access", "delete", "destructive-overwrite", "external-upload")
+# Operations that act on a place: a request without a scope means the whole place and needs an explicit "*".
+PLACE_OPERATIONS = STUDIO_OPERATIONS + ("sandbox-write-scope", "delete", "destructive-overwrite")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -270,6 +272,8 @@ def find_approval(project: dict, operation: str, scope: str | None, moment: date
     place, written deliberately by the owner) when a scope is requested.
     """
     expired = incomplete = False
+    if scope is not None:
+        exact_parts(scope)  # an empty or malformed scope is an error, even under a "*" approval
     for approval in project["approvals"]:
         if approval["operation"] != operation or approval["target"] != project["target"]:
             continue
@@ -278,7 +282,7 @@ def find_approval(project: dict, operation: str, scope: str | None, moment: date
         if project["current_build"] is None and approval.get("build") is not None:
             continue
         granted_scope = approval.get("scope")
-        if scope is None and granted_scope != "*" and (granted_scope is not None or operation in STUDIO_OPERATIONS):
+        if scope is None and granted_scope != "*" and (granted_scope is not None or operation in PLACE_OPERATIONS):
             continue  # a request with no scope means the whole place; a narrower approval does not cover it
         if scope is not None and granted_scope != "*":
             if granted_scope is None:

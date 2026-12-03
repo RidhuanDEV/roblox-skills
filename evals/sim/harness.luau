@@ -362,6 +362,50 @@ case("R10 last free slot is used, and a recorded ID still acknowledges when full
 	eq(x.resolved, true, "resolved"); eq(ids(1), 5000, "records"); eq(coins(1), 100, "coins")
 end)
 
+local function closeOnly(s) for _, f in s.close do spawnIn(s, f) end end
+case("P5 lock is renewed while the player stays", function()
+	local a, b = newServer(), newServer(); join(a, 1); run(1500); local q = join(b, 1); run(1540)
+	eq(q.kicked, true, "B refused"); eq(active(a, 1), true, "A keeps the session")
+end)
+case("P1 last acquire attempt commits although it failed: lock released", function()
+	local a = newServer(); local n = 0; store.fault = function() n += 1; return if n <= 3 then "before" elseif n == 4 then "after" else nil end
+	local p = join(a, 1); run(60); eq(p.kicked, true, "kicked"); eq(entry(1).value.lock, nil, "lock")
+end)
+case("P1 failed load never releases another server's lock", function()
+	local a, b = newServer(), newServer(); join(a, 1); run(2); local n = 0
+	store.fault = function(o) if o == b then n += 1; if n <= 4 then return "before" end end return nil end
+	local q = join(b, 1); run(60); eq(q.kicked, true, "kicked"); eq(entry(1).value.lock ~= nil, true, "A's lock kept")
+end)
+case("P13 closing while a load finishes and the player is still here", function()
+	local a = newServer(); join(a, 1); run(0.15); closeOnly(a); run(20); eq(entry(1).value.lock, nil, "lock"); eq(active(a, 1), false, "no session")
+end)
+case("P12 late removal event of the old player", function()
+	local a = newServer(); local p = join(a, 1); run(2); leave(a, p); run(10); local q = join(a, 1); run(20)
+	a.Players.PlayerRemoving.fire(a, p); run(40); eq(active(a, 1), true, "new session kept"); eq(q.kicked, nil, "not kicked"); eq(entry(1).value.lock ~= nil, true, "lock kept")
+end)
+case("P7 ambiguous release is not reported as a lost lock", function()
+	local a = newServer(); local p = join(a, 1); run(2); local n = 0; store.fault = function() n += 1; return if n == 1 then "after" else nil end
+	leave(a, p, 20); run(60); eq(p.kicked, nil, "kicked"); eq(warned(a, "lost its lock"), false, "warning"); eq(entry(1).value.lock, nil, "lock")
+end)
+case("P8 a save queued behind a release does nothing", function()
+	store.latency = function() return 1 end; local a = newServer(); local p = join(a, 1); run(5); leave(a, p, 30); run(5.5); buy(a, p); run(60)
+	eq(p.kicked, nil, "kicked"); eq(warned(a, "lost its lock"), false, "warning"); eq(entry(1).value.lock, nil, "lock")
+end)
+case("P8 a save never counts changes made after it started", function()
+	store.latency = function() return 1 end; local a = newServer(); join(a, 1); run(5); local s = a.data.get(1)
+	s.data.coins = 1; a.data.markChanged(s); spawnIn(a, function() a.data.saveNow(s) end); run(6.5); s.data.coins = 2; a.data.markChanged(s); run(10)
+	local ok; spawnIn(a, function() ok = a.data.saveNow(s) end); run(15); eq(ok, true, "saved"); eq(coins(1), 2, "durable")
+end)
+case("P18 expired lock taken and released elsewhere: loss is reported", function()
+	local a, b = newServer(), newServer(); local p = join(a, 1); run(2); entry(1).value.lock.expiresAt = 0
+	local q = join(b, 1); run(5); leave(b, q); run(10); local s = a.data.get(1); s.data.coins = 500; a.data.markChanged(s); leave(a, p); run(30)
+	eq(coins(1), 0, "nothing overwritten"); eq(warned(a, "lost its lock"), true, "reported")
+end)
+case("P19 first release fails: rejoin works once storage recovers", function()
+	local a = newServer(); local p = join(a, 1); run(2); local until_ = 40; store.fault = function() return if now < until_ then "before" else nil end
+	leave(a, p); run(80); eq(entry(1).value.lock, nil, "released later"); join(a, 1); run(100); eq(active(a, 1), true, "rejoined")
+end)
+
 -- Random histories. Money only enters through purchases, so in every stored version coins must equal 100 x receipts,
 -- and no version may lose a receipt that an earlier version held.
 local SEEDS = @@SEEDS@@

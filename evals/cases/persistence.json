@@ -304,5 +304,41 @@
     "hard_veto": true,
     "approval": "execute-luau",
     "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p18",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P18",
+    "fault": "Lock expired, another server took it and released it, then the first server releases",
+    "expected": "The first server sees that its own token did not release, warns, and writes nothing. Its changes since its last save are lost and reported, not silently counted as saved",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "persistence-p19",
+    "competency": "gamedev-data",
+    "source": "gamedev-roblox-eng/references/02-data-and-persistence.md#failure-matrix",
+    "row": "P19",
+    "fault": "Every attempt of the first release fails",
+    "expected": "The server keeps retrying, so a rejoin waits instead of being locked out until expiry",
+    "target": "Approved test universe with a separate test data store; two or more servers where the row needs them",
+    "procedure": [
+      "Deploy the reference PlayerData module unchanged to the test universe build named in the run record",
+      "Inject the fault described in 'fault' (throttle, kill server, delay release, corrupt or newer stored version)",
+      "Read the stored key with a read-only script and compare it with 'expected'",
+      "Attach the server logs and the before/after stored values as evidence"
+    ],
+    "hard_veto": true,
+    "approval": "execute-luau",
+    "status": "NOT_RUN"
   }
 ]

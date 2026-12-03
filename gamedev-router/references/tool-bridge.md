@@ -35,17 +35,30 @@ Read tools may run inside an approved project scope. Every write, execute, play 
 - **No unattended installs.** Never install tools by piping a remote script into a shell. Download a pinned release, verify its hash or attestation, then run it.
 - **No auto-publish from CI.** Publishing needs an owner approval naming the exact version and visibility.
 
-## Run through the gated bridge
+## Run through the gated bridge (experimental)
 
-[studio_bridge.py](../scripts/studio_bridge.py) is the execution layer of the approval protocol. It checks each call against the manifest, refuses tools it does not know, requires exactly one session whose local file or place ID matches, checks again before every call and logs the approval with the result.
+[studio_bridge.py](../scripts/studio_bridge.py) checks each call against the manifest before it reaches Studio. It is an extra check, not a sandbox.
 
 ```bash
 python scripts/studio_bridge.py --server <StudioMCP.exe> --project <dir> --calls calls.json --log run.jsonl
 ```
 
-Studio also ships tools that upload, spend, generate, call Open Cloud or start other agents (`upload_image`, `generate_*`, `open_cloud_invoke`, `insert_asset`, `subagent`, `open_plugin`, `http_get`). The bridge refuses all of them.
+| It checks | How |
+|---|---|
+| Edits | The scope is read from the edited path, never from the caller. Studio must be the recorded, unexpired writer there |
+| Code (`execute_luau`) | Needs a whole-place approval that carries `calls_sha256`, the SHA-256 of the exact calls file. One approval therefore covers one reviewed file. Edit-mode code is refused while any other writer is recorded |
+| Other tools | Unknown tools are refused, including those that upload, generate, call Open Cloud or start agents |
+| Session | Exactly one match, checked again before each call. The approval is checked last |
+| Log | Written before the call and after it, so a failed or timed-out call is on record as possibly run |
+| Stopping a playtest | Always allowed |
 
-**What it cannot do:** it reads recorded decisions and cannot prove the owner wrote them. Once code execution is approved it cannot limit what that code does, so read the script before approving. It does not guard calls made through another MCP client. Cloud sessions are matched by `placeId`; that path has not been run.
+**What it does not do:**
+
+- It cannot prove the owner wrote a manifest entry.
+- It cannot limit what approved code does. Read the file before approving it.
+- It matches a **local place by file name only**, because Studio does not report the folder. Before approving, check that no other open place has that name, and prefer a unique name.
+- It does not check phase gates: use `route_intent.py --phase` first.
+- It does not see calls made through another MCP client, and the place-ID path has not been run.
 
 ## Investigations
 

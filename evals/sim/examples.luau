@@ -50,7 +50,7 @@ case("guard order, rate and sequence", function()
 	local now, handler = 100, nil
 	local remote = { OnServerEvent = { Connect = function(_, f) handler = f return {} end } }
 	local seen, got = {}, 0
-	local limiter = Guard.newLimiter({ capacity = 3, refillPerSecond = 1 }, function() return now end)
+	local limiter = Guard.newLimiter({ capacity = 4, refillPerSecond = 1 }, function() return now end)
 	local gate = Guard.newSequenceGate()
 	Guard.connect(remote, schema, limiter, gate, function(_, r) table.insert(seen, r) end, function() got += 1 end)
 	local a, b = {}, {}
@@ -58,8 +58,8 @@ case("guard order, rate and sequence", function()
 	eq(table.concat(seen, ","), "extra_args,stale_seq,schema,rate", "violations"); eq(got, 1, "handled")
 	handler(b, msg()); eq(got, 2, "players are separate")
 	now += 1; handler(a, msg({ seq = 2 })); eq(got, 3, "refilled one"); handler(a, msg({ seq = 3 })); eq(got, 3, "only one")
-	now += 1000; for i = 10, 20 do handler(a, msg({ seq = i })) end; eq(got, 6, "burst capped at capacity")
-	limiter.forget(a); gate.forget(a); handler(a, msg()); eq(got, 7, "forget resets")
+	now += 1000; for i = 10, 20 do handler(a, msg({ seq = i })) end; eq(got, 7, "burst capped at capacity")
+	limiter.forget(a); gate.forget(a); handler(a, msg()); eq(got, 8, "forget resets")
 	for _, s in { 0 / 0, -1, 1.5, 2 ^ 40 } do eq(gate.accept(b, s), false, "bad seq") end
 end)
 
@@ -106,6 +106,14 @@ case("inventory leave while equipping saves a whole state", function()
 	local s = session(); give(s, "s1", "Sword"); local result
 	local co = coroutine.create(function() result = Equip.equip(s, defs, { apply = function() coroutine.yield() return "applied" end, remove = function() end }, "s1") end)
 	coroutine.resume(co); s.active = false; valid(s); coroutine.resume(co); eq(result, "session_closed", "result"); valid(s)
+end)
+case("inventory rebuild holds the slot and escrow keeps its room", function()
+	local s = session(2); give(s, "s1", "Sword"); s.record.equipped.Hand = "s1"; local shown = false
+	local co = coroutine.create(function() Equip.rebuild(s, { apply = function() coroutine.yield() shown = true return "applied" end, remove = function() shown = false end }) end)
+	coroutine.resume(co); eq(Equip.unequip(s, fine, "Hand"), "busy", "unequip during rebuild"); coroutine.resume(co); eq(shown, true, "shown"); eq(next(s.pending), nil, "not stuck")
+	local e = session(2); e.record.escrow.t1 = { { uid = "x", id = "Sword" } }
+	eq(Equip.addStack(e, defs, "Log", 60, "t"), "full", "escrow reserves a slot"); eq(Equip.addStack(e, defs, "Log", 50, "t"), "ok", "one slot free")
+	e.record.escrow.t1 = nil; give(e, "x", "Sword"); valid(e)
 end)
 case("inventory random operations keep the invariants", function()
 	for _ = 1, 300 do

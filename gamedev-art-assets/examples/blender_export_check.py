@@ -33,6 +33,7 @@ STUDS_PER_BLENDER_UNIT = 1 / 0.28
 # Parts that code looks up by name, as {name prefix: exact count}. Example for a car: {"Wheel_": 4}.
 # Fill from the asset brief; a missing or miscounted part blocks the export (IN-art-1-076).
 REQUIRED_PARTS = {}
+DEFAULT_NAMES = {"Cube", "Sphere", "Icosphere", "Cylinder", "Cone", "Torus", "Plane", "Circle", "Grid", "Suzanne"}
 CONVERT_FIRST = {"CURVE", "FONT", "SURFACE", "META"}
 
 
@@ -46,9 +47,10 @@ def check_object(obj, depsgraph):
     finally:
         evaluated.to_mesh_clear()
 
-    scale_applied = all(abs(value - 1.0) <= TOLERANCE for value in obj.scale)
+    # World values: an unapplied parent scale or rotation changes the export too.
+    scale_applied = all(abs(value - 1.0) <= TOLERANCE for value in obj.matrix_world.to_scale())
     # Not rotation_euler: glTF imports use quaternion mode, where the Euler values are stale.
-    rotation_applied = abs(obj.matrix_basis.to_quaternion().angle) <= 1e-3
+    rotation_applied = abs(obj.matrix_world.to_quaternion().angle) <= 1e-3
     mirrored = obj.matrix_world.determinant() < 0
     material_count = len([slot for slot in obj.material_slots if slot.material is not None])
 
@@ -63,7 +65,7 @@ def check_object(obj, depsgraph):
         issues.append("negative scale: normals will import inverted")
     if not has_uv:
         issues.append("no UV map")
-    if obj.name.rsplit(".", 1)[-1].isdigit():
+    if obj.name.rsplit(".", 1)[-1].isdigit() or obj.name in DEFAULT_NAMES:
         issues.append("default-style name (for example Cube.001)")
 
     # obj.dimensions is the object's own bounding size in Blender units (includes scale, ignores rotation).
@@ -107,7 +109,7 @@ def main():
     selected = [obj for obj in bpy.context.selected_objects if obj.type == "MESH"]
     if not selected:
         print("No mesh objects selected.")
-        return
+        return 1
     report = {
         "blend_file": bpy.data.filepath or "unsaved",
         "blender_version": bpy.app.version_string,
@@ -126,6 +128,9 @@ def main():
         blockers.append("required parts " + json.dumps(report["scene"]["required_parts_mismatch"]))
     if blockers:
         print("Do not export: " + ", ".join(blockers))
+        return 1
+    return 0
 
 
-main()
+if main() and bpy.app.background:
+    raise SystemExit(1)  # an interactive Blender stays open and only prints

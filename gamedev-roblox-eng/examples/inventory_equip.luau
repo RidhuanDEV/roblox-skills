@@ -18,7 +18,7 @@
 --
 -- Invariants (inventory.md), checked by checkInvariants after every operation in tests:
 --   1. 0 < count ≤ stackMax for every stack
---   2. used slots (stacks + unique items) ≤ capacity
+--   2. used slots (stacks + unique items + escrowed items) ≤ capacity
 --   3. each unique uid appears once across the bag and all escrow entries
 --   4. an equipped uid is owned (in the bag, so not in escrow) and its definition equips to that slot
 --   5. every change carries a reason code (passed to markChanged)
@@ -37,7 +37,7 @@ export type Record = {
 export type Pending = "Equipping" | "Unequipping"
 export type Session = {
 	record: Record,
-	active: boolean, -- false once the player left or the session was fenced
+	active: boolean, -- adapter over PlayerData: PlayerData.get(userId) == this session (its state is "active")
 	pending: { [string]: Pending }, -- slot → transition in progress; never saved
 	markChanged: (reason: string) -> (),
 }
@@ -65,10 +65,14 @@ local MAX_ADD = 10_000 -- design value: largest single grant the game makes
 
 local Equip = {}
 
+-- Escrowed items keep their slots, so an aborted trade always has room to return them.
 local function usedSlots(record: Record): number
 	local used = #record.stacks
 	for _ in record.items do
 		used += 1
+	end
+	for _, list in record.escrow do
+		used += #list
 	end
 	return used
 end
@@ -244,10 +248,16 @@ end
 
 -- Respawn or rejoin: rebuild visuals from the record. The record itself does not change.
 function Equip.rebuild(session: Session, visuals: Visuals)
-	for slot, uid in session.record.equipped do
+	local wanted = table.clone(session.record.equipped) -- apply may yield, and the record may change meanwhile
+	for slot, uid in wanted do
 		local item = session.record.items[uid]
-		if item and session.pending[slot] == nil then
+		if not session.active then
+			return
+		end
+		if item and session.pending[slot] == nil and session.record.equipped[slot] == uid then
+			session.pending[slot] = "Equipping" -- equip and unequip answer "busy" until the visual is done
 			pcall(visuals.apply, uid, item.id, slot)
+			session.pending[slot] = nil
 		end
 	end
 end

@@ -7,7 +7,7 @@ Solo run by the implementing agent. Studio 0.748.0.7481526, Blender 4.5.17 LTS, 
 | `studio-approval.json`, `studioB-approval.json` | Approval records written before the runs. The private-publish record was never used |
 | `studio-run.jsonl` | Session A: engine probes (edit and play), the save and receipt code on a stub store. The Studio bridge logged each call with its approval |
 | `studioB-run.jsonl` | Session B: two-session identity and Rojo live sync |
-| `blender.json` | Operator parameters, glTF axis and rotation mode, hidden-object export, export-check script on ten planted faults |
+| `blender.json` | Operator parameters, glTF axis and rotation mode, hidden-object export, export-check script on planted cases (14 in the rerun), and FBX unit factors for each unit system and scene scale |
 | `luau-analyze.txt` | Comment after `--!strict` |
 
 Verified downloads: Rojo `sha256:d4dfa349…` (GitHub release asset verification passed; the build-provenance lookup returned 404). Blender zip `sha256:282b9bfc…` equals Blender's published file.

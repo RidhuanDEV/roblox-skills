@@ -1,0 +1,40 @@
+{"query": "My profile data sometimes resets to zero after players rejoin, please fix the saving code", "expect_status": "routed", "expect_skill": "gamedev-roblox-eng"}
+{"query": "Write a server script so zombies path toward the closest player", "expect_status": "routed", "expect_skill": "gamedev-roblox-eng"}
+{"query": "Exploiters keep firing my damage remote a thousand times a second, harden it", "expect_status": "routed", "expect_skill": "gamedev-security"}
+{"query": "Review my ProcessReceipt handler for double grants", "expect_status": "routed", "expect_skill": "gamedev-security"}
+{"query": "Lay out a HUD with health and stamina that works on phones", "expect_status": "routed", "expect_skill": "gamedev-ui-ux"}
+{"query": "Design the first ten minutes of onboarding for my obby", "expect_status": "routed", "expect_skill": "gamedev-design"}
+{"query": "Balance coin sources and sinks for my tycoon", "expect_status": "routed", "expect_skill": "gamedev-design"}
+{"query": "Make a low-poly tree model that imports cleanly from Blender", "expect_status": "routed", "expect_skill": "gamedev-art-assets"}
+{"query": "Set up moody lighting for a horror corridor in Roblox", "expect_status": "routed", "expect_skill": "gamedev-art-assets"}
+{"query": "The sword swing feels weak, add hit stop and impact sounds", "expect_status": "routed", "expect_skill": "gamedev-feel"}
+{"query": "Frame rate drops badly on low-end phones, profile the game", "expect_status": "routed", "expect_skill": "gamedev-qa-liveops"}
+{"query": "Plan the release checklist and event calendar for our season update", "expect_status": "routed", "expect_skill": "gamedev-qa-liveops"}
+{"query": "I have an idea for a fishing game, where do I start?", "expect_status": "routed", "expect_skill": "gamedev-router"}
+{"query": "Make the quest structure, but do not write any Luau code", "expect_status": "routed", "expect_skill": "gamedev-design"}
+{"query": "Don't change the shop UI, just fix the DataStore saving bug", "expect_status": "routed", "expect_skill": "gamedev-roblox-eng"}
+{"query": "Build the inventory screen and also audit the purchase remotes for exploits", "expect_status": "tasks", "expect_skill": "gamedev-ui-ux+gamedev-security"}
+{"query": "Create a treasure chest mesh and write its opening animation", "expect_status": "tasks", "expect_skill": "gamedev-art-assets+gamedev-feel"}
+{"query": "Port my Unity C# inventory to Unity 6", "expect_status": "out_of_scope", "expect_skill": null}
+{"query": "Write a Godot GDScript for a double jump", "expect_status": "out_of_scope", "expect_skill": null}
+{"query": "Build a React admin dashboard with a Postgres backend for invoices", "expect_status": "shadow_or_clarify", "expect_skill": null}
+{"query": "Data pemain hilang setiap kali server ditutup, tolong perbaiki penyimpanannya", "expect_status": "routed", "expect_skill": "gamedev-roblox-eng"}
+{"query": "Buatkan sistem teleport antar place dengan Luau", "expect_status": "routed", "expect_skill": "gamedev-roblox-eng"}
+{"query": "Cek RemoteEvent saya supaya tidak bisa dipakai cheater", "expect_status": "routed", "expect_skill": "gamedev-security"}
+{"query": "Apakah model gratis dari toolbox ini aman dari backdoor?", "expect_status": "routed", "expect_skill": "gamedev-security"}
+{"query": "Rancang menu toko dalam game yang mudah dipakai di layar sentuh", "expect_status": "routed", "expect_skill": "gamedev-ui-ux"}
+{"query": "Tombol gamepad tidak bisa memilih item di menu inventori", "expect_status": "routed", "expect_skill": "gamedev-ui-ux"}
+{"query": "Susun alur progres level dan quest untuk game petualangan saya", "expect_status": "routed", "expect_skill": "gamedev-design"}
+{"query": "Buat model rumah kayu dan materialnya untuk map Roblox", "expect_status": "routed", "expect_skill": "gamedev-art-assets"}
+{"query": "Tolong atur pencahayaan map supaya terasa senja", "expect_status": "routed", "expect_skill": "gamedev-art-assets"}
+{"query": "Tambahkan efek partikel dan suara saat pemain naik level", "expect_status": "routed", "expect_skill": "gamedev-feel"}
+{"query": "Animasi lari karakter terasa kaku, perhalus", "expect_status": "routed", "expect_skill": "gamedev-feel"}
+{"query": "Game saya lag, cari penyebab turunnya performa", "expect_status": "routed", "expect_skill": "gamedev-qa-liveops"}
+{"query": "Analisis retensi pemain minggu ini dan usulkan event", "expect_status": "routed", "expect_skill": "gamedev-qa-liveops"}
+{"query": "Saya mau bikin game Roblox simulator, bantu susun rencana dari ide", "expect_status": "routed", "expect_skill": "gamedev-router"}
+{"query": "Jangan sentuh kode, cukup desain ekonomi koinnya", "expect_status": "routed", "expect_skill": "gamedev-design"}
+{"query": "Perbaiki tampilan HUD tanpa mengubah animasi", "expect_status": "routed", "expect_skill": "gamedev-ui-ux"}
+{"query": "Buat desain quest harian dan tulis kode penyimpanan progresnya", "expect_status": "tasks", "expect_skill": "gamedev-design+gamedev-roblox-eng"}
+{"query": "Optimalkan blueprint Unreal Engine untuk musuh", "expect_status": "out_of_scope", "expect_skill": null}
+{"query": "Buat game tembak-tembakan di Unity dengan NavMesh", "expect_status": "out_of_scope", "expect_skill": null}
+{"query": "Buat REST API Laravel untuk data karyawan", "expect_status": "shadow_or_clarify", "expect_skill": null}
