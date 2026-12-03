@@ -47,7 +47,7 @@ Work moves phase by phase. Each phase ends at a gate. A gate marked **owner** ne
 R4–R6 iterate. Design monetization from R1, and turn it on only through the R7 release decision. A change to an approved scope reopens the gates downstream of it. If the game is not about combat, substitute its core challenge (an obby jump, a puzzle, a tycoon loop) wherever this table mentions combat.
 
 **What the package does not do on its own:**
-- Routing understands a limited set of phrases: on a held-out set it chose correctly for 25 of 40 requests and mostly asked when unsure, so confirm with `--intent`.
+- Routing understands a limited set of phrases: on 80 unseen requests it chose correctly for 46 and asked or erred on the rest, so confirm with `--intent`.
 - It does not run code or playtests in Studio, install tools, publish, upload assets, spend Robux or touch live player data. Each of those needs your approval naming the exact target. Studio runs ask one question covering target, operations, risk, cost, time limit, cleanup and rollback, and stop without an answer.
 - Its save and purchase designs are not cleared for real purchases: each game must run their 31 runtime cases in its own private test experience first.
 - It does not report fun, usability or performance without human or device evidence.

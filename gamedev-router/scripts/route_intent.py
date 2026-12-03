@@ -69,7 +69,7 @@ class RoutingResult(TypedDict):
 # ("the HUD should not change"). A bare follow-on segment ("jangan buat VFX dan audio") inherits the negation.
 NEGATION_CUES = frozenset({
     "jangan", "jgn", "tanpa", "bukan", "tidak", "tdk", "tak", "nggak", "ngga", "gak", "gk", "ga", "enggak", "ndak",
-    "gausah", "kecuali", "without", "except", "excluding", "exclude", "not", "no", "never", "nor", "cannot",
+    "gausah", "kecuali", "belum", "blm", "without", "except", "excluding", "exclude", "not", "no", "never", "nor", "cannot",
     "dont", "doesnt", "didnt", "skip", "avoid",
 })
 CONTRACTION = re.compile(
@@ -78,7 +78,7 @@ CONTRACTION = re.compile(
 )
 CLAUSE_BREAK = re.compile(r"[.;!?,\n]|\b(?:but|tapi|namun|however|sedangkan|melainkan)\b", re.IGNORECASE)
 # Within a clause, these words separate deliverables for task decomposition.
-TASK_BREAKS = frozenset({"and", "dan", "serta", "lalu", "then", "plus", "also", "juga", "kemudian"})
+TASK_BREAKS = frozenset({"and", "dan", "serta", "lalu", "then", "plus", "also", "juga", "kemudian", "terus", "trus", "sekalian"})
 # "Tidak bisa", "does not work", "can't": a bug report about the thing named, not an exclusion of it.
 ABILITY = frozenset({"bisa", "dapat", "muncul", "jalan", "berfungsi", "terlihat", "keliatan", "kelihatan", "tersimpan", "kesimpen", "kesimpan", "terbaca", "nyala", "kedengaran", "terdengar", "keluar", "masuk", "sinkron"})
 SYMPTOM_CUES = frozenset({"tidak", "tdk", "tak", "nggak", "ngga", "gak", "gk", "ga", "enggak", "ndak"})
@@ -100,6 +100,7 @@ ENGINE_PAIRS = {("game", "maker"): "gamemaker", ("rpg", "maker"): "rpg-maker"}
 TARGET_WORDS = frozenset({"to", "ke", "into", "menjadi"})
 MAX_QUERY_CHARS = 2000
 SHADOW = "shadow-monarch"
+UNKNOWN = "?"  # a part of the request that asks for something no phrase recognises
 SHADOW_CONTRACT = {
     "handoff_to": SHADOW,
     "max_hops": 1,
@@ -146,6 +147,12 @@ class Hit(TypedDict):
     segment: int
     text: str
     weak: bool
+
+
+def asks_for_work(words: list[str]) -> bool:
+    """Whether a part of a request starts like a separate task ("and write ...", "dan ukur ...")."""
+    first = words[0] if words else ""
+    return first in ACTION or bool(re.fullmatch(r"[a-z]{3,}(?:kan|in)", first)) or first in ("code", "ukur", "tutup", "ganti", "ubah", "pasang", "kasih", "bantu")
 
 
 def phrase_index(registry: Registry) -> dict[str, list[tuple[str, tuple[str, ...], bool]]]:
@@ -238,6 +245,8 @@ def scan(registry: Registry, query: str) -> tuple[list[Hit], str | None, str | N
                 after = {i for i, (_, start, _, _) in enumerate(found) if start > cue}
                 negated = after or {i for i, (_, start, _, _) in enumerate(found) if start < cue}
             carried = (cue is not None or (carried and bare))
+            if not found and cue is None and len(segments) > 1 and len(words) > 1 and asks_for_work(words):
+                hits.append({"owner": UNKNOWN, "negated": False, "segment": segment_id, "text": " ".join(words), "weak": False})
             for position, (owner, _, _, weak) in enumerate(found):
                 hits.append({"owner": owner, "negated": position in negated, "segment": segment_id, "text": " ".join(words), "weak": weak})
             segment_id += 1
@@ -247,6 +256,8 @@ def scan(registry: Registry, query: str) -> tuple[list[Hit], str | None, str | N
 
 def settle(hits: list[Hit]) -> list[Hit]:
     """Keep weak hits only where no precise phrase decides, and apply DOMINATES."""
+    unknown = [hit for hit in hits if hit["owner"] == UNKNOWN]
+    hits = [hit for hit in hits if hit["owner"] != UNKNOWN]
     strong = {hit["segment"] for hit in hits if not hit["weak"] and not hit["negated"]}
     kept = [
         hit for hit in hits
@@ -263,7 +274,12 @@ def settle(hits: list[Hit]) -> list[Hit]:
     specific = {owner for _, owner in weak_owners if owner not in GENERIC}
     if specific:
         kept = [hit for hit in kept if not hit["weak"] or hit["negated"] or hit["owner"] not in GENERIC]
-    return kept
+    # A weak word dropped from a part that asks for separate work leaves that part unrecognised.
+    for part in {hit["segment"]: hit for hit in hits if hit["weak"] and not hit["negated"]}.values():
+        alone = all(hit["segment"] != part["segment"] for hit in kept)
+        if alone and len({hit["segment"] for hit in hits}) > 1 and asks_for_work(part["text"].split()):
+            unknown.append({**part, "owner": UNKNOWN, "weak": False})
+    return kept + unknown
 
 
 def decompose(registry: Registry, hits: list[Hit]) -> list[Task]:
@@ -309,6 +325,7 @@ def classify(
     tasks: list[Task] = []
     engine: str | None = None
     engine_mode: str | None = None
+    incomplete = False
     if intent is not None:
         matches = [route for route in registry["routes"] if route["intent"] == intent]
         if not matches:
@@ -320,6 +337,8 @@ def classify(
                 "approval_granted": False, "negated": [], "tasks": [], "modules": [], "engine": None,
             }
         hits, engine, engine_mode = scan(registry, query)
+        incomplete = any(hit["owner"] == UNKNOWN for hit in hits)
+        hits = [hit for hit in hits if hit["owner"] != UNKNOWN]
         positive = {hit["owner"] for hit in hits if not hit["negated"]}
         matches = [route for route in registry["routes"] if route["intent"] in positive]
         one_place = len({hit["segment"] for hit in hits if not hit["negated"]}) == 1
@@ -332,7 +351,7 @@ def classify(
             route["intent"] for route in registry["routes"]
             if route["intent"] not in positive and any(h["owner"] == route["intent"] for h in hits)
         ]
-        if len(matches) + int(shadow_candidate) >= 2:
+        if len(matches) + int(shadow_candidate) >= 2 and not incomplete:
             tasks = decompose(registry, hits)
     else:
         raise ValueError("supply a query or a known intent")
@@ -354,8 +373,8 @@ def classify(
         return result
     if engine_mode == "ambiguous":
         return result  # Roblox and another engine named without a clear target: clarify which one
-    if shadow_candidate or len(matches) != 1:
-        return result
+    if shadow_candidate or len(matches) != 1 or incomplete:
+        return result  # incomplete: a second deliverable was asked for and not recognised, so ask instead of dropping it
 
     route = matches[0]
     owners = {

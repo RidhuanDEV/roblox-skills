@@ -1,0 +1,80 @@
+{"query": "my module scripts require each other in a circle and the server errors on start, how do I restructure them", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Set up a Rojo project so scripts live in git and the map stays in Studio", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Split this terrain generation across actors with Parallel Luau", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "players dont arrive in the lobby place after the match ends, teleport fails with an error", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Implement a hotbar and backpack data structure on the server with stack limits", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "someone keeps giving themselves unlimited gems, find the hole in my remotes", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "Is this free admin script I grabbed from the toolbox hiding anything malicious?", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "Make sure pet names typed by players are filtered before other people see them", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "Check that nobody can fake owning the VIP game pass", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "The trading window is unreadable on an iPhone SE, rework the layout", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Add controller navigation to the settings menu", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Our camera clips into walls indoors and makes it hard to see the player", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux", "gamedev-feel"]}
+{"query": "Can colorblind players tell our team indicators apart? Suggest fixes to the HUD", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Figure out how fast players should level from 1 to 50", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Write a branching side quest for the blacksmith NPC", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Sketch a combat encounter for the third dungeon room with three enemy types", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "What should the core loop of a cozy bakery game look like?", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Pick a consistent art style for my pirate island", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "The brick texture looks stretched on my castle walls", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "Dress the abandoned hospital level with props", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "Make the coin pickup more satisfying", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "Create a fireball explosion with particles and a trail", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "The walk cycle of my wolf slides on the ground", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "Server memory climbs all day until it crashes, help me profile it", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-qa-liveops"]}
+{"query": "Day 1 retention fell from 22 to 14 percent after the patch, what should I look at", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-qa-liveops"]}
+{"query": "Which phase is my project in and what has to be approved before we move on?", "lang": "en", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-router"]}
+{"query": "Write the round timer script, no UI please", "lang": "en", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Remodel the spaceship but leave its sounds and effects alone", "lang": "en", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "Restyle the pause menu without touching any save code", "lang": "en", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Only plan the boss phases, don't animate or script anything", "lang": "en", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Test the new update for bugs, do not publish it", "lang": "en", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-qa-liveops"]}
+{"query": "Design the layout for a haunted mansion level and then model the furniture for it", "lang": "en", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-design", "gamedev-art-assets"]}
+{"query": "Code the dash ability on the server and add a whoosh sound with speed lines", "lang": "en", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-roblox-eng", "gamedev-feel"]}
+{"query": "Harden the trade remotes against spam and also prepare a test plan for the trading feature", "lang": "en", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-security", "gamedev-qa-liveops"]}
+{"query": "Make a leaderboard screen and write the ordered data store script behind it", "lang": "en", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-ui-ux", "gamedev-roblox-eng"]}
+{"query": "How do I bake lightmaps in Unreal 5 for an indoor level?", "lang": "en", "class": "engine", "expect_status": "out_of_scope", "expect_skills": []}
+{"query": "Fix my Unity Rigidbody jittering when the camera follows it", "lang": "en", "class": "engine", "expect_status": "out_of_scope", "expect_skills": []}
+{"query": "Export a Godot 4 tilemap scene to Android", "lang": "en", "class": "engine", "expect_status": "out_of_scope", "expect_skills": []}
+{"query": "Set up a Docker compose file with nginx for our company website", "lang": "en", "class": "shadow", "expect_status": "shadow_or_clarify", "expect_skills": []}
+{"query": "Write a Word document proposal for a client's payroll system", "lang": "en", "class": "shadow", "expect_status": "shadow_or_clarify", "expect_skills": []}
+{"query": "benerin dong script spawn npc nya, musuhnya numpuk di satu titik", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Menuliskan ModuleScript untuk sistem inventory yang berjalan di server", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "progress player kadang ga kesimpen pas leave, gimana fixnya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "RemoteFunction gue suka nge-hang kalo player disconnect, tolong rapihin kodenya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "Bagaimana menyusun struktur folder place besar yang memakai Rojo?", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-roblox-eng"]}
+{"query": "ada yg ngeduplikat item lewat trade, tutup celahnya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security", "gamedev-roblox-eng"]}
+{"query": "Pasang rate limit di remote attack biar ga bisa dispam exploiter", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "Pastikan pembelian developer product tidak terhitung dua kali", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "teks papan nama rumah buatan player perlu difilter ga? cek keamanannya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "tombol lompat di hp ketutupan jempol, geser posisinya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Rapikan HUD agar darah dan ammo terbaca jelas di layar kecil", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Menu settings harus bisa dinavigasi pakai keyboard saja", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Buatkan tugas playtest untuk mengetes apakah pemain baru paham layar shop", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "ekonomi game gue inflasi parah, duit kebanyakan, bantu balancing dong", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Merancang rangkaian misi harian untuk game memancing", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "level 3 kegampangan, atur ulang susunan musuh dan rintangannya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "Bikinin mesh pedang katana yg triangle nya dikit", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "material lantai kayunya kelihatan plastik banget, perbaiki", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "Tata lampu dan kabut supaya hutan malamnya mencekam", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "cek hasil import FBX ini, kok ukurannya kegedean di studio", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "pukulannya kurang nendang, tambahin screen shake sama hit effect", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "Bikin animasi idle buat pet naga", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "suara langkah kaki dan musik latarnya bentrok, mixing ulang", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "fps drop pas 30 player ngumpul, ukur dulu penyebabnya", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-qa-liveops"]}
+{"query": "Siapkan rencana rilis update lebaran beserta langkah rollback kalau ada masalah", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-qa-liveops", "gamedev-router"]}
+{"query": "gue cuma punya ide game horor co-op, tolong pecah jadi rencana kerja per fase", "lang": "id", "class": "clear", "expect_status": "routed", "expect_skills": ["gamedev-router"]}
+{"query": "Tambahkan VFX teleport tapi jangan ubah script teleportnya", "lang": "id", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-feel"]}
+{"query": "audit keamanan remote aja, ga usah benerin UI nya", "lang": "id", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-security"]}
+{"query": "bikin model mobil polisi, tanpa animasi dan tanpa suara", "lang": "id", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-art-assets"]}
+{"query": "Tentukan harga upgrade tycoon, belum perlu ngoding", "lang": "id", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-design"]}
+{"query": "ubah tampilan layar inventory, jangan sentuh datastore", "lang": "id", "class": "negated", "expect_status": "routed", "expect_skills": ["gamedev-ui-ux"]}
+{"query": "Modelkan peti harta karun lalu buatkan layar hadiah saat peti dibuka", "lang": "id", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-art-assets", "gamedev-ui-ux"]}
+{"query": "rancang sistem rebirth terus kodingin logic nya di server", "lang": "id", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-design", "gamedev-roblox-eng"]}
+{"query": "poles animasi tembakan dan ukur performanya di hp kentang", "lang": "id", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-feel", "gamedev-qa-liveops"]}
+{"query": "tutup celah exploit di shop dan sekalian rapihin tampilan shop nya", "lang": "id", "class": "two", "expect_status": "tasks", "expect_skills": ["gamedev-security", "gamedev-ui-ux"]}
+{"query": "cara bikin double jump di Godot pake CharacterBody2D", "lang": "id", "class": "engine", "expect_status": "out_of_scope", "expect_skills": []}
+{"query": "Shader air di Unity URP gue pecah, benerin", "lang": "id", "class": "engine", "expect_status": "out_of_scope", "expect_skills": []}
+{"query": "Buatin landing page Next.js buat toko kue", "lang": "id", "class": "shadow", "expect_status": "shadow_or_clarify", "expect_skills": []}
+{"query": "query postgres laporan penjualan lemot, optimasiin index nya", "lang": "id", "class": "shadow", "expect_status": "shadow_or_clarify", "expect_skills": []}
+{"query": "Susun dokumen SRS untuk aplikasi absensi kantor", "lang": "id", "class": "shadow", "expect_status": "shadow_or_clarify", "expect_skills": []}

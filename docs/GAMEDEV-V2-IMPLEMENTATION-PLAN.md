@@ -377,3 +377,7 @@ CI passed on Windows, macOS and Linux for `cec005e`, after the Windows installer
 A fresh reviewing agent reviewed `0c54fec`; findings and outcomes are in the [review record](ADVERSARIAL-REVIEW-WAVE4.md#independent-review-3-december-2026). High findings are fixed or improved. One medium finding (local session matched by file name) is documented, not fixed. `modeling` becomes `reviewed`, so all 50 modules are. Wave 4 rules were sampled (40 of 142), not read in full.
 
 Still NOT_RUN: human playtests, devices, real saves and purchases per game, the Rojo plugin window, Script Sync, `npc_path_follow`, and the bridge's live run after these changes.
+
+### 13.9 Routing (2026-12-03)
+
+Results are in [evals](../evals/README.md). The router is better at everyday wording but still right for only a little over half of unseen requests, and English is now the weaker language. Four wrong routes remain on the seen file: a fake game pass check, an unreadable trading window, a combat encounter sketch, and a level arrangement. The reviewer had seen parts of the classifier, so the set is not fully blind.

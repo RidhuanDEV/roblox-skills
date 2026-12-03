@@ -26,6 +26,7 @@
 
 ### Changed
 
+- **Router.** Everyday English and Indonesian phrases (`weak_phrases` in the registry), Indonesian endings, bug-report wording, and no silent loss of an unrecognised second part. On 80 unseen requests: 46 right, against 28 before, with 10 wrong against 6. Two safety faults found there were fixed afterwards (4 wrong on the same, now seen, file).
 - **Independent review fixes.** Save design: a lost lock is reported instead of counted as a release, and a failed release keeps retrying. Bridge: scope from the edited path, writer ownership, code approvals bound to a file hash, logging before each call. Inventory: escrow reserves slots and rebuild holds its slot. `modeling` is `reviewed`. Held-out routing: 25 of 40.
 - **Inventory example** refuses grants and removals after the session closes (item loss and duplication). Found by running the examples offline for the first time.
 - **Windows installer** hashes files with .NET, because `Get-FileHash` was not found in Windows PowerShell 5.1 on the hosted runner.

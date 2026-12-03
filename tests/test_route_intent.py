@@ -99,6 +99,24 @@ class RouteIntentTests(unittest.TestCase):
         cls.registry = load_registry(SKILL_DIR)
         cls.available = {path.parent.name for path in ROOT.glob("gamedev-*/SKILL.md")}
 
+    def test_bug_reports_endings_and_unrecognised_parts(self) -> None:
+        for query, expected in (
+            ("HUD gak muncul di hp", "in-game-ui"), ("The HUD does not show on mobile", "in-game-ui"),
+            ("Players can't hear the footsteps", "audio"), ("Data pemain hilang, tolong perbaiki penyimpanannya", "save-data"),
+            ("Cek RemoteEvent saya supaya tidak bisa dipakai cheater", "security-review"),
+            ("Jangan ubah kamera, perbaiki musiknya", "audio"), ("do not play music, fix the lighting", "lighting"),
+        ):
+            with self.subTest(query=query):
+                result = classify(self.registry, self.available, query=query)
+                self.assertEqual(result["route"] and result["route"]["intent"], expected)
+        for query in (
+            "Tentukan harga upgrade, belum perlu ngoding", "rancang sistem rebirth terus kodingin logic nya di server",
+            "poles animasi tembakan dan ukur barangnya", "tutup celah exploit dan sekalian rapihin barang nya",
+            "jangan bisa dilihat hud nya", "don't work on animation", "Save this file.", "rambut saya kaku", "beli tombol baju",
+        ):
+            with self.subTest(query=query):
+                self.assertIsNone(classify(self.registry, self.available, query=query)["route"])
+
     def test_registry_routes_have_valid_targets_and_unambiguous_phrases(self) -> None:
         routes = self.registry["routes"]
         self.assertCountEqual([route["intent"] for route in routes], RECALL)

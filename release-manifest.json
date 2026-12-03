@@ -1,5 +1,5 @@
 {
- "version": "0.2.0-rc.3",
+ "version": "0.2.0-rc.4",
  "files": {
   "gamedev-art-assets/evaluations.md": "cef61804aaafc58cf9770b1128c33dfca5d1a3bf24aa7a9b7a604fb1755ed921",
   "gamedev-art-assets/examples/blender_export_check.py": "eae364e79d4be3ce18860951b1b627b22f50dd324523ada88f328e2eab14b923",
@@ -116,9 +116,9 @@
   "gamedev-router/references/tool-bridge.md": "77215053bd266c726eb1355e7dcdeb1aecf6ae1223a1705f7dd7349fbd7a13fb",
   "gamedev-router/scripts/capability_doctor.py": "64cfd2312677614183961dda1f85ba51a3d7727854c20eda02126ece6660b53f",
   "gamedev-router/scripts/project_context.py": "4dbc6179b86fca164a44dcfc751947c79fbb32d5935eca85e15c63135d5110ed",
-  "gamedev-router/scripts/route_intent.py": "b6cdabad19f5a2246c9335d7b0801cb55fa7ed696e79322b3db4e36872ace53e",
+  "gamedev-router/scripts/route_intent.py": "77d5bdeebe849fbff4e44f8650c2a45a7c8c6163c58a7497a590835f85323dcb",
   "gamedev-router/scripts/studio_bridge.py": "b9e8cc75ec7cf2d248e3565554549f9d6ecf2efef52f1aa509322359b33b32d2",
-  "gamedev-router/SKILL.md": "b732c1638f8867d9d683da9a90166c934f3ce880793181f1b25ee67e58701d3a",
+  "gamedev-router/SKILL.md": "3544d1a8b27170b51e701afd5759f6697104cf0dd8ca8f120711387015c179d1",
   "gamedev-security/evaluations.md": "5314bf3c72964b350bb78abeb1c8b5c15b9bff8225b226be3a4af5fd6493cda0",
   "gamedev-security/references/01-remotes-and-authority.md": "8df187526c91c5b57ebe662528fe60f31f535b83b723c29f8ca4499de2131097",
   "gamedev-security/references/02-purchases-and-economy.md": "13369058b37a8e57822517c96465c89338807d1e41de298e0d8935398d944b11",
@@ -146,7 +146,7 @@
   "install.ps1": "71ba603f10d7ce34aebeb73855f0a1c63f5819771edee071255a354a3868d2a3",
   "install.sh": "866121d19c54ae801771321249bc04d69e955481f4e866371a985ccb1f11f7e2",
   "LICENSE": "ddfe898146ca7cb8acb2caf6f202b555e911cd4be97d76078f817687b8850fc4",
-  "registry/registry.json": "525f43b173cc04f28d50a130662dd5c4559c975f50bb1d7b707f5554f5309d84",
+  "registry/registry.json": "f902fc30768570e89662a6c40d857092c209f1c82847f04563ee5d61c76be070",
   "THIRD_PARTY_NOTICES.md": "4f99e4c19bccf2c7bf6db45cf5b7fcb2db2ecf0c2a8427e200b1e77672c30aa1"
  }
 }
