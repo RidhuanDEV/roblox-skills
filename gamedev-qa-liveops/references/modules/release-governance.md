@@ -127,6 +127,16 @@ Each change states its risk tier (networking, data stores, monetization, telepor
 
 Publishing to **all ages** needs an ID-verified or parent-linked account, 2FA, the questionnaire, an evaluation, and one of two costs: a refundable 1,000 Robux fee per experience, or Roblox Plus for two consecutive months (B8-06; IN-design-5-042). The fee is a spend that needs its own owner approval. Check these before R7, not on release day. Also confirm that every text surface meets the 60-second rule, because a temporary text limit can land on launch (B8-01, B8-02).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- The place publishing API does not update EditableImage, EditableMesh, PartOperation, SurfaceAppearance or BaseWrap (B10-052; IN-eng-2-050).
+- An API key unused for 60 days expires automatically (B10-053; IN-eng-2-052).
+- ServerRestartScheduled fires when a restart is scheduled (B10-071; IN-qa-uiux-sec-2-041).
+- The start place cannot be swapped, but can be overwritten (B10-072; IN-qa-uiux-sec-2-047).
+- Publishing to all ages uses a refundable 1,000 Robux fee per game (B10-076; IN-qa-uiux-sec-2-079).
+
 ## Worked example
 
 **Tycoon "Juice Factory" first public release.** Candidate place v215, commit `d40b7e1`; private test publish already on v215.
@@ -226,3 +236,4 @@ Decision package: **No-go for public.** Private remains on v215. Next: run T-03 
 - Row 11: cross-experience sales disabled.
 - Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-eng-1-119 (upstream E, MIT, cited as a rejected practice); IN-mixed-1-039 (upstream T, MIT); IN-peripheral-2-039, IN-peripheral-2-033, IN-peripheral-2-035, IN-peripheral-2-032, IN-peripheral-1-092 (upstream A, Apache-2.0); IN-peripheral-2-066, IN-peripheral-2-068, IN-peripheral-2-069, IN-qa-uiux-sec-1-037, IN-qa-uiux-sec-1-040, IN-qa-uiux-sec-1-041, IN-peripheral-1-036 (upstream B, MIT); IN-peripheral-2-089 (upstream W, MIT); IN-eng-2-047, IN-eng-2-048, IN-eng-2-050, IN-eng-2-053, IN-design-4-034 (upstream L, MIT); IN-peripheral-1-018, IN-peripheral-1-068, IN-design-5-067, IN-design-5-068, IN-design-5-069 (upstream N, MIT); IN-peripheral-1-062, IN-qa-uiux-sec-2-071, IN-design-5-053 (upstream M, MIT); IN-peripheral-1-026, IN-mixed-1-070, IN-design-6-044 (upstream T, W, MIT).
 - B8-01, B8-02, B8-06: raw-page checks of 3 December 2026. IN-design-5-042 (upstream leads).
+- B10-052, B10-053, B10-071, B10-072, B10-076: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-eng-2-050, IN-eng-2-052, IN-qa-uiux-sec-2-041, IN-qa-uiux-sec-2-047, IN-qa-uiux-sec-2-079 (upstream leads).

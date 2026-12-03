@@ -6,8 +6,8 @@ How GameDev uses external tools without turning a routing suggestion into an una
 
 | Tool | Provider / pin | Read class | Write or execute class | Approval operation (`--operation`) | Evidence on record |
 |---|---|---|---|---|---|
-| Roblox Studio MCP | Built into Studio (B2-18); version from Studio's About dialog | `list_roblox_studios`, `search_game_tree`, `inspect_instance`, `script_read` | `multi_edit`, `execute_luau`, `start_stop_play` | `sandbox-write-scope` (edits), `execute-luau` (code), `playtest` (play) | F5: source round-trip and rollback in a disposable place; native Script Sync **NOT RUN** |
-| Rojo CLI | Official release, verified attestation and SHA-256 (F5: v7.7.1) | `rojo sourcemap` | `rojo build` (local file), `rojo serve` (live sync into Studio) | `sandbox-write-scope` | F5: build, sourcemap and byte-identical rollback; live sync **NOT RUN** |
+| Roblox Studio MCP | Built into Studio (B2-18); version from Studio's About dialog | `list_roblox_studios`, `search_game_tree`, `inspect_instance`, `script_read` | `multi_edit`, `execute_luau`, `start_stop_play` | `sandbox-write-scope` (edits), `execute-luau` (code), `playtest` (play) | F5: source round-trip and rollback in a disposable place; native Script Sync **BLOCKED**; two-session check PASS (3 December 2026) |
+| Rojo CLI | Official release, verified attestation and SHA-256 (F5: v7.7.1) | `rojo sourcemap` | `rojo build` (local file), `rojo serve` (live sync into Studio) | `sandbox-write-scope` | F5: build, sourcemap and byte-identical rollback; live sync engine PASS, plugin window **NOT RUN** (3 December 2026) |
 | Blender MCP | Audited community add-on pinned by hash (F5: `mcp-for-blender` 2.4.0, Blender 4.5.17 LTS) | `get_scene_info` | `execute_blender_code` (runs arbitrary Python with no sandbox) | `untrusted-execution` | F5: object write and rollback in a disposable profile |
 | Open Cloud (Luau execution, DataStores, publishing) | Roblox web APIs with an API key | Read endpoints | Writes, publish, live data | `production-access`, `private-publish`, `public-publish` | None; default deny |
 
@@ -35,10 +35,22 @@ Read tools may run inside an approved project scope. Every write, execute, play 
 - **No unattended installs.** Never install tools by piping a remote script into a shell. Download a pinned release, verify its hash or attestation, then run it.
 - **No auto-publish from CI.** Publishing needs an owner approval naming the exact version and visibility.
 
-## Open investigations (NOT RUN)
+## Run through the gated bridge
 
-| Item | Why it matters | What would close it |
+[studio_bridge.py](../scripts/studio_bridge.py) is the execution layer of the approval protocol. It checks each call against the manifest, refuses tools it does not know, requires exactly one session whose local file or place ID matches, checks again before every call and logs the approval with the result.
+
+```bash
+python scripts/studio_bridge.py --server <StudioMCP.exe> --project <dir> --calls calls.json --log run.jsonl
+```
+
+Studio also ships tools that upload, spend, generate, call Open Cloud or start other agents (`upload_image`, `generate_*`, `open_cloud_invoke`, `insert_asset`, `subagent`, `open_plugin`, `http_get`). The bridge refuses all of them.
+
+**What it cannot do:** it reads recorded decisions and cannot prove the owner wrote them. Once code execution is approved it cannot limit what that code does, so read the script before approving. It does not guard calls made through another MCP client. Cloud sessions are matched by `placeId`; that path has not been run.
+
+## Investigations
+
+| Item | Status, 3 December 2026 | Result |
 |---|---|---|
-| Native Studio Script Sync | Its conflict rules decide who wins when disk and Studio both change | An approved disposable place with a scripted conflict, read back from both sides |
-| Rojo live sync (`rojo serve`) | Live sync can overwrite Studio edits in owned subtrees | An approved sandbox with Studio and Rojo both open on separate subtrees, then an overlapping edit, to observe the result |
-| Two Studio sessions open at once | The wrong target is the most likely cause of an unintended write | Run the identity check with two sessions open, confirm it refuses, and record it |
+| Two Studio sessions | PASS | Each target reached its own session. A place not open, and two sessions with one file name, were refused |
+| Rojo live sync | PASS at engine level; plugin window NOT_RUN | A disk edit overwrites a Studio edit in an owned script. Connecting removes instances Rojo does not know, such as a RemoteEvent made in Studio, unless the project sets `$ignoreUnknownInstances` |
+| Native Script Sync | BLOCKED | No scripting API starts it. Documented: conflicts open a Keep Studio or Keep Disk dialog, and two editors can overwrite each other |

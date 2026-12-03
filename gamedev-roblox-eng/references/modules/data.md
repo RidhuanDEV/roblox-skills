@@ -76,6 +76,17 @@ MemoryStore values over 32 KB are rejected and the default expiration is 45 days
 
 Use `UpdateAsync`, never `SetAsync`, for player records (B1-4); hold the session lock in the same `UpdateAsync` that reads (B4-01); returning `nil` abandons a write (B4-02). The official sample is reference only (B4-04). All of this is implemented in [02](../02-data-and-persistence.md#reference-design-session-locked-player-data). Key and store names are limited to 50 characters (B5-EN-36).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- inf, -inf and nan should not be stored in data stores (B10-012; IN-design-4-030).
+- Scoped user IDs are not rolled out broadly; a user's effective ID is currently the global ID. Never re-key saves silently (B10-013; IN-design-5-010).
+- The documented storage limit is 500 MB + 1 MB per lifetime user (another page states a different paid-tier formula: check the dashboard) (B10-036; IN-eng-1-021).
+- Run mode has separate static data store limits; test rate limits in Team Create (B10-037; IN-eng-2-083).
+- Ordered data stores have no versioning or metadata (B10-038; IN-eng-1-023).
+- MemoryStore quota is 1000 + 120 per concurrent user request units per minute (B10-065; IN-peripheral-1-059).
+
 ## Worked example
 
 Non-combat: a crafting game adds a `workbenchLevel` field and moves the item list from an array of names to stacks.
@@ -143,3 +154,4 @@ All load, save, lock, shutdown, fast-hop and crash cases are the failure matrix 
 - Wave 4 upstream insights (paraphrased): IN-eng-1-083, IN-design-5-008, IN-design-4-024, IN-design-1-064, IN-eng-1-045, IN-eng-1-016, IN-eng-1-062, IN-peripheral-2-036, IN-design-5-063, IN-peripheral-2-024, IN-design-5-040, IN-design-5-056, IN-peripheral-1-057, IN-design-1-045, IN-design-3-022, IN-design-3-032, IN-design-1-067, IN-eng-2-079, IN-qa-uiux-sec-2-088 (schema and validation); IN-eng-2-054, IN-eng-1-082, IN-eng-2-081, IN-design-5-070, IN-design-5-084, IN-eng-1-020, IN-eng-1-081, IN-peripheral-1-066 (budgets); IN-eng-1-019, IN-eng-2-082, IN-design-4-022, IN-eng-2-084, IN-peripheral-1-011, IN-design-4-023, IN-design-4-027 (ambiguous writes); IN-design-4-028, IN-eng-2-056, IN-eng-2-055, IN-eng-1-024, IN-eng-2-085 (recovery); IN-eng-1-085, IN-eng-2-070, IN-design-5-038, IN-eng-1-086, IN-design-5-073, IN-eng-1-026 (MemoryStore, messaging, sharding); IN-peripheral-2-071, IN-eng-2-057, IN-eng-1-087, IN-design-5-061, IN-peripheral-1-012, IN-design-4-032.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - Also integrated here: IN-design-5-087, IN-eng-1-022, IN-peripheral-1-014.
+- B10-012, B10-013, B10-036, B10-037, B10-038, B10-065: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-4-030, IN-design-5-010, IN-eng-1-021, IN-eng-1-023, IN-eng-2-083, IN-peripheral-1-059 (upstream leads).

@@ -40,7 +40,9 @@ Version 1 manifests stay valid. These fields bind decisions to evidence and expi
   },
   "writers": {"Workspace/Map": {"writer": "studio", "holder": "owner-laptop", "expires_at": "2026-12-04T00:00:00Z"}},
   "approvals": [{"operation": "playtest", "target": "places/Pilot.rbxl", "scope": "Workspace/Map",
-                 "build": "place-v42", "granted_by": "owner", "expires_at": "2026-12-04T00:00:00Z"}]
+                 "build": "place-v42", "granted_by": "owner", "granted_at": "2026-12-03T08:00:00Z",
+                 "expires_at": "2026-12-04T00:00:00Z", "actions": "two-player playtest of the map", "risk": "local place only",
+                 "cost": "none", "cleanup": "stop play, close the test session", "rollback": "reopen the saved copy"}]
 }
 ```
 
@@ -51,11 +53,14 @@ Version 1 manifests stay valid. These fields bind decisions to evidence and expi
 | Writer lease past `expires_at` | `writer_lease_expired:<scope>` |
 | Two writer scopes differ only by letter case | Invalid manifest: rename so DataModel identity is unambiguous |
 | `--operation <op>` with no matching approval | `approval_missing:<op>`; an expired match gives `approval_expired:<op>` |
+| A record without part of the question, or lasting over 24 hours where that limit applies | `approval_incomplete:<op>` |
 
 An approval matches only the same operation and target (the manifest's place: a local path or place ID). It must be unexpired, and:
 
 - When the manifest records `current_build`, the approval must name that exact build. An approval on an earlier build no longer counts.
 - When a scope is requested, the approval must name a scope that covers it. Scopes compare **case-sensitively**, because Roblox instance names are case-sensitive. Write `"scope": "*"` only when you deliberately approve the whole place.
+
+`playtest`, `execute-luau`, `stress-test`, `private-publish` and `public-publish` are **Studio operations**. Their records must also answer the approval question (`actions`, `risk`, `cost`, `cleanup`, `rollback`, plus `granted_at`) and last at most 24 hours. `spend`, `paid-provider`, `production-access`, `delete`, `destructive-overwrite` and `external-upload` also need `granted_at` and the 24-hour limit. A request with no `--scope` means the whole place, so a narrower scope never covers it. Records written before this rule report `approval_incomplete`: ask again.
 
 Timestamps use ISO 8601 with a time zone: `2026-12-04T00:00:00Z` or `2026-12-04T07:00:00+07:00`. Python 3.10 also rejects fractional seconds that are not 3 or 6 digits, so omit them. Operations: `sandbox-write-scope`, `delete`, `destructive-overwrite`, `install-dependency-or-plugin`, `untrusted-execution`, `external-upload`, `paid-provider`, `spend`, `private-publish`, `public-publish`, `production-access`, `stress-test`, `playtest`, `execute-luau`.
 

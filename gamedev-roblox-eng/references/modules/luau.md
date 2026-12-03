@@ -129,6 +129,20 @@ return Cooldowns
 
 Production passes `os.clock`; a test passes a closure over a number it advances by hand. If the strict checker rejects field access on the narrowed table in the project's Luau version, narrow per field through a small helper rather than casting.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Native code has a total size limit, and costs memory and server startup time (B10-021; IN-qa-uiux-sec-2-081).
+- Bindables strip metatables (B10-056; IN-eng-2-071).
+- Measured: Equal Vector2 keys do not match in a table; equal Vector3 keys do (B10-100; IN-qa-uiux-sec-2-046).
+- Measured: collectgarbage accepts only count in Studio (B10-101; IN-eng-2-026).
+- Measured: coroutine.finally ran its callback once after task.cancel (B10-102; IN-eng-2-060).
+- Measured: CenterOfMass is local to the part; AssemblyCenterOfMass is a world position (B10-107; IN-design-5-054).
+- Measured: Members that need the plugin capability fail from game scripts (B10-116; IN-peripheral-1-060, IN-peripheral-1-053).
+- Measured: A comment after --!strict on the same line disables type checking for the file; the analyzer only reports a directive warning (B10-118; IN-design-5-034, IN-eng-2-058).
+- Measured: LoadCharacter, ApplyDescription, PlayEmote and Humanoid.LoadAnimation are tagged Deprecated in the API dump (B10-122; IN-design-1-058, IN-eng-1-031).
+
 ## Worked example
 
 Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 3 s, gets an item.
@@ -195,3 +209,4 @@ Non-combat: a crafting bench. A player places ingredients, presses Craft, waits 
 - B6-EN-01, B6-EN-34 (deprecated teleport and collision-group methods), B6-EN-15 to B6-EN-18 (deferred events), B6-EN-19, B6-EN-20 (`PlayerCharacterDestroyBehavior`).
 - Wave 4 upstream insights (paraphrased): IN-eng-1-061, IN-eng-2-080, IN-design-5-080, IN-peripheral-2-091, IN-design-4-018 (seeded streams); IN-eng-1-030, IN-peripheral-2-008 (shared tables); IN-eng-2-023, IN-eng-1-097, IN-eng-2-017 (strict typing); IN-design-1-056, IN-feel-1-020, IN-peripheral-1-097 (character generations); IN-eng-1-028, IN-eng-1-130, IN-eng-2-004, IN-eng-2-028 (deferred events); IN-peripheral-2-037, IN-eng-2-021, IN-eng-2-022, IN-peripheral-2-013 (threads and yields); IN-peripheral-2-005; IN-design-3-037, IN-eng-1-093, IN-design-4-045, IN-design-5-066 (deprecations); IN-eng-2-011; IN-eng-2-059, IN-design-5-018, IN-eng-1-092 (betas); IN-peripheral-2-059, IN-peripheral-2-019, IN-peripheral-2-048, IN-peripheral-2-012, IN-eng-1-095, IN-peripheral-2-083, IN-eng-2-033; IN-feel-1-038, IN-design-1-059, IN-eng-2-005 (character destroy behaviour, enabled case verified as B6-EN-19); IN-peripheral-2-011, IN-peripheral-2-023, IN-peripheral-1-043.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
+- B10-021, B10-056, B10-100, B10-101, B10-102, B10-107, B10-116, B10-118, B10-122: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-1-058, IN-design-5-034, IN-design-5-054, IN-eng-1-031, IN-eng-2-026, IN-eng-2-058, IN-eng-2-060, IN-eng-2-071, IN-peripheral-1-053, IN-peripheral-1-060, IN-qa-uiux-sec-2-046, IN-qa-uiux-sec-2-081 (upstream leads).

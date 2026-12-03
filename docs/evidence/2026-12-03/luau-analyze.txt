@@ -1,0 +1,9 @@
+== --!strict|local x: number = "a"|
+a.luau(2,19): TypeError: Expected this to be 'number', but got 'string'
+a.luau(2,7): LocalUnused: Variable 'x' is never used; prefix with '_' to silence
+== --!strict -- note|local x: number = "a"|
+b.luau(1,1): CommentDirective: Comment directive with the type checking mode has extra symbols at the end of the line
+b.luau(2,7): LocalUnused: Variable 'x' is never used; prefix with '_' to silence
+== --!strict|-- note|local x: number = "a"|
+c.luau(3,19): TypeError: Expected this to be 'number', but got 'string'
+c.luau(3,7): LocalUnused: Variable 'x' is never used; prefix with '_' to silence

@@ -83,6 +83,12 @@ Range is clamped to 120 studs and Brightness does not extend the lit region beyo
 - `ClockTime` 0-24 (B5-AA-16). Its replication tag is unconfirmed (B5-AA-38): verify that every client sees the same time with Server & Clients testing (B3-17). [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes)
 - Emulation does not measure target hardware (B3-18); device captures are required. [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- GetServerTimeNow gives every client roughly the same server time (B10-083; IN-art-1-022).
+
 ## Worked example
 
 Obby world "Lantern Ridge" (non-combat), night setting, mobile-first, 30 stages.
@@ -164,3 +170,4 @@ Obby world "Lantern Ridge" (non-combat), night setting, mobile-first, 30 stages.
 - X-AA-02: value and colour temperature (Gurney; not read this wave).
 - X-AA-07: colour alone.
 - Upstream insights, paraphrased: IN-art-1-045, IN-art-1-048, IN-art-1-049, IN-art-1-050 (upstream L, MIT); IN-peripheral-1-093 (upstream A, Apache-2.0). Pending verification: IN-art-1-022 (upstream E, MIT).
+- B10-083: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-art-1-022 (upstream leads).

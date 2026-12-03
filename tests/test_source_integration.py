@@ -2,7 +2,7 @@
 
 Chain: upstream file -> coverage (docs/sources/coverage) -> insight (docs/sources/insights) -> integration decision
 (docs/sources/integration) -> module Sources section. Platform claims without a VERIFIED F2 row stay
-pending-verification and are never stated as fact in a module.
+pending-verification, unverified or blocked and are never stated as fact in a module.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "docs" / "sources"
-DECISIONS = {"integrated", "already-present", "rejected", "pending-verification"}
+DECISIONS = {"integrated", "already-present", "rejected", "pending-verification", "unverified", "blocked"}
 INSIGHT_ID = re.compile(r"^\| (IN-[a-z0-9-]+-\d{3}) \|", re.MULTILINE)
 
 

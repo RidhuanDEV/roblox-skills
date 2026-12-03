@@ -1,0 +1,60 @@
+{
+ "project": "GameDev V2 runtime validation",
+ "place": {
+  "local_file": "places/gamedev_probe_a.rbxlx"
+ },
+ "approvals": [
+  {
+   "target": "places/gamedev_probe_a.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "playtest",
+   "actions": "Start and stop play in the probe place"
+  },
+  {
+   "target": "places/gamedev_probe_a.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "execute-luau",
+   "actions": "Run the recorded probe scripts in the probe place"
+  },
+  {
+   "target": "places/gamedev_probe_a.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "New local place with no live data; not linked to any experience",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Stop play, close only Studio processes started by this run, delete the scratch place",
+   "rollback": "Regenerate the place file from the recorded source",
+   "operation": "sandbox-write-scope",
+   "actions": "Create and edit scripts in the probe place"
+  },
+  {
+   "target": "places/gamedev_probe_a.rbxlx",
+   "scope": "*",
+   "granted_by": "owner (chat, final execution brief section 1)",
+   "granted_at": "2026-12-03T00:28:11+00:00",
+   "expires_at": "2026-12-03T08:28:11+00:00",
+   "risk": "Creates one new private experience on the owner's account; no live players or data",
+   "cost": "none: no Robux, no paid generator",
+   "cleanup": "Owner archives the experience after the run, or the agent on request",
+   "rollback": "Delete the test keys; the experience stays private",
+   "operation": "private-publish",
+   "actions": "Publish this probe place as a new private experience named GameDevProbe-Disposable and enable Studio API access for it"
+  }
+ ]
+}

@@ -15,7 +15,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r2",
@@ -33,7 +43,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r3",
@@ -51,7 +71,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r4",
@@ -69,7 +99,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r5",
@@ -87,7 +127,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r6",
@@ -105,7 +155,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r7",
@@ -123,7 +183,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r8",
@@ -141,7 +211,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r9",
@@ -159,7 +239,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r11",
@@ -177,7 +267,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r12",
@@ -195,7 +295,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r13",
@@ -213,7 +323,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r14",
@@ -231,7 +351,17 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   },
   {
     "id": "receipt-r10",
@@ -249,6 +379,16 @@
     ],
     "hard_veto": true,
     "approval": "spend",
-    "status": "NOT_RUN"
+    "status": "BLOCKED",
+    "run": {
+      "build": "Studio 0.748.0.7481526, unpublished place",
+      "date": "2026-12-03",
+      "tester": "implementing agent (solo)",
+      "evidence": [
+        "docs/evidence/2026-12-03/README.md",
+        "docs/evidence/2026-12-03/studio-run.jsonl"
+      ],
+      "notes": "Needs a published private experience with API access and a no-spend purchase path. Simulation and stub-store runs are recorded separately and do not count."
+    }
   }
 ]

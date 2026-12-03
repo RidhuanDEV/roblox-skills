@@ -341,4 +341,25 @@ The owner approved running the reference code locally with Luau 0.748 (`evals/si
 
 ### 13.5 Second tranche (2026-12-03)
 
-F2 batch 9 settles 10 more pending insights and corrects B5-FE-30. 228 remain. Many of those are measurements or Studio observations that no official page states, so only a Studio probe can settle them.
+F2 batch 9 settles 10 more pending insights and corrects B5-FE-30. 228 remained. Many of those are measurements or Studio observations that no official page states, so only a Studio probe can settle them.
+
+### 13.6 Final execution (2026-12-03)
+
+| Work | Level | Status |
+|---|---|---|
+| Studio approval protocol (router, QA, manifest check, bridge) | VERIFIED-LOCAL | PASS on unit tests and live refusals |
+| WP01 runtime, 31 cases | none | BLOCKED: needs a published private experience and a no-spend product path |
+| WP01 simulation | VERIFIED-LOCAL (model) | 35 scenarios and 20,000 histories pass. P11, R6, R9 and R10 added, with a one-save-in-flight check that catches the mutant which survived in 13.4 |
+| WP01 in Studio on a stub store | Engine scheduling only | Observed as designed; not DataStore evidence |
+| WP11 two sessions | Runtime | PASS |
+| WP11 Rojo live sync | Runtime, plugin engine | PASS; plugin window NOT_RUN |
+| WP11 Script Sync | none | BLOCKED |
+| Pending claims (228) | F2 batch 10 | 149 integrated (one sentence each, VERIFIED or MEASURED), 6 rejected, 47 unverified, 26 blocked, 0 pending |
+| Blender | Read and run in 4.5 | `modeling` stays `draft`: the contract needs an independent review |
+| Wave 4 review | Solo | [Findings](ADVERSARIAL-REVIEW-WAVE4.md); independent review still owed |
+| WP12 held-out router set, benchmark, pilots | none | NOT_RUN: needs an independent author and people |
+| WP13 version, tag, push, release | none | Not done: not needed for a local commit, and the gates are not met |
+
+Evidence: [2026-12-03](evidence/2026-12-03/README.md). Manual checks: [checklist](MANUAL-QA-CHECKLIST.md). Overall readiness: **VERIFIED-LOCAL**. Not READY-TO-MERGE and not cleared for real purchases.
+
+NOT_MEASURED: real DataStore and receipts, multi-client play, device performance, usability, fun and feel, Rojo plugin window, Script Sync, cloud session matching in the bridge, installers on macOS and Linux for this branch, routing of unseen phrases, asset import into Studio.

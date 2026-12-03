@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-ROW = re.compile(r"^\| (B[4-9]-[A-Z0-9-]+) \|")
+ROW = re.compile(r"^\| (B(?:[4-9]|10)-[A-Z0-9-]+) \|")
 URL = re.compile(r"https://create\.roblox\.com/docs/[^\s)#`\"']+")
 QUOTE = re.compile(r"[\"“]([^\"“”]{1,})[\"”]")
 

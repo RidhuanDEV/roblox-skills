@@ -116,6 +116,20 @@ Every paid or rewarded flow returns distinct results: purchased, cancelled, fail
 - Robux transfers are prompted from a server script, 10 to 500 Robux each; validate sender and amount on the server (B8-12; IN-qa-uiux-sec-2-076).
 - Rewarded ads give a developer product and never Robux, through the same idempotent receipt path (B8-13; IN-qa-uiux-sec-2-021).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- If a game needs chat prefixes, do not enable platform-integrated chat yet (B10-009; IN-design-5-012).
+- Plus subscribers get paid private servers free; the creator earns up to 100 Robux per subscriber each month (B10-017; IN-design-5-022).
+- Robux transfers are prompted from a server-side script (B10-018; IN-design-5-023).
+- During a trial UserOwnsGamePassAsync returns true; use GetPassOwnershipAsync and Owned for permanent grants (B10-063; IN-peripheral-1-038).
+- Check ad availability as close as possible to showing the ad (B10-068; IN-qa-uiux-sec-1-099).
+- UserOwnsGamePassAsync results are cached and refresh on PromptGamePassPurchaseFinished (B10-070; IN-qa-uiux-sec-2-027).
+- Deleting a local-currency subscription requires refunding all current subscribers (B10-077; IN-qa-uiux-sec-2-098).
+- HasRobloxSubscription is true while the player has an active Roblox subscription (B10-085; IN-qa-uiux-sec-1-101).
+- Premium subscribers have the same Marketplace access as Plus subscribers (B10-086; IN-qa-uiux-sec-2-022).
+
 ## Worked example
 
 **Tycoon "Juice Factory".** Owner G0 limits: no loot boxes, no PvP advantage, price ceiling 499 Robux.
@@ -214,3 +228,4 @@ No-spend path: BLOCKED until the owner confirms test accounts and universe. Chec
   - Refunds: IN-design-3-040, IN-qa-uiux-sec-1-098 (upstream E); IN-design-5-072 (upstream N).
   - Purchase contract and ownership: IN-peripheral-1-091 (upstream A); IN-peripheral-1-055, IN-design-5-021, IN-design-5-061, IN-design-5-041 (upstream M); IN-design-5-078, IN-design-5-082, IN-qa-uiux-sec-2-097 (upstream N); IN-peripheral-1-056 (upstream M).
 - B8-12, B8-13, B8-14: raw-page checks of 3 December 2026. IN-qa-uiux-sec-2-021, IN-qa-uiux-sec-2-076, IN-qa-uiux-sec-2-078 (upstream leads).
+- B10-009, B10-017, B10-018, B10-063, B10-068, B10-070, B10-077, B10-085, B10-086: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-5-012, IN-design-5-022, IN-design-5-023, IN-peripheral-1-038, IN-qa-uiux-sec-1-099, IN-qa-uiux-sec-1-101, IN-qa-uiux-sec-2-022, IN-qa-uiux-sec-2-027, IN-qa-uiux-sec-2-098 (upstream leads).

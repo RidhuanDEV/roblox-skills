@@ -131,6 +131,16 @@ Clear `hitBy[attackId]` when the attack leaves `Active` plus a grace period, and
 
 Complete server-side sketch (attack state machine on server timers, cooldown authority, validation order, range with slack, bounded rewind with history trimming, idempotent damage per attack id, interrupt and death): [combat_hit_validation.luau](../../examples/combat_hit_validation.luau) (reference sketch — not run).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Tools are not fully supported under server authority (B10-024; IN-design-5-046).
+- Measured: Sphere and block casts that start inside a part do not report it (B10-109; IN-design-4-049).
+- Measured: With RaycastParams.Margin the hit normal and distance describe the swept sphere, not the surface (B10-110; IN-design-5-019, IN-qa-uiux-sec-2-082).
+- Measured: RaycastParams has SizeGradient in this version (B10-111; IN-eng-1-107).
+- Measured: A standing dummy moved 1.7 studs from one impulse and 12.1 from a 0.2 s LinearVelocity (one trial each, 50 studs/s) (B10-120; IN-design-4-054).
+
 ## Worked example
 
 Sword slash, PvP. Move: startup 0.20 s, active 0.15 s, recovery 0.35 s, cooldown 0.80 s, range 8 studs, slack 1.5 studs, damage 20. `MAX_REWIND` 0.25 s, `INTERP_ALLOWANCE` 0.10 s.
@@ -207,3 +217,4 @@ Interrupt: attacker is stunned during Startup at t = 0.1 → Recovery, no Active
 - Wave 4 upstream insights (paraphrased): IN-eng-1-034, IN-eng-1-109, IN-eng-1-015, IN-peripheral-2-045, IN-feel-1-015, IN-feel-1-065, IN-design-1-034 (ranged); IN-design-1-032, IN-eng-1-126, IN-peripheral-2-100, IN-design-1-031, IN-peripheral-2-094 (ability commit and order); IN-eng-1-040, IN-design-4-048, IN-peripheral-2-044, IN-eng-2-020 (queries); IN-eng-1-088, IN-peripheral-1-019, IN-eng-1-056, IN-peripheral-2-058.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - X-EN-01: prediction. X-EN-02: entity interpolation. X-EN-03: lag compensation and its fairness trade-off. X-EN-06: state machines.
+- B10-024, B10-109, B10-110, B10-111, B10-120: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-4-049, IN-design-4-054, IN-design-5-019, IN-design-5-046, IN-eng-1-107, IN-qa-uiux-sec-2-082 (upstream leads).

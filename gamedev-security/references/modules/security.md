@@ -133,6 +133,19 @@ A decaying suspicion score requires at least two distinct reasons before enforce
 - **Script capabilities** are experimental and do nothing until the place switches `SandboxedInstanceMode`, so marking a model Sandboxed is not a defence by itself (B8-15; IN-qa-uiux-sec-2-086).
 - **Policy gates.** Check the per-player flags for ads, content sharing, subscriptions, paid item trading and endless content on the server. `AllowedExternalLinkReferences` is legacy and always empty, so it cannot gate social links (B8-11; IN-design-3-044, IN-qa-uiux-sec-2-096).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Platform-integrated chat replaces custom chat with the new TextChatService features (B10-010; IN-peripheral-1-040).
+- Scoped user IDs make an ID specific to a game, group or app, so cross-game comparison by raw ID needs an audit (B10-014; IN-qa-uiux-sec-2-092).
+- Device trust is not checked in Studio (B10-016; IN-design-5-020).
+- After a data store is deleted, reads can succeed for up to 24 hours and writes for several minutes (B10-033; IN-design-5-077).
+- Keep API keys for outside services in the secrets store (B10-035; IN-design-5-086, IN-mixed-1-033).
+- MCP permissions are set per game by the user; the client cannot enable them (B10-049; IN-eng-1-113).
+- Script capabilities are experimental and need SandboxedInstanceMode = Experimental (B10-058; IN-eng-2-091, IN-peripheral-1-058).
+- A webhook with a secret carries a roblox-signature header with a timestamp and a signature (B10-090; IN-design-3-041).
+
 ## Worked example
 
 Non-combat garden tycoon with a seed shop, plant naming and harvest.
@@ -234,3 +247,4 @@ Status of the bad-argument and rate test for F1-F5: NOT_RUN.
 - Wave 4 upstream insights (paraphrased): IN-art-1-085, IN-design-5-092, IN-peripheral-1-069, IN-qa-uiux-sec-2-107, IN-qa-uiux-sec-2-108, IN-peripheral-2-101, IN-peripheral-1-024 (asset audit); IN-qa-uiux-sec-2-072, IN-qa-uiux-sec-2-099, IN-design-5-089, IN-qa-uiux-sec-2-073, IN-qa-uiux-sec-2-074, IN-peripheral-1-044, IN-qa-uiux-sec-2-075, IN-peripheral-1-050, IN-mixed-1-036, IN-design-5-088, IN-mixed-1-037, IN-mixed-1-019 (agents, tools, credentials); IN-design-3-015, IN-eng-1-037, IN-design-5-059, IN-peripheral-1-020, IN-eng-2-030, IN-design-1-063, IN-qa-uiux-sec-1-112 (validation); IN-qa-uiux-sec-2-089, IN-qa-uiux-sec-1-031, IN-qa-uiux-sec-1-032, IN-qa-uiux-sec-1-033, IN-eng-2-034, IN-eng-2-035, IN-eng-2-039, IN-eng-2-037, IN-qa-uiux-sec-1-107, IN-design-2-031, IN-eng-2-043, IN-qa-uiux-sec-1-109, IN-qa-uiux-sec-2-091, IN-qa-uiux-sec-2-100, IN-design-5-033, IN-qa-uiux-sec-1-029 (detection and enforcement); IN-eng-2-036, IN-qa-uiux-sec-1-106, IN-eng-2-041, IN-eng-2-046, IN-eng-2-090, IN-eng-2-092, IN-mixed-1-011, IN-qa-uiux-sec-1-110 (interactables and exposure); IN-design-1-079, IN-design-1-085, IN-qa-uiux-sec-2-077, IN-qa-uiux-sec-2-018, IN-design-5-082, IN-qa-uiux-sec-2-017, IN-design-4-026, IN-qa-uiux-sec-2-065 (economy and purchases); IN-design-2-035, IN-design-2-036, IN-design-2-037, IN-qa-uiux-sec-1-030 (generated text); IN-qa-uiux-sec-1-034, IN-design-2-058, IN-design-5-065, IN-qa-uiux-sec-1-097, IN-qa-uiux-sec-2-034, IN-qa-uiux-sec-2-093.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - B8-01, B8-02, B8-03, B8-07, B8-10, B8-11, B8-15: raw-page checks of 3 December 2026. IN-design-3-042, IN-design-3-044, IN-design-5-011, IN-eng-1-114, IN-eng-2-068, IN-qa-uiux-sec-1-108, IN-qa-uiux-sec-2-086, IN-qa-uiux-sec-2-090, IN-qa-uiux-sec-2-096 (upstream leads).
+- B10-010, B10-014, B10-016, B10-033, B10-035, B10-049, B10-058, B10-090: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-3-041, IN-design-5-020, IN-design-5-077, IN-design-5-086, IN-eng-1-113, IN-eng-2-091, IN-mixed-1-033, IN-peripheral-1-040, IN-peripheral-1-058, IN-qa-uiux-sec-2-092 (upstream leads).

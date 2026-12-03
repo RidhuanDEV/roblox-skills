@@ -73,7 +73,7 @@ Does not own:
 - Rigid accessories are capped at 4,000 triangles. Each accessory type and body scale has a maximum size measured from the attachment point (B6-AR-08). Read the current size table before modelling. The accessory page does not mention a live validation-rules API (B6-AR-09).
 - Size a hat by its crown opening, not its brim: filling the size box with the brim left a crown narrower than the default head upstream. Then confirm the whole item still fits the type's box (IN-art-1-034).
 - Wear-test on several body types (classic, Rthro, Rthro narrow) while walk, run and emote clips play, and look for the item overlapping the torso or limbs. An idle-pose test misses raised hands, wide brims meeting shoulders and back items swinging into legs (IN-art-1-036).
-- *Pending verification, do not rely on these:* fitting-tool side effects and hand-set MeshSize (IN-art-1-037); validation from six orthographic views with an opacity threshold (IN-art-1-038); client-side AddAccessory creating no joint (IN-art-1-040); ValidateUGCAccessoryAsync limits (IN-art-1-044); R6 avatars always loading as R6 rigs (IN-design-5-047).
+- *Not established (except as worded under Checked platform notes), do not rely on these:* fitting-tool side effects and hand-set MeshSize (IN-art-1-037); validation from six orthographic views with an opacity threshold (IN-art-1-038); client-side AddAccessory creating no joint (IN-art-1-040); ValidateUGCAccessoryAsync limits (IN-art-1-044); R6 avatars always loading as R6 rigs (IN-design-5-047).
 8. **Owner approval.** Output: decision record. Avatar targets go to a separate approval.
 
 ## Roblox implementation

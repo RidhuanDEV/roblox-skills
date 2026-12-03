@@ -89,6 +89,12 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - Reduced motion: read `GuiService.ReducedMotionEnabled` and respond when it changes (B3-16). Use it in addition to an in-game setting, not as the only switch.
 - Streaming: a scripted shot may target parts not yet streamed to the client (B1 claim 10); wait for or check the target before moving the camera.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Frustum streaming is opt-in and adds to the normal streaming area (B10-044; IN-eng-1-079).
+
 ## Worked example
 
 **Obby stage 18: narrow tunnel with a low ceiling, then an outdoor jump sequence.** Illustrative scenario; the behaviour below is the kind of finding to expect, not a recorded run.
@@ -161,3 +167,4 @@ Other `CameraType` values (Fixed, Attach, Watch, Track, Follow, Orbital) exist (
 - X-UX-01: camera/controller movement mismatch guideline (Intermediate); flicker avoidance.
 - X-UX-02: motion and visual distraction guidance.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-eng-1-001, IN-eng-1-002, IN-eng-1-003, IN-eng-1-004, IN-design-1-036, IN-feel-1-009, IN-feel-1-012 (upstream A, Apache-2.0); IN-feel-1-029 (upstream B, MIT); IN-feel-1-044 (upstream K, MIT); IN-mixed-1-058 (upstream W, MIT).
+- B10-044: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-eng-1-079 (upstream leads).

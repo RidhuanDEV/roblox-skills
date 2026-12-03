@@ -133,6 +133,15 @@ Source: IN-design-2-030. Compensation after outages: extending affected event ti
 - **Save shapes.** Keep the data store name across a shape change (a new name is an empty store and resets everyone), never edit a migration step that has shipped, and treat a deliberate progress wipe such as a season reset as a product decision with owner approval, not a migration (IN-design-5-063).
 - **Round loops** during events re-check the minimum player count after intermission, drop leavers from the participant set, grant results only to participants still present, and publish the phase end as an absolute server time for client countdowns (IN-eng-1-091).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Take a data store snapshot before publishing a change to storage logic (once a day) (B10-034; IN-design-5-085, IN-eng-2-088).
+- TeleportAsync can be tested in Studio Test and Team Test without publishing (B10-050; IN-eng-1-117).
+- Experience notifications are sent through Open Cloud (B10-067; IN-qa-uiux-sec-1-092).
+- Experience notifications reach opted-in users age 13+ (B10-098; IN-design-2-023).
+
 ## Worked example
 
 **Obby "Sky Steps" Winter event, live v120 → v121.** v121 adds 10 snow stages and changes the save from `{stage}` (schema 3) to `{stage, eventStars}` (schema 4).
@@ -220,3 +229,4 @@ Source: IN-design-2-030. Compensation after outages: extending affected event ti
 - Project files (not claims): [manifest v2 approvals](../../../gamedev-router/references/project-context.md), [incident-runbook template](../../templates/incident-runbook.md).
 - B5-EN-29: synchronised server time is not secure for timers.
 - Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-design-1-082, IN-design-1-084, IN-design-2-012, IN-design-2-020, IN-design-2-024, IN-design-2-030, IN-design-2-032, IN-design-2-033, IN-design-2-034, IN-design-2-052, IN-eng-1-064, IN-eng-1-066, IN-eng-1-067, IN-eng-1-069, IN-peripheral-2-081, IN-qa-uiux-sec-1-042, IN-qa-uiux-sec-1-050, IN-qa-uiux-sec-1-054, IN-qa-uiux-sec-1-055, IN-qa-uiux-sec-1-056, IN-qa-uiux-sec-1-057, IN-qa-uiux-sec-1-058 (upstream B, MIT); IN-design-3-070 (upstream K, MIT); IN-qa-uiux-sec-1-091, IN-qa-uiux-sec-1-093, IN-eng-1-091 (upstream E, MIT); IN-qa-uiux-sec-2-032, IN-qa-uiux-sec-2-033 (upstream L, MIT); IN-design-5-044, IN-design-5-063, IN-eng-2-087 (upstream M, N, MIT); IN-design-5-087 (upstream N, MIT).
+- B10-034, B10-050, B10-067, B10-098: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-2-023, IN-design-5-085, IN-eng-1-117, IN-eng-2-088, IN-qa-uiux-sec-1-092 (upstream leads).

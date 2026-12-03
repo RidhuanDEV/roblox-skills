@@ -121,6 +121,12 @@ Flash safety depends on brightness, contrast and the area flashing, not frequenc
 - Input coverage: Input Action System guidance is to bind gamepad, keyboard/mouse and touch per action (B5-UX-10).
 - Localization length: Elongate and Pseudolocalize (B5-UX-38).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- StyleQuery conditions include preferred text size and preferred input (B10-027; IN-design-5-051, IN-qa-uiux-sec-2-010).
+
 ## Worked example
 
 **Tycoon game, ages 9-15, phone and desktop, no console.** Illustrative scope and fixes; no capture or session has been run.
@@ -195,3 +201,4 @@ Flash safety depends on brightness, contrast and the area flashing, not frequenc
 - X-FE-10: WCAG three-flashes threshold, applied to games by analogy.
 - B6-UX-13: `Color3` contrast methods exist (qualified).
 - Upstream insights (paraphrased, adapt-with-attribution): IN-design-3-073, IN-qa-uiux-sec-2-011, IN-qa-uiux-sec-2-012, IN-qa-uiux-sec-2-013, IN-qa-uiux-sec-2-015, IN-qa-uiux-sec-2-016 (upstream K, MIT); IN-qa-uiux-sec-1-019, IN-qa-uiux-sec-1-020, IN-qa-uiux-sec-1-021, IN-qa-uiux-sec-1-023, IN-qa-uiux-sec-1-024, IN-peripheral-2-073 (upstream B, MIT); IN-feel-1-012, IN-eng-1-013, IN-peripheral-1-085, IN-qa-uiux-sec-1-003 (upstream A, Apache-2.0); IN-qa-uiux-sec-2-066, IN-qa-uiux-sec-2-064 (upstream L, MIT); IN-eng-2-076, IN-design-5-024 (upstream M, MIT); IN-qa-uiux-sec-2-005 (upstream E, MIT).
+- B10-027: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-5-051, IN-qa-uiux-sec-2-010 (upstream leads).

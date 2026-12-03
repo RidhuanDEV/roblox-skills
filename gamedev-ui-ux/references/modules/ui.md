@@ -182,6 +182,19 @@ Resizable panels use 9-slice images. Slice borders cover corner radius plus stro
 - Put an interactive SurfaceGui in the player's PlayerGui and point it at the part with `Adornee`; the part needs `CanQuery` (B9-05; IN-qa-uiux-sec-2-105).
 - Contain gamepad focus in a modal with `SelectionGroup` and the four `SelectionBehavior` properties. Test that Stop behaves as intended, because the page describes them only as customisation (B9-06; IN-qa-uiux-sec-1-015).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Platform-integrated chat is required for all games from May 2027; prefixes are not supported (B10-008; IN-design-3-043).
+- StyleSheets support built-in queries through StyleQuery (B10-028; IN-eng-2-075, IN-qa-uiux-sec-1-012).
+- ResetOnSpawn false only works on a direct child of StarterGui (B10-051; IN-eng-1-131, IN-eng-2-006, IN-qa-uiux-sec-2-055).
+- Compute chat bounds as the union of the window and input-bar rectangles (B10-075; IN-qa-uiux-sec-2-067).
+- Rounded clipping through CanvasGroup costs memory and extra rendering work (B10-094; IN-qa-uiux-sec-2-106).
+- Measured: TweenInfo refuses EasingStyle Spring and Bezier; setting UICorner.CornerRadius overwrites each corner (B10-103; IN-eng-2-077).
+- Measured: A ScreenGui made with Instance.new has ZIndexBehavior Global, although the class page says Sibling is the default: set it explicitly (B10-104; IN-qa-uiux-sec-2-030).
+- Measured: utf8.graphemes counts a family emoji as one character (5 code points) (B10-113; IN-eng-1-096).
+
 ## Worked example
 
 **Obby HUD, phone landscape and portrait, simulator-style currency.** Illustrative design; no capture has been made.
@@ -280,3 +293,4 @@ Resizable panels use 9-slice images. Slice borders cover corner radius plus stro
 - B6-UX-09, B6-UX-10, B6-UX-11, B6-UX-12, B6-UX-14, B6-UX-15: wave-4 checks (UIScale scope, ResetOnSpawn undocumented, Activated qualified, styling, ViewportFrame lighting).
 - Upstream insights (paraphrased, adapt-with-attribution): IN-qa-uiux-sec-1-044, IN-design-4-012, IN-qa-uiux-sec-1-005, IN-peripheral-1-084 (HUD inventory and stability; upstreams B, K, A: MIT, MIT, Apache-2.0); IN-qa-uiux-sec-1-047, IN-peripheral-2-076, IN-feel-1-013, IN-peripheral-2-077, IN-qa-uiux-sec-1-046, IN-mixed-1-071, IN-qa-uiux-sec-1-045, IN-peripheral-2-078 (HUD recipes; upstreams B, A, W: MIT, Apache-2.0, MIT); IN-design-1-066, IN-design-3-034, IN-qa-uiux-sec-1-079 (numbers; upstreams A, B: Apache-2.0, MIT); IN-qa-uiux-sec-1-080, IN-feel-1-030, IN-qa-uiux-sec-1-010, IN-design-5-037 (states and motion; upstreams B, A, M); IN-qa-uiux-sec-1-082, IN-peripheral-1-027, IN-design-4-013 (cards and copy; upstreams B, W, K); IN-qa-uiux-sec-1-083, IN-qa-uiux-sec-2-009, IN-qa-uiux-sec-2-056, IN-qa-uiux-sec-1-081, IN-art-1-005 (tokens and nine-slice; upstreams B, E, L, A); IN-qa-uiux-sec-1-078, IN-peripheral-2-014, IN-qa-uiux-sec-2-069, IN-mixed-1-049 (stress, layout and composite checks; upstreams B, A, L, W); IN-qa-uiux-sec-1-017, IN-qa-uiux-sec-2-003, IN-qa-uiux-sec-2-054, IN-qa-uiux-sec-1-011, IN-qa-uiux-sec-2-004, IN-peripheral-2-016, IN-qa-uiux-sec-2-006, IN-qa-uiux-sec-1-009, IN-qa-uiux-sec-1-002, IN-peripheral-2-053, IN-peripheral-2-015, IN-design-5-081, IN-qa-uiux-sec-2-053, IN-qa-uiux-sec-1-013, IN-qa-uiux-sec-2-060, IN-qa-uiux-sec-2-110 (implementation and review; upstreams A, E, L, N, W: Apache-2.0 for A, MIT otherwise).
 - B9-05, B9-06: raw-page checks of 3 December 2026. IN-qa-uiux-sec-1-015, IN-qa-uiux-sec-2-105 (upstream leads).
+- B10-008, B10-028, B10-051, B10-075, B10-094, B10-103, B10-104, B10-113: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-3-043, IN-eng-1-096, IN-eng-1-131, IN-eng-2-006, IN-eng-2-075, IN-eng-2-077, IN-qa-uiux-sec-1-012, IN-qa-uiux-sec-2-030, IN-qa-uiux-sec-2-055, IN-qa-uiux-sec-2-067, IN-qa-uiux-sec-2-106 (upstream leads).

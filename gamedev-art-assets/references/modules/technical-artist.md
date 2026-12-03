@@ -83,7 +83,7 @@ Rejected: Default fidelity on any mesh players walk through or under without a m
 - `CollisionFidelity` items and behaviour: B3-09, B5-AB-29. A placed mesh cannot be swapped by scripts because collision is not recomputed at runtime (B5-AB-27), so collision is decided at import.
 - `RenderFidelity` Automatic distance bands: B5-AB-26. `ModelLevelOfDetail` and `ModelStreamingMode`: B5-AB-30, B5-AB-31. Client scripts must tolerate streaming (claim 10, batch 1).
 - Profiling: MicroProfiler (B3-19); memory on real hardware, not the emulator (B3-18).
-- *Pending verification, do not rely on these:* that collision fidelity, render fidelity and model level of detail cannot be written by game scripts and must be set at authoring time (IN-qa-uiux-sec-2-080, IN-design-5-015). The documented fact that mesh content is not script-swappable (B5-AB-27) already puts these decisions at import. Also pending: that SLIM shows only in a published place after cloud processing, suits static models under about 64 studs, and that StreamingMesh needs a large target radius (IN-art-1-056; base behaviour B5-AB-30). Never plan runtime toggles for these until verified.
+- *Not established (except as worded under Checked platform notes), do not rely on these:* that collision fidelity, render fidelity and model level of detail cannot be written by game scripts and must be set at authoring time (IN-qa-uiux-sec-2-080, IN-design-5-015). The documented fact that mesh content is not script-swappable (B5-AB-27) already puts these decisions at import. Also pending: that SLIM shows only in a published place after cloud processing, suits static models under about 64 studs, and that StreamingMesh needs a large target radius (IN-art-1-056; base behaviour B5-AB-30). Never plan runtime toggles for these until verified.
 
 ### Asset manifest and validator
 
@@ -117,6 +117,12 @@ Extra project fields (for example a `lod` note or `export_preset`) are allowed a
 `--format json` prints the findings for CI or the review record. Exit code 1 means at least one error. Each finding carries the F2 claim ID or "project policy" as its source.
 
 Known limits, handled by people, not the script: in development mode a `rejected` moderation state is not an error, so the build list is checked against rejected IDs by `gamedev-assets`; the checker does not confirm that a recorded number matches the file; triangle counts are per mesh, so the busiest-view total is measured by `gamedev-performance`.
+
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Measured: Game scripts cannot write CollisionFidelity, RenderFidelity, LevelOfDetail, StreamingEnabled or LightingStyle (B10-114; IN-qa-uiux-sec-2-080).
 
 ## Worked example
 
@@ -185,3 +191,4 @@ Known limits, handled by people, not the script: in development mode a `rejected
 - B5-AA-19, B5-AA-20: instancing and overdraw. B6-AR-10, B6-AR-11, B6-AR-13: instancing conditions, no mesh de-duplication, transparency-draw-call claim not found.
 - Upstream insights, paraphrased: IN-mixed-1-060 (upstream X, MIT); IN-qa-uiux-sec-2-043 (upstream L, MIT; practitioner talk claims). Pending verification: IN-art-1-056 (upstream L, MIT), IN-qa-uiux-sec-2-080 and IN-design-5-015 (upstream M, MIT).
 - X-AB-02: `bpy` names in the export check sketch (not fetched; unverified, check for your Blender version).
+- B10-114: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-qa-uiux-sec-2-080 (upstream leads).

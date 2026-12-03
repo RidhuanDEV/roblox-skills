@@ -165,6 +165,15 @@ Whole-game targets differ by device class. Upstream A reports a console-platform
 - Supported import formats are .ogg, .mp3, .flac and .wav (B2-20). Uploaded audio goes through moderation and may be unavailable until approved (B3-06); privacy and permissions follow B3-05.
 - Fallback: if a sound fails to load, the game still functions and the visual equivalent still shows.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Audio imports must be under 20 MB, under 7 minutes and at most 48 kHz (B10-003; IN-art-1-066, IN-design-5-031).
+- Audio imports are capped per 30 days: 2,000 when ID verified, 100 when not. Open Cloud states lower caps, so check the upload route (B10-004; IN-art-1-086, IN-design-5-096).
+- AudioCanCollide decides whether a part interacts with audio simulation; when off, audio passes through (B10-087; IN-feel-1-036).
+- AudioEmitter preset distances apply only when DistanceAttenuationMode is a preset (B10-089; IN-feel-1-073).
+
 ## Worked example
 
 **Tycoon purchase and delivery pickup sounds (non-combat).**
@@ -246,3 +255,4 @@ Mix rule: delivery timer ducks Music and World by the tuned amount. Runtime and 
 - X-FE-06: cue functions. X-FE-07: music states and variation. X-FE-08, X-FE-09: loudness measurement reference. X-FE-11: visual equivalents for audio.
 - B6-UX-01, B6-UX-02, B6-UX-03: AudioPlayer Asset vs deprecated AssetId; DefaultListenerLocation naming; ListenerLocation items (qualified).
 - Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-001, IN-feel-1-002, IN-feel-1-003, IN-feel-1-004, IN-feel-1-005, IN-feel-1-006, IN-feel-1-007, IN-peripheral-1-088, IN-peripheral-1-095, IN-peripheral-2-067 (upstream A, Apache-2.0); IN-feel-1-022, IN-feel-1-023, IN-feel-1-024, IN-feel-1-025 (upstream B, MIT); IN-feel-1-035, IN-feel-1-037 (upstream E, MIT); IN-feel-1-063, IN-feel-1-064, IN-feel-1-069 (upstream L, MIT); IN-feel-1-084, IN-feel-1-085, IN-feel-1-089, IN-feel-1-090 (upstream W, MIT); IN-design-3-059, IN-design-4-014 (upstream K, MIT).
+- B10-003, B10-004, B10-087, B10-089: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-art-1-066, IN-art-1-086, IN-design-5-031, IN-design-5-096, IN-feel-1-036, IN-feel-1-073 (upstream leads).

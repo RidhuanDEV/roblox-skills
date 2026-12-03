@@ -127,6 +127,17 @@ Practitioner starting values for debris (IN-feel-1-068): wide spread, high initi
 - `LightEmission` 1 blends additively, which suits greyscale textures whose dark areas should vanish (B9-03; IN-art-1-072).
 - A client shows at most 255 Highlights at once, so reuse a small pool for hit flashes (B9-04; IN-feel-1-066).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Flipbook textures cost memory, and clients may turn them off when memory is low; leave space between frames (B10-005; IN-art-1-071).
+- BindToCollisionSummaries delivers contact data once per frame after the simulation step (B10-047; IN-eng-1-106).
+- Set DestroyJointRadiusPercent to 0 for an explosion that should not break joints (B10-082; IN-art-1-026).
+- IsResimulating is true while the engine replays steps after a misprediction (B10-088; IN-feel-1-071).
+- Measured: A ParticleEmitter made with Instance.new starts at LightInfluence 0 (B10-105; IN-feel-1-061).
+- Measured: Game scripts can set Decal emissive strength but not the mask (B10-117; IN-art-1-064).
+
 ## Worked example
 
 **Delivery game: package pickup (non-combat).** Event: server confirms the player picked up a package.
@@ -202,3 +213,4 @@ Budget: worst case 20 players picking up in one depot = 240 live particles from 
 - X-FE-03: layered feedback. X-FE-10: flash limits. X-FE-11: visual accessibility guidance. X-UX-03: non-text contrast ratio borrowed as an effect floor.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-060, IN-feel-1-062, IN-feel-1-067, IN-feel-1-068 (upstream L, MIT); IN-feel-1-076, IN-art-1-073, IN-design-5-083 (upstream N, MIT); IN-feel-1-086, IN-feel-1-088, IN-mixed-1-056, IN-mixed-1-057, IN-mixed-1-059 (upstream W, MIT); IN-peripheral-2-056 (upstream A, Apache-2.0).
 - B9-02, B9-03, B9-04: raw-page checks of 3 December 2026. IN-art-1-070, IN-art-1-072, IN-feel-1-066, IN-feel-1-075 (upstream leads).
+- B10-005, B10-047, B10-082, B10-088, B10-105, B10-117: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-art-1-026, IN-art-1-064, IN-art-1-071, IN-eng-1-106, IN-feel-1-061, IN-feel-1-071 (upstream leads).

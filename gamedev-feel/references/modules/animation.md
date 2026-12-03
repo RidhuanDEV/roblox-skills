@@ -148,6 +148,14 @@ Each key pose reads in silhouette from front and side; planted feet do not slide
 
 `IKControl` moves every connected part from `ChainRoot` to `EndEffector`, so choose the root to limit how much of the body bends (B9-10; IN-art-1-067). Tuning, joint limits and marker toggles are upstream advice: test them on the project's rig.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Under server authority, do not cache AnimationTracks across frames: look up the live track (B10-025; IN-design-1-060, IN-feel-1-049).
+- Tween visual motion on clients, because a server tween replicates every frame (B10-046; IN-feel-1-039).
+- AvatarJointUpgrade replaces Motor6D with AnimationConstraint joints when enabled (B10-059; IN-feel-1-048).
+
 ## Worked example
 
 **Obby: ledge jump and landing (non-combat).** Target: jump feels immediate; landing reads weight without slowing the next jump.
@@ -236,3 +244,4 @@ Illustrative design. Status to record: static review per project; runtime captur
 - B6-UX-04, B6-UX-05, B6-UX-06, B6-UX-07, B8-04, B8-05: GetTrackByAnimationId, server-authority track claims not documented, replication not documented, EvaluationThrottled (qualified), guide unreachable.
 - Upstream insights (paraphrased, adapt-with-attribution): IN-feel-1-053, IN-feel-1-054, IN-feel-1-056 (upstream L, MIT); IN-feel-1-072 (upstream N, MIT); IN-feel-1-077, IN-feel-1-078, IN-feel-1-079, IN-feel-1-080, IN-feel-1-081, IN-mixed-1-050, IN-mixed-1-052, IN-mixed-1-053 (upstream W, MIT); IN-design-4-015, IN-feel-1-047 (upstream K, MIT); IN-peripheral-1-087, IN-peripheral-1-094, IN-peripheral-2-028, IN-peripheral-2-031 (upstream A, Apache-2.0).
 - B9-10: raw-page checks of 3 December 2026. IN-art-1-067 (upstream leads).
+- B10-025, B10-046, B10-059: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-1-060, IN-feel-1-039, IN-feel-1-048, IN-feel-1-049 (upstream leads).

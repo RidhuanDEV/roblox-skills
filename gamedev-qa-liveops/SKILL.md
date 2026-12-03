@@ -14,6 +14,7 @@ Produce evidence for a specific version, environment, and player risk. Confirm t
 3. Define analytics events from observed player outcomes. Label missing or immature cohorts and separate instrumentation checks from real dashboard ingestion.
 4. Review monetization with `gamedev-security`. Require a verified entitlement, correct price and disclosure, failure recovery, and a no-spend sandbox path. Keep restrictable flows closed when eligibility cannot be confirmed.
 5. Prepare a versioned release and rollback record. Review known issues, asset moderation, policy and access scope, data compatibility, the rollback trigger, and post-release checks. Obtain explicit owner approval for the exact action, target, build, and any cost.
+6. Before any Studio run, ask the Studio approval question (defined in `gamedev-router`): target, operations, risk and impact, cost, time limit, cleanup, rollback. No valid answer means stop and record NOT_RUN. A test plan, a routing result and an approval for another place or build are not answers.
 
 Record pass, fail, skipped, and unmeasured separately. Scripted or simulated playtests can support technical QA. Usability and feel require evidence from people. Escalate generic CI, dashboards, and infrastructure to Shadow under the router's handoff rule.
 

@@ -12,4 +12,6 @@ Use an official Luau release (checked by hash). `tests/test_sim.py` runs it when
 
 **It is a model, not Roblox.** It cannot show wrong assumptions about the platform, real limits, throttling or engine scheduling. Matrix rows stay NOT_RUN until they run in an approved test universe.
 
+`harness.luau` also counts overlapping requests per session (the one-save-at-a-time rule), models a request budget that runs dry, and checks unknown products and a full receipt ledger. Levels, lowest to highest: model (the harness), simulation (our code in it), runtime (Studio), production. A pass at one level says nothing about the next.
+
 Random histories check four things in every stored version: coins equal 100 times the receipts, no stored receipt disappears, nothing acknowledged is missing, and every purchase is delivered and nobody is locked out at the end.

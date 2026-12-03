@@ -1,4 +1,4 @@
-# Reference sketch — not run. Blender API names unverified here; check docs.blender.org for your Blender version.
+# Reference sketch. Ran in Blender 4.5.17 LTS on synthetic scenes only (docs/evidence/2026-12-03); check it on your version.
 """Pre-export check for selected Blender mesh objects (gamedev-modeling, gamedev-technical-artist).
 
 Run inside Blender's Python console or with `blender --background file.blend --python blender_export_check.py`.
@@ -47,7 +47,8 @@ def check_object(obj, depsgraph):
         evaluated.to_mesh_clear()
 
     scale_applied = all(abs(value - 1.0) <= TOLERANCE for value in obj.scale)
-    rotation_applied = all(abs(value) <= TOLERANCE for value in obj.rotation_euler)
+    # Not rotation_euler: glTF imports use quaternion mode, where the Euler values are stale.
+    rotation_applied = abs(obj.matrix_basis.to_quaternion().angle) <= 1e-3
     mirrored = obj.matrix_world.determinant() < 0
     material_count = len([slot for slot in obj.material_slots if slot.material is not None])
 
@@ -65,7 +66,7 @@ def check_object(obj, depsgraph):
     if obj.name.rsplit(".", 1)[-1].isdigit():
         issues.append("default-style name (for example Cube.001)")
 
-    # obj.dimensions is the world-axis bounding size in Blender units (includes object scale).
+    # obj.dimensions is the object's own bounding size in Blender units (includes scale, ignores rotation).
     # Blender is Z-up; Roblox is Y-up, so the manifest's [x, y, z] takes Blender [x, z, y].
     dx, dy, dz = (round(value * STUDS_PER_BLENDER_UNIT, 3) for value in obj.dimensions)
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -55,6 +56,14 @@ class ArtifactCaseTests(unittest.TestCase):
                 for field in ("build", "date", "tester"):
                     self.assertTrue(run.get(field), f"{field} is required for {case['status']}")
                 self.assertTrue(run.get("evidence"), "a result needs evidence paths")
+                for name in run["evidence"]:
+                    path = (ROOT / name).resolve()
+                    self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), f"evidence file missing: {name}")
+                if case["status"] in ("PASS", "FAIL"):
+                    digests = run.get("sha256", {})
+                    for name in run["evidence"]:
+                        content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+                        self.assertEqual(digests.get(name), hashlib.sha256(content).hexdigest(), f"evidence digest: {name}")
 
     def test_sources_and_rows_resolve_and_statuses_agree(self) -> None:
         for _, case in all_cases():

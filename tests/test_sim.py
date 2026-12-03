@@ -36,7 +36,9 @@ class SimulationTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for good, bad in (("PlayerData.waitFor(receipt.PlayerId)", "PlayerData.get(receipt.PlayerId)"),
                               ("if PlayerData.saveNow(session) then", "if true then"),
-                              ("elseif session.player.Parent == nil then", "elseif false then")):
+                              ("elseif session.player.Parent == nil then", "elseif false then"),
+                              ("while session.saving do", "while false do"),
+                              (">= MAX_RECORDED_RECEIPTS", ">= 999999")):
                 with self.subTest(sabotage=bad):
                     self.assertEqual(text.count(good), 1)
                     path.write_text(text.replace(good, bad), encoding="utf-8")

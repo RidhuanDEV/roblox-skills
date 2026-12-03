@@ -133,6 +133,12 @@ A clean development run means the records are complete enough to review, not tha
 - Keep asset IDs that code uses in one named Luau module in the repo, so scripts use names and never raw numbers. Keep imported templates where code expects them (ServerStorage or ReplicatedStorage), not in Workspace (IN-art-1-083; *craft*).
 - Load checks: `ContentProvider:PreloadAsync` takes an optional callback that receives each asset's content ID and fetch status (B6-AR-01). Record that status instead of trusting a normal return: the class page does not say what the method does when an asset fails. Whether it covers SurfaceAppearance or MaterialVariant content is not documented (B6-AR-02), so verify those by rendering them. A greybox fallback showing in that test counts as a failed asset check (IN-design-6-004).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- An Open Cloud asset call creates or updates one asset of up to 20 MB (B10-006; IN-art-1-080).
+
 ## Worked example
 
 **Delivery-town kit (non-combat).** 14 project-original kit pieces and one commissioned clock-tower model. Game is group-owned. Approval record: "Upload 14 meshes + 4 texture maps of DelivTown kit rev a3f9c1 as group, Restricted, for universe of the delivery game." Upload done; 18 entries move to `pending`. After 3 hours, 17 approved; `town.sign_bakery_color` rejected. Fallback: the blank sign strip with `AlphaMode` Overlay tint (`fallback` set). The rejection notice is read, the painted text is redrawn, and a new upload request is raised; the rejected ID is marked excluded in the manifest.
@@ -198,3 +204,4 @@ A clean development run means the records are complete enough to review, not tha
 - X-AA-10: AI copyrightability is an open legal question (index page only).
 - B3-23: Open Cloud key scopes. B6-AR-01, B6-AR-02, B6-AR-10, B6-AR-11: preload callback, preload coverage not documented, instancing, no mesh de-duplication.
 - Upstream insights, paraphrased: IN-art-1-002 (upstream A, Apache-2.0); IN-art-1-008, IN-art-1-014, IN-art-1-015, IN-art-1-016, IN-art-1-017 (upstream B, MIT); IN-art-1-029 (upstream K, MIT); IN-art-1-081, IN-art-1-083, IN-art-1-084, IN-art-1-088, IN-design-5-090, IN-design-5-091, IN-design-6-004, IN-peripheral-1-025, IN-peripheral-1-070, IN-mixed-1-038 (upstream T, MIT); IN-mixed-1-043, IN-mixed-1-055, IN-feel-1-083, IN-feel-1-091 (upstream W, MIT).
+- B10-006: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-art-1-080 (upstream leads).

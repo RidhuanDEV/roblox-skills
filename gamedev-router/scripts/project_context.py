@@ -5,7 +5,7 @@ Everything here is advisory and human-mediated: a manifest records decisions, it
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -22,6 +22,12 @@ APPROVAL_OPERATIONS = (
     "external-upload", "paid-provider", "spend", "private-publish", "public-publish", "production-access",
     "stress-test", "playtest", "execute-luau",
 )
+# Studio and runtime operations: the owner must have answered every part of the approval question, for a limited time.
+STUDIO_OPERATIONS = ("playtest", "execute-luau", "stress-test", "private-publish", "public-publish")
+STUDIO_QUESTION = ("actions", "risk", "cost", "cleanup", "rollback")
+STUDIO_LIMIT = timedelta(hours=24)
+# Not Studio tests, but too costly to leave open: the same time limit applies.
+TIME_LIMITED = STUDIO_OPERATIONS + ("spend", "paid-provider", "production-access", "delete", "destructive-overwrite", "external-upload")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -263,7 +269,7 @@ def find_approval(project: dict, operation: str, scope: str | None, moment: date
     An approval must name the build when the project records one, and must name a scope (or "*" for the whole
     place, written deliberately by the owner) when a scope is requested.
     """
-    expired = False
+    expired = incomplete = False
     for approval in project["approvals"]:
         if approval["operation"] != operation or approval["target"] != project["target"]:
             continue
@@ -272,6 +278,8 @@ def find_approval(project: dict, operation: str, scope: str | None, moment: date
         if project["current_build"] is None and approval.get("build") is not None:
             continue
         granted_scope = approval.get("scope")
+        if scope is None and granted_scope != "*" and (granted_scope is not None or operation in STUDIO_OPERATIONS):
+            continue  # a request with no scope means the whole place; a narrower approval does not cover it
         if scope is not None and granted_scope != "*":
             if granted_scope is None:
                 continue
@@ -281,6 +289,24 @@ def find_approval(project: dict, operation: str, scope: str | None, moment: date
         if parse_time(approval["expires_at"], "approval expiry") <= moment:
             expired = True
             continue
+        if operation in TIME_LIMITED and approval_problem(approval, operation, moment) is not None:
+            incomplete = True
+            continue
         return {"status": "present", "granted_by": approval["granted_by"], "expires_at": approval["expires_at"],
                 "note": "a recorded decision, not an execution grant; recheck with the owner before acting"}
-    return {"status": "expired" if expired else "missing"}
+    return {"status": "incomplete" if incomplete else "expired" if expired else "missing"}
+
+
+def approval_problem(approval: dict, operation: str, moment: datetime) -> str | None:
+    """At most 24 hours of validity; a Studio approval also needs a written answer to each part of the question."""
+    for field in STUDIO_QUESTION if operation in STUDIO_OPERATIONS else ():
+        value = approval.get(field)
+        if not isinstance(value, str) or not value.strip():
+            return field
+    try:
+        granted = parse_time(approval.get("granted_at"), "granted_at")
+    except ValueError:
+        return "granted_at"
+    if granted > moment or parse_time(approval["expires_at"], "approval expiry") - granted > STUDIO_LIMIT:
+        return "time limit"
+    return None

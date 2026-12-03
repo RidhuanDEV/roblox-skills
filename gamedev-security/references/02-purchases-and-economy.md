@@ -93,20 +93,20 @@ Status is per row and stays **NOT_RUN** until test purchases in an approved test
 
 | # | Fault | Expected outcome | Status |
 |---|---|---|---|
-| R1 | Same `PurchaseId` delivered twice in one session | One grant; both deliveries return `PurchaseGranted` once the save succeeds | NOT_RUN |
-| R2 | Same `PurchaseId` redelivered in a later session | The loaded record prevents a second grant | NOT_RUN |
-| R3 | Receipt delivered to a server that does not hold the player's session | `NotProcessedYet`; granted once on the lock holder | NOT_RUN |
-| R4 | Save fails after the in-memory grant, then the server crashes | Nothing durable; redelivery grants once | NOT_RUN |
-| R5 | Save fails, the server survives, and autosave succeeds later | The record is durable; redelivery returns `PurchaseGranted` without a grant | NOT_RUN |
-| R6 | Ambiguous commit (write succeeded, call reported failure) | The retry inside `save` finds its own token and succeeds, so the call returns `PurchaseGranted`. If every retry fails, it returns `NotProcessedYet`, and redelivery finds the record with no second grant | NOT_RUN |
-| R7 | Lock taken over while a receipt is processing on the stale server | Stale save is fenced; `NotProcessedYet`; new owner grants once | NOT_RUN |
-| R8 | Two receipts for the same player at the same time | Both granted once; saves serialized | NOT_RUN |
-| R9 | Unknown `ProductId` | `NotProcessedYet` plus an alert; no grant | NOT_RUN |
-| R11 | Receipt delivered on join while the session is still loading | The handler waits for the load, then grants once; it does not refuse until the next join | NOT_RUN |
-| R12 | Load fails or the player leaves while the handler is waiting | `NotProcessedYet`; nothing granted; redelivered on a later join | NOT_RUN |
-| R13 | `PurchaseGranted` was returned but Roblox failed to record it | Redelivery finds the record and returns `PurchaseGranted` with no second grant | NOT_RUN |
-| R14 | Two deliveries of one `PurchaseId` run on one server at the same time | The second finds the record, waits for the save and does not grant | NOT_RUN |
-| R10 | Receipt ledger at capacity | `NotProcessedYet` plus an escalation; no grant and no ID dropped | NOT_RUN |
+| R1 | Same `PurchaseId` delivered twice in one session | One grant; both deliveries return `PurchaseGranted` once the save succeeds | BLOCKED |
+| R2 | Same `PurchaseId` redelivered in a later session | The loaded record prevents a second grant | BLOCKED |
+| R3 | Receipt delivered to a server that does not hold the player's session | `NotProcessedYet`; granted once on the lock holder | BLOCKED |
+| R4 | Save fails after the in-memory grant, then the server crashes | Nothing durable; redelivery grants once | BLOCKED |
+| R5 | Save fails, the server survives, and autosave succeeds later | The record is durable; redelivery returns `PurchaseGranted` without a grant | BLOCKED |
+| R6 | Ambiguous commit (write succeeded, call reported failure) | The retry inside `save` finds its own token and succeeds, so the call returns `PurchaseGranted`. If every retry fails, it returns `NotProcessedYet`, and redelivery finds the record with no second grant | BLOCKED |
+| R7 | Lock taken over while a receipt is processing on the stale server | Stale save is fenced; `NotProcessedYet`; new owner grants once | BLOCKED |
+| R8 | Two receipts for the same player at the same time | Both granted once; saves serialized | BLOCKED |
+| R9 | Unknown `ProductId` | `NotProcessedYet` plus an alert; no grant | BLOCKED |
+| R11 | Receipt delivered on join while the session is still loading | The handler waits for the load, then grants once; it does not refuse until the next join | BLOCKED |
+| R12 | Load fails or the player leaves while the handler is waiting | `NotProcessedYet`; nothing granted; redelivered on a later join | BLOCKED |
+| R13 | `PurchaseGranted` was returned but Roblox failed to record it | Redelivery finds the record and returns `PurchaseGranted` with no second grant | BLOCKED |
+| R14 | Two deliveries of one `PurchaseId` run on one server at the same time | The second finds the record, waits for the save and does not grant | BLOCKED |
+| R10 | Receipt ledger at capacity | `NotProcessedYet` plus an escalation; no grant and no ID dropped | BLOCKED |
 
 ## Game passes
 

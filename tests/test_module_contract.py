@@ -114,11 +114,11 @@ class ModuleContractTests(unittest.TestCase):
         """A skill may not cite a claim ID missing from the ledger, or one marked CORRECTED or SUPERSEDED."""
         verdicts: dict[str, str] = {}
         for line in (ROOT / "docs" / "F2-CLAIM-VERIFICATION.md").read_text(encoding="utf-8").splitlines():
-            match = re.match(r"\| (B[2-9]-[A-Z0-9-]*\d+[a-z]?) \|", line)
+            match = re.match(r"\| (B(?:[2-9]|10)-[A-Z0-9-]*\d+[a-z]?) \|", line)
             if match:
                 verdicts[match.group(1)] = line.split("|")[3].strip()
         for path in sorted([*ROOT.glob("gamedev-*/**/*.md"), *ROOT.glob("gamedev-*/**/*.luau")]):
-            for claim in sorted(set(re.findall(r"\bB[2-9]-(?:[A-Z]{2}-)?\d+\b", path.read_text(encoding="utf-8")))):
+            for claim in sorted(set(re.findall(r"\bB(?:[2-9]|10)-(?:[A-Z]{2}-)?\d+\b", path.read_text(encoding="utf-8")))):
                 with self.subTest(file=str(path.relative_to(ROOT)), claim=claim):
                     self.assertIn(claim, verdicts)
                     self.assertFalse(verdicts[claim].startswith(("CORRECTED", "SUPERSEDED")), verdicts[claim])

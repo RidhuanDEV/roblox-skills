@@ -4,6 +4,10 @@
 
 ### Added
 
+- **Studio approval protocol.** One seven-part question, enforced by the manifest check and by a gated Studio bridge (`gamedev-router/scripts/studio_bridge.py`). Records written earlier for Studio or costly operations report `approval_incomplete`: ask again.
+- **Runtime evidence** (`docs/evidence/2026-12-03/`): two Studio sessions, Rojo live sync, engine probes, Blender 4.5. The 31 save and purchase cases are BLOCKED, not passed.
+- **F2 batch 10** closes the 228 pending claims. Unproven ones are marked unverified or blocked and stated nowhere.
+- **Solo adversarial review** and a **manual QA checklist** in `docs/`.
 - **Release manifest** (`tools/release_manifest.py`) and a test that no skill cites a missing, corrected or superseded claim.
 - **Offline simulation** of the save and receipt designs (`evals/sim/`), with control runs against older versions.
 - **Every upstream source read, decided and attributed (Wave 4).** All 933 files of the 10 licensed sources were read as data at pinned commits. 1,352 insights have a recorded decision, enforced by `tests/test_source_coverage.py` and `tests/test_source_integration.py`. Unsafe installers, approval bypasses and unsafe receipt designs were rejected. See [source coverage](docs/sources/SOURCE-COVERAGE.md) and [notices](THIRD_PARTY_NOTICES.md).
@@ -22,6 +26,9 @@
 
 ### Changed
 
+- **Approvals.** A narrow approval no longer covers a request without a scope. Costly approvals last at most 24 hours.
+- **Evidence.** A case result needs evidence files that exist, and PASS or FAIL needs their SHA-256.
+- **Blender export check** now sees quaternion rotation.
 - **Receipt handler (P0).** Roblox delivers receipts on join and never retries on a timer. The earlier Wave 0 design refused receipts while the session loaded, which could leave a paid item undelivered on every join. The handler now waits for the load (matrix rows R11–R13). Saves return the key's UserIds and metadata, which `UpdateAsync` otherwise clears (P14, P15). Shutdown now waits for sessions that are already releasing (P16), and a session whose player left mid-load is released instead of renewed (P17).
 - **Luau type check.** The save design, receipt handler and four sketches pass strict `luau-analyze` 0.748 with stubbed Roblox types; 8 type errors fixed.
 - **Corrected claims.** `FindPathAsync` is current, not deprecated. Texture sizing has two official guidelines. New experiences are open to more people than the creator. Client-started character animations do replicate.

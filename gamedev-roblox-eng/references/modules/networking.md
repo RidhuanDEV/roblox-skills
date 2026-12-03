@@ -100,6 +100,16 @@ Full sketch with typed payload schemas, a per-player token bucket and violation 
 - Unreliable events over 1,000 bytes, or over the throttle, are dropped, so measure real payloads (B8-09; IN-peripheral-1-061).
 - From a game server, Open Cloud calls have their own limit of 2,500 per minute beside 500 other HTTP requests, and accept only `x-api-key`, held as a Secret, and `content-type`. A custom idempotency header is therefore not available (B8-08; IN-design-3-039, IN-peripheral-1-015).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Proximity chat uses ShouldDeliverCallback on the server (B10-011; IN-design-3-045).
+- Replicated attributes under server authority: first 64 per instance, name at most 50 characters, string value at most 50 (B10-026; IN-eng-1-111).
+- Remote traffic from a client is throttled at about 500 requests per second, shared (B10-039; IN-eng-1-033).
+- Non-string table indices are converted to strings by remotes (B10-040; IN-eng-1-098).
+- Measured: A random 980-byte buffer arrived over an UnreliableRemoteEvent, 1,000 and 1,100 bytes were dropped, and a zero-filled 8,000-byte buffer arrived (B10-119; IN-eng-2-040).
+
 ## Worked example
 
 Non-combat: a farming game where players plant seeds on their own plot.
@@ -173,3 +183,4 @@ At 250 ms round trip: the client predicts a sprout at cell 17 immediately (seq 4
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
 - X-EN-01: prediction and reconciliation. X-EN-02: entity interpolation. X-EN-03: lag compensation concept. X-EN-04: authoritative server rationale.
 - B8-04, B8-05, B8-08, B8-09: raw-page checks of 3 December 2026. IN-design-3-039, IN-eng-2-038, IN-peripheral-1-015, IN-peripheral-1-061, IN-qa-uiux-sec-1-111 (upstream leads).
+- B10-011, B10-026, B10-039, B10-040, B10-119: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-3-045, IN-eng-1-033, IN-eng-1-098, IN-eng-1-111, IN-eng-2-040 (upstream leads).

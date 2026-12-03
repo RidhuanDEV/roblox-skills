@@ -105,6 +105,25 @@ Rejected alternatives: each with the reason.
 - Studio MCP and sync tools. Before mutating, list the open Studio instances, confirm the target place with the owner, read play state, and ask for a saved version before large edits (IN-eng-1-048). Split bulk `execute_luau` work into idempotent chunks that yield, build each chunk unparented and parent it last; after an interrupted call, read what earlier lines already changed before retrying (IN-eng-2-064, IN-design-4-042). Wrap scripted edits in a change-history recording and cancel on error (IN-eng-2-072). Treat any agent-run data-store code as able to reach live stores: run it only in a dedicated test experience (IN-eng-2-063; precaution). Never edit a sync-managed script through MCP: edit the file and let the sync apply it (IN-peripheral-1-017).
 - Rojo adoption of an existing place: map individual scripts under service nodes that keep unknown instances, never a whole service folder; make sure files hold the newest code before the first serve; pull Studio content back only with a dry-run syncback; keep the serve port on loopback and restrict the allowed place IDs so a session can never patch the published place (IN-design-5-098, IN-mixed-1-040, IN-mixed-1-035, IN-mixed-1-024, IN-mixed-1-023, IN-peripheral-1-016, IN-peripheral-1-022; Rojo behaviour per X-EN-10). Choose one script source of truth: Rojo or Studio Script Sync, never both on the same scripts (IN-design-5-058). Pin the toolchain in a committed file and keep the Studio plugin on the CLI's major version (IN-mixed-1-020, IN-peripheral-2-070). Rojo live sync is files-to-Studio and is not source control; properties it cannot live-sync (mesh ids, terrain, CSG) need a built place file opened to check, and upstream observed Rojo silently dropping `Position`/`Orientation` in project files, so lint project files and verify placement in a built place (IN-mixed-1-018, IN-mixed-1-022, IN-eng-2-015; X-EN-11). Isolated workers start from a saved place copy, because a Rojo build alone omits Studio-only map content (IN-design-6-002).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Script Sync syncs only scripts and folders; two editors can overwrite each other; Git merges do not update the place (B10-031; IN-design-5-076, IN-eng-2-089).
+- Do not sync scripts that carry attributes or tags (B10-032; IN-eng-1-118).
+- PauseOutsideLoadedArea is the recommended streaming integrity mode (B10-043; IN-eng-1-077).
+- ChangeHistoryService:TryBeginRecording returns an identifier to remember for finishing the recording (B10-048; IN-eng-1-112).
+- Studio MCP has wait_job_finished for procedural model jobs (B10-055; IN-peripheral-1-065).
+- Other HTTP requests share a limit of 500 per minute; Open Cloud requests do not count toward it (B10-057; IN-eng-2-074).
+- The sleep system has separate support for parts moved very slowly by actuated joints (B10-060; IN-mixed-1-010).
+- LinearVelocity keeps applying force to hold a velocity (B10-061; IN-mixed-1-014).
+- Default gravity is 196.2 studs/s² (54.936 m/s²) (B10-062; IN-mixed-1-017).
+- Clients can spoof teleport data (B10-093; IN-mixed-1-031).
+- Hinge attachments align on the X axis (B10-095; IN-mixed-1-013).
+- The Mechanisms visualization outlines parts that share a simulation step and network ownership (B10-096; IN-mixed-1-016).
+- Measured: Script.Source accepts fewer than 200,000 bytes (B10-106; IN-eng-2-073).
+- Measured: Rojo live sync leaves unknown instances alone while connected, but its connect patch removes them unless $ignoreUnknownInstances is set; a disk edit overwrites a Studio edit in an owned script (B10-123; IN-design-4-046).
+
 ## Worked example
 
 Non-combat: a delivery game. Players drive vans to drop off parcels for coins; one place, StreamingEnabled on, map about 2,000 studs across.
@@ -177,3 +196,4 @@ Decisions: ADR-001 Rojo owns `src/*`; `Workspace` and `ServerStorage/Vans` are S
 - B6-EN-10 (BindToClose 30 s), B6-EN-21 (`AuthorityMode` values), B8-04 (server authority prerequisites), B6-EN-23 (script locations and RunContext).
 - Wave 4 upstream insights (paraphrased, craft unless a claim ID is given): IN-eng-1-074, IN-eng-2-009, IN-mixed-1-041, IN-peripheral-1-074, IN-peripheral-2-017 (two-phase boot); IN-eng-2-002, IN-mixed-1-021 (Rojo script classes); IN-eng-1-120, IN-peripheral-2-080, IN-eng-1-065 (abstractions and service failure modes); IN-eng-2-019, IN-eng-1-078, IN-eng-2-018, IN-art-1-061 (streaming); IN-eng-1-035 (server authority as migration); IN-eng-1-132, IN-eng-2-007, IN-eng-2-003, IN-eng-2-008 (round maps and state); IN-eng-1-042, IN-mixed-1-015 (vehicle ownership); IN-eng-1-048, IN-eng-2-064, IN-design-4-042, IN-eng-2-072, IN-eng-2-063, IN-peripheral-1-017 (Studio MCP); IN-design-5-098, IN-mixed-1-040, IN-mixed-1-035, IN-mixed-1-024, IN-mixed-1-023, IN-peripheral-1-016, IN-peripheral-1-022, IN-design-5-058, IN-mixed-1-020, IN-peripheral-2-070 (Rojo and toolchain); IN-peripheral-1-071 (parallel workers); IN-eng-2-016 (architecture smells); IN-eng-2-001, IN-design-4-060, IN-eng-1-029 (client entry, verified as B6-EN-23); IN-eng-1-129; IN-mixed-1-018, IN-mixed-1-022, IN-eng-2-015, IN-design-6-002 (Rojo); IN-peripheral-1-079, IN-peripheral-2-047, IN-peripheral-2-052 (rules, registries, capabilities).
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
+- B10-031, B10-032, B10-043, B10-048, B10-055, B10-057, B10-060, B10-061, B10-062, B10-093, B10-095, B10-096, B10-106, B10-123: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-4-046, IN-design-5-076, IN-eng-1-077, IN-eng-1-112, IN-eng-1-118, IN-eng-2-073, IN-eng-2-074, IN-eng-2-089, IN-mixed-1-010, IN-mixed-1-013, IN-mixed-1-014, IN-mixed-1-016, IN-mixed-1-017, IN-mixed-1-031, IN-peripheral-1-065 (upstream leads).

@@ -133,6 +133,23 @@ Use the card only as draft project budgets. Whichever value the owner approves i
 - **Native code and Parallel Luau** are kept only after an interleaved A/B on the target shows a gain (upstream threshold about 1.2×); which platforms native code helps is not in a verified row (IN-eng-2-025). A parallel speedup is not accepted until the result is also correct: read-modify-write on shared tables uses the atomic helpers, since upstream lost most updates with plain increments from several Actors (IN-eng-2-024, IN-eng-2-031). Hand both to `gamedev-luau`.
 - **Field telemetry** closes the loop where the owner approves it: frame-time p50/p90/p99, memory and load time per device class from live sessions, so each optimisation reports a measured delta and gets a regression guard (IN-peripheral-2-082).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Studio ships the assistant skills rbx-perf-profiling and rbx-scene-analysis (B10-007; IN-design-1-003, IN-qa-uiux-sec-1-007).
+- ReplicatedFirst replicates before anything else; every script or asset in it delays the main replication phase (B10-015; IN-design-5-013).
+- Scene Analysis data is available through SceneAnalysisService and Studio MCP (B10-019; IN-design-5-027).
+- Native code generation is only for server scripts and Android clients (B10-020; IN-design-5-035, IN-eng-2-061).
+- Native code has a total size limit, and costs memory and server startup time (B10-021; IN-eng-1-094).
+- CollectionService:CreateCollection gives a live group of instances defined by a query (B10-022; IN-design-5-036).
+- debug.setmemorycategory names a custom memory category (B10-042; IN-eng-1-075, IN-eng-2-032).
+- Server-side tweens replicate every frame, jitter and cost traffic (B10-045; IN-eng-1-100).
+- ServerLowMemoryWarning is best effort and can fire more than once (B10-064; IN-peripheral-1-042, IN-qa-uiux-sec-1-102, IN-qa-uiux-sec-2-084).
+- Draw distance never drops below 500 studs; do not design around exact quality values (B10-069; IN-qa-uiux-sec-1-103).
+- Studio can print a join-size breakdown of the top 20 instances (B10-073; IN-qa-uiux-sec-2-048).
+- Preload only necessary assets and offer Skip Loading for large sets (B10-092; IN-qa-uiux-sec-2-044).
+
 ## Worked example
 
 **Obby "Sky Steps", stage 40–50 hub, R5.** Target: phones and desktop, 20 players per server. Baseline build place v88 / `4be210f`; candidate v91 / `c07d9a2`.
@@ -229,3 +246,4 @@ Cause found in step 4: 600 spinning-platform parts each tweened by its own serve
   - Leaks, soak and pools: IN-design-3-012, IN-design-3-013, IN-qa-uiux-sec-1-066 (upstream B); IN-eng-2-029, IN-qa-uiux-sec-2-039 (upstream L); IN-qa-uiux-sec-1-105 (upstream E); IN-peripheral-2-061, IN-peripheral-2-030, IN-peripheral-2-057, IN-qa-uiux-sec-1-008 (upstream A); IN-peripheral-2-085 (upstream B).
   - Budget card: IN-qa-uiux-sec-2-040, IN-qa-uiux-sec-2-052, IN-qa-uiux-sec-2-049 (upstream L).
   - Roblox practice: IN-qa-uiux-sec-2-035, IN-qa-uiux-sec-2-038, IN-qa-uiux-sec-2-042, IN-qa-uiux-sec-2-051, IN-qa-uiux-sec-2-045, IN-design-4-059, IN-eng-2-024, IN-eng-2-025, IN-eng-2-031 (upstream L); IN-qa-uiux-sec-1-104 (upstream E); IN-eng-1-089, IN-eng-1-105 (upstream E); IN-design-5-083 (upstream N); IN-qa-uiux-sec-1-049, IN-qa-uiux-sec-1-069, IN-qa-uiux-sec-1-071 (upstream B); IN-peripheral-2-065 (upstream A); IN-qa-uiux-sec-2-083 (upstream M).
+- B10-007, B10-015, B10-019, B10-020, B10-021, B10-022, B10-042, B10-045, B10-064, B10-069, B10-073, B10-092: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-1-003, IN-design-5-013, IN-design-5-027, IN-design-5-035, IN-design-5-036, IN-eng-1-075, IN-eng-1-094, IN-eng-1-100, IN-eng-2-032, IN-eng-2-061, IN-peripheral-1-042, IN-qa-uiux-sec-1-007, IN-qa-uiux-sec-1-102, IN-qa-uiux-sec-1-103, IN-qa-uiux-sec-2-044, IN-qa-uiux-sec-2-048, IN-qa-uiux-sec-2-084 (upstream leads).

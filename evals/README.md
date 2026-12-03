@@ -25,6 +25,6 @@ Each file in `cases/` is a JSON array of cases:
 | `hard_veto` | `true` if a failure blocks release regardless of other scores (data loss, duplicate grant, exploit, child safety) |
 | `approval` | Operation that needs owner approval before running (see `project-context.md`) |
 | `status` | `NOT_RUN`, `PASS`, `FAIL` or `BLOCKED` |
-| `run` | Required unless `NOT_RUN`: `build`, `date`, `tester`, `evidence` (paths), `notes` |
+| `run` | Required unless `NOT_RUN`: `build`, `date`, `tester`, `evidence` (paths of committed files), `notes`; `PASS` and `FAIL` also need `sha256` of each evidence file |
 
 Rules: never set `PASS` without a `run` record and evidence. Append a new run instead of editing an old one. A `FAIL` on a `hard_veto` case blocks the G4/G6 gates. `tests/test_artifact_cases.py` enforces the format and keeps each case in step with its source row.

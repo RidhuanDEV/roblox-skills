@@ -380,23 +380,23 @@ Expected outcomes for the reference design. Status is per row: **NOT_RUN** until
 
 | # | Fault | Expected outcome | Status |
 |---|---|---|---|
-| P1 | Load fails after all retries | Player kicked; no session; data never overwritten. If the last attempt committed the lock despite the error, `releaseIfOwned` clears it (best effort; otherwise it expires) | NOT_RUN |
-| P2 | Stored version newer than the code | `invalid` → kick; no write (no downgrade) | NOT_RUN |
-| P3 | Stored shape corrupt (wrong types) | `invalid` → kick; no write | NOT_RUN |
-| P4 | Fast hop: server B joins while server A still holds the lock | B waits; A releases on leave; B acquires. If A does not release within the wait, B kicks with no write | NOT_RUN |
-| P5 | Server A crashes holding the lock | B is refused until `expiresAt`, then acquires; A's unsaved changes since the last autosave are lost (bounded by `AUTOSAVE_SECONDS`) | NOT_RUN |
-| P6 | Server A's lock expired and B took over while A is still alive | A's next save is fenced; A stops writing and kicks; B's data is not overwritten | NOT_RUN |
-| P7 | `UpdateAsync` throws after the write committed (ambiguous commit) | Retry finds its own token and writes the same data again; idempotent. On a release, a retry that finds no lock treats the release as done and never kicks a newer session | NOT_RUN |
-| P8 | Autosave and leave-save overlap | Saves are serialized; the release is written last | NOT_RUN |
-| P9 | Shutdown with many players | All sessions save concurrently; wait stops at the deadline; unsaved sessions keep the lock until expiry (P5) | NOT_RUN |
-| P10 | Player leaves while loading | Lock acquired then released; no session left behind | NOT_RUN |
-| P12 | Same-server rejoin while the old release is still retrying | The new session is never kicked or removed by the old one (identity checks on the `Player` and the session) | NOT_RUN |
-| P14 | Another server writes the key between read and write, so the engine re-runs the transform | Each run sets its result afresh from the new stored value; no grant or other side effect happens inside the transform | NOT_RUN |
-| P15 | Key has UserIds and metadata from an earlier write | Every save returns them, so they survive | NOT_RUN |
-| P16 | Server closes while `PlayerRemoving` is already releasing some sessions | `BindToClose` waits for those saves too, up to the deadline | NOT_RUN |
-| P17 | Player leaves between the load's last check and the session being registered | The next autosave pass releases the session instead of renewing its lock | NOT_RUN |
-| P13 | Player finishes loading after `BindToClose` started | `shuttingDown` makes the load release its lock immediately; no unreleased session | NOT_RUN |
-| P11 | Request budget exhausted | Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires | NOT_RUN |
+| P1 | Load fails after all retries | Player kicked; no session; data never overwritten. If the last attempt committed the lock despite the error, `releaseIfOwned` clears it (best effort; otherwise it expires) | BLOCKED |
+| P2 | Stored version newer than the code | `invalid` → kick; no write (no downgrade) | BLOCKED |
+| P3 | Stored shape corrupt (wrong types) | `invalid` → kick; no write | BLOCKED |
+| P4 | Fast hop: server B joins while server A still holds the lock | B waits; A releases on leave; B acquires. If A does not release within the wait, B kicks with no write | BLOCKED |
+| P5 | Server A crashes holding the lock | B is refused until `expiresAt`, then acquires; A's unsaved changes since the last autosave are lost (bounded by `AUTOSAVE_SECONDS`) | BLOCKED |
+| P6 | Server A's lock expired and B took over while A is still alive | A's next save is fenced; A stops writing and kicks; B's data is not overwritten | BLOCKED |
+| P7 | `UpdateAsync` throws after the write committed (ambiguous commit) | Retry finds its own token and writes the same data again; idempotent. On a release, a retry that finds no lock treats the release as done and never kicks a newer session | BLOCKED |
+| P8 | Autosave and leave-save overlap | Saves are serialized; the release is written last | BLOCKED |
+| P9 | Shutdown with many players | All sessions save concurrently; wait stops at the deadline; unsaved sessions keep the lock until expiry (P5) | BLOCKED |
+| P10 | Player leaves while loading | Lock acquired then released; no session left behind | BLOCKED |
+| P12 | Same-server rejoin while the old release is still retrying | The new session is never kicked or removed by the old one (identity checks on the `Player` and the session) | BLOCKED |
+| P14 | Another server writes the key between read and write, so the engine re-runs the transform | Each run sets its result afresh from the new stored value; no grant or other side effect happens inside the transform | BLOCKED |
+| P15 | Key has UserIds and metadata from an earlier write | Every save returns them, so they survive | BLOCKED |
+| P16 | Server closes while `PlayerRemoving` is already releasing some sessions | `BindToClose` waits for those saves too, up to the deadline | BLOCKED |
+| P17 | Player leaves between the load's last check and the session being registered | The next autosave pass releases the session instead of renewing its lock | BLOCKED |
+| P13 | Player finishes loading after `BindToClose` started | `shuttingDown` makes the load release its lock immediately; no unreleased session | BLOCKED |
+| P11 | Request budget exhausted | Saves fail and retry with backoff; the lock is not renewed. Treat the budget as monitored capacity, and alert before the lock expires | BLOCKED |
 
 Purchase rows live in [gamedev-security purchases](../../gamedev-security/references/02-purchases-and-economy.md#failure-matrix).
 

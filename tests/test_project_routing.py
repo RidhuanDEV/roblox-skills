@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import shutil
@@ -13,6 +14,13 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "gamedev-router" / "scripts"))
 import route_intent
+
+
+def studio_answer() -> dict[str, str]:
+    """A complete answer to the Studio approval question, valid for an hour."""
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    return {"granted_at": (now - timedelta(minutes=1)).isoformat(), "expires_at": (now + timedelta(hours=1)).isoformat(),
+            "actions": "test", "risk": "local place only", "cost": "none", "cleanup": "stop play", "rollback": "reopen copy"}
 
 
 class ProjectRoutingTests(unittest.TestCase):
@@ -169,7 +177,7 @@ class ProjectRoutingTests(unittest.TestCase):
         flags = (*base, "--operation", "playtest")
         self.assertEqual(self.context(*flags)["blockers"], ["approval_missing:playtest"])
         approval = {"operation": "playtest", "target": "Pilot.rbxl", "scope": "Workspace/Map",
-                    "granted_by": "owner", "expires_at": "2099-01-01T00:00:00Z"}
+                    "granted_by": "owner", **studio_answer()}
         self.manifest["approvals"] = [approval]
         self.save_manifest()
         context = self.context(*flags)
@@ -181,6 +189,11 @@ class ProjectRoutingTests(unittest.TestCase):
             ({"scope": "ServerScriptService"}, "approval_missing:playtest"),
             ({"build": "place-v1"}, "approval_missing:playtest"),
             ({"operation": "execute-luau"}, "approval_missing:playtest"),
+            ({"risk": " "}, "approval_incomplete:playtest"),
+            ({"rollback": None}, "approval_incomplete:playtest"),
+            ({"granted_at": None}, "approval_incomplete:playtest"),
+            ({"granted_at": "2099-01-01T00:00:00Z"}, "approval_incomplete:playtest"),
+            ({"expires_at": "2099-01-01T00:00:00Z"}, "approval_incomplete:playtest"),
         ):
             with self.subTest(change=change):
                 self.manifest["approvals"] = [{**approval, **change}]
@@ -194,13 +207,17 @@ class ProjectRoutingTests(unittest.TestCase):
                  "--operation", "execute-luau")
         self.manifest["writers"]["Workspace/map"] = self.manifest["writers"].pop("Workspace/Map")
         approval = {"operation": "execute-luau", "target": "Pilot.rbxl", "scope": "Workspace/Map",
-                    "granted_by": "owner", "expires_at": "2099-01-01T00:00:00Z"}
+                    "granted_by": "owner", **studio_answer()}
         self.manifest["approvals"] = [approval]
         self.save_manifest()
         self.assertEqual(self.context(*flags)["blockers"], ["approval_missing:execute-luau"])  # case differs
         self.manifest["approvals"] = [{**approval, "scope": None}]
         self.save_manifest()
         self.assertEqual(self.context(*flags)["blockers"], ["approval_missing:execute-luau"])  # no scope named
+        self.manifest["approvals"] = [{**approval, "scope": "Workspace/map"}]
+        self.save_manifest()
+        self.assertEqual(self.context("--intent", "map-layout", "--phase", "R3", "--operation", "execute-luau")["blockers"],
+                         ["approval_missing:execute-luau"])  # no scope requested means the whole place
         self.manifest["approvals"] = [{**approval, "scope": "*"}]
         self.save_manifest()
         self.assertEqual(self.context(*flags)["status"], "ready_to_plan")  # owner wrote the whole place
@@ -210,6 +227,24 @@ class ProjectRoutingTests(unittest.TestCase):
         self.manifest["approvals"] = [{**approval, "scope": "*", "build": "place-v2"}]
         self.save_manifest()
         self.assertEqual(self.context(*flags)["status"], "ready_to_plan")
+
+    def test_costly_approvals_are_time_limited_and_scoped(self):
+        """Solo adversarial review A1/A2: no unscoped reuse of a narrow approval, no open-ended spend."""
+        flags = ("--intent", "map-layout", "--phase", "R3", "--operation")
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        base = {"target": "Pilot.rbxl", "granted_by": "owner", "granted_at": now.isoformat(),
+                "expires_at": (now + timedelta(hours=1)).isoformat()}
+        for operation, change, expected in (
+            ("spend", {}, []),
+            ("spend", {"expires_at": "2099-01-01T00:00:00Z"}, ["approval_incomplete:spend"]),
+            ("spend", {"granted_at": None}, ["approval_incomplete:spend"]),
+            ("delete", {"scope": "Workspace/Map"}, ["approval_missing:delete"]),
+            ("delete", {"scope": "*"}, []),
+        ):
+            with self.subTest(operation=operation, change=change):
+                self.manifest["approvals"] = [{**base, "operation": operation, **change}]
+                self.save_manifest()
+                self.assertEqual(self.context(*flags, operation)["blockers"], expected)
 
     def test_clarify_one_hop_and_missing_skills(self):
         self.assertEqual(self.context("--query", "Build a web dashboard", "--phase", "R3")["status"], "shadow_handoff")

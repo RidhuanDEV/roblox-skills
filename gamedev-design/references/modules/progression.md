@@ -128,6 +128,12 @@ Reading: steps between rebirths are 10, 12, 17, 23, 35 for design 1 (100, 120, 1
 - Progress must persist under a session lock with periodic and leave-time saves (B4-01, B4-05). Hand the save contract to `gamedev-data`; this module only specifies what is saved.
 - Roblox design docs say nothing about rebirth or prestige (B5-DB-17). Everything about rebirth below is craft heuristic.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Badge info includes AwardCount, PastDayAwardCount and Rarity (B10-084; IN-design-5-048).
+
 ## Worked example
 
 **Part A: delivery simulator level curve.** Assumed median earn rate: 1,200 XP per active hour, held constant to isolate the curve shape (*assumption*; replace with a measured rate).
@@ -239,3 +245,4 @@ Design 2 collapses: run time falls by 25% each cycle (0.75 = 1.5 ÷ 2), so rebir
 - IN-eng-1-043, IN-eng-1-044 (upstream A, Apache-2.0): elapsed-time ticks with carry; server-only offline timestamps.
 - IN-eng-1-090 (upstream E, MIT): next-stage-only checkpoints; UTC day index streaks.
 - IN-qa-uiux-sec-1-053 (upstream B, MIT): season pass sizing.
+- B10-084: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-5-048 (upstream leads).

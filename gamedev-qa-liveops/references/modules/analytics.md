@@ -102,6 +102,15 @@ The short funnel and retention rules are in [Analytics and monetization](../02-a
 - No profiling to target spend at individual children; segment by game state (stage reached, rebirth count), not by inferred personal traits.
 - Experiments and segments never target by age, spend history of an individual, or inferred vulnerability (X-QA-06 profiling off by default).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Journey node names are unique within a stage and at most 50 characters (B10-023; IN-design-5-043).
+- Experiments offer default, rewarded-video and custom metric sets, with up to three custom metrics (B10-029; IN-design-5-052).
+- Experiments update Playtime, payer conversion and ARPU every 5 minutes early on to catch early harm (B10-030; IN-qa-uiux-sec-1-090).
+- GetPlayerSegmentsAsync reads player segments at runtime (B10-066; IN-qa-uiux-sec-1-089).
+
 ## Worked example
 
 **Tycoon "Juice Factory" onboarding funnel**, question: "Where do new players quit before their first upgrade?"
@@ -188,3 +197,4 @@ Experiment follow-up: price of first upgrade 500 vs 250 (in-game cash, not Robux
 - X-QA-02: SRM, peeking, guardrail metrics, sample honesty.
 - X-QA-06: data minimisation and no profiling of children by default.
 - Upstream insights, paraphrased (licences per `docs/sources/SOURCE-COVERAGE.md`): IN-design-2-011, IN-design-2-017, IN-design-2-020, IN-qa-uiux-sec-1-025, IN-qa-uiux-sec-1-026, IN-qa-uiux-sec-1-027 (upstream B, MIT); IN-design-3-067, IN-design-3-068, IN-peripheral-1-003 (upstream K, MIT); IN-design-6-043 (upstream W, MIT); IN-qa-uiux-sec-2-019, IN-qa-uiux-sec-2-020, IN-qa-uiux-sec-2-029, IN-qa-uiux-sec-2-068 (upstream L, MIT); IN-qa-uiux-sec-1-090 (upstream E, MIT, unverified platform change noted as a caution only).
+- B10-023, B10-029, B10-030, B10-066: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-5-043, IN-design-5-052, IN-qa-uiux-sec-1-089, IN-qa-uiux-sec-1-090 (upstream leads).

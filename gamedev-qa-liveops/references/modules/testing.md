@@ -175,6 +175,15 @@ Automated sessions write only to their own save namespace: a test data store nam
 - **Device matrix.** Build it from install data: add models by share until each tier reaches about 70–80% coverage, then add worst cases (lowest RAM, oldest OS), a large or foldable screen and the highest-refresh device (*heuristic*, IN-qa-uiux-sec-1-070). Capture validity is checked by script: charging and thermal state sampled during the run, rows without readings demoted, an interrupted soak rerun whole (IN-qa-uiux-sec-1-071).
 - **Documentation examples** are run in a real place under the script context they claim, with behavioural assertions for the important ones (IN-peripheral-1-052). Tools that call external APIs are tested offline against captured, trimmed responses replayed through a fake client (IN-peripheral-1-075).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Network Simulator adds latency, jitter and packet loss to Studio playtests (B10-078; IN-qa-uiux-sec-2-085, IN-qa-uiux-sec-2-101).
+- During Team Test the Output window can show collaborators' client output (B10-079; IN-qa-uiux-sec-2-103).
+- TestService registers tests with RegisterTest (B10-080; IN-qa-uiux-sec-2-104, IN-design-5-055).
+- rbx-unit-test detects Jest-Lua or TestEZ, with a fallback harness (B10-081; IN-eng-1-049).
+
 ## Worked example
 
 **Tycoon "Juice Factory", R5 → G4.** Build: place v214, commit `a91c3e0`. Features: dropper income, upgrade purchase (in-game cash), rebirth, a 2x-cash developer product, autosave.
@@ -282,3 +291,4 @@ Gate summary: 4 PASS, 0 open FAIL, 1 NOT_RUN (score 9), 1 BLOCKED (score 6). Con
   - Save scopes and fixtures: IN-peripheral-2-072, IN-peripheral-2-097 (upstream B, W); IN-eng-1-017 (upstream A); IN-design-5-062 (upstream M).
   - Roblox practice: IN-eng-2-010, IN-eng-1-133, IN-design-4-040, IN-eng-2-014, IN-eng-2-044, IN-eng-2-027 (upstream L); IN-mixed-1-032 (upstream N); IN-design-5-029, IN-design-5-060, IN-design-5-064, IN-design-5-053 (upstream M); IN-design-5-071 (upstream N); IN-eng-2-042 (upstream M); IN-eng-1-038 (upstream A); IN-design-4-033, IN-design-4-056 (upstream L); IN-peripheral-2-006, IN-peripheral-2-018, IN-peripheral-2-027 (upstream A); IN-eng-1-121, IN-eng-1-122, IN-eng-1-080 (upstream K, E); IN-qa-uiux-sec-1-039 (upstream B); IN-peripheral-2-090 (upstream W); IN-qa-uiux-sec-1-070, IN-qa-uiux-sec-1-071 (upstream B); IN-peripheral-1-052 (upstream M); IN-peripheral-1-075 (upstream T); IN-qa-uiux-sec-2-059 (upstream L).
 - Project files (not claims): artifact case format (package repository), [manifest v2 approvals and evidence digests](../../../gamedev-router/references/project-context.md).
+- B10-078, B10-079, B10-080, B10-081: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-design-5-055, IN-eng-1-049, IN-qa-uiux-sec-2-085, IN-qa-uiux-sec-2-101, IN-qa-uiux-sec-2-103, IN-qa-uiux-sec-2-104 (upstream leads).

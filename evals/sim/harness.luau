@@ -38,11 +38,30 @@ local function copy(v) if type(v) ~= "table" then return v end local o = {} for 
 
 -- Shared store: read, transform, write, with latency; re-runs the transform on a conflicting write.
 local store
-local function newStore() store = { keys = {}, latency = function() return 0.1 end, fault = nil, history = {}, reruns = 0 } end
+local function newStore() store = { keys = {}, latency = function() return 0.1 end, fault = nil, history = {}, reruns = 0, calls = 0, inflight = {}, peak = 0, budget = nil } end
 local DataStore = {}
 DataStore.__index = DataStore
 function DataStore:UpdateAsync(key, transform)
+	-- Count overlapping calls from one server on one key: the design promises one save at a time per session.
 	local owner = current
+	local slot = (owner and owner.id or 0) .. key
+	store.calls += 1
+	store.inflight[slot] = (store.inflight[slot] or 0) + 1
+	store.peak = math.max(store.peak, store.inflight[slot])
+	local result = table.pack(pcall(self.update, self, owner, key, transform))
+	store.inflight[slot] -= 1
+	if not result[1] then error(result[2], 0) end
+	return result[2]
+end
+function DataStore:update(owner, key, transform)
+	-- Request budget: a token bucket per server, refilled over time. An empty bucket rejects the call.
+	local budget = store.budget and owner and store.budget[owner.id]
+	if budget then
+		budget.tokens = math.min(budget.cap, budget.tokens + (now - budget.at) * budget.rate)
+		budget.at = now
+		if budget.tokens < 1 then error("request budget exhausted") end
+		budget.tokens -= 1
+	end
 	while true do
 		local fault = store.fault and store.fault(owner, key) or nil
 		wait(store.latency())
@@ -71,7 +90,7 @@ local function signal()
 	return { Connect = function(_, f) table.insert(handlers, f); return { Disconnect = function() end } end, fire = function(owner, ...) for _, f in handlers do spawnIn(owner, f, ...) end end }
 end
 local function newServer()
-	local server = { id = #servers + 1, dead = false, errors = {}, players = {}, close = {}, kicked = 0 }
+	local server = { id = #servers + 1, dead = false, errors = {}, players = {}, close = {}, kicked = 0, warnings = {} }
 	table.insert(servers, server)
 	local Players = { PlayerAdded = signal(), PlayerRemoving = signal() }
 	function Players:GetPlayerByUserId(id) for p in server.players do if p.UserId == id then return p end end return nil end
@@ -86,7 +105,7 @@ local function newServer()
 	local game = { JobId = "job" .. server.id, GetService = function(_, n) return services[n] end, BindToClose = function(_, f) table.insert(server.close, f) end }
 	local task = { wait = wait, spawn = function(f, ...) return spawnIn(server, f, ...) end }
 	local os = { time = function() return math.floor(now) + (server.skew or 0) end, clock = function() return now end }
-	local warn = function() end
+	local warn = function(message) table.insert(server.warnings, tostring(message)) end
 	local Enum = { ProductPurchaseDecision = { PurchaseGranted = "granted", NotProcessedYet = "notyet" } }
 	spawnIn(server, function()
 		local PlayerData = (function()
@@ -107,7 +126,7 @@ local purchases, ackLost
 local function deliver(server, player, purchase)
 	spawnIn(server, function()
 		purchase.deliveries += 1
-		local decision = server.market.ProcessReceipt({ PlayerId = player.UserId, ProductId = 0, PurchaseId = purchase.id })
+		local decision = server.market.ProcessReceipt({ PlayerId = player.UserId, ProductId = purchase.product or 0, PurchaseId = purchase.id })
 		if decision == "granted" then
 			purchase.acked += 1
 			if not (ackLost and ackLost()) then purchase.resolved = true end
@@ -115,8 +134,8 @@ local function deliver(server, player, purchase)
 	end)
 end
 local function deliverPending(server, player) for _, p in purchases do if p.user == player.UserId and not p.resolved then deliver(server, player, p) end end end
-local function buy(server, player)
-	local p = { id = "p" .. (#purchases + 1), user = player.UserId, resolved = false, acked = 0, deliveries = 0 }
+local function buy(server, player, product)
+	local p = { id = "p" .. (#purchases + 1), user = player.UserId, resolved = false, acked = 0, deliveries = 0, product = product }
 	table.insert(purchases, p)
 	deliverPending(server, player)
 	return p
@@ -167,6 +186,7 @@ local function case(name, f)
 	else failures += 1; realPrint("FAIL " .. name .. ": " .. tostring(if ok then problems[1] else err)) end
 end
 local function eq(a, b, what) if a ~= b then error(`{what}: got {tostring(a)}, want {tostring(b)}`, 0) end end
+local function warned(s, text) for _, w in s.warnings do if string.find(w, text, 1, true) then return true end end return false end
 local function active(s, id) return s.data.get(id) ~= nil end
 
 case("P1 load fails: kicked, stored data untouched", function()
@@ -289,6 +309,57 @@ end)
 case("R14 two deliveries of one purchase at once", function()
 	local a = newServer(); local p = join(a, 1); run(2); ackLost = function() return true end; local x = buy(a, p); deliver(a, p, x); run(20)
 	eq(coins(1), 100, "coins"); eq(ids(1), 1, "records")
+end)
+
+case("P8 one save in flight per session", function()
+	store.latency = function() return 2 end
+	local a = newServer(); local p = join(a, 1); run(179); buy(a, p); run(181); buy(a, p); run(182); leave(a, p); run(220)
+	eq(store.peak, 1, "peak concurrent requests for one session"); eq(coins(1), 200, "coins"); eq(entry(1).value.lock, nil, "lock")
+end)
+case("P11 budget exhausted, then recovers inside the lock", function()
+	local a = newServer(); local p = join(a, 1); run(2); local expires = entry(1).value.lock.expiresAt
+	store.budget = { [a.id] = { cap = 5, tokens = 0, rate = 0, at = now } }
+	local x = buy(a, p); local before = store.calls; run(60)
+	eq(store.calls - before <= 4, true, "bounded retries"); eq(x.acked, 0, "acks"); eq(coins(1), 0, "durable coins")
+	eq(entry(1).value.lock.expiresAt, expires, "lock not renewed"); eq(warned(a, "request budget exhausted"), true, "warned")
+	store.budget[a.id].rate = 1; run(600)
+	eq(coins(1), 100, "saved after recovery"); deliver(a, p, x); run(620); eq(x.resolved, true, "resolved"); eq(coins(1), 100, "coins")
+end)
+case("P11 budget exhausted past the lock: fenced, nothing overwritten", function()
+	local a, b = newServer(), newServer(); local p = join(a, 1); run(2)
+	store.budget = { [a.id] = { cap = 5, tokens = 0, rate = 0, at = now } }
+	local x = buy(a, p); run(1000); local q = join(b, 1); run(1030); eq(active(b, 1), true, "B active")
+	eq(x.resolved, true, "B granted the pending receipt"); store.budget[a.id].rate = 1; run(1500)
+	eq(coins(1), 100, "coins"); eq(ids(1), 1, "records"); eq(active(a, 1), false, "A stopped"); eq(q.kicked, nil, "B not kicked")
+end)
+case("R6 ambiguous commit on every attempt: not acknowledged, then no second grant", function()
+	local a = newServer(); local p = join(a, 1); run(2); ackLost = nil
+	store.fault = function() return "after" end; local x = buy(a, p); run(60)
+	eq(x.acked, 0, "acks"); eq(coins(1), 100, "durable already"); store.fault = nil
+	deliver(a, p, x); run(80); eq(x.resolved, true, "resolved"); eq(coins(1), 100, "coins"); eq(ids(1), 1, "records")
+end)
+case("R6 ambiguous commit on one attempt: granted by the same call", function()
+	local a = newServer(); local p = join(a, 1); run(2); local n = 0
+	store.fault = function() n += 1; return if n == 1 then "after" else nil end
+	local x = buy(a, p); run(30); eq(x.deliveries, 1, "deliveries"); eq(x.acked, 1, "acks"); eq(coins(1), 100, "coins")
+end)
+case("R9 unknown product: not acknowledged, alert, no grant", function()
+	local a = newServer(); local p = join(a, 1); run(2); local x = buy(a, p, 999); run(20)
+	eq(x.deliveries, 1, "deliveries"); eq(x.acked, 0, "acks"); eq(warned(a, "unknown product 999"), true, "alert")
+	leave(a, p); run(40); eq(coins(1), 0, "coins"); eq(ids(1), 0, "records")
+	local y = buy(a, join(a, 1)); run(60); eq(y.resolved, true, "known product still works")
+end)
+case("R10 full ledger: not acknowledged, escalation, no ID dropped", function()
+	local full = profile(0); for i = 1, 5000 do full.data.receipts["old" .. i] = 1 end; seed(1, full)
+	local a = newServer(); local p = join(a, 1); run(2); local x = buy(a, p); run(20)
+	eq(x.acked, 0, "acks"); eq(warned(a, "receipt ledger full"), true, "escalation"); leave(a, p); run(40)
+	eq(ids(1), 5000, "records"); eq(entry(1).value.data.receipts.old1, 1, "oldest kept"); eq(coins(1), 0, "coins")
+end)
+case("R10 last free slot is used, and a recorded ID still acknowledges when full", function()
+	local near = profile(0); for i = 1, 4999 do near.data.receipts["old" .. i] = 1 end; seed(1, near)
+	local a = newServer(); local p = join(a, 1); run(2); ackLost = function() return true end
+	local x = buy(a, p); run(20); eq(x.acked, 1, "acks"); ackLost = nil; deliver(a, p, x); run(40)
+	eq(x.resolved, true, "resolved"); eq(ids(1), 5000, "records"); eq(coins(1), 100, "coins")
 end)
 
 -- Random histories. Money only enters through purchases, so in every stored version coins must equal 100 x receipts,

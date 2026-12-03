@@ -119,6 +119,12 @@ Safety margin on critical-path gaps is a *heuristic* (team sets it, e.g. a fixed
 - Use Server & Clients test mode to see crowding with multiple clients (B3-17); the device emulator checks layout and controls but not memory (B3-18). [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes) · [Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware)
 - Studio tests are runtime evidence of geometry and movement, not human navigation evidence (B3-17).
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Measured: A part resting on a CFrame-moved anchored platform was not carried; a LinearVelocity platform carried it (B10-121; IN-peripheral-2-046).
+
 ## Worked example
 
 **Obby section 2 (non-combat), phone-first, 12-player servers.**
@@ -215,3 +221,4 @@ Retest with 6 new testers before dressing. Pass bar (owner): 5/6 reach the tower
 - IN-design-4-016, IN-design-4-017 (upstream K, MIT): authored versus generated content; playability guarantees.
 - IN-design-6-019, IN-design-6-020 (upstream W, MIT): one new thing per beat; peer benchmarks.
 - IN-feel-1-019 (upstream A, Apache-2.0); IN-peripheral-1-080 (upstream A, Apache-2.0): first lethal instance near a checkpoint; calibrate content to measured capabilities.
+- B10-121: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-peripheral-2-046 (upstream leads).

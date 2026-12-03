@@ -16,75 +16,75 @@
 {"insight": "IN-art-1-019", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Camera-derived texel density formula with a worked number added."}
 {"insight": "IN-art-1-020", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Pack atlases by co-visibility added to the decision framework."}
 {"insight": "IN-art-1-021", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "glTF quaternion rotation pitfall added as an edge case labelled reported Blender behaviour."}
-{"insight": "IN-art-1-022", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Client-computed ClockTime noted as pending verification; depends on qualified B5-AA-38."}
+{"insight": "IN-art-1-022", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "VERIFIED in F2 B10-083; only that sentence is integrated."}
 {"insight": "IN-art-1-023", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Core claim verified in F2 batch 9 and integrated."}
-{"insight": "IN-art-1-024", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Expanded Terrain opt-in and LOD gaps listed as pending verification."}
-{"insight": "IN-art-1-025", "decision": "pending-verification", "module": null, "note": "Same-ID asset versioning from 2027 and Content-typed properties not verified; manifest asset_id unchanged."}
+{"insight": "IN-art-1-024", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "VERIFIED in F2 B10-002; only that sentence is integrated."}
+{"insight": "IN-art-1-025", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-027", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Treat generated 3D as a sculpt and judge in engine added."}
 {"insight": "IN-art-1-028", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Lock kit footprint and pivots before mass placement added."}
 {"insight": "IN-art-1-029", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Placeholders logged in manifest with a release check added; enforced by GD-ART-R18."}
 {"insight": "IN-art-1-030", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Silhouette-geometry and curvature sufficiency heuristic added."}
-{"insight": "IN-art-1-031", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "glTF 180-degree turn noted as pending; Roblox export page gives no unit or forward rule (B6-AR-14); calibration decides."}
+{"insight": "IN-art-1-031", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "MEASURED in F2 B10-124; only that sentence is integrated."}
 {"insight": "IN-art-1-032", "decision": "integrated", "module": "gamedev-art-assets/references/modules/asset-review.md", "note": "Image-to-3D GLB triage before import added, metalness snap cites B5-AB-15."}
 {"insight": "IN-art-1-033", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Verified as B6-AR-08 (4k rigid accessory cap, per-type sizes); GetValidationRules not found (B6-AR-09)."}
 {"insight": "IN-art-1-034", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Size hats by crown opening added to the accessories section."}
 {"insight": "IN-art-1-035", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "No double-sided to hide holes; close loops and recount edges added to the pre-export gate."}
 {"insight": "IN-art-1-036", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Wear-test on several body types during motion clips added."}
-{"insight": "IN-art-1-037", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Fitting tool side effects and MeshSize listed as pending verification."}
-{"insight": "IN-art-1-038", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Six-view validation threshold listed as pending verification."}
+{"insight": "IN-art-1-037", "decision": "blocked", "module": null, "note": "Not stated in any module: needs Accessory Fitting Tool UI."}
+{"insight": "IN-art-1-038", "decision": "blocked", "module": null, "note": "Not stated in any module: needs avatar item upload validation."}
 {"insight": "IN-art-1-039", "decision": "integrated", "module": "gamedev-art-assets/references/modules/asset-review.md", "note": "Reject near-uniform luminance captures added to checklist row 19 and edge cases."}
-{"insight": "IN-art-1-040", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Client-side AddAccessory behaviour listed as pending verification."}
-{"insight": "IN-art-1-041", "decision": "pending-verification", "module": null, "note": "Roblox generation API behaviour unverified and runtime code is out of this skill's scope; not added."}
+{"insight": "IN-art-1-040", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
+{"insight": "IN-art-1-041", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-042", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Importer settings verified as B6-AR-05; generated-mesh importer table added."}
 {"insight": "IN-art-1-043", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Split packed metallic-roughness maps and opaque accessory alpha added."}
-{"insight": "IN-art-1-044", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "ValidateUGCAccessoryAsync limits listed as pending verification."}
+{"insight": "IN-art-1-044", "decision": "blocked", "module": null, "note": "Not stated in any module: needs avatar item validation with an uploaded asset."}
 {"insight": "IN-art-1-045", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Lighting order (mood, sun, ambient, effects) added to the global pass."}
-{"insight": "IN-art-1-046", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Script-refusing properties listed as pending verification."}
+{"insight": "IN-art-1-046", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "MEASURED in F2 B10-115; only that sentence is integrated."}
 {"insight": "IN-art-1-048", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Window-lit interiors: glass CastShadow off and placed bounce lights added."}
 {"insight": "IN-art-1-049", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Edit-mode captures miss bloom; judge from playtest frames added."}
 {"insight": "IN-art-1-050", "decision": "integrated", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Near-black share per view for night scenes added to the value pass."}
-{"insight": "IN-art-1-051", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Terrain MaterialVariant override mechanics listed as pending verification."}
+{"insight": "IN-art-1-051", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-052", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Core claim verified in F2 batch 9 and integrated."}
-{"insight": "IN-art-1-053", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Collision query detail pending; the doorway walk test (B5-AB-29) already covers the risk."}
-{"insight": "IN-art-1-054", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Far-from-origin drift listed as pending verification."}
+{"insight": "IN-art-1-053", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "MEASURED in F2 B10-112; only that sentence is integrated."}
+{"insight": "IN-art-1-054", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-055", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Layered scatter with repeat gaps and 64-stud LOD cells added."}
-{"insight": "IN-art-1-056", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/technical-artist.md", "note": "SLIM publishing and size conditions listed as pending verification."}
+{"insight": "IN-art-1-056", "decision": "blocked", "module": null, "note": "Not stated in any module: needs a published place (SLIM transcoding)."}
 {"insight": "IN-art-1-057", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Stylised leaf card recipe added using B5-AB-14 and B5-AB-28."}
-{"insight": "IN-art-1-058", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Terrain fill surface height listed as pending verification."}
+{"insight": "IN-art-1-058", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "MEASURED in F2 B10-108; only that sentence is integrated."}
 {"insight": "IN-art-1-059", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Thin terrain conversion loses height on the 4-stud grid added (B5-AA-21)."}
 {"insight": "IN-art-1-060", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "512 px guidance verified (B6-AR-12) and added; PBR upscaling claim not found (B6-AR-04) and stated as such."}
 {"insight": "IN-art-1-062", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Invisible-collider audit with Barrier tag added."}
-{"insight": "IN-art-1-063", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/asset-review.md", "note": "glTF hierarchy shape pending; the craft part (find by class, not path) is integrated via IN-design-5-030."}
-{"insight": "IN-art-1-065", "decision": "pending-verification", "module": null, "note": "Legacy versus Content-typed property names unverified; manifest scanning is not built here."}
+{"insight": "IN-art-1-063", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
+{"insight": "IN-art-1-065", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-074", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "DCC automation safety section added; enforced by GD-ART-R09."}
 {"insight": "IN-art-1-075", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Count on exported mesh, hidden objects skipped, convert curves added; bpy sketch now reports them."}
 {"insight": "IN-art-1-076", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Required named parts for code-driven assets added; size at 28 cm per stud verified by B5-AB-40; sketch has REQUIRED_PARTS."}
-{"insight": "IN-art-1-077", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "_Att suffix conversion not found on the Importer page (B6-AR-07); naming caution added without stating it as fact."}
+{"insight": "IN-art-1-077", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-078", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Unit Scale ignored with unit system None added as practitioner-reported edge case; B5-AB-22/23 cited."}
 {"insight": "IN-art-1-079", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "The page states both guidelines (B7-14); the module records both and lets texel density decide."}
-{"insight": "IN-art-1-080", "decision": "pending-verification", "module": null, "note": "Open Cloud upload limits unverified; upload automation stays owner-approved only."}
+{"insight": "IN-art-1-080", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "VERIFIED in F2 B10-006; only that sentence is integrated."}
 {"insight": "IN-art-1-081", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Upload key handling added, minimum scopes cite B3-23."}
 {"insight": "IN-art-1-082", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Import diagnosis rows (too big, tiny, sideways, dark faces) added to edge cases."}
 {"insight": "IN-art-1-083", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Asset IDs in one named Luau module and template storage added as craft."}
 {"insight": "IN-art-1-084", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Find-or-build rule with two to four candidates and no invented IDs added."}
-{"insight": "IN-art-1-087", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "HDRI sky, custom fonts and SVG limits listed as pending verification."}
+{"insight": "IN-art-1-087", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-art-1-088", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Commercial licence gate table added; enforced by GD-ART-R01."}
 {"insight": "IN-art-1-089", "decision": "integrated", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "OpenGL normal variant and black metalness for sets without metal maps added (B5-AB-08)."}
 {"insight": "IN-art-1-090", "decision": "integrated", "module": "gamedev-art-assets/references/modules/art-director.md", "note": "Open bible entries, style anchor at prompt front, approval does not stretch added."}
 {"insight": "IN-design-1-022", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Seeded RNG with child seeds and result validation added to procedural guarantees."}
 {"insight": "IN-design-1-023", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "200-seed sweep and attempt caps added to procedural guarantees."}
-{"insight": "IN-design-1-024", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Random.new stability across engine updates pending; save results added as the safe default."}
+{"insight": "IN-design-1-024", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-design-1-026", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Re-check connectivity after post-processing added."}
 {"insight": "IN-design-1-027", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "Separate noise seeds, amplitude normalisation and Poisson-disc scatter added."}
-{"insight": "IN-design-1-028", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "math.noise lattice behaviour listed as pending verification."}
+{"insight": "IN-design-1-028", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "MEASURED in F2 B10-099; only that sentence is integrated."}
 {"insight": "IN-design-4-009", "decision": "integrated", "module": "gamedev-art-assets/references/modules/concept-art.md", "note": "Single-reference derivation for generated sprite sets added to AI ideation rules."}
 {"insight": "IN-design-4-010", "decision": "integrated", "module": "gamedev-art-assets/references/modules/art-director.md", "note": "One-screen style rules and review beside three shipped assets added."}
 {"insight": "IN-design-4-011", "decision": "integrated", "module": "gamedev-art-assets/references/modules/art-director.md", "note": "Layer ranges, reserved damage colour and capped VFX brightness added."}
 {"insight": "IN-design-5-014", "decision": "already-present", "module": "gamedev-art-assets/references/modules/material-texture.md", "note": "Texture memory scaling with pixels already present (B5-AA-20); now also B6-AR-12."}
-{"insight": "IN-design-5-015", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/technical-artist.md", "note": "Fidelity settings being plugin-only listed as pending; B5-AB-27 already places mesh decisions at import."}
+{"insight": "IN-design-5-015", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "MEASURED in F2 B10-114; only that sentence is integrated."}
 {"insight": "IN-design-5-030", "decision": "integrated", "module": "gamedev-art-assets/references/modules/asset-review.md", "note": "Record expected dimensions before import and never assume hierarchy shape added as checklist row 16."}
-{"insight": "IN-design-5-045", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/world.md", "note": "Expanded Terrain and thin terrain under streaming listed as pending verification."}
-{"insight": "IN-design-5-047", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "R6 rigs always loading as R6 listed as pending verification."}
+{"insight": "IN-design-5-045", "decision": "integrated", "module": "gamedev-art-assets/references/modules/world.md", "note": "VERIFIED in F2 B10-002; only that sentence is integrated."}
+{"insight": "IN-design-5-047", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-design-5-090", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Merged into the find-or-build rule."}
 {"insight": "IN-design-5-091", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "Merged into the licence gate table (CC BY credits, no NC, special terms)."}
 {"insight": "IN-design-5-092", "decision": "already-present", "module": null, "note": "Free-model script review is owned by gamedev-security (03-content-and-asset-safety, B2-16); extra scan heuristics belong there."}
@@ -94,7 +94,7 @@
 {"insight": "IN-design-5-099", "decision": "integrated", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Blender MCP unsandboxed execution rules added; GD-ART-R09."}
 {"insight": "IN-design-6-003", "decision": "integrated", "module": "gamedev-art-assets/references/modules/asset-review.md", "note": "Fixed before/after capture setup and blank-frame rejection added; GD-ART-R19."}
 {"insight": "IN-design-6-004", "decision": "integrated", "module": "gamedev-art-assets/references/modules/assets.md", "note": "PreloadAsync per-asset callback verified (B6-AR-01); coverage of SurfaceAppearance/MaterialVariant not found (B6-AR-02), stated as unverified."}
-{"insight": "IN-design-6-005", "decision": "pending-verification", "module": null, "note": "Local place universe context and Asphalt content paths unverified; never-publicise-to-bypass already covered by GD-ART-R02."}
+{"insight": "IN-design-6-005", "decision": "unverified", "module": null, "note": "Documentation export, API dump and probes of 2026-12-03 did not establish it; not stated as fact in any module."}
 {"insight": "IN-design-6-009", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Enemy brief gate and black silhouette shortlisting added."}
 {"insight": "IN-design-6-011", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Hero identity before turnaround added to the brief gate."}
 {"insight": "IN-design-6-034", "decision": "integrated", "module": "gamedev-art-assets/references/modules/character-design.md", "note": "Core-action derivation, learnable sense and exploitable weakness added."}
@@ -137,4 +137,4 @@
 {"insight": "IN-peripheral-2-063", "decision": "already-present", "module": "gamedev-art-assets/references/modules/modeling.md", "note": "Apply transforms, pivots, scale and naming already in modeling workflow steps 5-7."}
 {"insight": "IN-peripheral-2-064", "decision": "already-present", "module": "gamedev-art-assets/references/modules/lighting.md", "note": "Few shadow casters already present (B5-AA-18, B5-AA-40)."}
 {"insight": "IN-qa-uiux-sec-2-043", "decision": "integrated", "module": "gamedev-art-assets/references/modules/technical-artist.md", "note": "Draw-call section added with B6-AR-10/11; transparency-multiplies-draws not found (B6-AR-13)."}
-{"insight": "IN-qa-uiux-sec-2-080", "decision": "pending-verification", "module": "gamedev-art-assets/references/modules/technical-artist.md", "note": "Fidelity settings not script-writable listed as pending verification."}
+{"insight": "IN-qa-uiux-sec-2-080", "decision": "integrated", "module": "gamedev-art-assets/references/modules/technical-artist.md", "note": "MEASURED in F2 B10-114; only that sentence is integrated."}

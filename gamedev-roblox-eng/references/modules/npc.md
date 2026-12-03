@@ -134,6 +134,14 @@ end
 
 A shared `Path` object is only safe if planning is serialized (one `ComputeAsync` at a time, as a scheduler gives); otherwise create one per NPC. A complete single-NPC follower (pcall compute, status check, blocked-path recompute, bounded retries, cleanup on finish, cancel or death) is in [npc_path_follow.luau](../../examples/npc_path_follow.luau) (reference sketch — not run). The scheduler calls `humanoid:MoveTo(waypoints[index])` and advances on `MoveToFinished(true)`; `MoveToFinished(false)` (8 s timeout, B5-EN-11) counts as a failure and enters `Recover`.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- TextGenerator requests start at 100 per minute and scale with concurrent users (B10-001; IN-art-1-006).
+- The server always owns anchored parts (B10-041; IN-eng-1-041).
+- updateInvalidatedFastClusters over 4 ms often means avatars are created or changed too often (B10-074; IN-qa-uiux-sec-2-050).
+
 ## Worked example
 
 Non-combat: courier NPCs in a town sim carry parcels from a depot to houses. Server cap 24 couriers; map 800 × 800 studs.
@@ -206,3 +214,4 @@ Trace: courier C7 plans to house 12 (Success, 31 waypoints). At waypoint 9 a pla
 - B6-EN-32 (pathfinding costs, modifiers, links), B6-EN-33 (`CalculationSecondsTimeout` not found), B6-EN-38 (`EvaluateStateMachine`, qualified).
 - Wave 4 upstream insights (paraphrased): IN-design-1-012, IN-design-4-052, IN-design-1-014, IN-design-1-005, IN-design-1-009, IN-peripheral-2-049, IN-peripheral-2-051, IN-design-1-006, IN-peripheral-2-050, IN-design-1-004, IN-design-1-010, IN-design-1-011, IN-design-3-029, IN-design-1-007, IN-design-1-013, IN-design-3-047, IN-eng-1-103, IN-feel-1-016, IN-design-1-016, IN-design-1-008, IN-design-3-050 (behaviour); IN-eng-1-102, IN-mixed-1-005, IN-eng-2-094, IN-design-4-053 (route shaping); IN-mixed-1-001, IN-eng-1-101, IN-eng-2-095, IN-peripheral-2-043, IN-mixed-1-002, IN-mixed-1-008, IN-eng-1-009 (chasing and groups); IN-mixed-1-007, IN-design-4-050, IN-eng-1-104, IN-design-4-051 (scheduling); IN-design-1-015, IN-design-1-054, IN-peripheral-2-020, IN-art-1-007, IN-mixed-1-003, IN-design-1-017, IN-eng-1-108, IN-peripheral-1-021.
 - Upstream licences: source A Apache-2.0; B, E, K, L, M, N, T, W, X MIT. Ideas paraphrased, no text copied.
+- B10-001, B10-041, B10-074: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-art-1-006, IN-eng-1-041, IN-qa-uiux-sec-2-050 (upstream leads).

@@ -89,6 +89,12 @@ Build held-out sets with prompts that should fire (direct, casual, symptom-only)
 - Server/client splits matter for ordering: server authority for state, shared contracts in `ReplicatedStorage`, which replicates fully to clients (B5-RS-10), and secrets in `ServerStorage`, which does not (B5-RS-09). A contract task fixes which modules live where before UI or gameplay tasks start.
 - Restoring a place version does not publish it (B3-22): a rollback plan names both the place checkpoint and a separate, approved publish if live content is affected.
 
+### Checked platform notes (batch 10)
+
+Measured notes are observations in one Studio version, not guarantees.
+
+- Studio's MCP multi_edit works on the Edit data model (B10-054; IN-eng-2-065).
+
 ## Worked example
 
 Request at R3 (vertical slice) for a non-combat fishing game: "Add a fishing spot with a catch minigame, save caught fish, show a journal UI, and put a changelog on our website."
@@ -168,3 +174,4 @@ Shadow returns the result; it does not route back into gamedev, and gamedev does
 - X-RS-03: Keith, small cross-discipline tasks and iterative delivery (task granularity rationale).
 - X-RS-04: Scrum Guide 2020, undone work returns to the backlog (repair budget and escalation).
 - Upstream insights (paraphrased; attribution in `docs/sources/insights` of the package repository and THIRD_PARTY_NOTICES): IN-design-1-001, IN-design-2-001, IN-design-2-002, IN-design-2-003, IN-design-2-004, IN-design-2-014, IN-design-2-016, IN-design-4-036, IN-design-4-039, IN-design-4-061, IN-design-5-001, IN-design-5-028, IN-design-5-100, IN-design-5-101, IN-design-6-001, IN-eng-2-066, IN-eng-2-067, IN-peripheral-1-006, IN-peripheral-1-007, IN-peripheral-1-031, IN-peripheral-1-032, IN-peripheral-1-033, IN-peripheral-1-034, IN-peripheral-1-048, IN-peripheral-1-064, IN-peripheral-1-076, IN-qa-uiux-sec-1-038.
+- B10-054: checks of 3 December 2026 (VERIFIED or MEASURED in the ledger). IN-eng-2-065 (upstream leads).
