@@ -782,12 +782,14 @@
     "web dashboard", "dashboard web", "website", "web app", "git", "github actions",
     "ci workflow", "workflow ci", "api documentation", "dokumentasi api",
     "landing page", "react", "backend", "saas", "mobile app", "login form", "express api", "rest api", "web api",
-    "mobile banking", "nodejs", "node js", "django", "laravel", "nextjs", "next js", "aplikasi web"
+    "mobile banking", "nodejs", "node js", "django", "laravel", "nextjs", "next js", "aplikasi web",
+    "typescript", "python script", "postgres", "docker", "kubernetes", "spreadsheet", "excel", "word document", "dokumen word", "pdf", "powerpoint", "flutter", "vue", "angular", "svelte", "php", "sql database", "database sql", "admin panel", "panel admin", "web admin", "wordpress", "vercel", "aws", "discord bot", "bot discord", "cms", "company profile", "toko online", "html css", "frontend", "proposal"
   ],
   "routes": [
     {
       "intent": "new-game",
       "match_phrases": ["make a new game", "create a new game", "start a new game", "make a game from", "make the whole game", "buat game baru", "buat game dari", "bikin game dari"],
+      "weak_phrases": ["idea for a game", "game idea", "idea for a", "where do i start", "from scratch", "dari nol", "ide game", "dari ide", "rencana game", "bikin game", "buat game", "mulai dari mana", "plan my game", "plan the game", "new roblox game", "game baru"],
       "primary_competency": "gamedev-orchestrator",
       "primary_skill": "gamedev-router",
       "support_competencies": [
@@ -802,6 +804,7 @@
     {
       "intent": "setup-place",
       "match_phrases": ["setup place", "set up a roblox place", "set up the place", "rojo project", "pasang rojo", "siapkan place", "konfigurasi place"],
+      "weak_phrases": ["project structure", "folder structure", "struktur project", "struktur folder", "struktur proyek", "rojo", "script sync", "default project json", "organize my scripts", "teleport between places", "teleport antar place", "teleportasync", "multi place"],
       "primary_competency": "gamedev-roblox-architect",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -815,6 +818,7 @@
     {
       "intent": "in-game-ui",
       "match_phrases": ["in-game ui", "hud", "inventory screen", "mobile inventory", "menu dalam game", "tampilan inventaris", "ui game"],
+      "weak_phrases": ["shop screen", "shop ui", "shop menu", "menu toko", "toko dalam game", "main menu", "menu utama", "menu inventori", "inventory menu", "settings menu", "menu pengaturan", "health bar", "bar darah", "screen gui", "screengui", "ui layout", "tampilan ui", "tampilan menu", "button layout", "popup", "pop up", "ui", "layar toko", "scroll list", "leaderboard ui"],
       "primary_competency": "gamedev-ui",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -829,6 +833,7 @@
     {
       "intent": "map-layout",
       "match_phrases": ["map layout", "level layout", "greybox", "graybox", "blockout map", "tata letak map", "layout level"],
+      "weak_phrases": ["level design", "desain level", "obby stages", "obby course", "layout", "jalur map", "alur map", "rute pemain", "denah", "stage layout"],
       "primary_competency": "gamedev-level-design",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -843,6 +848,7 @@
     {
       "intent": "mesh-only",
       "match_phrases": ["mesh", "3d model", "model 3d"],
+      "weak_phrases": ["low poly", "lowpoly", "model rumah", "rumah kayu", "3d asset", "aset 3d", "uv map", "uv unwrap", "topology", "topologi", "retopo", "fbx", "polygon", "poligon", "modeling", "sculpt", "blend file", "model pohon", "model senjata", "model mobil"],
       "primary_competency": "gamedev-modeling",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -856,6 +862,7 @@
     {
       "intent": "full-combat-ability",
       "match_phrases": ["combat ability", "combat mechanic", "sword ability", "weapon damage", "kemampuan tempur", "skill serangan"],
+      "weak_phrases": ["combat", "hitbox", "hit detection", "melee", "hit registration", "cooldown", "serangan", "pertarungan", "combo", "damage system", "sistem damage", "parry", "tembakan", "senjata"],
       "primary_competency": "gamedev-combat",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -871,6 +878,7 @@
     {
       "intent": "effect-only",
       "match_phrases": ["vfx", "visual effect", "particle effect", "particleemitter", "efek visual", "efek api"],
+      "weak_phrases": ["particles", "particle", "partikel", "explosion", "ledakan", "trail", "beam", "efek", "aura", "glow effect", "sparks", "percikan"],
       "primary_competency": "gamedev-vfx",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -884,6 +892,7 @@
     {
       "intent": "save-data",
       "match_phrases": ["datastore", "datastoreservice", "data store", "save data", "save progress", "persistent inventory", "persist player data", "simpan progres", "simpan data pemain"],
+      "weak_phrases": ["saving", "data hilang", "data loss", "lose progress", "losing progress", "lost progress", "progress hilang", "progres hilang", "profile data", "data pemain", "penyimpanan", "simpan", "tersimpan", "kesimpen", "kesimpan", "session lock", "profilestore", "ilang datanya", "keilangan data", "save system", "sistem save", "rollback data", "progres pemain", "data reset", "reset to zero"],
       "primary_competency": "gamedev-data",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -897,6 +906,7 @@
     {
       "intent": "player-controls",
       "match_phrases": ["player controls", "control scheme", "input bindings", "camera controls", "touch controls", "gamepad controls", "kontrol pemain", "kontrol kamera", "binding input"],
+      "weak_phrases": ["gamepad", "touch input", "joystick", "keybind", "keybinds", "key binding", "rebind", "tombol gamepad", "kontrol", "mobile controls", "thumbstick", "layar sentuh", "kontrol hp", "sprint button", "jump button"],
       "primary_competency": "gamedev-controls",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -911,6 +921,7 @@
     {
       "intent": "performance",
       "match_phrases": ["frame rate", "framerate", "frame time", "microprofiler", "fps drop", "fps drops", "drop fps", "fps turun", "optimize fps", "optimasi fps", "performa game"],
+      "weak_phrases": ["lag", "laggy", "ngelag", "lemot", "patah patah", "memory leak", "kebocoran memori", "memory usage", "optimize", "optimise", "optimasi", "performa", "stutter", "stuttering", "low end", "hp kentang", "berat di hp", "profiling", "profile the game", "server memory"],
       "primary_competency": "gamedev-performance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -925,6 +936,7 @@
     {
       "intent": "release",
       "match_phrases": ["publish the game", "publish the place", "publish to roblox", "publish the experience", "public release", "private publish", "release checklist", "rilis game", "publikasikan game", "publish game", "publish public"],
+      "weak_phrases": ["publish", "rilis", "publikasi", "rollback", "version history", "go live", "staging", "pre launch", "peluncuran", "versi sebelumnya"],
       "primary_competency": "gamedev-release-governance",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -939,6 +951,7 @@
     {
       "intent": "retention-analysis",
       "match_phrases": ["retention analysis", "day 1 retention", "day 7 retention", "d1 retention", "d7 retention", "retention cohort", "analisis retensi", "retensi pemain"],
+      "weak_phrases": ["retensi", "churn", "players leave", "pemain pergi", "players quit", "session length", "durasi main", "balik lagi"],
       "primary_competency": "gamedev-analytics",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -953,6 +966,7 @@
     {
       "intent": "core-loop",
       "match_phrases": ["core loop", "game loop", "game design document", "gdd", "dokumen desain game", "loop inti"],
+      "weak_phrases": ["gameplay loop", "game design", "desain game", "core mechanic", "mekanik utama", "mekanik inti", "gameplay", "konsep game", "game concept"],
       "primary_competency": "gamedev-designer",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -966,6 +980,7 @@
     {
       "intent": "game-vision",
       "match_phrases": ["game vision", "experience pillars", "design pillars", "target audience", "visi game", "pilar desain"],
+      "weak_phrases": ["vision", "visi", "theme of the game", "pillar", "pillars", "arah game"],
       "primary_competency": "gamedev-creative-director",
       "primary_skill": "gamedev-router",
       "support_competencies": [
@@ -977,6 +992,7 @@
     {
       "intent": "production-plan",
       "match_phrases": ["milestone", "milestones", "production schedule", "scope cut", "risk register", "jadwal produksi", "potong scope"],
+      "weak_phrases": ["roadmap", "jadwal", "task list", "daftar tugas", "prioritas tugas", "team plan", "pembagian tugas"],
       "primary_competency": "gamedev-producer",
       "primary_skill": "gamedev-router",
       "support_competencies": [
@@ -988,6 +1004,7 @@
     {
       "intent": "story",
       "match_phrases": ["storyline", "lore", "narrative", "narasi", "alur cerita", "dialogue tree", "naskah dialog"],
+      "weak_phrases": ["cerita", "backstory", "dialogue", "dialog", "lore npc", "karakter utama", "worldbuilding", "sejarah dunia", "latar cerita"],
       "primary_competency": "gamedev-narrative",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -999,6 +1016,7 @@
     {
       "intent": "quest",
       "match_phrases": ["quest", "quests", "daily quest", "mission", "missions", "misi", "quest harian", "misi harian"],
+      "weak_phrases": ["questline", "objectives", "objective", "side mission", "tugas harian", "quest chain", "rantai quest"],
       "primary_competency": "gamedev-quest",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1012,6 +1030,7 @@
     {
       "intent": "progression",
       "match_phrases": ["progression", "progression system", "xp curve", "level curve", "rebirth", "prestige system", "sistem progresi", "kurva level"],
+      "weak_phrases": ["level up", "leveling", "naik level", "unlocks", "skill tree", "upgrade path", "xp", "pangkat", "rank system", "progres level", "progression curve"],
       "primary_competency": "gamedev-progression",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1023,6 +1042,7 @@
     {
       "intent": "economy",
       "match_phrases": ["economy", "in game economy", "currency balance", "sources and sinks", "ekonomi", "mata uang"],
+      "weak_phrases": ["coins", "koin", "sink", "sinks", "inflation", "inflasi", "harga item", "pricing", "shop prices", "gems", "uang game", "pendapatan pemain", "earn rate", "reward amounts"],
       "primary_competency": "gamedev-economy",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1036,6 +1056,7 @@
     {
       "intent": "balancing",
       "match_phrases": ["balancing", "game balance", "difficulty curve", "difficulty tuning", "tingkat kesulitan", "balance game"],
+      "weak_phrases": ["balance", "seimbang", "terlalu susah", "terlalu mudah", "too hard", "too easy", "overpowered", "op weapon", "nerf", "tuning angka", "imbang"],
       "primary_competency": "gamedev-balancing",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1047,6 +1068,7 @@
     {
       "intent": "encounter",
       "match_phrases": ["encounter design", "enemy placement", "enemy waves", "penempatan musuh", "gelombang musuh"],
+      "weak_phrases": ["enemy wave", "wave design", "gelombang", "waves", "arena fight", "spawn musuh", "enemy mix"],
       "primary_competency": "gamedev-encounter-design",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1058,6 +1080,7 @@
     {
       "intent": "boss",
       "match_phrases": ["boss", "boss fight", "boss battle", "boss phase", "fase boss", "desain boss"],
+      "weak_phrases": ["raid boss", "bos", "phase two"],
       "primary_competency": "gamedev-boss",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1072,6 +1095,7 @@
     {
       "intent": "onboarding",
       "match_phrases": ["onboarding", "tutorial", "ftue", "first time user experience", "new player experience", "tutorial awal", "pengalaman pemain baru"],
+      "weak_phrases": ["new players", "new player", "pemain baru", "first time players", "first minutes", "first session", "first ten minutes", "menit pertama", "sesi pertama", "bingung di awal"],
       "primary_competency": "gamedev-onboarding",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1083,6 +1107,7 @@
     {
       "intent": "player-motivation",
       "match_phrases": ["player motivation", "dark pattern", "dark patterns", "motivasi pemain", "psikologi pemain"],
+      "weak_phrases": ["motivation", "motivasi", "fomo", "addictive", "kecanduan", "manipulative", "manipulatif"],
       "primary_competency": "gamedev-player-psychology",
       "primary_skill": "gamedev-design",
       "support_competencies": [
@@ -1094,6 +1119,7 @@
     {
       "intent": "luau-code",
       "match_phrases": ["luau", "modulescript", "module script", "strict typing", "luau types"],
+      "weak_phrases": ["skrip", "refactor", "type errors", "oop", "coroutine", "server script", "local script", "localscript", "bug script", "ngoding", "type checking"],
       "primary_competency": "gamedev-luau",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -1106,6 +1132,7 @@
     {
       "intent": "networking",
       "match_phrases": ["remoteevent", "remote event", "remotefunction", "replication", "client prediction", "network lag", "replikasi", "lag jaringan"],
+      "weak_phrases": ["remotes", "client server", "server client", "bindableevent", "unreliable", "desync", "sinkronisasi", "sync across clients", "network ownership", "bandwidth", "jaringan", "latensi", "latency"],
       "primary_competency": "gamedev-networking",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -1119,6 +1146,7 @@
     {
       "intent": "npc",
       "match_phrases": ["npc", "npcs", "pathfinding", "enemy ai", "musuh ai", "ai musuh"],
+      "weak_phrases": ["zombie", "zombies", "enemy", "enemies", "musuh", "villager", "penjaga", "guard ai", "monster", "patrol", "patroli", "chase the player", "mengejar pemain", "state machine"],
       "primary_competency": "gamedev-npc",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -1132,6 +1160,7 @@
     {
       "intent": "inventory-system",
       "match_phrases": ["inventory system", "item stacking", "equip item", "equip items", "sistem inventaris", "stack item"],
+      "weak_phrases": ["backpack", "tas pemain", "stack items", "drop items", "hotbar logic", "item system", "sistem item", "trading system", "sistem trade", "equip", "crafting", "kerajinan"],
       "primary_competency": "gamedev-inventory",
       "primary_skill": "gamedev-roblox-eng",
       "support_competencies": [
@@ -1145,6 +1174,7 @@
     {
       "intent": "security-review",
       "match_phrases": ["exploit", "exploits", "exploiter", "exploiters", "anti cheat", "anticheat", "remote validation", "celah keamanan", "cheater"],
+      "weak_phrases": ["processreceipt", "double grant", "double grants", "backdoor", "backdoors", "hacker", "hackers", "hack", "cheat", "cheats", "cheating", "curang", "kecurangan", "free model", "free models", "model gratis", "rate limit", "rate limiting", "server authority", "validasi server", "validate on the server", "aman dari", "keamanan", "security", "vulnerable", "duping", "dupe", "duplikasi item", "item dupe", "receipt", "receipts", "virus", "script jahat", "malicious", "sanity check", "speed hack", "text filter", "filter teks", "filter chat"],
       "primary_competency": "gamedev-security",
       "primary_skill": "gamedev-security",
       "support_competencies": [
@@ -1155,6 +1185,7 @@
     {
       "intent": "monetization",
       "match_phrases": ["monetization", "monetisation", "game pass", "gamepass", "developer product", "dev product", "monetisasi"],
+      "weak_phrases": ["robux", "premium", "starter pack", "bundles", "subscription", "langganan", "jualan", "paid random items", "monetize", "paywall", "rewarded ads", "iklan", "donation", "donasi"],
       "primary_competency": "gamedev-monetization",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -1167,6 +1198,7 @@
     {
       "intent": "ux-flow",
       "match_phrases": ["user flow", "task flow", "proximity prompt", "proximityprompt", "alur interaksi", "alur ui"],
+      "weak_phrases": ["confusing menu", "membingungkan", "alur menu", "too many clicks", "langkah beli", "navigation", "navigasi", "interaction", "interaksi"],
       "primary_competency": "gamedev-interaction-designer",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -1178,6 +1210,7 @@
     {
       "intent": "camera",
       "match_phrases": ["camera clipping", "camera collision", "camera mode", "shoulder camera", "lock on camera", "kamera tembus", "kamera menembus", "mode kamera"],
+      "weak_phrases": ["camera", "kamera", "field of view", "fov", "cutscene camera", "first person", "third person"],
       "primary_competency": "gamedev-camera",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -1189,6 +1222,7 @@
     {
       "intent": "accessibility",
       "match_phrases": ["accessibility", "colorblind", "color blind", "colour blind", "subtitles", "reduced motion", "aksesibilitas", "buta warna"],
+      "weak_phrases": ["color contrast", "kontras", "text size", "ukuran teks", "screen reader", "photosensitive", "font size", "large text", "teks terlalu kecil"],
       "primary_competency": "gamedev-accessibility",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -1200,6 +1234,7 @@
     {
       "intent": "playtest",
       "match_phrases": ["playtest", "playtesting", "usability test", "user test", "uji pemain", "uji coba pemain"],
+      "weak_phrases": ["player feedback", "observe players", "feedback pemain", "testers", "penguji", "tester", "amati pemain", "usability"],
       "primary_competency": "gamedev-ux-researcher",
       "primary_skill": "gamedev-ui-ux",
       "support_competencies": [
@@ -1211,6 +1246,7 @@
     {
       "intent": "art-direction",
       "match_phrases": ["art direction", "art style", "style guide", "art bible", "style bible", "concept art", "gaya visual", "konsep art"],
+      "weak_phrases": ["look and feel", "mood board", "moodboard", "color palette", "palet warna", "stylized", "visual style", "nuansa visual"],
       "primary_competency": "gamedev-art-director",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1222,6 +1258,7 @@
     {
       "intent": "character-design",
       "match_phrases": ["character design", "character rig", "character model", "desain karakter", "rig karakter"],
+      "weak_phrases": ["outfit", "kostum", "avatar", "layered clothing", "pakaian", "skin karakter", "mascot", "maskot"],
       "primary_competency": "gamedev-character-design",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1233,6 +1270,7 @@
     {
       "intent": "material-texture",
       "match_phrases": ["texture", "textures", "texturing", "surfaceappearance", "pbr", "materialvariant", "tekstur", "material pbr"],
+      "weak_phrases": ["roughness", "normal map", "tileable", "seamless", "materialnya"],
       "primary_competency": "gamedev-material-texture",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1243,6 +1281,7 @@
     {
       "intent": "lighting",
       "match_phrases": ["lighting", "lightingstyle", "day night cycle", "pencahayaan", "siang malam"],
+      "weak_phrases": ["lampu", "atmosphere", "sunset", "senja", "bayangan", "shadows", "cahaya", "fog", "kabut", "skybox", "malam hari"],
       "primary_competency": "gamedev-lighting",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1254,6 +1293,7 @@
     {
       "intent": "world-building",
       "match_phrases": ["environment art", "environment design", "terrain", "modular kit", "set dressing", "dunia game", "lingkungan game"],
+      "weak_phrases": ["forest", "hutan", "pulau", "village", "scenery", "pemandangan", "foliage", "props", "decorate", "hias", "dekorasi", "biome", "bioma", "dungeon rooms"],
       "primary_competency": "gamedev-world",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1265,6 +1305,7 @@
     {
       "intent": "asset-pipeline",
       "match_phrases": ["import asset", "asset import", "upload asset", "creator store", "asset license", "impor aset", "lisensi aset"],
+      "weak_phrases": ["toolbox", "lisensi", "provenance", "asset ids", "moderated asset", "free asset", "aset gratis"],
       "primary_competency": "gamedev-assets",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1277,6 +1318,7 @@
     {
       "intent": "asset-budget",
       "match_phrases": ["lod", "level of detail", "collision fidelity", "triangle budget", "asset budget", "budget aset"],
+      "weak_phrases": ["triangles", "triangle count", "draw calls", "instance count", "streaming", "render fidelity", "jumlah poligon", "streamingenabled"],
       "primary_competency": "gamedev-technical-artist",
       "primary_skill": "gamedev-art-assets",
       "support_competencies": [
@@ -1290,6 +1332,7 @@
     {
       "intent": "animation",
       "match_phrases": ["animation", "animations", "idle animation", "walk cycle", "animation priority", "animasi", "animasi idle", "animasi jalan"],
+      "weak_phrases": ["animate", "animator", "keyframe", "keyframes", "walk animation", "gerakan karakter", "rigging", "moveset", "emote", "emotes", "ik", "lari karakter"],
       "primary_competency": "gamedev-animation",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -1301,6 +1344,7 @@
     {
       "intent": "audio",
       "match_phrases": ["audio", "sound effect", "sound effects", "sfx", "music", "musik", "ambience", "soundgroup", "suara", "efek suara"],
+      "weak_phrases": ["bgm", "footsteps", "langkah kaki", "mixing", "bunyi", "voice lines", "soundtrack"],
       "primary_competency": "gamedev-audio",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -1311,6 +1355,7 @@
     {
       "intent": "game-feel",
       "match_phrases": ["game feel", "feels sluggish", "feels heavy", "feels floaty", "responsiveness", "input lag", "hit stop", "hitstop", "screen shake", "terasa berat", "terasa lambat", "kurang responsif", "tidak responsif"],
+      "weak_phrases": ["weak hits", "satisfying", "memuaskan", "snappy", "hambar", "kurang greget", "greget", "getaran layar", "terasa kaku", "feels weak", "punchy", "hit feedback", "juicy"],
       "primary_competency": "gamedev-game-feel",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -1323,6 +1368,7 @@
     {
       "intent": "polish",
       "match_phrases": ["polish pass", "polishing", "game juice", "juice", "perapian"],
+      "weak_phrases": ["polish", "poles", "finishing touches", "sentuhan akhir", "rapikan detail"],
       "primary_competency": "gamedev-polish",
       "primary_skill": "gamedev-feel",
       "support_competencies": [
@@ -1333,6 +1379,7 @@
     {
       "intent": "qa-testing",
       "match_phrases": ["test plan", "unit test", "unit tests", "multi client test", "regression test", "rencana pengujian", "pengujian"],
+      "weak_phrases": ["testing", "qa", "reproduce", "bug report", "laporan bug", "regression", "checklist uji", "test case", "test cases", "skenario uji"],
       "primary_competency": "gamedev-testing",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -1345,6 +1392,7 @@
     {
       "intent": "analytics-events",
       "match_phrases": ["analytics events", "funnel", "funnel events", "custom events", "event tracking", "analitik"],
+      "weak_phrases": ["analytics", "metrics", "metrik", "log events", "tracking", "data pemain harian", "dashboard creator hub"],
       "primary_competency": "gamedev-analytics",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [
@@ -1355,6 +1403,7 @@
     {
       "intent": "liveops",
       "match_phrases": ["liveops", "live ops", "live event", "seasonal event", "game update", "event musiman", "update game"],
+      "weak_phrases": ["weekly update", "update mingguan", "content calendar", "kalender konten", "limited time", "incident", "insiden", "kill switch"],
       "primary_competency": "gamedev-liveops",
       "primary_skill": "gamedev-qa-liveops",
       "support_competencies": [

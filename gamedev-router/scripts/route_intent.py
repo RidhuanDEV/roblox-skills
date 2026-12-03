@@ -16,6 +16,7 @@ from project_context import (
 class Route(TypedDict):
     intent: str
     match_phrases: list[str]
+    weak_phrases: list[str]
     primary_competency: str
     primary_skill: str
     support_competencies: list[str]
@@ -78,6 +79,19 @@ CONTRACTION = re.compile(
 CLAUSE_BREAK = re.compile(r"[.;!?,\n]|\b(?:but|tapi|namun|however|sedangkan|melainkan)\b", re.IGNORECASE)
 # Within a clause, these words separate deliverables for task decomposition.
 TASK_BREAKS = frozenset({"and", "dan", "serta", "lalu", "then", "plus", "also", "juga", "kemudian"})
+# "Tidak bisa", "does not work", "can't": a bug report about the thing named, not an exclusion of it.
+ABILITY = frozenset({"bisa", "dapat", "muncul", "jalan", "berfungsi", "terlihat", "keliatan", "kelihatan", "tersimpan", "kesimpen", "kesimpan", "terbaca", "nyala", "kedengaran", "terdengar", "keluar", "masuk", "sinkron"})
+SYMPTOM_CUES = frozenset({"tidak", "tdk", "tak", "nggak", "ngga", "gak", "gk", "ga", "enggak", "ndak"})
+SYMPTOM_VERBS = frozenset({"work", "works", "working", "load", "loading", "save", "saving", "show", "showing", "appear", "respond", "fire", "firing", "replicate", "play", "playing", "open", "opening", "update", "render", "spawn", "move", "fit"})
+ACTION = frozenset({
+    "add", "audit", "balance", "build", "check", "create", "design", "fix", "harden", "improve", "make", "model", "optimize", "plan", "polish",
+    "profile", "review", "set", "test", "write", "draw", "animate", "compose", "buat", "buatkan", "bikin", "bikinin", "cek", "periksa", "desain",
+    "perbaiki", "benerin", "rancang", "susun", "tambah", "tambahkan", "tambahin", "tulis", "uji", "atur", "optimalkan", "tes", "audit",
+})
+# Weak words for these name how work is done, not what it is about, so any other weak owner goes first.
+GENERIC = frozenset({"luau-code", "new-game", "qa-testing", "polish", "core-loop", "asset-pipeline"})
+# When both match, a security question about remotes is a security task; networking supports it.
+DOMINATES = {"security-review": {"networking"}}
 FILLER = frozenset({"a", "an", "the", "any", "some", "or", "atau", "maupun", "lagi", "either"})
 ENGINE_TOKEN = re.compile(
     r"^(?:(unity)\d*(?:3d)?|(unreal)\d*|(godot)\d*|ue[45]|(uefn)|(gamemaker)\d*|(defold)|(cocos)\w*|(bevy)|(love2d)|(phaser)\d*)$"
@@ -110,6 +124,14 @@ def normalize(text: str) -> str:
     return " ".join(re.findall(r"[^\W_]+", text.casefold()))
 
 
+def stem(word: str) -> str:
+    """Drop Indonesian possessive and particle endings: "penyimpanannya" matches "penyimpanan"."""
+    for ending in ("nya", "lah", "kah", "ku", "mu"):
+        if word.endswith(ending) and len(word) - len(ending) >= 4:
+            return word[: -len(ending)]
+    return word
+
+
 def occurrences(tokens: list[str], phrase: str) -> list[int]:
     words = normalize(phrase).split()
     if not words:
@@ -123,18 +145,31 @@ class Hit(TypedDict):
     negated: bool
     segment: int
     text: str
+    weak: bool
 
 
-def phrase_index(registry: Registry) -> dict[str, list[tuple[str, tuple[str, ...]]]]:
-    index: dict[str, list[tuple[str, tuple[str, ...]]]] = {}
-    owners = [(route["intent"], route["match_phrases"]) for route in registry["routes"]]
-    owners.append((SHADOW, registry["shadow_scope_phrases"]))
-    for owner, phrases in owners:
+def phrase_index(registry: Registry) -> dict[str, list[tuple[str, tuple[str, ...], bool]]]:
+    """Phrases by first word. Weak phrases are everyday words that count only where no precise phrase does."""
+    index: dict[str, list[tuple[str, tuple[str, ...], bool]]] = {}
+    owners = [(route["intent"], route["match_phrases"], False) for route in registry["routes"]]
+    owners += [(route["intent"], route.get("weak_phrases", []), True) for route in registry["routes"]]
+    owners.append((SHADOW, registry["shadow_scope_phrases"], False))
+    for owner, phrases, weak in owners:
         for phrase in phrases:
-            words = tuple(normalize(phrase).split())
+            words = tuple(stem(word) for word in normalize(phrase).split())
             if words:
-                index.setdefault(words[0], []).append((owner, words))
+                index.setdefault(words[0], []).append((owner, words, weak))
     return index
+
+
+def is_symptom(words: list[str], cue: int) -> bool:
+    following = words[cue + 1] if cue + 1 < len(words) else ""
+    before = words[cue - 1] if cue else ""
+    if words[cue] in SYMPTOM_CUES:
+        return following in ABILITY
+    if words[cue] == "cannot" or before in ("ca", "wo"):
+        return True
+    return words[cue] == "not" and before in ("does", "is", "are", "did", "was") and following in SYMPTOM_VERBS
 
 
 def engine_name(token: str) -> str | None:
@@ -182,28 +217,53 @@ def scan(registry: Registry, query: str) -> tuple[list[Hit], str | None, str | N
                 segments[-1].append(token)
         carried = False
         for words in segments:
-            found: list[tuple[str, int, int]] = []  # owner, start, end
-            for start, token in enumerate(words):
-                for owner, phrase in index.get(token, ()):
-                    if tuple(words[start:start + len(phrase)]) == phrase:
-                        found.append((owner, start, start + len(phrase)))
-            covered = {i for _, start, end in found for i in range(start, end)}
+            found: list[tuple[str, int, int, bool]] = []  # owner, start, end, weak
+            stems = [stem(word) for word in words]
+            for start, token in enumerate(stems):
+                for owner, phrase, weak in index.get(token, ()):
+                    if tuple(stems[start:start + len(phrase)]) == phrase:
+                        found.append((owner, start, start + len(phrase), weak))
+            # A longer phrase replaces a weak one inside it ("menu toko" over "menu").
+            found = [hit for hit in found if not (hit[3] and any(
+                other is not hit and other[1] <= hit[1] and hit[2] <= other[2] and other[2] - other[1] > hit[2] - hit[1] for other in found))]
+            covered = {i for _, start, end, _ in found for i in range(start, end)}
             bare = bool(words) and all(i in covered or word in FILLER for i, word in enumerate(words))
             # A cue word inside a matched phrase ("tidak responsif") is part of the request, not a negation.
-            cue = next((i for i, word in enumerate(words) if word in NEGATION_CUES and i not in covered), None)
+            cue = next((i for i, word in enumerate(words) if word in NEGATION_CUES and i not in covered and not is_symptom(words, i)), None)
             if cue is None and carried and bare:
                 negated = {i for i in range(len(found))}
             elif cue is None:
                 negated = set()
             else:
-                after = {i for i, (_, start, _) in enumerate(found) if start > cue}
-                negated = after or {i for i, (_, start, _) in enumerate(found) if start < cue}
+                after = {i for i, (_, start, _, _) in enumerate(found) if start > cue}
+                negated = after or {i for i, (_, start, _, _) in enumerate(found) if start < cue}
             carried = (cue is not None or (carried and bare))
-            for position, (owner, _, _) in enumerate(found):
-                hits.append({"owner": owner, "negated": position in negated, "segment": segment_id, "text": " ".join(words)})
+            for position, (owner, _, _, weak) in enumerate(found):
+                hits.append({"owner": owner, "negated": position in negated, "segment": segment_id, "text": " ".join(words), "weak": weak})
             segment_id += 1
     engine, mode = detect_engine(all_tokens)
-    return hits, engine, mode
+    return settle(hits), engine, mode
+
+
+def settle(hits: list[Hit]) -> list[Hit]:
+    """Keep weak hits only where no precise phrase decides, and apply DOMINATES."""
+    strong = {hit["segment"] for hit in hits if not hit["weak"] and not hit["negated"]}
+    kept = [
+        hit for hit in hits
+        if not hit["weak"] or hit["negated"] or not strong
+        or (hit["segment"] not in strong and hit["text"].split()[0] in ACTION)
+    ]
+    # An owner the request excludes is never brought back by a weak word.
+    excluded = {hit["owner"] for hit in hits if hit["negated"] and not hit["weak"]}
+    kept = [hit for hit in kept if not (hit["weak"] and not hit["negated"] and hit["owner"] in excluded)]
+    present = {hit["owner"] for hit in kept if not hit["negated"]}
+    beaten = {loser for winner, losers in DOMINATES.items() if winner in present for loser in losers}
+    kept = [hit for hit in kept if hit["negated"] or hit["owner"] not in beaten]
+    weak_owners = {(hit["segment"], hit["owner"]) for hit in kept if hit["weak"] and not hit["negated"]}
+    specific = {owner for _, owner in weak_owners if owner not in GENERIC}
+    if specific:
+        kept = [hit for hit in kept if not hit["weak"] or hit["negated"] or hit["owner"] not in GENERIC]
+    return kept
 
 
 def decompose(registry: Registry, hits: list[Hit]) -> list[Task]:
@@ -262,6 +322,11 @@ def classify(
         hits, engine, engine_mode = scan(registry, query)
         positive = {hit["owner"] for hit in hits if not hit["negated"]}
         matches = [route for route in registry["routes"] if route["intent"] in positive]
+        one_place = len({hit["segment"] for hit in hits if not hit["negated"]}) == 1
+        if len(matches) > 1 and one_place and all(hit["weak"] for hit in hits if not hit["negated"]) and len({r["primary_skill"] for r in matches}) == 1:
+            # Everyday words for one deliverable that all point at one skill: the first one named leads.
+            first = next(hit["owner"] for hit in hits if not hit["negated"])
+            matches = [route for route in matches if route["intent"] == first]
         shadow_candidate = SHADOW in positive
         negated = [
             route["intent"] for route in registry["routes"]

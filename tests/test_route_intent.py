@@ -116,6 +116,8 @@ class RouteIntentTests(unittest.TestCase):
                 for role in route["support_competencies"] + route["review_competencies"]:
                     self.assertIn(role, owners)
                 all_phrases.extend(normalize(phrase) for phrase in route["match_phrases"])
+                self.assertTrue(route["weak_phrases"])
+                all_phrases.extend(normalize(phrase) for phrase in route["weak_phrases"])
         self.assertNotIn("", all_phrases)
         self.assertEqual(len(all_phrases), len(set(all_phrases)))
 
